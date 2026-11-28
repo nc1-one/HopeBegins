@@ -889,4 +889,58 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: '잠깐 놀이',
     },
   },
+  '/kwentuhan': {
+    fr: {
+      title: 'Papotages : cartes pour parler de foi entre amis',
+      description:
+        'Des cartes chrétiennes gratuites pour parler entre amis ou en famille : rires, vraies questions sur la foi et prière. Sur un téléphone ou en visio. Sans inscription.',
+      keywords: [
+        'questions pour briser la glace',
+        'cartes de discussion chrétiennes',
+        'questions sur la foi',
+        'jeu chrétien en groupe',
+        'jeu de cartes chrétien',
+      ],
+      crumb: 'Papotages',
+    },
+    de: {
+      title: 'Quasselrunde: Gesprächskarten über den Glauben',
+      description:
+        'Kostenlose christliche Gesprächskarten für Freunde und Familie: Lachen, ehrliche Fragen zum Glauben und Gebet. Auf einem Handy oder im Videocall. Ohne Anmeldung.',
+      keywords: [
+        'christliche Gesprächskarten',
+        'Fragen zum Glauben',
+        'Kennenlernfragen Jugendgruppe',
+        'Fragen für den Hauskreis',
+        'christliches Spiel für Gruppen',
+      ],
+      crumb: 'Quasselrunde',
+    },
+    es: {
+      title: 'Sobremesa: cartas para hablar de fe en familia',
+      description:
+        'Cartas cristianas gratis para hablar con amigos o en familia: risas, preguntas sinceras sobre la fe y oración. En un celular o por videollamada. Sin registrarte.',
+      keywords: [
+        'preguntas para romper el hielo',
+        'cartas de conversación cristianas',
+        'preguntas sobre la fe',
+        'dinámicas para jóvenes cristianos',
+        'juego cristiano para grupos',
+      ],
+      crumb: 'Sobremesa',
+    },
+    ko: {
+      title: '수다 한 판: 신앙 이야기를 나누는 대화 카드',
+      description:
+        '친구나 가족과 함께하는 무료 기독교 대화 카드예요. 가벼운 웃음, 솔직한 신앙 이야기, 기도까지. 휴대폰 하나나 영상 통화로 가입 없이 해요.',
+      keywords: [
+        '기독교 대화 카드',
+        '신앙 나눔 질문',
+        '아이스브레이킹 질문',
+        '청년부 나눔 질문',
+        '교회 소그룹 게임',
+      ],
+      crumb: '수다 한 판',
+    },
+  },
 };

@@ -27,6 +27,7 @@ const copy: PerLangNoTl<{
   tools: string;
   blog: string;
   games: string;
+  talk: string;
   approach: string;
   give: string;
   privacy: string;
@@ -42,6 +43,7 @@ const copy: PerLangNoTl<{
     tools: 'Tools',
     blog: 'Blog',
     games: 'Games',
+    talk: 'Kwentuhan',
     approach: 'Our approach',
     give: 'Give',
     privacy: 'Privacy',
@@ -57,6 +59,7 @@ const copy: PerLangNoTl<{
     tools: 'Outils',
     blog: 'Blog',
     games: 'Jeux',
+    talk: 'Papotages',
     approach: 'Notre approche',
     give: 'Faire un don',
     privacy: 'Confidentialité',
@@ -72,6 +75,7 @@ const copy: PerLangNoTl<{
     tools: 'Übungen',
     blog: 'Blog',
     games: 'Spiele',
+    talk: 'Quasselrunde',
     approach: 'Unser Ansatz',
     give: 'Spenden',
     privacy: 'Datenschutz',
@@ -87,6 +91,7 @@ const copy: PerLangNoTl<{
     tools: 'Herramientas',
     blog: 'Blog',
     games: 'Juegos',
+    talk: 'Sobremesa',
     approach: 'Nuestro enfoque',
     give: 'Donar',
     privacy: 'Privacidad',
@@ -102,6 +107,7 @@ const copy: PerLangNoTl<{
     tools: '도구',
     blog: '블로그',
     games: '게임',
+    talk: '수다 한 판',
     approach: '돕는 방식',
     give: '후원하기',
     privacy: '개인정보 처리방침',
@@ -155,6 +161,7 @@ export function FooterContent({
     { href: '/tools', label: t.tools },
     { href: '/blog', label: t.blog },
     { href: '/laro-muna', label: t.games },
+    { href: '/kwentuhan', label: t.talk },
     { href: '/our-approach', label: t.approach },
     { href: '/give-hope', label: t.give },
     { href: '/privacy', label: t.privacy },

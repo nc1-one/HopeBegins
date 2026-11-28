@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 import { PRIVATE_PATHS } from './src/lib/privatePaths';
 import { TAGLISH_TWINS } from './src/lib/taglishTwins';
 
+const KWENTUHAN_HOST = 'kwentuhan.hopebegins.today';
+
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
@@ -55,6 +57,29 @@ const nextConfig: NextConfig = {
         has: [{ type: 'host', value: 'www.hopebegins.today' }],
         destination: 'https://hopebegins.today/:path*',
         permanent: true,
+      },
+      // kwentuhan.hopebegins.today is the short address for the Kwentuhan
+      // cards. It opens the cards on the main site, so search engines and
+      // saved settings keep one address, in the language asked for
+      // (kwentuhan.hopebegins.today/fr). A shared deck's ?deck= stays on.
+      // Not permanent, so browsers don't hold on to it if this changes.
+      {
+        source: '/',
+        has: [{ type: 'host', value: KWENTUHAN_HOST }],
+        destination: 'https://hopebegins.today/kwentuhan',
+        permanent: false,
+      },
+      {
+        source: '/:lang(fr|de|es|ko)',
+        has: [{ type: 'host', value: KWENTUHAN_HOST }],
+        destination: 'https://hopebegins.today/:lang/kwentuhan',
+        permanent: false,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: KWENTUHAN_HOST }],
+        destination: 'https://hopebegins.today/:path*',
+        permanent: false,
       },
     ];
   },
