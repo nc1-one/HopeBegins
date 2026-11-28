@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 import { PRIVATE_PATHS } from './src/lib/privatePaths';
 import { TAGLISH_TWINS } from './src/lib/taglishTwins';
 
+// The same address as SHORT_HOST in src/lib/kwentuhanDeck.ts.
 const KWENTUHAN_HOST = 'kwentuhan.hopebegins.today';
 
 const nextConfig: NextConfig = {
