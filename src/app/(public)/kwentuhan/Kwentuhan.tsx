@@ -37,6 +37,7 @@ import {
 import type { Lang } from '@/lib/i18n';
 import {
   dealRound,
+  deckLink,
   isDeckCode,
   newDeckCode,
   packSize,
@@ -684,10 +685,11 @@ export function Kwentuhan() {
   };
 
   const share = async () => {
-    const params = new URLSearchParams({ deck: code });
-    if (pack === 'fun') params.set('cards', 'fun');
-    if (lang === 'tl') params.set('lang', 'tl');
-    const url = `${window.location.origin}${window.location.pathname}?${params}`;
+    const url = deckLink(window.location, {
+      code,
+      pack,
+      taglish: lang === 'tl',
+    });
     analyticsService.recordClick('talk_share_deck');
     if (navigator.share) {
       try {

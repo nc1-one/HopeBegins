@@ -1,4 +1,4 @@
-import type { Lang } from './i18n';
+import { localeAt, type Lang } from './i18n';
 
 /**
  * Kwentuhan: cards for real talk about life and faith, played with one
@@ -910,3 +910,29 @@ export const packSize = (pack: Pack, solo: boolean) =>
   pack === 'fun'
     ? FUN.filter((card) => !solo || !isGroupOnly(card)).length
     : ROUNDS[1].length + ROUNDS[2].length + ROUNDS[3].length;
+
+/**
+ * The short address for the cards; next.config.ts sends it to /kwentuhan
+ * on the main site (and /fr to /fr/kwentuhan), keeping the query.
+ */
+export const SHORT_HOST = 'kwentuhan.hopebegins.today';
+const SITE_HOSTS = ['hopebegins.today', 'www.hopebegins.today'];
+
+/**
+ * The link that opens this deck for a friend, in the same order and
+ * language. On the live site it is the short address
+ * (kwentuhan.hopebegins.today/fr?deck=…); anywhere else, such as a
+ * preview, it is the page's own address, which works there too.
+ */
+export function deckLink(
+  page: { hostname: string; origin: string; pathname: string },
+  deck: { code: string; pack: Pack; taglish: boolean }
+): string {
+  const params = new URLSearchParams({ deck: deck.code });
+  if (deck.pack === 'fun') params.set('cards', 'fun');
+  if (deck.taglish) params.set('lang', 'tl');
+  if (!SITE_HOSTS.includes(page.hostname)) {
+    return `${page.origin}${page.pathname}?${params}`;
+  }
+  return `https://${SHORT_HOST}/${localeAt(page.pathname) ?? ''}?${params}`;
+}
