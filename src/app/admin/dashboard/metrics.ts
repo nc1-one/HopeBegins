@@ -49,6 +49,7 @@ export const GAMES = [
   { kind: 'game', label: 'Find the pair' },
   { kind: 'kite', label: 'Saranggola (the kite game)' },
   { kind: 'mission', label: 'The trip' },
+  { kind: 'talk', label: 'Kwentuhan (talk cards)' },
 ] as const;
 
 /** Where a tool was opened, as its counts end ("tool_breathe_start_menu"). */
@@ -249,6 +250,7 @@ export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['daily_hope', 'Daily Hope'],
   ['hopecasts', 'HopeCasts'],
   ['laro_muna', 'Laro muna (games)'],
+  ['kwentuhan', 'Kwentuhan (talk cards)'],
   ['our_approach', 'Our approach'],
   ['give_hope', 'Give Hope'],
 ].map(([page, label]) => ({ label, value: (t) => count(t, `visit_${page}`) }));

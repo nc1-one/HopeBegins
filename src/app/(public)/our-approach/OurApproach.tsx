@@ -531,6 +531,31 @@ const OFFERS: {
           ko: { title: 'Hope AI', text: '언제든 대화할 수 있는 AI 도우미.' },
         },
       },
+      {
+        href: '/kwentuhan',
+        words: {
+          en: {
+            title: 'Kwentuhan',
+            text: 'Faith talk cards for friends and family.',
+          },
+          fr: {
+            title: 'Papotages',
+            text: 'Des cartes pour parler de la foi entre amis ou en famille.',
+          },
+          de: {
+            title: 'Quasselrunde',
+            text: 'Gesprächskarten über den Glauben für Freunde und Familie.',
+          },
+          es: {
+            title: 'Sobremesa',
+            text: 'Cartas para hablar de fe con amigos o en familia.',
+          },
+          ko: {
+            title: '수다 한 판',
+            text: '친구, 가족과 신앙 이야기를 나누는 카드.',
+          },
+        },
+      },
     ],
   },
   {

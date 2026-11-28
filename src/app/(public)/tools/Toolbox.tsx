@@ -627,6 +627,25 @@ const MORE: { id: string; title: Text; links: MoreLink[] }[] = [
         to: { page: '/hope-ai' },
       },
       {
+        title: {
+          en: 'Kwentuhan',
+          tl: 'Kwentuhan',
+          fr: 'Papotages',
+          de: 'Quasselrunde',
+          es: 'Sobremesa',
+          ko: '수다 한 판',
+        },
+        text: {
+          en: 'Faith talk cards to play with friends or family, at the table or on a video call.',
+          tl: 'Mga card para sa usapang pananampalataya kasama ang barkada o pamilya, sa mesa man o sa video call.',
+          fr: 'Des cartes pour parler de la foi entre amis ou en famille, autour de la table ou en visio.',
+          de: 'Gesprächskarten über den Glauben für Freunde oder Familie, am Tisch oder im Videocall.',
+          es: 'Cartas para hablar de fe con amigos o en familia, en la mesa o por videollamada.',
+          ko: '친구나 가족과 식탁에서, 또는 영상 통화로 신앙 이야기를 나누는 카드예요.',
+        },
+        to: { page: '/kwentuhan' },
+      },
+      {
         // On French, German, Spanish and Korean pages this goes to the help
         // page (free lines in the visitor's country), so no e-coach there.
         title: {

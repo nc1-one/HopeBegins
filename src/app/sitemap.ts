@@ -22,6 +22,7 @@ const UPDATED: Record<string, string> = {
   '/give-hope': '2026-10-18',
   '/our-approach': '2026-10-18',
   '/laro-muna': '2026-10-17',
+  '/kwentuhan': '2026-11-28',
   '/tools': '2026-10-30',
   '/check-in': '2026-10-30',
   '/help': '2026-10-30',

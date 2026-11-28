@@ -308,6 +308,18 @@
   }
 }
 
+/* Kwentuhan: a card dealt onto the table, with a little tilt. */
+@keyframes hb-deal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-1.5deg) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer utilities {
   /* A new page after a tap: rises into place. No fade, so the first screen is never held back. */
   .hb-page-in {
@@ -321,6 +333,10 @@
   .hb-panel-in {
     animation: hb-scale-in var(--hb-base) var(--hb-ease-out) both;
     transform-origin: top center;
+  }
+  /* A card dealt onto the table. */
+  .hb-deal {
+    animation: hb-deal var(--hb-base) var(--hb-ease-out) both;
   }
 }
 
