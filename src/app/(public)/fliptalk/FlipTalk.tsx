@@ -45,7 +45,7 @@ import {
   type FunKind,
   type Pack,
   type Round,
-} from '@/lib/kwentuhanDeck';
+} from '@/lib/flipTalkDeck';
 import { setLanguage, useLanguage } from '@/lib/languagePreference';
 import { analyticsService } from '@/services/analyticsService';
 
@@ -96,7 +96,7 @@ interface Copy {
 
 const copy: Record<Lang, Copy> = {
   en: {
-    title: 'Kwentuhan.',
+    title: 'FlipTalk.',
     subtitle:
       'Cards for real talk about life and faith, with friends or family. Any day of the week.',
     who: 'Who is playing?',
@@ -106,7 +106,7 @@ const copy: Record<Lang, Copy> = {
     pick: 'Pick your cards',
     packs: {
       deck: {
-        name: 'The Kwentuhan deck',
+        name: 'The FlipTalk deck',
         text: 'Three rounds, from easy laughs to heart to heart.',
       },
       fun: {
@@ -166,7 +166,7 @@ const copy: Record<Lang, Copy> = {
     again: 'Play again',
   },
   tl: {
-    title: 'Kwentuhan.',
+    title: 'FlipTalk.',
     subtitle:
       'Mga card para sa totoong usapan tungkol sa buhay at pananampalataya, kasama ang barkada o pamilya. Kahit anong araw.',
     who: 'Sino ang maglalaro?',
@@ -176,7 +176,7 @@ const copy: Record<Lang, Copy> = {
     pick: 'Pumili ng cards',
     packs: {
       deck: {
-        name: 'Ang Kwentuhan deck',
+        name: 'Ang FlipTalk deck',
         text: 'Tatlong round, mula sa tawanan hanggang usapang puso.',
       },
       fun: {
@@ -237,7 +237,7 @@ const copy: Record<Lang, Copy> = {
     again: 'Maglaro ulit',
   },
   fr: {
-    title: 'Papotages.',
+    title: 'FlipTalk.',
     subtitle:
       'Des cartes pour parler vraiment de la vie et de la foi, entre amis ou en famille. N’importe quel jour de la semaine.',
     who: 'Qui joue ?',
@@ -247,7 +247,7 @@ const copy: Record<Lang, Copy> = {
     pick: 'Choisis tes cartes',
     packs: {
       deck: {
-        name: 'Le paquet Papotages',
+        name: 'Le paquet FlipTalk',
         text: 'Trois manches, des rires faciles jusqu’aux confidences.',
       },
       fun: {
@@ -312,7 +312,7 @@ const copy: Record<Lang, Copy> = {
     again: 'Rejouer',
   },
   de: {
-    title: 'Quasselrunde.',
+    title: 'FlipTalk.',
     subtitle:
       'Karten für echte Gespräche über das Leben und den Glauben, mit Freunden oder Familie. An jedem Tag der Woche.',
     who: 'Wer spielt?',
@@ -322,7 +322,7 @@ const copy: Record<Lang, Copy> = {
     pick: 'Wähl deine Karten',
     packs: {
       deck: {
-        name: 'Das Quasselrunde-Deck',
+        name: 'Das FlipTalk-Deck',
         text: 'Drei Runden, vom lockeren Lachen bis zum Gespräch von Herz zu Herz.',
       },
       fun: {
@@ -383,7 +383,7 @@ const copy: Record<Lang, Copy> = {
     again: 'Noch mal spielen',
   },
   es: {
-    title: 'Sobremesa.',
+    title: 'FlipTalk.',
     subtitle:
       'Cartas para hablar de verdad sobre la vida y la fe, con amigos o en familia. Cualquier día de la semana.',
     who: '¿Quién juega?',
@@ -393,7 +393,7 @@ const copy: Record<Lang, Copy> = {
     pick: 'Elige tus cartas',
     packs: {
       deck: {
-        name: 'El mazo Sobremesa',
+        name: 'El mazo FlipTalk',
         text: 'Tres rondas, de las risas fáciles a hablar de corazón a corazón.',
       },
       fun: {
@@ -458,7 +458,7 @@ const copy: Record<Lang, Copy> = {
     again: 'Jugar otra vez',
   },
   ko: {
-    title: '수다 한 판',
+    title: 'FlipTalk',
     subtitle:
       '친구나 가족과 함께 삶과 신앙을 솔직하게 이야기하는 카드예요. 요일 상관없이 언제든 좋아요.',
     who: '누가 해요?',
@@ -468,7 +468,7 @@ const copy: Record<Lang, Copy> = {
     pick: '카드 고르기',
     packs: {
       deck: {
-        name: '수다 한 판 기본 카드',
+        name: 'FlipTalk 기본 카드',
         text: '가벼운 웃음부터 속마음 이야기까지, 세 단계예요.',
       },
       fun: {
@@ -601,7 +601,7 @@ function linkedGame(search: string): Game | null {
 
 const noSubscribe = () => () => {};
 
-export function Kwentuhan() {
+export function FlipTalk() {
   const lang = useLanguage();
   const t = copy[lang];
   // The address is read in the browser only, so the server sends the

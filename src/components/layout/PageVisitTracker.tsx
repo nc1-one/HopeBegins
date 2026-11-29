@@ -21,7 +21,7 @@ const TRACKED: Record<string, string> = {
   '/give-hope': 'give_hope',
   '/our-approach': 'our_approach',
   '/laro-muna': 'laro_muna',
-  '/kwentuhan': 'kwentuhan',
+  '/fliptalk': 'fliptalk',
   '/tools': 'tools',
   '/check-in': 'check_in',
   '/help': 'help',

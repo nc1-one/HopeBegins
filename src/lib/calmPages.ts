@@ -16,7 +16,7 @@ const CALM_PAGES = new Set([
   '/action-plan',
   '/tools',
   '/laro-muna',
-  '/kwentuhan',
+  '/fliptalk',
   '/get-started',
   '/prayers',
   '/hope-ai',

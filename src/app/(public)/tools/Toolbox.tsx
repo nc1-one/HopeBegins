@@ -628,12 +628,12 @@ const MORE: { id: string; title: Text; links: MoreLink[] }[] = [
       },
       {
         title: {
-          en: 'Kwentuhan',
-          tl: 'Kwentuhan',
-          fr: 'Papotages',
-          de: 'Quasselrunde',
-          es: 'Sobremesa',
-          ko: '수다 한 판',
+          en: 'FlipTalk',
+          tl: 'FlipTalk',
+          fr: 'FlipTalk',
+          de: 'FlipTalk',
+          es: 'FlipTalk',
+          ko: 'FlipTalk',
         },
         text: {
           en: 'Faith talk cards to play with friends or family, at the table or on a video call.',
@@ -643,7 +643,7 @@ const MORE: { id: string; title: Text; links: MoreLink[] }[] = [
           es: 'Cartas para hablar de fe con amigos o en familia, en la mesa o por videollamada.',
           ko: '친구나 가족과 식탁에서, 또는 영상 통화로 신앙 이야기를 나누는 카드예요.',
         },
-        to: { page: '/kwentuhan' },
+        to: { page: '/fliptalk' },
       },
       {
         // On French, German, Spanish and Korean pages this goes to the help

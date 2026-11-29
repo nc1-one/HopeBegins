@@ -115,7 +115,7 @@ export const INTL_PAGES = [
   '/hopecasts',
   '/give-hope',
   '/laro-muna',
-  '/kwentuhan',
+  '/fliptalk',
 ] as const;
 export type IntlPage = (typeof INTL_PAGES)[number];
 

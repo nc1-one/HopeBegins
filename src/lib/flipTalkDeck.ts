@@ -1,7 +1,7 @@
 import { localeAt, type Lang } from './i18n';
 
 /**
- * Kwentuhan: cards for real talk about life and faith, played with one
+ * FlipTalk: cards for real talk about life and faith, played with one
  * phone on the table or the same deck on a video call. Three rounds go from
  * easy laughs to heart to heart, with surprise cards to pray for and
  * encourage each other. Every card can be passed. A second pack is just for
@@ -912,16 +912,16 @@ export const packSize = (pack: Pack, solo: boolean) =>
     : ROUNDS[1].length + ROUNDS[2].length + ROUNDS[3].length;
 
 /**
- * The short address for the cards; next.config.ts sends it to /kwentuhan
- * on the main site (and /fr to /fr/kwentuhan), keeping the query.
+ * The short address for the cards; next.config.ts sends it to /fliptalk
+ * on the main site (and /fr to /fr/fliptalk), keeping the query.
  */
-export const SHORT_HOST = 'kwentuhan.hopebegins.today';
+export const SHORT_HOST = 'fliptalk.hopebegins.today';
 const SITE_HOSTS = ['hopebegins.today', 'www.hopebegins.today'];
 
 /**
  * The link that opens this deck for a friend, in the same order and
  * language. On the live site it is the short address
- * (kwentuhan.hopebegins.today/fr?deck=…); anywhere else, such as a
+ * (fliptalk.hopebegins.today/fr?deck=…); anywhere else, such as a
  * preview, it is the page's own address, which works there too.
  */
 export function deckLink(
