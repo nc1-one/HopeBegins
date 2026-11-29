@@ -4,9 +4,9 @@ import { pageMetadata } from '@/lib/pageMetadata';
 import { FlipTalk } from './FlipTalk';
 
 const PATH = '/fliptalk';
-const TITLE = 'FlipTalk: faith talk cards for friends and family';
+const TITLE = 'FlipTalk: faith talk cards for groups, couples and youth';
 const DESCRIPTION =
-  'Free Christian conversation cards for friends and family: easy laughs, real talk about faith, and prayer. On one phone or a video call. No sign-up.';
+  'Free Christian conversation cards in four decks: friends and family, couples, young professionals and youth. Tap how each card felt and see your recap. No sign-up.';
 
 export const metadata = pageMetadata(PATH, TITLE, DESCRIPTION, {
   keywords: [
@@ -16,6 +16,8 @@ export const metadata = pageMetadata(PATH, TITLE, DESCRIPTION, {
     'christian icebreaker questions',
     'small group questions about faith',
     'bible study icebreakers',
+    'christian couples questions',
+    'youth group questions',
   ],
   languages: hreflang(PATH),
 });

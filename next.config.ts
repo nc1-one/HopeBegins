@@ -3,7 +3,7 @@ import { PRIVATE_PATHS } from './src/lib/privatePaths';
 import { TAGLISH_TWINS } from './src/lib/taglishTwins';
 
 // The short addresses for the FlipTalk cards. The first is SHORT_HOST in
-// src/lib/flipTalkDeck.ts; the second is from when the game was called
+// src/lib/fliptalk/deal.ts; the second is from when the game was called
 // Kwentuhan, kept so links already shared still open the cards.
 const FLIPTALK_HOSTS = [
   'fliptalk.hopebegins.today',

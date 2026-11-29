@@ -308,6 +308,84 @@
   }
 }
 
+/* FlipTalk: each deck's card back, one loud colour and its own pattern. */
+.ft-back-all {
+  background-color: #f6b21b;
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.4) 1.6px,
+    transparent 1.8px
+  );
+  background-size: 14px 14px;
+}
+.ft-back-couples {
+  background-color: #db3b57;
+  background-image: radial-gradient(
+    circle at 50% 100%,
+    transparent 7px,
+    rgb(255 255 255 / 0.2) 7.5px 9.5px,
+    transparent 10px
+  );
+  background-size: 20px 10px;
+}
+.ft-back-singles {
+  background-color: #2f5bea;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.14) 0 6px,
+    transparent 6px 16px
+  );
+}
+.ft-back-youth {
+  background-color: #b5e61d;
+  background-image: conic-gradient(
+    rgb(28 38 0 / 0.09) 25%,
+    transparent 0 50%,
+    rgb(28 38 0 / 0.09) 0 75%,
+    transparent 0
+  );
+  background-size: 18px 18px;
+}
+
+/* FlipTalk: a new card turns over from its back to its question. Both
+   sides share one grid cell, so the card is as tall as its longer side. */
+@keyframes ft-flip {
+  from {
+    transform: rotateY(-180deg);
+  }
+  to {
+    transform: none;
+  }
+}
+.ft-card {
+  display: grid;
+  transform-style: preserve-3d;
+}
+.ft-card.ft-flip {
+  animation: ft-flip 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ft-side {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.ft-side-back {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-card.ft-flip {
+    animation: none;
+  }
+}
+
+/* FlipTalk: the recap prints on its own, without the site around it. */
+@media print {
+  body:has(.ft-recap) header,
+  body:has(.ft-recap) footer,
+  body:has(.ft-recap) .ft-no-print {
+    display: none !important;
+  }
+}
+
 /* FlipTalk: a card dealt onto the table, with a little tilt. */
 @keyframes hb-deal {
   from {

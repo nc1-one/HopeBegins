@@ -127,6 +127,21 @@ export function Tools({
                 label: 'FlipTalk: tapped "Ask for prayer" at the end',
                 values: [count(t, 'talk_ask_prayer')],
               },
+              ...(
+                [
+                  ['all', 'All In'],
+                  ['couples', 'Just Us (couples)'],
+                  ['singles', 'Hustle & Heart (young professionals)'],
+                  ['youth', 'No Filter (youth)'],
+                ] as const
+              ).map(([deck, name]) => ({
+                label: `FlipTalk: started ${name}`,
+                values: [count(t, `talk_deck_${deck}`)],
+              })),
+              {
+                label: 'FlipTalk: saved or printed the recap',
+                values: [count(t, 'talk_recap_save')],
+              },
               {
                 label: 'Tapped "Make a free plan" after a tool',
                 values: [startingWith(t, 'tool_make_plan_')],

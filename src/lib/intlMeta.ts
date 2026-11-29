@@ -893,7 +893,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     fr: {
       title: 'FlipTalk : cartes pour parler de foi entre amis',
       description:
-        'Des cartes chrétiennes gratuites pour parler entre amis ou en famille : rires, vraies questions sur la foi et prière. Sur un téléphone ou en visio. Sans inscription.',
+        'Des cartes chrétiennes gratuites en quatre paquets : amis et famille, couples, jeunes actifs et ados. Note ce que chaque carte t’a fait ressentir et découvre ton bilan. Sans inscription.',
       keywords: [
         'questions pour briser la glace',
         'cartes de discussion chrétiennes',
@@ -906,7 +906,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     de: {
       title: 'FlipTalk: Gesprächskarten über den Glauben',
       description:
-        'Kostenlose christliche Gesprächskarten für Freunde und Familie: Lachen, ehrliche Fragen zum Glauben und Gebet. Auf einem Handy oder im Videocall. Ohne Anmeldung.',
+        'Kostenlose christliche Gesprächskarten in vier Decks: Freunde und Familie, Paare, junge Berufstätige und Jugendliche. Tipp an, wie sich jede Karte angefühlt hat, und sieh dir deinen Rückblick an. Ohne Anmeldung.',
       keywords: [
         'christliche Gesprächskarten',
         'Fragen zum Glauben',
@@ -919,7 +919,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     es: {
       title: 'FlipTalk: cartas para hablar de fe en familia',
       description:
-        'Cartas cristianas gratis para hablar con amigos o en familia: risas, preguntas sinceras sobre la fe y oración. En un celular o por videollamada. Sin registrarte.',
+        'Cartas cristianas gratis en cuatro mazos: amigos y familia, parejas, jóvenes profesionales y adolescentes. Toca cómo te hizo sentir cada carta y mira tu resumen. Sin registrarte.',
       keywords: [
         'preguntas para romper el hielo',
         'cartas de conversación cristianas',
@@ -932,7 +932,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     ko: {
       title: 'FlipTalk: 신앙 이야기를 나누는 대화 카드',
       description:
-        '친구나 가족과 함께하는 무료 기독교 대화 카드예요. 가벼운 웃음, 솔직한 신앙 이야기, 기도까지. 휴대폰 하나나 영상 통화로 가입 없이 해요.',
+        '친구와 가족, 커플, 사회초년생, 청소년을 위한 네 가지 무료 기독교 대화 카드예요. 카드마다 어떤 마음이 들었는지 누르고 마지막에 돌아보기를 확인해요. 가입 없이 바로 해요.',
       keywords: [
         '플립톡',
         '기독교 대화 카드',
