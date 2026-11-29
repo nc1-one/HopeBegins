@@ -1,16 +1,16 @@
 import { hreflang } from '@/lib/hreflang';
 import { PageJsonLd } from '@/components/layout/PageJsonLd';
 import { pageMetadata } from '@/lib/pageMetadata';
-import { Kwentuhan } from './Kwentuhan';
+import { FlipTalk } from './FlipTalk';
 
-const PATH = '/kwentuhan';
-const TITLE = 'Kwentuhan: faith talk cards for friends and family';
+const PATH = '/fliptalk';
+const TITLE = 'FlipTalk: faith talk cards for friends and family';
 const DESCRIPTION =
   'Free Christian conversation cards for friends and family: easy laughs, real talk about faith, and prayer. On one phone or a video call. No sign-up.';
 
 export const metadata = pageMetadata(PATH, TITLE, DESCRIPTION, {
   keywords: [
-    'kwentuhan',
+    'fliptalk',
     'christian conversation cards',
     'faith conversation starters',
     'christian icebreaker questions',
@@ -20,7 +20,7 @@ export const metadata = pageMetadata(PATH, TITLE, DESCRIPTION, {
   languages: hreflang(PATH),
 });
 
-export default function KwentuhanPage() {
+export default function FlipTalkPage() {
   return (
     <>
       <PageJsonLd
@@ -28,9 +28,9 @@ export default function KwentuhanPage() {
         name={TITLE}
         description={DESCRIPTION}
         lang="en"
-        crumb="Kwentuhan"
+        crumb="FlipTalk"
       />
-      <Kwentuhan />
+      <FlipTalk />
     </>
   );
 }

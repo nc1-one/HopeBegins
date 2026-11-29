@@ -104,7 +104,7 @@ const nextSteps: Record<string, OptionKey[]> = {
   '/hopecasts': ['plan', 'ecoach', 'dailyHope'],
   '/daily-hope': ['plan', 'hopecasts', 'ecoach'],
   '/laro-muna': ['plan', 'ecoach', 'hopeAi'],
-  '/kwentuhan': ['prayers', 'dailyHope', 'plan'],
+  '/fliptalk': ['prayers', 'dailyHope', 'plan'],
   '/tools': ['plan', 'ecoach', 'prayers'],
 };
 

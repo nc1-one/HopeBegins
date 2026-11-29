@@ -2,8 +2,13 @@ import type { NextConfig } from 'next';
 import { PRIVATE_PATHS } from './src/lib/privatePaths';
 import { TAGLISH_TWINS } from './src/lib/taglishTwins';
 
-// The same address as SHORT_HOST in src/lib/kwentuhanDeck.ts.
-const KWENTUHAN_HOST = 'kwentuhan.hopebegins.today';
+// The short addresses for the FlipTalk cards. The first is SHORT_HOST in
+// src/lib/flipTalkDeck.ts; the second is from when the game was called
+// Kwentuhan, kept so links already shared still open the cards.
+const FLIPTALK_HOSTS = [
+  'fliptalk.hopebegins.today',
+  'kwentuhan.hopebegins.today',
+];
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -59,29 +64,42 @@ const nextConfig: NextConfig = {
         destination: 'https://hopebegins.today/:path*',
         permanent: true,
       },
-      // kwentuhan.hopebegins.today is the short address for the Kwentuhan
+      // FlipTalk was called Kwentuhan; its old page keeps working.
+      {
+        source: '/kwentuhan',
+        destination: '/fliptalk',
+        permanent: true,
+      },
+      {
+        source: '/:lang(fr|de|es|ko)/kwentuhan',
+        destination: '/:lang/fliptalk',
+        permanent: true,
+      },
+      // fliptalk.hopebegins.today is the short address for the FlipTalk
       // cards. It opens the cards on the main site, so search engines and
       // saved settings keep one address, in the language asked for
-      // (kwentuhan.hopebegins.today/fr). A shared deck's ?deck= stays on.
+      // (fliptalk.hopebegins.today/fr). A shared deck's ?deck= stays on.
       // Not permanent, so browsers don't hold on to it if this changes.
-      {
-        source: '/',
-        has: [{ type: 'host', value: KWENTUHAN_HOST }],
-        destination: 'https://hopebegins.today/kwentuhan',
-        permanent: false,
-      },
-      {
-        source: '/:lang(fr|de|es|ko)',
-        has: [{ type: 'host', value: KWENTUHAN_HOST }],
-        destination: 'https://hopebegins.today/:lang/kwentuhan',
-        permanent: false,
-      },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: KWENTUHAN_HOST }],
-        destination: 'https://hopebegins.today/:path*',
-        permanent: false,
-      },
+      ...FLIPTALK_HOSTS.flatMap((host) => [
+        {
+          source: '/',
+          has: [{ type: 'host' as const, value: host }],
+          destination: 'https://hopebegins.today/fliptalk',
+          permanent: false,
+        },
+        {
+          source: '/:lang(fr|de|es|ko)',
+          has: [{ type: 'host' as const, value: host }],
+          destination: 'https://hopebegins.today/:lang/fliptalk',
+          permanent: false,
+        },
+        {
+          source: '/:path*',
+          has: [{ type: 'host' as const, value: host }],
+          destination: 'https://hopebegins.today/:path*',
+          permanent: false,
+        },
+      ]),
     ];
   },
   images: {

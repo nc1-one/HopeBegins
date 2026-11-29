@@ -49,7 +49,7 @@ export const GAMES = [
   { kind: 'game', label: 'Find the pair' },
   { kind: 'kite', label: 'Saranggola (the kite game)' },
   { kind: 'mission', label: 'The trip' },
-  { kind: 'talk', label: 'Kwentuhan (talk cards)' },
+  { kind: 'talk', label: 'FlipTalk (talk cards)' },
 ] as const;
 
 /** Where a tool was opened, as its counts end ("tool_breathe_start_menu"). */
@@ -237,6 +237,12 @@ export const RATES = {
   },
 } satisfies Record<string, Rate>;
 
+/** Pages whose visits counted under another name before a rename. */
+const OLD_NAMES: Record<string, string> = {
+  // FlipTalk was called Kwentuhan until 2026-11-29.
+  fliptalk: 'kwentuhan',
+};
+
 /** The site's pages, by the name their visits count under. */
 export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['home', 'Home'],
@@ -250,10 +256,15 @@ export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['daily_hope', 'Daily Hope'],
   ['hopecasts', 'HopeCasts'],
   ['laro_muna', 'Laro muna (games)'],
-  ['kwentuhan', 'Kwentuhan (talk cards)'],
+  ['fliptalk', 'FlipTalk (talk cards)'],
   ['our_approach', 'Our approach'],
   ['give_hope', 'Give Hope'],
-].map(([page, label]) => ({ label, value: (t) => count(t, `visit_${page}`) }));
+].map(([page, label]) => ({
+  label,
+  value: (t) =>
+    count(t, `visit_${page}`) +
+    (OLD_NAMES[page] ? count(t, `visit_${OLD_NAMES[page]}`) : 0),
+}));
 
 PAGES.push(
   {

@@ -308,7 +308,7 @@
   }
 }
 
-/* Kwentuhan: a card dealt onto the table, with a little tilt. */
+/* FlipTalk: a card dealt onto the table, with a little tilt. */
 @keyframes hb-deal {
   from {
     opacity: 0;

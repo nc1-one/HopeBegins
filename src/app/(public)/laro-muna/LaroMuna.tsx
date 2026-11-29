@@ -80,37 +80,37 @@ const copy = {
     title: 'Play for a bit.',
     subtitle: 'Short games for when your head is too full.',
     together: 'With friends or family?',
-    togetherLink: 'Play Kwentuhan, cards for real talk.',
+    togetherLink: 'Play FlipTalk, cards for real talk.',
   },
   tl: {
     title: 'Laro muna.',
     subtitle: 'Maiikling laro para sa mga oras na puno ang isip mo.',
     together: 'Kasama ang barkada o pamilya?',
-    togetherLink: 'Laruin ang Kwentuhan, cards para sa totoong usapan.',
+    togetherLink: 'Laruin ang FlipTalk, cards para sa totoong usapan.',
   },
   fr: {
     title: 'Une pause jeu.',
     subtitle: 'De petits jeux pour quand ta tête est trop pleine.',
     together: 'Entre amis ou en famille ?',
-    togetherLink: 'Joue à Papotages, des cartes pour parler vraiment.',
+    togetherLink: 'Joue à FlipTalk, des cartes pour parler vraiment.',
   },
   de: {
     title: 'Kurz spielen.',
     subtitle: 'Kurze Spiele für Momente, in denen dein Kopf zu voll ist.',
     together: 'Mit Freunden oder Familie?',
-    togetherLink: 'Spiel Quasselrunde, Karten für echte Gespräche.',
+    togetherLink: 'Spiel FlipTalk, Karten für echte Gespräche.',
   },
   es: {
     title: 'Un rato de juego.',
     subtitle: 'Juegos cortos para cuando tu cabeza está demasiado llena.',
     together: '¿Con amigos o en familia?',
-    togetherLink: 'Juega Sobremesa, cartas para hablar de verdad.',
+    togetherLink: 'Juega FlipTalk, cartas para hablar de verdad.',
   },
   ko: {
     title: '잠깐 놀이',
     subtitle: '머릿속이 너무 복잡할 때 하는 짧은 게임이에요.',
     together: '친구나 가족과 함께라면요?',
-    togetherLink: '솔직한 대화 카드, 수다 한 판을 해 봐요.',
+    togetherLink: '솔직한 대화 카드, FlipTalk을 해 봐요.',
   },
 };
 
@@ -189,7 +189,7 @@ export function LaroMuna() {
           <p className="mt-6 leading-relaxed text-[#6E5F47]">
             {t.together}{' '}
             <Link
-              href="/kwentuhan"
+              href="/fliptalk"
               className="font-poppins font-bold underline underline-offset-4 hover:text-[#5c4f3b]"
             >
               {t.togetherLink}

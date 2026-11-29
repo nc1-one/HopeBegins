@@ -116,15 +116,15 @@ export function Tools({
                 values: [toolCount(t, 'worry-time', 'add')],
               },
               {
-                label: 'Kwentuhan: shared a deck for a video call',
+                label: 'FlipTalk: shared a deck for a video call',
                 values: [count(t, 'talk_share_deck')],
               },
               {
-                label: 'Kwentuhan: opened a friend’s shared deck',
+                label: 'FlipTalk: opened a friend’s shared deck',
                 values: [count(t, 'talk_shared_open')],
               },
               {
-                label: 'Kwentuhan: tapped "Ask for prayer" at the end',
+                label: 'FlipTalk: tapped "Ask for prayer" at the end',
                 values: [count(t, 'talk_ask_prayer')],
               },
               {
