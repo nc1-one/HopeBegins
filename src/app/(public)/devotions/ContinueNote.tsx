@@ -19,7 +19,7 @@ export function ContinueNote({
   return (
     <span className="mt-3 block font-poppins text-sm font-semibold text-[#6E5F47]">
       {next
-        ? `Pick up at Day ${next.day}: ${book} ${next.chapter}`
+        ? `Pick up at Day ${next.day}: ${book} ${next.passage}`
         : `You read all ${links.length} days`}
     </span>
   );

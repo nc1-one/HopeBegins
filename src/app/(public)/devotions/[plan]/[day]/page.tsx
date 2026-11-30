@@ -2,20 +2,23 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Link from '@/components/ui/LocalLink';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { PageJsonLd } from '@/components/layout/PageJsonLd';
 import {
   DEVOTIONALS,
+  dateOf,
   dayPath,
   devotionalPath,
   esvUrl,
   getDay,
   getDevotional,
   nasbUrl,
+  passageOf,
   readingMinutes,
 } from '@/lib/devotions';
 import { pageMetadata } from '@/lib/pageMetadata';
 import { DayEnd } from './DayEnd';
+import { Passage } from './Passage';
 
 type Props = { params: Promise<{ plan: string; day: string }> };
 
@@ -35,8 +38,8 @@ async function load(params: Props['params']) {
   return devotional && entry ? { devotional, entry } : undefined;
 }
 
-const describe = (book: string, chapter: number, title: string) =>
-  `${book} ${chapter} devotional, “${title}”: three things to learn from the chapter, a reflection, application questions and a prayer. Free, no sign-up.`;
+const describe = (passage: string, title: string) =>
+  `${passage} devotional, “${title}”: three things to learn from the passage, a reflection, application questions and a prayer. Free, no sign-up.`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await load(params);
@@ -44,15 +47,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { devotional, entry } = found;
   return pageMetadata(
     dayPath(devotional.slug, entry.day),
-    `${devotional.book} ${entry.chapter} devotional: ${entry.title}`,
-    describe(devotional.book, entry.chapter, entry.title)
+    `${devotional.book} ${passageOf(entry)} devotional: ${entry.title}`,
+    describe(`${devotional.book} ${passageOf(entry)}`, entry.title)
   );
 }
 
 const h2Class =
   'font-playfair text-3xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]';
-const outLinkClass =
-  'inline-flex min-h-12 items-center gap-2 rounded-2xl px-5 font-poppins font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50';
 
 /** One of the day's five steps, numbered as on the devotional's page. */
 function Step({
@@ -83,7 +84,8 @@ export default async function DevotionDayPage({ params }: Props) {
   if (!found) notFound();
   const { devotional, entry } = found;
   const { book } = devotional;
-  const passage = `${book} ${entry.chapter}`;
+  const passage = `${book} ${passageOf(entry)}`;
+  const date = dateOf(devotional, entry);
   const path = dayPath(devotional.slug, entry.day);
   const index = devotional.days.indexOf(entry);
   const next = devotional.days[index + 1];
@@ -93,7 +95,7 @@ export default async function DevotionDayPage({ params }: Props) {
       <PageJsonLd
         path={path}
         name={`${passage} devotional: ${entry.title}`}
-        description={describe(book, entry.chapter, entry.title)}
+        description={describe(passage, entry.title)}
         lang="en"
         crumb={passage}
       />
@@ -108,7 +110,8 @@ export default async function DevotionDayPage({ params }: Props) {
           </Link>
           <header>
             <p className="font-poppins text-base font-medium text-[#6E5F47]/85">
-              Day {entry.day} of {devotional.days.length} · {passage}
+              Day {entry.day} of {devotional.days.length}
+              {date && ` · ${date}`} · {passage}
             </p>
             <h1 className="mt-2 text-balance font-playfair text-4xl md:text-6xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]">
               {entry.title}
@@ -116,36 +119,20 @@ export default async function DevotionDayPage({ params }: Props) {
           </header>
 
           <Step step={1} title={`Read ${passage}`}>
-            <div className="mt-5 rounded-2xl border border-[#AEC488] bg-[#EFF3E7] p-5">
-              <p className="leading-relaxed">{entry.summary}</p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a
-                  href={esvUrl(devotional, String(entry.chapter))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${outLinkClass} bg-[#6E5F47] text-white hover:bg-[#5c4f3b]`}
-                >
-                  Read in the ESV
-                  <ExternalLink className="h-4 w-4" aria-hidden />
-                  <span className="sr-only">(opens esv.org)</span>
-                </a>
-                <a
-                  href={nasbUrl(devotional, entry.chapter)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${outLinkClass} border border-[#6E5F47]/30 bg-white text-[#6E5F47] hover:bg-[#F7F9F2]`}
-                >
-                  Read in the NASB
-                  <ExternalLink className="h-4 w-4" aria-hidden />
-                  <span className="sr-only">(opens bible.lockman.org)</span>
-                </a>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#6E5F47]/85">
-                About {readingMinutes(devotional, entry)} minutes. Each opens
-                the publisher’s own free Bible in a new tab. Come back here when
-                you finish.
-              </p>
-            </div>
+            <p className="mt-4 leading-relaxed">
+              <span className="font-poppins font-semibold">
+                {entry.passage ? 'In this passage:' : 'In this chapter:'}
+              </span>{' '}
+              {entry.summary}
+            </p>
+            <Passage
+              plan={devotional.slug}
+              day={entry.day}
+              passage={passage}
+              minutes={readingMinutes(devotional, entry)}
+              esvHref={esvUrl(devotional, passageOf(entry))}
+              nasbHref={nasbUrl(devotional, entry.chapter)}
+            />
             <p className="mt-5 leading-relaxed">
               <span className="font-poppins font-semibold">
                 A verse to hold on to:
@@ -240,14 +227,14 @@ export default async function DevotionDayPage({ params }: Props) {
 
           <DayEnd
             slug={devotional.slug}
-            book={book}
             total={devotional.days.length}
             allHref={devotionalPath(devotional.slug)}
+            closing={devotional.closing}
             day={entry.day}
             next={
               next && {
                 href: dayPath(devotional.slug, next.day),
-                label: `Day ${next.day}: ${book} ${next.chapter}, ${next.title}`,
+                label: `Day ${next.day}: ${book} ${passageOf(next)}, ${next.title}`,
               }
             }
           />

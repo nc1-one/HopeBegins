@@ -2,34 +2,39 @@ import type { Devotional } from '../types';
 import { DAYS_01_08 } from './days-01-08';
 import { DAYS_09_16 } from './days-09-16';
 import { DAYS_17_24 } from './days-17-24';
+import { DAY_25 } from './day-25';
 
 export const LUKE: Devotional = {
   slug: 'luke',
   book: 'Luke',
   esvBook: 'Luke',
   nasbBook: 'luke',
-  title: 'Luke, one chapter a day',
+  title: 'Christmas with Luke',
   tagline:
-    'Walk with Jesus through the Gospel of Luke in 24 days: one chapter, three things to learn, a reflection, questions and a prayer.',
+    'A Christmas devotional: one chapter of Luke a day from December 1 to 24, and on Christmas Day, why we celebrate and who it is all about.',
   intro: [
-    'Luke wrote his Gospel so that we could be sure about Jesus. He tells us about the poor, the sick, the left out and the lost, and how Jesus came close to every one of them.',
-    'Read one chapter a day, in the ESV or the NASB. Then take a few minutes with three things to learn, a reflection, questions to live it out and a prayer. Missed a day? Pick up wherever you are. There is no falling behind.',
+    'This is a Christmas series. From December 1 to 24, read one chapter of the Gospel of Luke a day and walk with Jesus from the angel’s first visit to the empty tomb. On December 25, one more reading brings it all together: why we celebrate Christmas, and who it is really about. Not a date on the calendar, but Jesus.',
+    'Luke wrote so that we could be sure about Jesus. He tells us about the poor, the sick, the left out and the lost, and how Jesus came close to every one of them.',
+    'Each day, read the passage in the ESV or the NASB, then take a few minutes with three things to learn, a reflection, questions to live it out and a prayer. Missed a day? Pick up wherever you are. There is no falling behind.',
   ],
-  metaTitle: 'Luke, one chapter a day: a free 24-day devotional',
+  metaTitle: 'Christmas with Luke: a free 25-day Christmas devotional',
   metaDescription:
-    'A free daily devotional through the Gospel of Luke. Read one chapter in the ESV or NASB, then three key points, a reflection, application questions and a prayer.',
+    'A free Christmas devotional: one chapter of Luke a day from December 1 to 24, then Christmas Day on why and who we celebrate. ESV or NASB, three key points, a reflection, questions and a prayer.',
   keywords: [
+    'christmas devotional',
+    'advent devotional',
+    'luke advent reading plan',
     'luke devotional',
-    'gospel of luke reading plan',
     'one chapter a day bible',
     'daily devotional',
-    'bible reading plan',
-    'christian devotional',
-    'free devotional online',
+    'free christmas devotional online',
   ],
   verseCounts: [
     80, 52, 38, 44, 39, 49, 50, 56, 62, 42, 54, 59, 35, 35, 32, 31, 37, 43, 48,
     47, 38, 71, 56, 53,
   ],
-  days: [...DAYS_01_08, ...DAYS_09_16, ...DAYS_17_24],
+  month: 'December',
+  closing:
+    'Merry Christmas! Thank you for walking with Jesus through the whole Gospel of Luke. He is the reason we celebrate, today and every day.',
+  days: [...DAYS_01_08, ...DAYS_09_16, ...DAYS_17_24, DAY_25],
 };

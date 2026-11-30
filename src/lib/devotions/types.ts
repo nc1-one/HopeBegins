@@ -23,6 +23,8 @@ export interface DevotionDay {
   day: number;
   /** The chapter read that day. */
   chapter: number;
+  /** Only part of the chapter, as chapter:verses ("2:1-20"). */
+  passage?: string;
   /** A short, warm title for the day. */
   title: string;
   /** What happens in the chapter, in two or three sentences of our own. */
@@ -58,5 +60,9 @@ export interface Devotional {
   keywords: string[];
   /** Verses in each chapter, first chapter first, for the reading time. */
   verseCounts: number[];
+  /** A series read on set dates: Day 1 is the 1st of this month. */
+  month?: string;
+  /** Said under the last day once it is marked read. */
+  closing: string;
   days: DevotionDay[];
 }

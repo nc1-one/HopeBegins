@@ -99,6 +99,7 @@ export default async function DevotionalPage({ params }: Props) {
             slug={devotional.slug}
             book={devotional.book}
             links={dayLinks(devotional)}
+            month={devotional.month}
           />
         </div>
       </div>
