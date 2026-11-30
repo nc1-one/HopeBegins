@@ -257,6 +257,9 @@ export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['hopecasts', 'HopeCasts'],
   ['laro_muna', 'Laro muna (games)'],
   ['fliptalk', 'FlipTalk (talk cards)'],
+  ['devotions', 'Devotions'],
+  ['devotions_luke', 'Luke, one chapter a day'],
+  ['devotions_luke_day', 'Luke, a day’s reading'],
   ['our_approach', 'Our approach'],
   ['give_hope', 'Give Hope'],
 ].map(([page, label]) => ({
@@ -273,7 +276,11 @@ PAGES.push(
     value: (t) => count(t, 'visit_blog') + count(t, 'visit_hope_unfiltered'),
   },
   { label: 'Blog stories, all together', value: METRICS.storyReads.value },
-  { label: 'Feeling pages, all together', value: METRICS.feelingVisits.value }
+  { label: 'Feeling pages, all together', value: METRICS.feelingVisits.value },
+  {
+    label: 'Luke, days marked read',
+    value: (t) => count(t, 'devotion_luke_read'),
+  }
 );
 
 /**

@@ -22,6 +22,7 @@ const TRACKED: Record<string, string> = {
   '/our-approach': 'our_approach',
   '/laro-muna': 'laro_muna',
   '/fliptalk': 'fliptalk',
+  '/devotions': 'devotions',
   '/tools': 'tools',
   '/check-in': 'check_in',
   '/help': 'help',
@@ -30,6 +31,15 @@ const TRACKED: Record<string, string> = {
     feelingSlugs.map((path) => [path, `feeling_${path.slice(1)}`])
   ),
 };
+
+/**
+ * A devotional's page ("devotions_luke") or any of its days, all counted
+ * together ("devotions_luke_day").
+ */
+function devotionVisit(path: string) {
+  const [, slug, day] = path.match(/^\/devotions\/([a-z-]+)(\/\d+)?$/) ?? [];
+  return slug && `devotions_${slug}${day ? '_day' : ''}`;
+}
 
 /**
  * Counts one visit per page per browser session, and the visit's country
@@ -41,7 +51,8 @@ export function PageVisitTracker() {
   useEffect(() => {
     const english = englishPathOf(pathname ?? '/');
     const story = storySlugAt(english);
-    const page = TRACKED[english] ?? (story && `story_${story}`);
+    const page =
+      TRACKED[english] ?? (story && `story_${story}`) ?? devotionVisit(english);
     if (page) analyticsService.recordVisit(page);
     // Once per visit, on whichever page it starts.
     analyticsService.recordCountry();

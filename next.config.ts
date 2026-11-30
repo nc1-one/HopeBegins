@@ -10,6 +10,9 @@ const FLIPTALK_HOSTS = [
   'kwentuhan.hopebegins.today',
 ];
 
+// The short address for the devotionals.
+const DEVOTIONS_HOST = 'devotions.hopebegins.today';
+
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
@@ -100,6 +103,29 @@ const nextConfig: NextConfig = {
           permanent: false,
         },
       ]),
+      // devotions.hopebegins.today is the short address for the
+      // devotionals: it opens them on the main site, so there is one
+      // address for search engines. devotions.hopebegins.today/luke/3 opens
+      // Day 3 of Luke, and a full path (/devotions/luke) works too. Not
+      // permanent, so browsers don't hold on to it if this changes.
+      {
+        source: '/',
+        has: [{ type: 'host', value: DEVOTIONS_HOST }],
+        destination: 'https://hopebegins.today/devotions',
+        permanent: false,
+      },
+      {
+        source: '/devotions/:path*',
+        has: [{ type: 'host', value: DEVOTIONS_HOST }],
+        destination: 'https://hopebegins.today/devotions/:path*',
+        permanent: false,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: DEVOTIONS_HOST }],
+        destination: 'https://hopebegins.today/devotions/:path*',
+        permanent: false,
+      },
     ];
   },
   images: {

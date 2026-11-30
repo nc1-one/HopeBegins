@@ -5,7 +5,7 @@ import { englishPathOf } from './intlRoutes';
 /**
  * Pages for people who are struggling right now: the door and menu, the
  * daily check-in, the feeling pages and guides, the plan, the journey,
- * prayer, Hope AI, the tools and the games. Also the pages where someone is giving, signing up or signing in.
+ * prayer, Hope AI, the tools, the games and the devotionals. Also the pages where someone is giving, signing up or signing in.
  * They stay free of pop-ups and the floating chat bubble so nothing covers
  * the help or the form, and the chat widget's third-party script never loads
  * on them.
@@ -32,7 +32,11 @@ const CALM_PAGES = new Set([
   ...guideSlugs,
 ]);
 
-export const isCalmPage = (pathname: string | null) =>
+export const isCalmPage = (pathname: string | null) => {
+  if (pathname === null) return false;
   // The same page in any language: /fr/tools and /mga-tool-para-kumalma
   // are /tools.
-  pathname !== null && CALM_PAGES.has(englishPathOf(pathname));
+  const english = englishPathOf(pathname);
+  // The devotionals and every day of them: time to read and pray.
+  return CALM_PAGES.has(english) || english.startsWith('/devotions');
+};

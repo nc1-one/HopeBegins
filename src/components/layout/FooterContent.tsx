@@ -162,6 +162,9 @@ export function FooterContent({
     { href: '/blog', label: t.blog },
     { href: '/laro-muna', label: t.games },
     { href: '/fliptalk', label: t.talk },
+    // The devotionals are in English, so only English and Taglish pages
+    // list them.
+    ...(isIntl ? [] : [{ href: '/devotions', label: 'Devotions' }]),
     { href: '/our-approach', label: t.approach },
     { href: '/give-hope', label: t.give },
     { href: '/privacy', label: t.privacy },
