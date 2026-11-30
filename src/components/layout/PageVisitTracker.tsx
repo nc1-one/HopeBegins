@@ -33,12 +33,13 @@ const TRACKED: Record<string, string> = {
 };
 
 /**
- * A devotional's page ("devotions_luke") or any of its days, all counted
- * together ("devotions_luke_day").
+ * A devotional's page ("devotions_luke") or one of its days, each counted
+ * on its own ("devotions_luke_day_3").
  */
 function devotionVisit(path: string) {
-  const [, slug, day] = path.match(/^\/devotions\/([a-z-]+)(\/\d+)?$/) ?? [];
-  return slug && `devotions_${slug}${day ? '_day' : ''}`;
+  const [, slug, day] =
+    path.match(/^\/devotions\/([a-z-]+)(?:\/(\d+))?$/) ?? [];
+  return slug && `devotions_${slug}${day ? `_day_${day}` : ''}`;
 }
 
 /**
