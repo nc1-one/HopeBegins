@@ -8,53 +8,57 @@ import {
 import type { DeckId } from '@/lib/fliptalk/cards';
 
 export interface DeckLook {
-  /** The card back: the deck's colour and pattern (globals.css). */
+  /** The card back and the deck tile: a soft linen colour (globals.css). */
   back: string;
   /** Text on the deck's colour. */
   ink: string;
-  /** A light wash of the deck's colour, for chips and the recap. */
+  /** The deck's colour, deeper: small marks, the progress bar. */
+  deep: string;
+  /** A paler wash of the deck's colour, for notes and the recap. */
   wash: string;
-  /** The deck's colour as a solid, for small marks on paper. */
-  solid: string;
   icon: LucideIcon;
 }
 
 /**
- * Each deck has one loud colour and its own pattern, so a deck is known
- * across the room: mango dots for everyone, rose scallops for couples,
- * cobalt stripes for young professionals, lime checks for youth. The rest
- * of the page stays quiet around them.
+ * Each deck is a soft, warm colour from the HopeBegins palette, like
+ * cards cut from coloured linen: honey for everyone, blush for couples,
+ * sea glass for young professionals, sage for youth. Calm enough to sit
+ * with for an hour, still easy to tell apart across a table.
  */
 export const DECK_LOOKS: Record<DeckId, DeckLook> = {
   all: {
     back: 'ft-back-all',
-    ink: 'text-[#2B1D00]',
-    wash: 'bg-[#FFF1CC]',
-    solid: '#F6B21B',
+    ink: 'text-[#5B3F0B]',
+    deep: '#B07A1E',
+    wash: 'bg-[#FBF1DC]',
     icon: Users,
   },
   couples: {
     back: 'ft-back-couples',
-    ink: 'text-white',
-    wash: 'bg-[#FFE3E8]',
-    solid: '#DB3B57',
+    ink: 'text-[#6B2E1C]',
+    deep: '#B35A3C',
+    wash: 'bg-[#FCEDE6]',
     icon: Heart,
   },
   singles: {
     back: 'ft-back-singles',
-    ink: 'text-white',
-    wash: 'bg-[#E3E9FF]',
-    solid: '#2F5BEA',
+    ink: 'text-[#234541]',
+    deep: '#4A7A73',
+    wash: 'bg-[#E9F1EF]',
     icon: BriefcaseBusiness,
   },
   youth: {
     back: 'ft-back-youth',
-    ink: 'text-[#1C2600]',
-    wash: 'bg-[#EEF9CC]',
-    solid: '#B5E61D',
+    ink: 'text-[#34451F]',
+    deep: '#67823F',
+    wash: 'bg-[#EFF3E7]',
     icon: Sparkles,
   },
 };
 
-/** Dark text for the card's paper side. */
-export const PAPER_INK = 'text-[#241C2B]';
+/** Warm dark brown for words on the card's paper side. */
+export const PAPER_INK = 'text-[#3F362B]';
+/** The paper the questions are printed on. */
+export const PAPER = 'bg-[#FFFDF8]';
+/** A thin warm line around paper cards and panels. */
+export const PAPER_RING = 'ring-1 ring-[#EDE5D6]';
