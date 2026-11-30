@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     devotionalPath(devotional.slug),
     devotional.metaTitle,
     devotional.metaDescription,
-    { keywords: devotional.keywords }
+    { image: devotional.image, keywords: devotional.keywords }
   );
 }
 
@@ -51,7 +51,9 @@ export default async function DevotionalPage({ params }: Props) {
         name={devotional.metaTitle}
         description={devotional.metaDescription}
         lang="en"
+        image={devotional.image.url}
         crumb={devotional.title}
+        trail={[{ name: 'Devotions', path: DEVOTIONS_PATH }]}
       />
       <div className="max-w-5xl mx-auto">
         <div className="max-w-2xl">
