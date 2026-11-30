@@ -771,7 +771,7 @@ export function buildPlan(answers: Answers, lang: PlanLang = 'en'): Plan {
             fr: 'Le 3114, numéro national de prévention du suicide, gratuit, 24h/24 et 7j/7. En cas de danger immédiat, appelle le 112 ou le 15. Hors de France, les numéros de ton pays sont sur hopebegins.today/fr/help.',
             de: 'TelefonSeelsorge, kostenlos und rund um die Uhr: 0800 111 0 111 oder 0800 111 0 222. In Österreich: 142, in der Schweiz: 143. Bei akuter Gefahr ruf die 112 an.',
             es: 'Llama a la línea de crisis de tu país. Encuentra la tuya en hopebegins.today/es/help. Si estás en peligro inmediato, llama al número de emergencias de tu país.',
-            ko: '자살예방상담전화 109 (24시간, 무료). 정신건강위기상담전화 1577-0199. 지금 위험하다면 119나 112에 전화하세요.',
+            ko: '자살예방상담전화 109 (24시간, 무료). 정신건강 위기상담전화 1577-0199. 지금 위험하다면 119나 112에 전화하세요.',
           }),
           // Shown as the visitor's own country's crisis lines.
           crisisLines: true,
