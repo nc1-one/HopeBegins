@@ -61,7 +61,7 @@ export function Recap({
         <span aria-hidden className={`h-5 w-4 rounded ${look.back}`} />
         {t.decks[deck].name}
       </p>
-      <h2 className="mt-2 font-poppins text-3xl font-extrabold leading-tight tracking-[-0.02em]">
+      <h2 className="mt-2 font-playfair text-[2rem] leading-tight tracking-[-0.02em]">
         {t.recapTitle}
       </h2>
       <p className="mt-2 leading-relaxed text-[#6E5F47]">
@@ -78,7 +78,7 @@ export function Recap({
         >
           <Face feeling={recap.most.feeling} className="h-14 w-14 shrink-0" />
           <div>
-            <p className="font-poppins text-xl font-extrabold leading-tight">
+            <p className="font-playfair text-[1.45rem] leading-tight">
               {reading.title}
             </p>
             <p className="mt-1.5 leading-relaxed">{reading.text}</p>
@@ -107,14 +107,14 @@ export function Recap({
 
       {recap.felt > 0 && (
         <>
-          <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#ECE7DD] sm:p-6">
-            <h3 className="font-poppins text-lg font-bold">{t.chartTitle}</h3>
+          <section className="mt-6 rounded-3xl bg-[#FFFDF8] p-5 ring-1 ring-[#EDE5D6] sm:p-6">
+            <h3 className="font-playfair text-xl">{t.chartTitle}</h3>
             <FeelChart t={t} order={order} taps={taps} textOf={textOf} />
           </section>
 
           <section className="mt-4 grid grid-cols-2 gap-3">
             {recap.most && (
-              <div className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-[#ECE7DD]">
+              <div className="rounded-3xl bg-[#FFFDF8] p-4 ring-1 ring-[#EDE5D6]">
                 <p className="font-poppins text-sm font-bold text-[#6E5F47]">
                   {t.mostLabel}
                 </p>
@@ -129,7 +129,7 @@ export function Recap({
                 </div>
               </div>
             )}
-            <div className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-[#ECE7DD]">
+            <div className="rounded-3xl bg-[#FFFDF8] p-4 ring-1 ring-[#EDE5D6]">
               <p className="font-poppins text-sm font-bold text-[#6E5F47]">
                 {t.roundsTitle}
               </p>
@@ -178,7 +178,7 @@ export function Recap({
             )}
           </div>
 
-          <details className="mt-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#ECE7DD] sm:p-6">
+          <details className="mt-4 rounded-3xl bg-[#FFFDF8] p-5 ring-1 ring-[#EDE5D6] sm:p-6">
             <summary className="cursor-pointer font-poppins font-bold">
               {t.everyCard}
             </summary>
@@ -209,8 +209,8 @@ export function Recap({
         </>
       )}
 
-      <section className="mt-8 rounded-3xl bg-[#FFFDF8] p-6 shadow-sm ring-1 ring-[#ECE7DD] sm:p-7">
-        <h3 className="font-poppins text-lg font-bold">{t.closeTitle}</h3>
+      <section className="mt-8 rounded-3xl bg-[#FFFDF8] p-6 ring-1 ring-[#EDE5D6] sm:p-7">
+        <h3 className="font-playfair text-xl">{t.closeTitle}</h3>
         <p className="mt-3 font-poppins font-bold">{t.invite}</p>
         <p className="mt-2 leading-relaxed">{t.inviteText}</p>
         <p
@@ -266,7 +266,7 @@ function Moment({
   text: string;
 }) {
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#ECE7DD]">
+    <div className="rounded-3xl bg-[#FFFDF8] p-5 ring-1 ring-[#EDE5D6]">
       <p className="flex items-center justify-between gap-3 font-poppins text-sm font-bold text-[#6E5F47]">
         {label}
         <span className="flex items-center gap-1.5 font-semibold">
@@ -274,7 +274,7 @@ function Moment({
           <Face feeling={feeling} className="h-6 w-6" />
         </span>
       </p>
-      <p className="mt-2 font-poppins text-lg font-bold leading-snug">{text}</p>
+      <p className="mt-2 font-playfair text-xl leading-snug">{text}</p>
     </div>
   );
 }
@@ -290,7 +290,7 @@ function Spread({
   total: number;
 }) {
   return (
-    <section className="mt-3 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#ECE7DD]">
+    <section className="mt-3 rounded-3xl bg-[#FFFDF8] p-5 ring-1 ring-[#EDE5D6]">
       <div
         className="flex h-3 gap-0.5 overflow-hidden rounded-full"
         aria-hidden
@@ -314,7 +314,7 @@ function Spread({
           >
             <Face feeling={f} className="h-6 w-6" />
             <span>{t.feelings[f]}</span>
-            <span className="font-poppins text-sm font-bold tabular-nums text-[#241C2B]">
+            <span className="font-poppins text-sm font-bold tabular-nums text-[#3F362B]">
               {counts[f]}
             </span>
           </li>
@@ -410,7 +410,7 @@ function FeelChart({
                 width={(to - from + 1) * step}
                 height={H - TOP - BOTTOM + 16}
                 rx={6}
-                fill="#F5F1EA"
+                fill="#F6F0E6"
               />
             )}
             <text
@@ -432,7 +432,7 @@ function FeelChart({
               x2={W - RIGHT}
               y1={y(f)}
               y2={y(f)}
-              stroke="#E9E4DA"
+              stroke="#EDE6D8"
               strokeWidth={1}
             />
             <g transform={`translate(2 ${y(f) - 9}) scale(0.45)`}>
@@ -446,7 +446,7 @@ function FeelChart({
             x2={x(shown.i)}
             y1={TOP - 8}
             y2={H - BOTTOM + 6}
-            stroke="#241C2B"
+            stroke="#3F362B"
             strokeOpacity={0.25}
             strokeWidth={1}
           />
@@ -454,8 +454,8 @@ function FeelChart({
         <path
           d={line}
           fill="none"
-          stroke="#241C2B"
-          strokeOpacity={0.7}
+          stroke="#6E5F47"
+          strokeOpacity={0.85}
           strokeWidth={2.5}
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -478,7 +478,7 @@ function FeelChart({
       >
         {shown ? (
           <>
-            <span className="font-poppins font-bold text-[#241C2B]">
+            <span className="font-poppins font-bold text-[#3F362B]">
               {t.chartPoint(shown.i + 1, t.feelings[shown.f])}
             </span>
             <br />

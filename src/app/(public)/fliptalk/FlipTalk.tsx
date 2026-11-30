@@ -38,7 +38,7 @@ import { FEELINGS, type Feeling, type FlipWords } from '@/lib/fliptalk/words';
 import { setLanguage, useLanguage } from '@/lib/languagePreference';
 import { analyticsService } from '@/services/analyticsService';
 import { Face } from './Face';
-import { DECK_LOOKS, PAPER_INK } from './looks';
+import { DECK_LOOKS, PAPER, PAPER_INK, PAPER_RING } from './looks';
 import { Recap } from './Recap';
 
 type Phase = 'setup' | 'table' | 'recap';
@@ -266,6 +266,9 @@ export function FlipTalk() {
     .filter((x): x is Feeling => !!x);
   const nextRound = ROUNDS[round] ?? round;
 
+  const DeckIcon = look.icon;
+  const softShadow = 'shadow-[0_14px_30px_-18px_rgb(63_54_43/0.45)]';
+
   return (
     <div lang={lang} className="px-6 pt-6 pb-16">
       <div className="max-w-5xl mx-auto">
@@ -282,18 +285,20 @@ export function FlipTalk() {
                 <button
                   type="button"
                   onClick={() => setGame(saved)}
-                  className="mt-6 flex w-full max-w-md items-center gap-3 rounded-2xl border border-[#E3DED3] bg-white p-3 pr-4 text-left font-poppins font-bold text-[#241C2B] shadow-sm transition hover:border-[#6E5F47] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40"
+                  className={`mt-6 flex w-full max-w-md items-center gap-3 rounded-2xl p-3 pr-4 text-left font-poppins font-semibold transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40 ${PAPER} ${PAPER_RING} ${PAPER_INK}`}
                 >
                   <span
                     aria-hidden
-                    className={`h-11 w-8 shrink-0 -rotate-6 rounded-md shadow-sm ${DECK_LOOKS[saved.deck].back}`}
+                    className={`h-11 w-8 shrink-0 -rotate-6 rounded-lg ${DECK_LOOKS[saved.deck].back}`}
                   />
                   <span className="flex-1 leading-snug">
-                    {t.resume(
-                      t.decks[saved.deck].name,
-                      Math.min(saved.index + 1, 50),
-                      50
-                    )}
+                    {saved.phase === 'recap'
+                      ? `${t.decks[saved.deck].name}: ${t.recapTitle}`
+                      : t.resume(
+                          t.decks[saved.deck].name,
+                          Math.min(saved.index + 1, 50),
+                          50
+                        )}
                   </span>
                   <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
                 </button>
@@ -328,7 +333,7 @@ export function FlipTalk() {
                 </fieldset>
 
                 <h2 className="mt-8 font-poppins font-bold">{t.pickDeck}</h2>
-                <div className="mt-4 grid max-w-xl grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6">
+                <div className="mt-4 grid max-w-xl grid-cols-2 gap-3 sm:gap-4">
                   {DECK_IDS.map((which) => (
                     <DeckTile
                       key={which}
@@ -366,10 +371,10 @@ export function FlipTalk() {
               className="scroll-mt-24 text-[#6E5F47] focus:outline-none"
             >
               <div className="ft-no-print flex max-w-md flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <h1 className="flex items-center gap-2.5 font-poppins text-2xl font-extrabold leading-none tracking-[-0.02em] text-[#241C2B]">
+                <h1 className="flex items-center gap-3 font-playfair text-3xl leading-none tracking-[-0.03em] text-[#3F362B]">
                   {t.title.replace(/\.$/, '')}
                   <span
-                    className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold tracking-normal shadow-sm ${look.back} ${look.ink}`}
+                    className={`whitespace-nowrap rounded-full px-3 py-1 font-poppins text-xs font-semibold tracking-normal ${look.back} ${look.ink}`}
                   >
                     {t.decks[deck].name}
                   </span>
@@ -411,17 +416,17 @@ export function FlipTalk() {
                       );
                       return (
                         <li key={r} aria-hidden>
-                          <span className="block h-2 overflow-hidden rounded-full bg-[#E9E4DA]">
+                          <span className="block h-1.5 overflow-hidden rounded-full bg-[#EDE6D8]">
                             <span
                               className="block h-full rounded-full transition-[width] duration-300"
                               style={{
                                 width: `${(done / (roundSizes[i] || 1)) * 100}%`,
-                                backgroundColor: look.solid,
+                                backgroundColor: look.deep,
                               }}
                             />
                           </span>
                           <span
-                            className={`mt-1.5 block truncate font-poppins text-[11px] font-bold ${r === round ? 'text-[#241C2B]' : 'text-[#6E5F47]/70'}`}
+                            className={`mt-1.5 block truncate font-poppins text-[11px] font-semibold ${r === round ? 'text-[#3F362B]' : 'text-[#6E5F47]/60'}`}
                           >
                             {t.rounds[r]}
                           </span>
@@ -431,51 +436,51 @@ export function FlipTalk() {
                   </ol>
 
                   {game.shared && (
-                    <p className="mb-4 rounded-xl bg-[#EFF3E7] px-4 py-3 text-sm leading-relaxed">
+                    <p
+                      className={`mb-4 rounded-2xl px-4 py-3 text-sm leading-relaxed ${look.wash}`}
+                    >
                       {t.sharedNote}
                     </p>
                   )}
                   {deck === 'couples' && !pause && index === 0 && (
-                    <p className="mb-4 rounded-xl bg-[#FFE3E8] px-4 py-3 text-sm font-medium leading-relaxed text-[#241C2B]">
+                    <p
+                      className={`mb-4 rounded-2xl px-4 py-3 text-sm leading-relaxed ${look.wash}`}
+                    >
                       {t.couplesTip}
                     </p>
                   )}
 
                   <div className="relative [perspective:1400px]">
-                    {/* The rest of the deck, under the card. */}
-                    {total - index > 2 && (
-                      <div
-                        aria-hidden
-                        className={`absolute inset-0 translate-x-2 translate-y-2 rotate-[2.5deg] rounded-3xl ${look.back}`}
-                      />
-                    )}
+                    {/* The rest of the deck, peeking out under the card. */}
                     {total - index > 1 && (
                       <div
                         aria-hidden
-                        className={`absolute inset-0 -translate-x-1 translate-y-1 -rotate-[1.5deg] rounded-3xl ${look.back}`}
+                        className={`absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-[2deg] rounded-3xl ${look.back}`}
                       />
                     )}
 
                     {pause ? (
                       <div
                         key={`pause-${round}`}
-                        className={`relative flex min-h-[20rem] sm:min-h-[23rem] flex-col items-center justify-center rounded-3xl p-6 text-center shadow-lg hb-deal ${look.back} ${look.ink}`}
+                        className={`relative flex min-h-[20rem] flex-col items-center justify-center rounded-3xl p-5 text-center sm:min-h-[22rem] hb-deal ${softShadow} ${look.back}`}
                       >
-                        <div className="w-full rounded-2xl bg-[#FFFDF8] px-5 py-7 text-[#241C2B] shadow-sm">
-                          <p className="font-poppins text-2xl font-extrabold leading-tight">
+                        <div
+                          className={`w-full rounded-2xl px-5 py-8 ${PAPER} ${PAPER_INK}`}
+                        >
+                          <p className="font-playfair text-[1.75rem] leading-tight tracking-[-0.01em]">
                             {t.roundDone(t.rounds[round])}
                           </p>
                           {roundTaps.length > 0 && (
                             <p
                               aria-hidden
-                              className="mt-4 flex flex-wrap justify-center gap-1"
+                              className="mt-5 flex flex-wrap justify-center gap-1"
                             >
                               {roundTaps.map((f, i) => (
                                 <Face key={i} feeling={f} className="h-6 w-6" />
                               ))}
                             </p>
                           )}
-                          <p className="mt-4 font-poppins font-bold text-[#6E5F47]">
+                          <p className="mt-5 font-poppins text-sm font-semibold text-[#6E5F47]">
                             {t.upNext(t.rounds[nextRound])}
                           </p>
                         </div>
@@ -484,36 +489,51 @@ export function FlipTalk() {
                       card && (
                         <div key={`${code}-${id}`} className="ft-card ft-flip">
                           <article
-                            className={`ft-side flex min-h-[20rem] sm:min-h-[23rem] flex-col overflow-hidden rounded-3xl bg-[#FFFDF8] shadow-[0_14px_34px_-14px_rgb(36_28_43/0.45)] ring-1 ring-black/5 ${PAPER_INK}`}
+                            className={`ft-side flex min-h-[20rem] flex-col rounded-3xl p-6 sm:min-h-[22rem] sm:p-7 ${softShadow} ${PAPER} ${PAPER_RING} ${PAPER_INK}`}
                           >
-                            <div
-                              className={`flex items-center justify-between gap-3 px-5 py-3 font-poppins text-sm font-bold ${look.back} ${look.ink}`}
-                            >
-                              <span>{t.rounds[round]}</span>
-                              <span className="tabular-nums">
+                            <div className="flex items-start justify-between gap-3 font-poppins text-xs font-semibold">
+                              <span className="flex flex-wrap items-center gap-1.5">
+                                <span
+                                  className={`rounded-full px-2.5 py-1 ${look.back} ${look.ink}`}
+                                >
+                                  {t.rounds[round]}
+                                </span>
+                                {card.kind !== 'ask' && (
+                                  <span
+                                    className={`rounded-full border-[1.5px] px-2.5 py-[3px] ${look.ink}`}
+                                    style={{ borderColor: look.deep }}
+                                  >
+                                    {t.kinds[card.kind]}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="pt-1 tabular-nums text-[#6E5F47]/70">
                                 {t.progress(index + 1, total)}
                               </span>
                             </div>
-                            {card.kind !== 'ask' && (
-                              <span
-                                className={`ml-6 mt-6 inline-flex -rotate-2 self-start rounded-full px-3 py-1 font-poppins text-xs font-extrabold uppercase tracking-[0.08em] shadow-sm ${look.back} ${look.ink}`}
-                              >
-                                {t.kinds[card.kind]}
-                              </span>
-                            )}
-                            <p className="my-auto text-balance px-6 py-7 font-poppins text-[1.55rem] font-bold leading-[1.2] tracking-[-0.015em] sm:text-[1.75rem]">
+                            <p className="my-auto text-balance py-8 font-playfair text-[1.7rem] leading-[1.25] tracking-[-0.01em] sm:text-[1.9rem]">
                               {text}
                             </p>
-                            <p className="flex items-center justify-between px-5 pb-4 font-poppins text-[11px] font-bold uppercase tracking-[0.14em] text-[#241C2B]/45">
-                              <span>FlipTalk</span>
-                              <span>{t.decks[deck].name}</span>
+                            <p className="flex items-center gap-1.5 font-poppins text-[11px] font-semibold text-[#6E5F47]/65">
+                              <DeckIcon
+                                className="h-3.5 w-3.5"
+                                style={{ color: look.deep }}
+                                aria-hidden
+                              />
+                              FlipTalk · {t.decks[deck].name}
                             </p>
                           </article>
                           <div
                             aria-hidden
-                            className={`ft-side ft-side-back flex items-center justify-center rounded-3xl ${look.back}`}
+                            className={`ft-side ft-side-back flex flex-col items-center justify-center gap-3 rounded-3xl ${look.back} ${look.ink}`}
                           >
-                            <span className="-rotate-3 rounded-2xl bg-[#FFFDF8] px-5 py-2.5 font-poppins text-2xl font-black tracking-[-0.03em] text-[#241C2B] shadow-md">
+                            <span
+                              className={`flex h-12 w-12 items-center justify-center rounded-full ${PAPER}`}
+                              style={{ color: look.deep }}
+                            >
+                              <DeckIcon className="h-6 w-6" />
+                            </span>
+                            <span className="font-playfair text-3xl tracking-[-0.02em]">
                               FlipTalk
                             </span>
                           </div>
@@ -550,7 +570,7 @@ export function FlipTalk() {
                     </div>
                   ) : (
                     <fieldset className="mt-6">
-                      <legend className="font-poppins font-bold text-[#241C2B]">
+                      <legend className="font-poppins font-semibold text-[#3F362B]">
                         {t.feelAsk}
                       </legend>
                       <div className="mt-3 grid grid-cols-5 gap-1">
@@ -560,13 +580,13 @@ export function FlipTalk() {
                             type="button"
                             onClick={() => tap(f)}
                             aria-pressed={taps[index] === f}
-                            className="group flex min-h-[4.75rem] flex-col items-center justify-start gap-1.5 rounded-2xl px-0.5 pt-2 pb-1.5 transition-colors hover:bg-[#F3EFE7] aria-pressed:bg-[#F3EFE7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
+                            className="group flex min-h-[4.75rem] flex-col items-center justify-start gap-1.5 rounded-2xl px-0.5 pt-2 pb-1.5 transition-colors hover:bg-[#F6F1E8] aria-pressed:bg-[#F1EADD] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
                           >
                             <Face
                               feeling={f}
                               className="h-11 w-11 transition-transform duration-150 group-hover:-translate-y-0.5 group-active:scale-90 sm:h-12 sm:w-12"
                             />
-                            <span className="text-center font-poppins text-[11px] font-semibold leading-tight text-[#241C2B]">
+                            <span className="text-center font-poppins text-[11px] font-medium leading-tight text-[#3F362B]">
                               {t.feelings[f]}
                             </span>
                           </button>
@@ -617,7 +637,9 @@ export function FlipTalk() {
                   </p>
 
                   {!solo && (
-                    <div className="mt-6 rounded-2xl border border-[#E6EBDD] bg-white p-4 sm:p-5">
+                    <div
+                      className={`mt-6 rounded-3xl p-4 sm:p-5 ${PAPER} ${PAPER_RING}`}
+                    >
                       <p className="font-poppins font-bold">{t.shareTitle}</p>
                       <p className="mt-1 text-sm leading-relaxed">
                         {t.shareText}
@@ -678,25 +700,22 @@ function DeckTile({
       type="button"
       onClick={onPick}
       disabled={forTwo}
-      className="group relative block aspect-[4/5] w-full text-left focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-55"
+      className={`group flex aspect-[4/5] w-full flex-col rounded-3xl p-4 text-left shadow-[0_8px_20px_-14px_rgb(63_54_43/0.5)] transition duration-200 enabled:hover:-translate-y-0.5 enabled:hover:shadow-[0_14px_26px_-14px_rgb(63_54_43/0.5)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50 disabled:cursor-not-allowed disabled:opacity-50 sm:p-5 ${look.back} ${look.ink}`}
     >
       <span
-        aria-hidden
-        className={`absolute inset-0 translate-x-1.5 translate-y-1 rotate-[5deg] rounded-2xl opacity-70 transition-transform duration-200 group-hover:rotate-[8deg] group-enabled:group-hover:translate-x-2.5 ${look.back}`}
-      />
-      <span
-        className={`relative flex h-full flex-col rounded-2xl p-4 shadow-[0_10px_24px_-12px_rgb(36_28_43/0.5)] transition-transform duration-200 group-enabled:group-hover:-translate-y-1 group-enabled:group-hover:-rotate-1 group-focus-visible:ring-4 group-focus-visible:ring-[#91AFAA]/60 ${look.back} ${look.ink}`}
+        className={`flex h-9 w-9 items-center justify-center rounded-full ${PAPER}`}
+        style={{ color: look.deep }}
       >
-        <Icon className="h-5 w-5" aria-hidden />
-        <span className="mt-auto font-poppins text-[1.4rem] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[1.65rem]">
-          {words.name}
-        </span>
-        <span className="mt-1.5 text-[13px] font-semibold leading-snug">
-          {words.text}
-        </span>
-        <span className="mt-3 inline-flex self-start rounded-full bg-[#FFFDF8] px-2.5 py-1 font-poppins text-xs font-bold text-[#241C2B]">
-          {forTwo ? t.forTwo : t.cardCount(50)}
-        </span>
+        <Icon className="h-[18px] w-[18px]" aria-hidden />
+      </span>
+      <span className="mt-auto font-playfair text-[1.45rem] leading-[1.1] tracking-[-0.01em] sm:text-[1.7rem]">
+        {words.name}
+      </span>
+      <span className="mt-1.5 text-[13px] leading-snug">{words.text}</span>
+      <span
+        className={`mt-3 inline-flex self-start rounded-full px-2.5 py-1 font-poppins text-xs font-semibold ${PAPER}`}
+      >
+        {forTwo ? t.forTwo : t.cardCount(50)}
       </span>
     </button>
   );
