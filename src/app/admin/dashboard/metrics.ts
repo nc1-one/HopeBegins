@@ -259,13 +259,16 @@ export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['fliptalk', 'FlipTalk (talk cards)'],
   ['devotions', 'Devotions'],
   ['devotions_luke', 'Luke, one chapter a day'],
-  ['devotions_luke_day', 'Luke, a day’s reading'],
+  ['devotions_luke_day', 'Luke, the days’ readings'],
   ['our_approach', 'Our approach'],
   ['give_hope', 'Give Hope'],
 ].map(([page, label]) => ({
   label,
   value: (t) =>
-    count(t, `visit_${page}`) +
+    // A devotional's days each count on their own ("…_day_3").
+    (page.endsWith('_day')
+      ? withDetails(t, `visit_${page}`)
+      : count(t, `visit_${page}`)) +
     (OLD_NAMES[page] ? count(t, `visit_${OLD_NAMES[page]}`) : 0),
 }));
 
@@ -279,9 +282,19 @@ PAGES.push(
   { label: 'Feeling pages, all together', value: METRICS.feelingVisits.value },
   {
     label: 'Luke, days marked read',
-    value: (t) => count(t, 'devotion_luke_read'),
+    value: (t) => withDetails(t, 'devotion_luke_read'),
   }
 );
+
+/**
+ * One devotional day: its views (once per visit) and how often it was
+ * marked read. Each day has counted on its own since 2026-11-30; the few
+ * counts from before that went to the devotional as a whole.
+ */
+export const devotionDay = (t: Totals, slug: string, day: number) => ({
+  views: count(t, `visit_devotions_${slug}_day_${day}`),
+  read: count(t, `devotion_${slug}_read_${day}`),
+});
 
 /**
  * Counts per page, by the page's English address: Taglish and other

@@ -63,7 +63,7 @@ export function useDaysRead(slug: string) {
         // Storage blocked: it is remembered until the tab closes.
       }
       listeners.forEach((change) => change());
-      if (isRead) analyticsService.recordClick(`devotion_${slug}_read`);
+      if (isRead) analyticsService.recordClick(`devotion_${slug}_read_${day}`);
     },
     [slug]
   );

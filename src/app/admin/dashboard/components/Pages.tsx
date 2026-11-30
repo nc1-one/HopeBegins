@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { STORY_META, THEME_IDS, THEMES } from '@/lib/blog/meta';
+import { DEVOTIONALS, dayLinks } from '@/lib/devotions';
 import type { LanguageFilter } from '@/lib/clickLanguages';
 import type { ClickAnalytics } from '@/types/admin';
 import {
   PAGES,
   bySlug,
   count,
+  devotionDay,
   hasEcoach,
   slugLabel,
   startingWith,
@@ -115,6 +117,26 @@ export function Pages({
           />
         </Panel>
       </div>
+
+      {DEVOTIONALS.map((devotional) => (
+        <Panel
+          key={devotional.slug}
+          title={`${devotional.title}, by day`}
+          note="Views count each day's page once per visit. Marked read is the button at the end of the day."
+        >
+          <NumberTable
+            columns={['Day', 'Views', 'Marked read']}
+            rows={dayLinks(devotional).map((link) => {
+              const { views, read } = devotionDay(t, devotional.slug, link.day);
+              return {
+                label: `Day ${link.day}${link.date ? ` · ${link.date}` : ''}`,
+                help: `${devotional.book} ${link.passage}: ${link.title}`,
+                values: [views, read],
+              };
+            })}
+          />
+        </Panel>
+      ))}
 
       <Panel
         title="Blog stories by theme"
