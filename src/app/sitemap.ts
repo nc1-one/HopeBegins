@@ -12,9 +12,13 @@ import { isTwinReady, TAGLISH_TWINS } from '@/lib/taglishTwins';
 
 // When each page last changed in a way a reader would notice. Bump a date
 // when you change that page's content, so Google knows to look again.
+//
+// Left out on purpose: /get-started and /check-in (app steps with little to
+// read) and /privacy and /guidelines (house rules), in every language. They
+// stay open to Google through the site's own links; leaving them out keeps
+// the sitemap to pages that answer a search.
 const UPDATED: Record<string, string> = {
   '': '2026-10-30',
-  '/get-started': '2026-10-18',
   '/action-plan': '2026-10-30',
   '/prayers': '2026-10-18',
   '/hope-ai': '2026-10-18',
@@ -26,12 +30,9 @@ const UPDATED: Record<string, string> = {
   '/fliptalk': '2026-11-29',
   '/devotions': '2026-11-30',
   '/tools': '2026-10-30',
-  '/check-in': '2026-10-30',
   '/help': '2026-10-30',
   [BLOG_PATH]: '2026-10-23',
   '/be-carrier': '2026-10-18',
-  '/guidelines': '2026-10-18',
-  '/privacy': '2026-10-29',
 };
 const FEELING_PAGES_UPDATED = '2026-10-30';
 const GUIDES_UPDATED = '2026-10-30';

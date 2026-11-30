@@ -27,8 +27,26 @@ export type ToolSource =
 const visitKey = (page: string) =>
   `hopebegins.visited.${page}.${currentLanguage()}`;
 
+/**
+ * Search engines run the page's scripts too (Googlebot renders the pages it
+ * crawls, and Search Console's live test does the same), and those runs
+ * aren't people. Neither is a browser driven by automation. Crawlers name
+ * themselves with "bot/" and a version (Googlebot/2.1, bingbot/2.0), which
+ * a phone's model name doesn't.
+ */
+const BOT =
+  /bot\/|crawler|spider|google-inspectiontool|chrome-lighthouse|headlesschrome/i;
+const isBot = () => {
+  try {
+    return navigator.webdriver === true || BOT.test(navigator.userAgent);
+  } catch {
+    return false;
+  }
+};
+
 export const analyticsService = {
   recordClick: async (linkName: string): Promise<void> => {
+    if (isBot()) return;
     try {
       await fetchWithAuth(`${config.API_URL}/analytics/click/`, {
         method: 'POST',
