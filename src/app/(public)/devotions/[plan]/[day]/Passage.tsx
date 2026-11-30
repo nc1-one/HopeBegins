@@ -3,8 +3,6 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 
-const outLinkClass =
-  'inline-flex min-h-12 items-center gap-2 rounded-2xl px-5 font-poppins font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50';
 const smallLinkClass =
   'inline-flex min-h-11 items-center gap-1.5 font-medium underline underline-offset-4 hover:text-[#5c4f3b]';
 
@@ -23,9 +21,9 @@ const textClass = [
 ].join(' ');
 
 /**
- * The day's chapter. With the ESV set up on the server, the text is shown
- * here, with Crossway's notice. Without it, or if the API doesn't answer,
- * buttons open the chapter on the publishers' own free readers, as before.
+ * The day's chapter. With the ESV API set up on the server, the ESV text is
+ * shown here, with Crossway's notice. Otherwise the NASB is shown framed
+ * from bible.lockman.org (esv.org refuses to be framed).
  */
 export function Passage({
   plan,
@@ -88,33 +86,44 @@ export function Passage({
     );
   }
 
+  // No ESV text: the NASB from the Lockman Foundation's own reader, framed
+  // in the page. Lockman serves it; nothing is copied or kept here. If its
+  // site ever refuses to be framed, the links under it still open it.
   return (
-    <div className="mt-5 rounded-2xl border border-[#AEC488] bg-[#EFF3E7] p-5">
-      <div className="flex flex-wrap gap-3">
-        <a
-          href={esvHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${outLinkClass} bg-[#6E5F47] text-white hover:bg-[#5c4f3b]`}
-        >
-          Read in the ESV
-          <ExternalLink className="h-4 w-4" aria-hidden />
-          <span className="sr-only">(opens esv.org)</span>
-        </a>
+    <div className="mt-5">
+      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-[#E2DFDA]">
+        <p className="border-b border-[#E2DFDA] px-5 py-3 font-poppins text-sm font-medium text-[#6E5F47]/85">
+          {passage} · New American Standard Bible · about {minutes} minutes
+        </p>
+        <iframe
+          src={nasbHref}
+          title={`${passage} in the NASB, from bible.lockman.org`}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          // Its own links and search work; it can't take over our page.
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+          className="block h-[75vh] min-h-[28rem] w-full"
+        />
+      </div>
+      <p className="mt-3 flex flex-wrap gap-x-5 text-sm text-[#6E5F47]/85">
         <a
           href={nasbHref}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${outLinkClass} border border-[#6E5F47]/30 bg-white text-[#6E5F47] hover:bg-[#F7F9F2]`}
+          className={smallLinkClass}
         >
-          Read in the NASB
-          <ExternalLink className="h-4 w-4" aria-hidden />
-          <span className="sr-only">(opens bible.lockman.org)</span>
+          Open on bible.lockman.org
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
         </a>
-      </div>
-      <p className="mt-4 text-sm leading-relaxed text-[#6E5F47]/85">
-        About {minutes} minutes. Each opens the publisher’s own free Bible in a
-        new tab. Come back here when you finish.
+        <a
+          href={esvHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={smallLinkClass}
+        >
+          Read it in the ESV
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+        </a>
       </p>
     </div>
   );

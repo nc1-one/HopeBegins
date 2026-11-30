@@ -44,6 +44,11 @@ export function readingMinutes(devotional: Devotional, day: DevotionDay) {
 export const esvUrl = (devotional: Devotional, passage: string) =>
   `https://www.esv.org/${devotional.esvBook}+${passage}/`;
 
-/** The chapter on the Lockman Foundation's free NASB reader. */
-export const nasbUrl = (devotional: Devotional, chapter: number) =>
-  `https://bible.lockman.org/nasb2020/${devotional.nasbBook}/${chapter}`;
+/**
+ * The day's reading on the Lockman Foundation's free NASB reader, opened at
+ * its first verse (the reader marks each verse #v1, #v2 …).
+ */
+export const nasbUrl = (devotional: Devotional, day: DevotionDay) => {
+  const first = day.passage?.match(/:(\d+)/)?.[1] ?? '1';
+  return `https://bible.lockman.org/nasb2020/${devotional.nasbBook}/${day.chapter}#v${first}`;
+};
