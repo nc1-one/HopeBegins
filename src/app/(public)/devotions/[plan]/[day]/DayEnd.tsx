@@ -10,15 +10,16 @@ import { useDaysRead } from '@/lib/devotions/progress';
  */
 export function DayEnd({
   slug,
-  book,
   total,
+  closing,
   allHref,
   day,
   next,
 }: {
   slug: string;
-  book: string;
   total: number;
+  /** Said under the last day once it is marked read. */
+  closing: string;
   /** The devotional's own page, with every day. */
   allHref: string;
   day: number;
@@ -53,10 +54,7 @@ export function DayEnd({
       </p>
 
       {atEnd && (
-        <p className="mt-6 font-playfair text-2xl leading-snug">
-          That is the end of the Gospel of {book}. Thank you for walking with
-          Jesus all the way through.
-        </p>
+        <p className="mt-6 font-playfair text-2xl leading-snug">{closing}</p>
       )}
 
       <div className="mt-6 flex flex-col gap-1">

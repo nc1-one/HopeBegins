@@ -12,8 +12,11 @@ export const dayPath = (slug: string, day: number) =>
 /** A day as the list of days shows it. */
 export interface DayLink {
   day: number;
-  chapter: number;
+  /** What is read: "15" for a chapter, "2:1-20" for part of one. */
+  passage: string;
   title: string;
+  /** "December 3", for a series read on set dates. */
+  date?: string;
 }
 
 /**

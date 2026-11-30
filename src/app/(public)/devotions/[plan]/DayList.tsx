@@ -1,5 +1,6 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
 import Link from '@/components/ui/LocalLink';
 import { Check } from 'lucide-react';
 import { dayPath, nextUnread, type DayLink } from '@/lib/devotions/paths';
@@ -9,16 +10,32 @@ import { useDaysRead } from '@/lib/devotions/progress';
  * Every day of the devotional, with the ones read on this device ticked,
  * and a button to where to pick up.
  */
+const noSubscribe = () => () => {};
+const todayIn = (month: string) => {
+  const now = new Date();
+  return now.toLocaleString('en-US', { month: 'long' }) === month
+    ? now.getDate()
+    : 0;
+};
+
 export function DayList({
   slug,
   book,
   links,
+  month,
 }: {
   slug: string;
   book: string;
   links: DayLink[];
+  /** For a series on set dates: marks today's day, by the phone's date. */
+  month?: string;
 }) {
   const { days } = useDaysRead(slug);
+  const today = useSyncExternalStore(
+    noSubscribe,
+    () => (month ? todayIn(month) : 0),
+    () => 0
+  );
   const next = nextUnread(links, days) ?? links[0];
   const started = days.size > 0;
 
@@ -29,7 +46,7 @@ export function DayList({
         className="inline-flex min-h-12 items-center rounded-2xl bg-[#6E5F47] px-6 font-poppins font-bold text-white transition-colors hover:bg-[#5c4f3b] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
       >
         {started
-          ? `Continue: Day ${next.day}, ${book} ${next.chapter}`
+          ? `Continue: Day ${next.day}, ${book} ${next.passage}`
           : `Start Day 1: ${book} 1`}
       </Link>
       {started && (
@@ -64,8 +81,14 @@ export function DayList({
                 </span>
                 <span className="min-w-0">
                   <span className="block font-poppins text-sm text-[#6E5F47]/85">
-                    Day {entry.day} · {book} {entry.chapter}
+                    Day {entry.day}
+                    {entry.date && ` · ${entry.date}`} · {book} {entry.passage}
                     {read && <span className="sr-only"> (read)</span>}
+                    {entry.day === today && (
+                      <span className="ml-2 rounded-full bg-[#EFF3E7] px-2 py-0.5 text-xs font-semibold text-[#6E5F47] ring-1 ring-[#AEC488]">
+                        Today
+                      </span>
+                    )}
                   </span>
                   <span className="block font-medium group-hover:underline group-hover:underline-offset-4">
                     {entry.title}

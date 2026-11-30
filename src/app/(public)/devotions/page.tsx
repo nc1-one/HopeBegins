@@ -71,7 +71,9 @@ export default function DevotionsPage() {
                   >
                     <span className="flex items-center gap-2 font-poppins text-sm font-medium text-[#6E5F47]/85">
                       <BookOpen className="h-4 w-4" aria-hidden />
-                      {devotional.days.length} days · one chapter a day
+                      {devotional.month
+                        ? `${devotional.days.length} days · ${devotional.month} 1 to ${devotional.days.length}`
+                        : `${devotional.days.length} days · one chapter a day`}
                     </span>
                     <span className="mt-2 block font-playfair text-2xl leading-tight text-[#6E5F47] group-hover:underline group-hover:underline-offset-4">
                       {devotional.title}

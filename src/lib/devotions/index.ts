@@ -14,13 +14,29 @@ export const getDevotional = (slug: string) =>
 export const getDay = (devotional: Devotional, day: number) =>
   devotional.days.find((entry) => entry.day === day);
 
+/** What a day reads: "15" for a whole chapter, "2:1-20" for part of one. */
+export const passageOf = (day: DevotionDay) =>
+  day.passage ?? String(day.chapter);
+
+/** "December 3", when the devotional is read on set dates. */
+export const dateOf = (devotional: Devotional, day: DevotionDay) =>
+  devotional.month && `${devotional.month} ${day.day}`;
+
 /** The days as the list of days needs them, without their content. */
 export const dayLinks = (devotional: Devotional): DayLink[] =>
-  devotional.days.map(({ day, chapter, title }) => ({ day, chapter, title }));
+  devotional.days.map((day) => ({
+    day: day.day,
+    passage: passageOf(day),
+    title: day.title,
+    date: dateOf(devotional, day),
+  }));
 
-/** About how long the chapter takes to read, in minutes. */
+/** About how long the reading takes, in minutes. */
 export function readingMinutes(devotional: Devotional, day: DevotionDay) {
-  const verses = devotional.verseCounts[day.chapter - 1] ?? 30;
+  const range = day.passage?.match(/:(\d+)-(\d+)$/);
+  const verses = range
+    ? Number(range[2]) - Number(range[1]) + 1
+    : (devotional.verseCounts[day.chapter - 1] ?? 30);
   return Math.max(2, Math.round(verses / 12));
 }
 

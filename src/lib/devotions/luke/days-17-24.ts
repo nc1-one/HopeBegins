@@ -289,6 +289,7 @@ export const DAYS_17_24: DevotionDay[] = [
       'The two on the road had hoped things would turn out differently. Maybe you have felt the same about a relationship, your health, your work, or prayers that seemed to go unanswered. Those two were walking away with broken hopes when Jesus came alongside them. He did not scold them. He walked with them, listened, and showed them that the story was bigger than they knew. He still does that.',
       'Thank you for walking through Luke, one chapter at a time. You have seen Jesus welcome outsiders, touch the sick, forgive the ashamed, pray in anguish, die in our place and rise again. Luke wrote so that we could be sure of these things (1:4). The empty tomb is the ground that certainty stands on.',
       'If you have never trusted Jesus for yourself, you can today. Forgiveness is offered in His name to everyone (24:47). Tell Him in your own words that you need Him, that you believe He died for your sins and rose again, and that you want to follow Him. Then tell someone, find a church that teaches the Bible, and keep reading.',
+      'Tomorrow is Christmas Day. Come back for one more reading, back at the manger in Luke 2: why we celebrate Christmas, and who it is really about.',
     ],
     questions: [
       'Where in your life do you find yourself thinking, I had hoped things would be different? Tell Jesus about it, and ask Him to walk with you there.',
