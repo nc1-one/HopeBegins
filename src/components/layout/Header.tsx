@@ -14,6 +14,7 @@ import { FIND_A_HELPLINE } from '@/lib/helplines';
 import type { PerLang } from '@/lib/i18n';
 import { useCrisisLine } from '@/components/help/Crisis';
 import { LanguagePicker } from './LanguagePicker';
+import { NavMenu, type NavSubLink } from './NavMenu';
 import { analyticsService } from '@/services/analyticsService';
 import { START_HASH, closeStartMenu } from '@/lib/startMenu';
 
@@ -38,7 +39,7 @@ const navCopy: PerLang<{
   home: string;
   checkIn: string;
   tools: string;
-  blog: string;
+  stories: string;
   approach: string;
   give: string;
   menu: string;
@@ -47,7 +48,7 @@ const navCopy: PerLang<{
     home: 'Home',
     checkIn: 'Check-in',
     tools: 'Tools',
-    blog: 'Blog',
+    stories: 'Stories',
     approach: 'Our approach',
     give: 'Give',
     menu: 'Menu',
@@ -56,7 +57,7 @@ const navCopy: PerLang<{
     home: 'Home',
     checkIn: 'Check-in',
     tools: 'Tools',
-    blog: 'Blog',
+    stories: 'Stories',
     approach: 'Our approach',
     give: 'Give',
     menu: 'Buksan o isara ang menu',
@@ -65,7 +66,7 @@ const navCopy: PerLang<{
     home: 'Accueil',
     checkIn: 'Bilan du jour',
     tools: 'Outils',
-    blog: 'Blog',
+    stories: 'Histoires',
     approach: 'Notre approche',
     give: 'Faire un don',
     menu: 'Ouvrir ou fermer le menu',
@@ -74,7 +75,7 @@ const navCopy: PerLang<{
     home: 'Start',
     checkIn: 'Check-in',
     tools: 'Übungen',
-    blog: 'Blog',
+    stories: 'Geschichten',
     approach: 'Unser Ansatz',
     give: 'Spenden',
     menu: 'Menü öffnen oder schließen',
@@ -83,7 +84,7 @@ const navCopy: PerLang<{
     home: 'Inicio',
     checkIn: 'Chequeo',
     tools: 'Herramientas',
-    blog: 'Blog',
+    stories: 'Historias',
     approach: 'Nuestro enfoque',
     give: 'Donar',
     menu: 'Abrir o cerrar el menú',
@@ -92,12 +93,38 @@ const navCopy: PerLang<{
     home: '홈',
     checkIn: '체크인',
     tools: '도구',
-    blog: '블로그',
+    stories: '이야기',
     approach: '돕는 방식',
     give: '후원하기',
     menu: '메뉴 열기 또는 닫기',
   },
 };
+
+// The devotionals are in English, so English and Taglish pages open Stories
+// on the blog and the devotions. Elsewhere Stories goes to the blog.
+const storiesMenu: Record<
+  'en' | 'tl',
+  Record<'blog' | 'devotions', Omit<NavSubLink, 'href'>>
+> = {
+  en: {
+    blog: { label: 'Blog', note: 'Honest stories from hard seasons' },
+    devotions: { label: 'Devotions', note: 'Read the Bible a little each day' },
+  },
+  tl: {
+    blog: {
+      label: 'Blog',
+      note: 'Mga tapat na kuwento mula sa mabibigat na panahon',
+    },
+    devotions: {
+      label: 'Devotions',
+      note: 'Kaunting Bibliya bawat araw, sa English',
+    },
+  },
+};
+
+type NavItem =
+  | { href: string; label: string }
+  | { label: string; links: NavSubLink[] };
 
 export function Header() {
   const pathname = usePathname();
@@ -123,12 +150,22 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // On Taglish pages, Tools and Blog go to their Taglish addresses.
-  const navLinks = [
+  // On Taglish pages, Tools and the blog go to their Taglish addresses.
+  const blog = pathIn('/blog', lang);
+  const stories = lang === 'en' || lang === 'tl' ? storiesMenu[lang] : null;
+  const navItems: NavItem[] = [
     { href: '/', label: nav.home },
     { href: '/check-in', label: nav.checkIn },
     { href: pathIn('/tools', lang), label: nav.tools },
-    { href: pathIn('/blog', lang), label: nav.blog },
+    stories
+      ? {
+          label: nav.stories,
+          links: [
+            { href: blog, ...stories.blog },
+            { href: '/devotions', ...stories.devotions },
+          ],
+        }
+      : { href: blog, label: nav.stories },
     { href: '/our-approach', label: nav.approach },
     { href: '/give-hope', label: nav.give },
   ];
@@ -136,6 +173,12 @@ export function Header() {
   // The page they are on, in any language, is marked in the menu.
   const here = englishPathOf(pathname ?? '/');
   const isHere = (href: string) => englishPathOf(href) === here;
+  // Stories is marked on a story or a devotional day too.
+  const isWithin = (links: NavSubLink[]) =>
+    links.some((link) => {
+      const path = englishPathOf(link.href);
+      return here === path || here.startsWith(`${path}/`);
+    });
 
   const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== home) return;
@@ -203,27 +246,37 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                target={link.href.startsWith('http') ? '_blank' : undefined}
-                rel={
-                  link.href.startsWith('http')
-                    ? 'noopener noreferrer'
-                    : undefined
-                }
-                aria-current={isHere(link.href) ? 'page' : undefined}
-                className="flex min-h-11 items-center rounded-md text-sm font-semibold text-zinc-500 hover:text-zinc-900 aria-[current=page]:text-[#6E5F47] aria-[current=page]:underline aria-[current=page]:decoration-[#AEC488] aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-zinc-100 transition-colors font-poppins focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
-                onClick={(e) => {
-                  if (link.href === '/') {
-                    handleHomeClick(e as any);
+            {navItems.map((link) =>
+              'links' in link ? (
+                <NavMenu
+                  key={link.label}
+                  label={link.label}
+                  links={link.links}
+                  active={isWithin(link.links)}
+                  isHere={isHere}
+                />
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  target={link.href.startsWith('http') ? '_blank' : undefined}
+                  rel={
+                    link.href.startsWith('http')
+                      ? 'noopener noreferrer'
+                      : undefined
                   }
-                }}
-              >
-                {link.label}
-              </Link>
-            ))}
+                  aria-current={isHere(link.href) ? 'page' : undefined}
+                  className="flex min-h-11 items-center whitespace-nowrap rounded-md text-sm font-semibold text-zinc-500 hover:text-zinc-900 aria-[current=page]:text-[#6E5F47] aria-[current=page]:underline aria-[current=page]:decoration-[#AEC488] aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:hover:text-zinc-100 transition-colors font-poppins focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
+                  onClick={(e) => {
+                    if (link.href === '/') {
+                      handleHomeClick(e as any);
+                    }
+                  }}
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
           </div>
 
           <div className="flex items-center gap-2 lg:ml-6">
@@ -278,29 +331,65 @@ export function Header() {
           <div className="overflow-hidden">
             <div className="bg-white dark:bg-zinc-950 border-b border-zinc-100 dark:border-zinc-900 py-4 px-6">
               <div className="flex flex-col gap-1">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel={
-                      link.href.startsWith('http')
-                        ? 'noopener noreferrer'
-                        : undefined
-                    }
-                    aria-current={isHere(link.href) ? 'page' : undefined}
-                    className="flex min-h-12 items-center rounded-lg px-2 -mx-2 text-base font-semibold text-zinc-600 hover:text-zinc-900 aria-[current=page]:bg-[#EFF3E7] aria-[current=page]:text-[#6E5F47] dark:hover:text-zinc-100 transition-colors font-poppins focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
-                    onClick={(e) => {
-                      if (link.href === '/') {
-                        handleHomeClick(e as any);
-                      } else {
-                        setIsMenuOpen(false);
+                {navItems.map((link) =>
+                  'links' in link ? (
+                    <div
+                      key={link.label}
+                      role="group"
+                      aria-labelledby="mobile-stories"
+                      className="py-1"
+                    >
+                      <p
+                        id="mobile-stories"
+                        className="px-2 -mx-2 pt-2 pb-1 font-poppins text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500"
+                      >
+                        {link.label}
+                      </p>
+                      <div className="ml-1 flex flex-col gap-1 border-l-2 border-[#DFE7CF] pl-3">
+                        {link.links.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            aria-current={isHere(sub.href) ? 'page' : undefined}
+                            onClick={() => setIsMenuOpen(false)}
+                            className="flex min-h-12 flex-col justify-center rounded-lg px-2 py-1.5 font-poppins transition-colors hover:bg-[#F7F9F2] aria-[current=page]:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
+                          >
+                            <span className="text-base font-semibold text-zinc-600 dark:text-zinc-300">
+                              {sub.label}
+                            </span>
+                            <span className="text-sm leading-snug text-[#6E5F47]/85">
+                              {sub.note}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      target={
+                        link.href.startsWith('http') ? '_blank' : undefined
                       }
-                    }}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                      rel={
+                        link.href.startsWith('http')
+                          ? 'noopener noreferrer'
+                          : undefined
+                      }
+                      aria-current={isHere(link.href) ? 'page' : undefined}
+                      className="flex min-h-12 items-center rounded-lg px-2 -mx-2 text-base font-semibold text-zinc-600 hover:text-zinc-900 aria-[current=page]:bg-[#EFF3E7] aria-[current=page]:text-[#6E5F47] dark:hover:text-zinc-100 transition-colors font-poppins focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
+                      onClick={(e) => {
+                        if (link.href === '/') {
+                          handleHomeClick(e as any);
+                        } else {
+                          setIsMenuOpen(false);
+                        }
+                      }}
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           </div>
