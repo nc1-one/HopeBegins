@@ -160,11 +160,11 @@ export function FooterContent({
     },
     { href: '/tools', label: t.tools },
     { href: '/blog', label: t.blog },
+    // The devotionals sit with the blog, as in the Stories menu. They are in
+    // English, so only English and Taglish pages list them.
+    ...(isIntl ? [] : [{ href: '/devotions', label: 'Devotions' }]),
     { href: '/laro-muna', label: t.games },
     { href: '/fliptalk', label: t.talk },
-    // The devotionals are in English, so only English and Taglish pages
-    // list them.
-    ...(isIntl ? [] : [{ href: '/devotions', label: 'Devotions' }]),
     { href: '/our-approach', label: t.approach },
     { href: '/give-hope', label: t.give },
     { href: '/privacy', label: t.privacy },
