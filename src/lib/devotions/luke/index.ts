@@ -13,13 +13,18 @@ export const LUKE: Devotional = {
   tagline:
     'A Christmas devotional: one chapter of Luke a day from December 1 to 24, and on Christmas Day, why we celebrate and who it is all about.',
   intro: [
-    'This is a Christmas series. From December 1 to 24, read one chapter of the Gospel of Luke a day and walk with Jesus from the angel’s first visit to the empty tomb. On December 25, one more reading brings it all together: why we celebrate Christmas, and who it is really about. Not a date on the calendar, but Jesus.',
+    'This is a Christmas series for Advent. From December 1 to 24, read one chapter of the Gospel of Luke a day and walk with Jesus from the angel’s first visit to the empty tomb. On December 25, one more reading brings it all together: why we celebrate Christmas, and who it is really about. Not a date on the calendar, but Jesus.',
     'Luke wrote so that we could be sure about Jesus. He tells us about the poor, the sick, the left out and the lost, and how Jesus came close to every one of them.',
     'Each day, read the passage in the ESV or the NASB, then take a few minutes with three things to learn, a reflection, questions to live it out and a prayer. Missed a day? Pick up wherever you are. There is no falling behind.',
   ],
+  image: {
+    url: '/og/christmas-with-luke.jpg',
+    alt: 'Christmas with Luke, December 1 to 25: a free Christmas devotional from HopeBegins',
+  },
+  published: '2026-11-30',
   metaTitle: 'Christmas with Luke: a free 25-day Christmas devotional',
   metaDescription:
-    'A free Christmas devotional: one chapter of Luke a day from December 1 to 24, then Christmas Day on why and who we celebrate. ESV or NASB, three key points, a reflection, questions and a prayer.',
+    'A free Advent and Christmas devotional: one chapter of Luke a day from December 1 to 24, then Christmas Day on why and who we celebrate. ESV or NASB, three key points, a reflection, questions and a prayer.',
   keywords: [
     'christmas devotional',
     'advent devotional',

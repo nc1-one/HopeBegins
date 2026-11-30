@@ -1,3 +1,4 @@
+import { DEVOTIONS_PATH } from './devotions/paths';
 import { LANG_INFO, LANGS, type Lang } from './i18n';
 /**
  * What Google reads about HopeBegins beyond the words on the page: who runs
@@ -66,6 +67,33 @@ export const siteJsonLd = {
   ],
 };
 
+/** A page above this one in the trail: its short name and address. */
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+/** Home › the pages in `trail` › this page, as search results show it. */
+const breadcrumbList = (url: string, trail: Crumb[], crumb: string) => ({
+  '@type': 'BreadcrumbList',
+  '@id': `${url}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'HopeBegins', item: SITE },
+    ...trail.map((above, index) => ({
+      '@type': 'ListItem',
+      position: index + 2,
+      name: above.name,
+      item: `${SITE}${above.path}`,
+    })),
+    {
+      '@type': 'ListItem',
+      position: trail.length + 2,
+      name: crumb,
+      item: url,
+    },
+  ],
+});
+
 /** One page of the site, with the trail back to the home page. */
 export function webPageJsonLd({
   path,
@@ -74,6 +102,7 @@ export function webPageJsonLd({
   lang,
   image,
   crumb,
+  trail = [],
   faq,
 }: {
   path: string;
@@ -83,6 +112,8 @@ export function webPageJsonLd({
   image?: string;
   /** The page's short name in the trail: Home › crumb. */
   crumb: string;
+  /** Pages between the home page and this one: Home › trail › crumb. */
+  trail?: Crumb[];
   /** Questions the page answers in full, word for word. */
   faq?: { q: string; a: string }[];
 }) {
@@ -108,14 +139,7 @@ export function webPageJsonLd({
         }),
         breadcrumb: { '@id': `${url}#breadcrumb` },
       },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${url}#breadcrumb`,
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'HopeBegins', item: SITE },
-          { '@type': 'ListItem', position: 2, name: crumb, item: url },
-        ],
-      },
+      breadcrumbList(url, trail, crumb),
       ...(faq?.length
         ? [
             {
@@ -271,6 +295,74 @@ export function storyJsonLd({
         ],
       },
       ...(faq.length ? [faqPage(url, faq)] : []),
+    ],
+  };
+}
+
+/**
+ * One day of a devotional: an article HopeBegins wrote, the given day of a
+ * series, under Devotions › the series in the trail.
+ */
+export function devotionDayJsonLd({
+  path,
+  headline,
+  description,
+  image,
+  published,
+  day,
+  series,
+  crumb,
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  image: string;
+  /** yyyy-MM-dd */
+  published: string;
+  day: number;
+  /** The devotional the day belongs to. */
+  series: Crumb;
+  /** The day's short name in the trail. */
+  crumb: string;
+}) {
+  const url = `${SITE}${path}`;
+  const seriesUrl = `${SITE}${series.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        url,
+        mainEntityOfPage: url,
+        headline,
+        description,
+        inLanguage: 'en',
+        image: {
+          '@type': 'ImageObject',
+          url: `${SITE}${image}`,
+          width: 1200,
+          height: 630,
+        },
+        datePublished: published,
+        dateModified: published,
+        // As the page says: the thoughts, questions and prayers are ours.
+        author: { '@id': ORG_ID },
+        publisher: { '@id': ORG_ID },
+        isPartOf: {
+          '@type': 'CreativeWorkSeries',
+          '@id': `${seriesUrl}#series`,
+          name: series.name,
+          url: seriesUrl,
+        },
+        position: day,
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      breadcrumbList(
+        url,
+        [{ name: 'Devotions', path: DEVOTIONS_PATH }, series],
+        crumb
+      ),
     ],
   };
 }

@@ -54,6 +54,10 @@ export interface Devotional {
   tagline: string;
   /** A short paragraph on the devotional's own page. */
   intro: string[];
+  /** Its link preview picture, 1200 × 630, under public/og. */
+  image: { url: string; alt: string };
+  /** When it went online, yyyy-MM-dd, for search engines. */
+  published: string;
   /** Search lines. */
   metaTitle: string;
   metaDescription: string;

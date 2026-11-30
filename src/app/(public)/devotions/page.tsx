@@ -12,11 +12,15 @@ import {
 import { pageMetadata } from '@/lib/pageMetadata';
 import { ContinueNote } from './ContinueNote';
 
-const TITLE = 'Devotions: read the Bible a little each day';
+const TITLE = 'Free daily devotionals: read the Bible a little each day';
 const DESCRIPTION =
   'Free daily devotionals from HopeBegins. Read a chapter of the Bible, then three things to learn, a reflection, questions to live it out and a prayer. No sign-up.';
 
+// The newest devotional's picture is the page's link preview.
+const IMAGE = DEVOTIONALS[0].image;
+
 export const metadata = pageMetadata(DEVOTIONS_PATH, TITLE, DESCRIPTION, {
+  image: IMAGE,
   keywords: [
     'daily devotional',
     'free devotional',
@@ -34,6 +38,7 @@ export default function DevotionsPage() {
         name={TITLE}
         description={DESCRIPTION}
         lang="en"
+        image={IMAGE.url}
         crumb="Devotions"
       />
       <div className="max-w-5xl mx-auto">

@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Link from '@/components/ui/LocalLink';
 import { ArrowLeft } from 'lucide-react';
-import { PageJsonLd } from '@/components/layout/PageJsonLd';
 import {
   DEVOTIONALS,
+  type Devotional,
+  type DevotionDay,
   dateOf,
   dayPath,
   devotionalPath,
@@ -17,6 +18,7 @@ import {
   readingMinutes,
 } from '@/lib/devotions';
 import { pageMetadata } from '@/lib/pageMetadata';
+import { devotionDayJsonLd, jsonLdHtml } from '@/lib/structuredData';
 import { DayEnd } from './DayEnd';
 import { DayViews } from './DayViews';
 import { Passage } from './Passage';
@@ -39,8 +41,20 @@ async function load(params: Props['params']) {
   return devotional && entry ? { devotional, entry } : undefined;
 }
 
-const describe = (passage: string, title: string) =>
-  `${passage} devotional, “${title}”: three things to learn from the passage, a reflection, application questions and a prayer. Free, no sign-up.`;
+/**
+ * The day's search title, with its date for a series read on set dates, as
+ * people search for both: "Luke 1 devotional for December 1: God keeps His
+ * word".
+ */
+function headlineOf(devotional: Devotional, entry: DevotionDay) {
+  const date = dateOf(devotional, entry);
+  return `${devotional.book} ${passageOf(entry)} devotional${date ? ` for ${date}` : ''}: ${entry.title}`;
+}
+
+function describe(devotional: Devotional, entry: DevotionDay) {
+  const date = dateOf(devotional, entry);
+  return `Day ${entry.day} of ${devotional.title}${date ? ` (${date})` : ''}: ${devotional.book} ${passageOf(entry)}, “${entry.title}”. Three things to learn, a reflection, questions to live it out and a prayer. Free, no sign-up.`;
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await load(params);
@@ -48,8 +62,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { devotional, entry } = found;
   return pageMetadata(
     dayPath(devotional.slug, entry.day),
-    `${devotional.book} ${passageOf(entry)} devotional: ${entry.title}`,
-    describe(`${devotional.book} ${passageOf(entry)}`, entry.title)
+    headlineOf(devotional, entry),
+    describe(devotional, entry),
+    { image: devotional.image }
   );
 }
 
@@ -93,12 +108,23 @@ export default async function DevotionDayPage({ params }: Props) {
 
   return (
     <div lang="en" className="px-6 pt-6 pb-16">
-      <PageJsonLd
-        path={path}
-        name={`${passage} devotional: ${entry.title}`}
-        description={describe(passage, entry.title)}
-        lang="en"
-        crumb={passage}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdHtml(
+          devotionDayJsonLd({
+            path,
+            headline: headlineOf(devotional, entry),
+            description: describe(devotional, entry),
+            image: devotional.image.url,
+            published: devotional.published,
+            day: entry.day,
+            series: {
+              name: devotional.title,
+              path: devotionalPath(devotional.slug),
+            },
+            crumb: `Day ${entry.day}: ${passage}`,
+          })
+        )}
       />
       <article className="max-w-5xl mx-auto">
         <div className="max-w-2xl">
