@@ -18,6 +18,7 @@ import {
 } from '@/lib/devotions';
 import { pageMetadata } from '@/lib/pageMetadata';
 import { DayEnd } from './DayEnd';
+import { DayViews } from './DayViews';
 import { Passage } from './Passage';
 
 type Props = { params: Promise<{ plan: string; day: string }> };
@@ -112,6 +113,7 @@ export default async function DevotionDayPage({ params }: Props) {
             <p className="font-poppins text-base font-medium text-[#6E5F47]/85">
               Day {entry.day} of {devotional.days.length}
               {date && ` · ${date}`} · {passage}
+              <DayViews plan={devotional.slug} day={entry.day} />
             </p>
             <h1 className="mt-2 text-balance font-playfair text-4xl md:text-6xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]">
               {entry.title}
