@@ -3,6 +3,7 @@ import { config } from '@/config';
 import { feelingPages } from '@/lib/feelingPages';
 import { guides } from '@/lib/guidePages';
 import { BLOG_PATH, stories, storyPath } from '@/lib/blog';
+import { DEVOTIONALS, dayPath, devotionalPath } from '@/lib/devotions';
 import { hreflang } from '@/lib/hreflang';
 import { INTL_LANGS, isIntlPage, withLocale } from '@/lib/i18n';
 import { intlFeelingPages, intlGuides, intlStories } from '@/lib/intl';
@@ -23,6 +24,7 @@ const UPDATED: Record<string, string> = {
   '/our-approach': '2026-10-18',
   '/laro-muna': '2026-10-17',
   '/fliptalk': '2026-11-29',
+  '/devotions': '2026-11-30',
   '/tools': '2026-10-30',
   '/check-in': '2026-10-30',
   '/help': '2026-10-30',
@@ -33,6 +35,8 @@ const UPDATED: Record<string, string> = {
 };
 const FEELING_PAGES_UPDATED = '2026-10-30';
 const GUIDES_UPDATED = '2026-10-30';
+// The devotionals and each of their days, in English only.
+const DEVOTIONS_UPDATED = '2026-11-30';
 // The French, German, Spanish and Korean pages went up together.
 const INTL_UPDATED = '2026-10-30';
 
@@ -91,6 +95,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const storyPages = [...stories, ...intlStories].map((story) =>
     entry(storyPath(story), story.published, englishPathOf(storyPath(story)))
   );
+  const devotionPages = DEVOTIONALS.flatMap((devotional) => [
+    devotionalPath(devotional.slug),
+    ...devotional.days.map((day) => dayPath(devotional.slug, day.day)),
+  ]).map((path) => ({ url: url(path), lastModified: DEVOTIONS_UPDATED }));
   return [
     ...pages,
     ...twinPages,
@@ -99,5 +107,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guidePages,
     ...intlPages,
     ...storyPages,
+    ...devotionPages,
   ];
 }

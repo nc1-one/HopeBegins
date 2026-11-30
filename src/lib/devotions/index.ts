@@ -1,0 +1,33 @@
+import { LUKE } from './luke';
+import type { DayLink } from './paths';
+import type { Devotional, DevotionDay } from './types';
+
+export * from './paths';
+export type { Devotional, DevotionDay, DevotionNugget } from './types';
+
+/** The devotionals open now, newest first. */
+export const DEVOTIONALS: Devotional[] = [LUKE];
+
+export const getDevotional = (slug: string) =>
+  DEVOTIONALS.find((devotional) => devotional.slug === slug);
+
+export const getDay = (devotional: Devotional, day: number) =>
+  devotional.days.find((entry) => entry.day === day);
+
+/** The days as the list of days needs them, without their content. */
+export const dayLinks = (devotional: Devotional): DayLink[] =>
+  devotional.days.map(({ day, chapter, title }) => ({ day, chapter, title }));
+
+/** About how long the chapter takes to read, in minutes. */
+export function readingMinutes(devotional: Devotional, day: DevotionDay) {
+  const verses = devotional.verseCounts[day.chapter - 1] ?? 30;
+  return Math.max(2, Math.round(verses / 12));
+}
+
+/** The chapter, or a verse range in it, on Crossway's free ESV reader. */
+export const esvUrl = (devotional: Devotional, passage: string) =>
+  `https://www.esv.org/${devotional.esvBook}+${passage}/`;
+
+/** The chapter on the Lockman Foundation's free NASB reader. */
+export const nasbUrl = (devotional: Devotional, chapter: number) =>
+  `https://bible.lockman.org/nasb2020/${devotional.nasbBook}/${chapter}`;
