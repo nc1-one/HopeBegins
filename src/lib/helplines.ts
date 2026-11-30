@@ -1,16 +1,19 @@
 /**
  * Free crisis and listening lines by country, for the country the visitor's
- * phone is in (see detectLocale.ts). Only official lines: each is run or
- * named by a government or health ministry, and `source` is the ministry's
- * or the service's own page, checked on the date below. Dial-test from a
- * local phone before relying on a number, and recheck yearly.
+ * phone is in (see detectLocale.ts). Each country leads with its national
+ * crisis line: the one its government or health service names for a crisis
+ * or for thoughts of suicide. Only official lines: each is run or named by
+ * a government or health ministry, and `source` is the ministry's or the
+ * service's own page, checked on the date below. Dial-test from a local
+ * phone before relying on a number, and recheck yearly. The backend's
+ * common/helplines.py copies the first lines for emails; change both.
  *
  * Visitors anywhere else are sent to Find A Helpline (findahelpline.com),
  * the directory the International Association for Suicide Prevention points
  * to, with their local emergency number.
  */
 
-export const HELPLINES_CHECKED = '2026-10-30';
+export const HELPLINES_CHECKED = '2026-11-30';
 
 /** The directory IASP points to, for countries not listed here. */
 export const FIND_A_HELPLINE = 'https://findahelpline.com';
@@ -102,11 +105,31 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
     emergency: '999',
     lines: [
       {
+        // The NHS's route for a mental health crisis in England, Scotland
+        // (NHS 24) and Wales. Not every area numbers the option 2, so the
+        // name says to choose it rather than which key to press.
+        name: 'NHS 111, choose the mental health option',
+        number: '111',
+        tel: '111',
+        ...allDayCrisis,
+        source:
+          'https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/',
+      },
+      {
+        // The one free 24/7 line for all of the UK, Northern Ireland too.
         name: 'Samaritans',
         number: '116 123',
         tel: '116123',
         ...allDayCrisis,
         source: 'https://www.samaritans.org/how-we-can-help/contact-samaritan/',
+      },
+      {
+        // 111 isn't the route in Northern Ireland; nidirect names Lifeline.
+        name: 'Lifeline (Northern Ireland)',
+        number: '0808 808 8000',
+        tel: '+448088088000',
+        ...allDayCrisis,
+        source: 'https://www.nidirect.gov.uk/contacts/lifeline',
       },
     ],
   },
@@ -115,20 +138,21 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
     emergency: '112',
     lines: [
       {
-        name: 'Pieta 24-Hour Crisis Helpline',
-        number: '1800 247 247',
-        tel: '+3531800247247',
-        ...allDayCrisis,
-        source: 'https://www.pieta.ie/',
-      },
-      {
+        // Ireland has no state-run crisis line; the HSE names Samaritans
+        // first, then Pieta, for thoughts of suicide.
         name: 'Samaritans',
         number: '116 123',
         tel: '116123',
-        allDay: true,
-        kind: 'listening',
-        free: true,
-        source: 'https://www.samaritans.org/ireland/samaritans-ireland/',
+        ...allDayCrisis,
+        source: 'https://www2.hse.ie/mental-health/services-support/suicide/',
+      },
+      {
+        // Irish 1800 numbers only work dialled from within Ireland.
+        name: 'Pieta 24-Hour Crisis Helpline',
+        number: '1800 247 247',
+        tel: '1800247247',
+        ...allDayCrisis,
+        source: 'https://www.pieta.ie/',
       },
     ],
   },
@@ -137,12 +161,14 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
     emergency: '000',
     lines: [
       {
+        // Free from mobiles; landlines may pay their usual rate. Text 0477
+        // 13 11 14. healthdirect (government-funded) names it for a crisis.
         name: 'Lifeline',
         number: '13 11 14',
         tel: '131114',
         ...allDayCrisis,
-        chat: 'https://www.lifeline.org.au/chat',
-        source: 'https://www.lifeline.org.au/131114/',
+        chat: 'https://www.lifeline.org.au/crisis-chat/',
+        source: 'https://www.healthdirect.gov.au/mental-health-helplines',
       },
     ],
   },
@@ -151,9 +177,11 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
     emergency: '111',
     lines: [
       {
-        name: '1737, Need to talk?',
+        name: '1737 Need to talk?',
         number: '1737',
         tel: '1737',
+        // For phones that can't dial short numbers.
+        also: [{ number: '0800 1737 1737', tel: '+6480017371737' }],
         ...allDayCrisis,
         chat: 'sms:1737',
         source:
@@ -181,7 +209,21 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
         tel: '1767',
         ...allDayCrisis,
         chat: 'https://wa.me/6591511767',
-        source: 'https://www.sos.org.sg/faq/',
+        source:
+          'https://www.moh.gov.sg/seeking-healthcare/find-a-facility-or-service/mental-health-services/',
+      },
+      {
+        // Singapore's national mental health helpline, from MOH, since June
+        // 2025. No official page says calls are free.
+        name: 'national mindline 1771',
+        number: '1771',
+        tel: '1771',
+        allDay: true,
+        kind: 'listening',
+        free: false,
+        chat: 'https://wa.me/6566691771',
+        source:
+          'https://www.moh.gov.sg/newsroom/national-mindline-1771-to-provide--round-the-clock-support-for-mental-health/',
       },
     ],
   },
@@ -194,7 +236,9 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
         number: '3114',
         tel: '3114',
         ...allDayCrisis,
-        source: 'https://3114.fr/',
+        // Run for the health ministry.
+        source:
+          'https://www.sante.fr/le-numero-national-de-prevention-du-suicide-0',
       },
     ],
   },
@@ -207,7 +251,17 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
         number: '0800 32 123',
         tel: '+3280032123',
         ...allDayCrisis,
-        source: 'https://www.preventionsuicide.be/la-ligne-decoute-0800-32-123',
+        source:
+          'https://centredecrise.be/fr/que-pouvez-vous-faire/prenez-soin-de-vous/lignes-decoute',
+      },
+      {
+        // Flanders' line, in Dutch, named by the Flemish government.
+        name: 'Zelfmoordlijn 1813 (in Dutch)',
+        number: '1813',
+        tel: '1813',
+        ...allDayCrisis,
+        chat: 'https://www.zelfmoord1813.be/chat',
+        source: 'https://www.vlaanderen.be/psychische-gezondheid',
       },
       {
         name: 'Télé-Accueil',
@@ -226,7 +280,8 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
     emergency: '144',
     lines: [
       {
-        // Phone companies may charge for the call.
+        // The conversation is free; phone companies may charge for the
+        // call. The Federal Office of Public Health names 143.
         name: 'La Main Tendue / Die Dargebotene Hand',
         number: '143',
         tel: '143',
@@ -234,7 +289,7 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
         kind: 'crisis',
         free: false,
         chat: 'https://www.143.ch/fr/chat-suisse-romandie/',
-        source: 'https://www.143.ch/fr/un-dialogue-aide-souvent-a-avancer/',
+        source: 'https://www.bag.admin.ch/de/suizidpraevention',
       },
     ],
   },
@@ -243,7 +298,8 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
     emergency: '112',
     lines: [
       {
-        // Luxembourg has no 24/7 line; this is the national one.
+        // Luxembourg has no 24/7 line; this is the one the ministry's
+        // suicide prevention site points to. Normal call rates may apply.
         name: 'SOS Détresse',
         number: '45 45 45',
         tel: '+352454545',
@@ -251,7 +307,8 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
         hours: 'Every day, 11:00 to 23:00 (Fri and Sat until 3:00)',
         kind: 'crisis',
         free: false,
-        source: 'https://454545.lu/notre-offre/telephone/',
+        source:
+          'https://www.prevention-suicide.lu/en/i-need-help/i-am-thinking-of-suicide/',
       },
     ],
   },
@@ -269,7 +326,10 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
         ],
         ...allDayCrisis,
         chat: 'https://www.telefonseelsorge.de/chat/',
-        source: 'https://www.telefonseelsorge.de/telefon/',
+        // Germany has no state crisis line yet; the federal government
+        // names TelefonSeelsorge.
+        source:
+          'https://www.bundesregierung.de/breg-de/aktuelles/hilfs-und-krisentelefone-2009712',
       },
     ],
   },
@@ -283,7 +343,8 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
         tel: '142',
         ...allDayCrisis,
         chat: 'https://chat.onlineberatung-telefonseelsorge.at/hc/de/p/chat',
-        source: 'https://www.telefonseelsorge.at/',
+        source:
+          'https://www.gesundheit.gv.at/leben/suizidpraevention/betroffene/krisentelefonnummern',
       },
       {
         name: 'Ö3-Kummernummer',
@@ -317,12 +378,14 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
     emergency: '123',
     lines: [
       {
-        name: 'Línea 106',
+        // The ministry's national line; some cities and departments, such as
+        // Bogotá, answer 106 with their own team.
+        name: 'Línea Nacional de Teleorientación en Salud Mental',
         number: '106',
         tel: '106',
         ...allDayCrisis,
         source:
-          'https://minsalud.gov.co/salud/publica/salud-mental/Paginas/linea-106.aspx',
+          'https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/ET/directorio-salud-mental-prevencion-suicidio-minsalud.pdf',
       },
     ],
   },
@@ -333,7 +396,8 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
       {
         name: 'Línea Nacional de Orientación y Apoyo en la Urgencia de Salud Mental',
         number: '0800 999 0091',
-        tel: '+548009990091',
+        // Argentine 0800 numbers often don't connect in +54 form.
+        tel: '08009990091',
         ...allDayCrisis,
         source: 'https://www.argentina.gob.ar/dispositivo-0800',
       },
@@ -374,6 +438,8 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
     emergency: '911',
     lines: [
       {
+        // The ministry's only statement of the hours; recheck yearly. Outside
+        // them, 911.
         name: 'Línea 171, opción 6 (salud mental)',
         number: '171',
         tel: '171',
@@ -416,7 +482,7 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
         // The Ministry's mental health crisis line, answered day and night
         // by the nearest mental health welfare center. 1577 numbers are
         // charged as normal calls.
-        name: '정신건강위기상담전화',
+        name: '정신건강 위기상담전화',
         number: '1577-0199',
         tel: '15770199',
         allDay: true,
