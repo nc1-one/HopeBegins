@@ -24,6 +24,9 @@ export type ToolSource =
   | 'page'
   | 'checkin';
 
+const visitKey = (page: string) =>
+  `hopebegins.visited.${page}.${currentLanguage()}`;
+
 export const analyticsService = {
   recordClick: async (linkName: string): Promise<void> => {
     try {
@@ -40,8 +43,16 @@ export const analyticsService = {
    * a reload or coming back to the page in the same session isn't counted
    * again.
    */
+  /** Whether this browser session's visit to the page is already counted. */
+  visitCounted: (page: string) => {
+    try {
+      return Boolean(sessionStorage.getItem(visitKey(page)));
+    } catch {
+      return false;
+    }
+  },
   recordVisit: (page: string) => {
-    const key = `hopebegins.visited.${page}.${currentLanguage()}`;
+    const key = visitKey(page);
     try {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, '1');
