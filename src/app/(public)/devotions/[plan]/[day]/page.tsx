@@ -131,7 +131,7 @@ export default async function DevotionDayPage({ params }: Props) {
               passage={passage}
               minutes={readingMinutes(devotional, entry)}
               esvHref={esvUrl(devotional, passageOf(entry))}
-              nasbHref={nasbUrl(devotional, entry.chapter)}
+              nasbHref={nasbUrl(devotional, entry)}
             />
             <p className="mt-5 leading-relaxed">
               <span className="font-poppins font-semibold">
@@ -240,9 +240,9 @@ export default async function DevotionDayPage({ params }: Props) {
           />
 
           <p className="mt-10 text-sm leading-relaxed text-[#6E5F47]/85">
-            The readings open on esv.org (ESV, Crossway) and bible.lockman.org
-            (NASB, The Lockman Foundation). The thoughts, questions and prayers
-            are written by HopeBegins.
+            The NASB® reading is shown from bible.lockman.org, © The Lockman
+            Foundation (lockman.org). The ESV® link opens esv.org, © Crossway.
+            The thoughts, questions and prayers are written by HopeBegins.
           </p>
         </div>
       </article>
