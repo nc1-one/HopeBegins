@@ -3,21 +3,23 @@ import type { GuideCopy } from './types';
 export const tl: GuideCopy = {
   ui: {
     launcher: 'Hope',
-    launcherLabel: 'Kausapin si Hope, ang guide ng HopeBegins',
+    launcherLabel: 'Kausapin si Hope, ang AI Coach mo',
     title: 'Hope',
-    subtitle: 'Ang guide mo sa HopeBegins',
+    subtitle: 'Ang AI Coach mo sa HopeBegins',
+    disclosure:
+      'Si Hope ay AI coach, hindi tao o counselor. Kung nasa panganib ka, tumawag sa crisis hotline.',
     close: 'Isara',
     restart: 'Magsimula ulit',
     inputLabel: 'Mag-type ng ilang salita para kay Hope',
-    placeholder: 'O mag-type ng ilang salita',
+    placeholder: 'O sabihin mo sa akin sa ilang salita',
     send: 'Ipadala',
     typing: 'Nagta-type si Hope',
     you: 'Ikaw',
     hope: 'Hope',
     stays: 'Dito lang sa device na ito ang tina-type mo.',
-    handoffButton: 'Kausapin si Hope AI',
+    handoffButton: 'Pag-usapan ito kasama si Hope AI',
     handoffNote:
-      'Si Hope AI ay AI chat sa Bonfire, isang hiwalay na serbisyo. Nakikinig siya kahit anong oras, pero hindi siya counselor at hindi siya makakatulong sa emergency.',
+      'Si Hope AI ang listening chat namin sa Bonfire, isang hiwalay na serbisyo. Pwede ka niyang kausapin kahit anong oras, pero hindi siya counselor at hindi siya makakatulong sa emergency.',
     personButton: 'Mag-chat sa e-coach sa Messenger',
     personNote: 'Totoong tao mula sa Himala Everyday. Bubukas ang Messenger.',
     crisisTitle: 'Libreng hotline na pwede mong tawagan ngayon',
@@ -25,53 +27,150 @@ export const tl: GuideCopy = {
     prayerTitle: 'Maikling dasal',
     prayer:
       'Panginoon, alam Mo ang dinadala ko ngayon. Bigyan Mo po ako ng kapayapaan Mo at ipakita ang isang maliit na susunod na hakbang. Salamat po dahil hindi Mo ako iniiwan. Sa pangalan ni Jesus, amen.',
+    stepsTitle: 'Ang mga susunod mong hakbang sa HopeBegins',
+    storyLabel: 'Totoong kuwento',
+    before: 'Kanina',
+    now: 'Ngayon',
+    afterFelt: 'Kumusta ang pakiramdam mo ngayon?',
+    done: 'Tapos na',
+    notNow: 'Hindi muna',
+    stop: 'Itigil',
+  },
+  ratings: {
+    light: 'Medyo lang',
+    heavy: 'Mabigat',
+    veryHeavy: 'Sobrang bigat',
+    tooMuch: 'Hindi ko na kaya',
+  },
+  felt: { calmer: 'Mas kalmado', same: 'Ganoon pa rin', worse: 'Mas lumala' },
+  rated: {
+    light:
+      'Buti napansin mo agad. Mas madaling alagaan ang maliliit na pakiramdam bago pa lumaki.',
+    heavy:
+      'Ang bigat niyan. Pagaanin muna natin nang kaunti, tapos gagawa tayo ng plano.',
+    veryHeavy:
+      'Salamat at sinabi mo sa akin. Dahan-dahanin natin ang lahat nang magkasama. Kung gusto mo ring may totoong tao na kasama mo, isang tap lang iyon.',
+  },
+  invite: {
+    breathe:
+      'Huminga tayo nang sabay nang mga 40 segundo: 4 na bilang papasok, 6 na bilang palabas. Kapag mas mahaba ang pagbuga ng hangin, nasasabi nito sa katawan mo na pwede na itong kumalma.',
+    ground:
+      'I-ground natin ang sarili mo gamit ang limang senses mo. Ibinabalik nito ang isip mo dito at ngayon. Mga isang minuto lang.',
+    oneThing:
+      'Kapag mabigat ang lahat, isang maliit na bagay ang makakapagpagalaw ulit sa iyo. Pumili ng isang bagay na kaya mong gawin sa susunod na 10 minuto.',
+    message:
+      'Mag-reach out tayo sa isang tao. Bibigyan kita ng message na pwede mong i-copy at ipadala.',
+  },
+  start: {
+    breathe: 'Sabay tayong huminga',
+    ground: 'Mag-ground tayo ngayon',
+    oneThing: 'Pipili ako ng isang maliit na bagay',
+    message: 'Tulungan mo akong mag-reach out',
+  },
+  reaction: {
+    better: [
+      'Totoong progress iyan, at ikaw mismo ang gumawa.',
+      'Tandaan mo ito: kapag bumigat ulit, pwede mong balikan ang hakbang na ito.',
+    ],
+    steady: [
+      'Mabuti, nananatiling magaan. Nakakatulong ang maliliit na habit para manatili itong ganito.',
+    ],
+    same: [
+      'May mga bigat na mas matagal gumaan, at normal iyon. Gumawa ka pa rin ng mabuti para sa sarili mo.',
+    ],
+    worse: [
+      'Salamat sa pagiging tapat mo sa akin. Baka magandang pagkakataon ito para makausap ang totoong tao:',
+    ],
+  },
+  breathe: {
+    in: 'Hinga papasok',
+    out: 'Hinga palabas',
+    round: (round, rounds) => `Hinga ${round} ng ${rounds}`,
+    finished:
+      'Magaling. Pansinin ang balikat at panga mo, at hayaan mong lumuwag ang mga ito.',
+  },
+  ground: [
+    'Tumingin sa paligid. Magbanggit ng 5 bagay na nakikita mo.',
+    'Pansinin ang 4 na bagay na nararamdaman mo, gaya ng paa mo sa sahig o ng damit sa balat mo.',
+    'Makinig. Magbanggit ng 3 tunog na naririnig mo.',
+    'Maghanap ng 2 amoy na naaamoy mo, o mag-isip ng 2 amoy na gusto mo.',
+    'Magbanggit ng 1 lasa sa bibig mo, o 1 magandang bagay ngayong araw.',
+  ],
+  groundFinished: 'Magaling. Naibalik mo ang isip mo sa ngayon.',
+  oneThing: {
+    options: [
+      'Uminom ng isang basong tubig',
+      'Maghilamos',
+      'Lumabas muna nang 5 minuto',
+      'Kumain ng kaunti',
+      'Ayusin ang isang maliit na sulok',
+      'Maligo',
+      'Mag-stretch nang 2 minuto',
+      'Magbukas ng bintana para sa sariwang hangin',
+    ],
+    go: 'Magandang pili. Gawin mo na ngayon, nandito lang ako. I-tap sa ibaba pagbalik mo.',
+    didIt: 'Nagawa ko na',
+  },
+  message: {
+    templates: [
+      'Hi, medyo nahihirapan ako lately. Pwede ba tayong mag-usap ngayong linggo?',
+      'Hindi ako okay ngayon. Pwede mo ba akong kumustahin mamaya?',
+      'Miss na kita. Pwede ba kitang tawagan mamayang gabi?',
+    ],
+    copy: 'I-copy',
+    copied: 'Na-copy na',
+    sent: 'Naipadala ko na',
   },
   nodes: {
     hello: [
-      'Hey, si Hope ito, ang guide ng HopeBegins. Simpleng helper bot ako.',
-      'Kumusta ang pakiramdam mo ngayon?',
+      'Hi, ako si Hope, ang AI Coach mo sa HopeBegins.',
+      'Sabay nating papangalanan ang nararamdaman mo, gagawa ng isang maliit na hakbang ngayon din, at hahanapin ang makakatulong dito. Kumusta ang pakiramdam mo ngayon?',
+    ],
+    helloNight: [
+      'Hi, ako si Hope, ang AI Coach mo. Gabi na, at natutuwa ako na nag-reach out ka.',
+      'Kung ayaw magpahinga ng isip mo ngayong gabi, pwede natin itong pabagalin nang magkasama. Kumusta ang pakiramdam mo ngayon?',
     ],
     greet: ['Hi. Salamat sa pagdaan.', 'Kumusta ang pakiramdam mo ngayon?'],
     feelings: ['Ano ang nararamdaman mo ngayon?'],
     moreFeelings: [
-      'Heto pa ang ilan. Piliin ang pinakamalapit sa nararamdaman mo.',
+      'Heto pa ang ilan. Piliin ang pinakamalapit sa nararamdaman mo, o magtanong tungkol sa isang karaniwang alalahanin.',
     ],
     checkBack: ['Welcome back. Kumusta ka na ngayon?'],
     better: [
-      'Natutuwa ako. Nagdadagdag-dagdag ang maliliit na hakbang.',
-      'Ang araw-araw na check-in ay tumutulong para makita mo kung ano ang nakakatulong:',
+      'Natutuwa ako. Nagdadagdag-dagdag ang maliliit na hakbang, at gumawa ka ng isa.',
+      'Heto kung paano ito ituloy:',
     ],
     anxious: [
-      'Kapag may anxiety, sumisikip ang dibdib at bumibilis ang isip. Ang dahan-dahang paghinga ay nagsasabi sa katawan mo na pwede na itong kumalma.',
-      'Makakatulong ang mga ito sa susunod na dalawang minuto:',
+      'Madalas lumalabas ang anxiety bilang masikip na dibdib, mabilis na tibok ng puso, at mga “paano kung” na ayaw tumigil. Sinusubukan ka lang protektahan ng katawan mo, kahit walang panganib sa harap mo.',
+      'Gaano kabigat ang pakiramdam mo ngayon?',
     ],
     low: [
-      'Sorry na mabigat ang pakiramdam mo. Totoo ang mabibigat na araw, at kaya mo itong harapin nang paisa-isang maliit na hakbang.',
-      'Dito ka pwedeng magsimula:',
+      'Kapag malungkot ka, parang gray ang lahat, pati ang mga bagay na dati mong gusto. Pumunta ka pa rin dito, at mahalaga iyon.',
+      'Gaano kabigat ang pakiramdam mo ngayon?',
     ],
     tired: [
-      'Nakakapagod sa katawan at sa puso ang mapagod sa lahat. Hakbang din ang magpahinga.',
-      'Ilang magaan na pwedeng simulan:',
+      'Higit pa sa kulang sa tulog ang pagod sa lahat. Galing ito sa matagal na pagbubuhat ng marami: trabaho, pamilya, bayarin, expectations.',
+      'Gaano kabigat ang pakiramdam mo ngayon?',
     ],
     alone: [
-      'Masakit ang pakiramdam na mag-isa ka. Salamat at sinabi mo.',
-      'May totoong tao na makikinig sa iyo, at may Hope Carrier na magdadasal para sa iyo.',
+      'Pwedeng maramdaman ang pagiging mag-isa kahit puno ang bahay o busy ang opisina. Bahagi ng pagkakagawa sa atin ng Diyos ang paghahanap ng taong malapit sa atin.',
+      'Gaano kabigat ang pakiramdam mo ngayon?',
     ],
     sleep: [
-      'Kapag ayaw tumigil ng isip mo sa gabi, makakatulong na isulat ang alalahanin para maitabi mo muna ito hanggang umaga.',
-      'Subukan ang isa sa mga ito:',
+      'Nakakapagod ang nakahiga ka pero gising, habang inuulit-ulit ng isip mo ang lahat. Mas lumalakas ang mga iniisip sa gabi kasi tahimik na ang paligid.',
+      'Gaano kabigat ang pakiramdam mo ngayon?',
     ],
     stressed: [
-      'Kapag sabay-sabay ang lahat, makakatulong na pumili ng isang bagay at hayaang maghintay muna ang iba.',
-      'Makakatulong ang mga ito para maayos mo:',
+      'Mabilis magpatong-patong ang deadlines, bayarin, pangangailangan ng pamilya at mahabang biyahe sa traffic. Ang stress ay paraan ng katawan mo para sabihing mabigat ang dala mo ngayon.',
+      'Gaano kabigat ang pakiramdam mo ngayon?',
     ],
     lost: [
-      'Mahirap ang pakiramdam na naliligaw, at maraming tao ang dumadaan dito. Pwede mong mahanap ang susunod na hakbang kahit hindi mo pa kita ang buong daan.',
-      'Dito ka magsimula:',
+      'Karaniwan ang hindi alam kung ano ang gagawin sa buhay, lalo na pagkatapos ng malaking pagbabago o kapag parang alam na ng lahat ng iba ang gagawin nila.',
+      'Gaano kabigat ang pakiramdam mo ngayon?',
     ],
     angry: [
-      'Madalas lumalabas ang galit kapag may mahalaga sa iyo o may hindi patas.',
-      'Hayaan munang kumalma ang katawan mo nang isang minuto. Saka mo pagpasyahan kung ano ang gagawin mo:',
+      'Madalas lumalabas ang galit kapag may mahalaga sa iyo o may hindi patas. Hindi mali ang maramdaman ito. Ang mahalaga ay kung ano ang gagawin mo pagkatapos.',
+      'Gaano kabigat ang pakiramdam mo ngayon?',
     ],
     unsure: [
       'Minsan mahirap pangalanan ang nararamdaman. Sa daily check-in, mahahanap mo ang tamang salita sa loob ng 20 segundo.',
@@ -79,15 +178,33 @@ export const tl: GuideCopy = {
     ],
     okay: [
       'Ang saya marinig niyan.',
-      'Heto ang magagandang paraan para manatiling steady ang mga araw mo:',
+      'Magandang panahon ang magagandang araw para bumuo ng habits na magdadala sa iyo sa mas mahihirap na araw. Heto kung paano:',
     ],
+    quickStep: [],
+    doBreathe: [
+      'Sundan ang bilog. Hinga papasok sa ilong, dahan-dahang palabas sa bibig.',
+    ],
+    doGround: [
+      'Huwag kang magmadali sa bawat isa. I-tap ang Tapos na kapag handa ka na sa susunod.',
+    ],
+    doOneThing: ['Alin ang kaya mong gawin sa susunod na 10 minuto?'],
+    doMessage: [
+      'Pumili ng message, i-copy, at ipadala sa taong pinagkakatiwalaan mo. Sapat na ang maikling message.',
+    ],
+    afterRate: ['Magaling at ginawa mo iyon.', 'Gaano na kabigat ngayon?'],
+    compare: [],
+    plan: ['Heto ang planong pwede mong balik-balikan sa HopeBegins:'],
     hopeless: [
       'Salamat at sinabi mo sa akin. Kapag parang wala nang pag-asa, hindi dapat pasanin iyan nang mag-isa.',
       'Pwede ba kitang tanungin nang diretso? May naiisip ka bang tapusin ang buhay mo?',
     ],
+    burden: [
+      'Masakit isipin na pabigat ka, at maraming tao ang nakakaramdam nito kapag nahihirapan sila. Pwedeng parang totoo ito, at kahit ganoon, hindi pa rin ito ang buong katotohanan tungkol sa iyo. Gustong malaman ng mga taong may malasakit sa iyo kapag nasasaktan ka.',
+      'Pwede ba kitang tanungin nang diretso? May naiisip ka bang tapusin ang buhay mo?',
+    ],
     hopelessSafe: [
       'Natutuwa ako na ligtas ka ngayon.',
-      'Kapag mabigat ang lahat, sapat na ang isang maliit na hakbang ngayong araw. Makakatulong ang mga ito:',
+      'Kapag mabigat ang lahat, sapat na ang isang maliit na hakbang ngayong araw. Heto ang plano para sa mga susunod na araw:',
     ],
     crisis: {
       say: [
@@ -104,25 +221,29 @@ export const tl: GuideCopy = {
       'Kung nasa panganib ka ngayon, tumawag sa emergency number. Makakatulong din ang mga linyang ito:',
     ],
     why: ['Ano ang pinakamabigat sa iyo ngayon?'],
+    school: [
+      'Sa exams, board exam, deadlines at grades, pwedeng maramdaman na nakataya ang buong future mo. Higit ka pa sa isang resulta.',
+      'Heto ang paraan para paisa-isahin ito:',
+    ],
     work: [
-      'Mabilis magpatong-patong ang pressure sa school at trabaho. Gumagaan ito kapag paisa-isang maliit na hakbang.',
-      'Makakatulong ang mga ito:',
+      'Nakakaubos ang mahabang oras, mahirap na boss, o trabahong hindi mo maiwan. Hindi nasusukat ang halaga mo sa dami ng kaya mong buhatin.',
+      'Makakatulong ang mga hakbang na ito para makabawi ka:',
     ],
     family: [
-      'Ang pamilya ang pinagmumulan ng pinakamalaking pagmamahal at minsan ng pinakamalalim na sakit.',
-      'Magandang pag-usapan ito kasama ang isang tao. Pwede ka ring humiling sa Hope Carrier na ipagdasal ang pamilya mo:',
+      'Ang pamilya ang pinagmumulan ng pinakamalaking pagmamahal at minsan ng pinakamalalim na sakit. Magandang pag-usapan kasama ang isang tao ang pressure na ikaw ang bumuhay sa pamilya, gulo sa bahay, o magulang na hindi ka naiintindihan.',
+      'Makakatulong ang mga ito:',
     ],
     heart: [
       'Ramdam sa buong katawan ang sakit ng broken heart. Bigyan mo ng panahon ang sarili mo na magluksa sa inasahan mo.',
-      'May iba ring dumaan dito:',
+      'May iba ring dumaan dito. Heto ang makakatulong:',
     ],
     money: [
-      'Nakakapuyat ang alalahanin sa pera. Makakatulong na isulat kung magkano ang utang mo at ang isang susunod na hakbang.',
-      'Makakatulong ang mga ito:',
+      'Nakakapuyat ang alalahanin sa pera, lalo na kapag may umaasa sa iyo. Makakatulong na isulat kung magkano ang utang mo at ang isang susunod na hakbang.',
+      'Subukan ang mga ito:',
     ],
     health: [
       'Totoo at mabigat ang alalahanin sa kalusugan. Para sa anumang tungkol sa katawan mo, doktor o health center ang tamang pagtanungan.',
-      'Para sa mismong pag-aalala, subukan ito:',
+      'Para sa mismong pag-aalala, makakatulong ang mga ito:',
     ],
     grief: [
       'Nakikiramay ako sa pagkawala mo. Walang takdang oras ang pagluluksa, at ang pangungulila mo ay patunay kung gaano mo siya kamahal.',
@@ -142,15 +263,78 @@ export const tl: GuideCopy = {
       then: ['Pwede ring patuloy kang ipagdasal ng isang Hope Carrier:'],
     },
     handoff: [
-      'Nakakatulong ang mapag-usapan ito. Simpleng guide lang ako, kaya ipapasa kita kay Hope AI.',
-      'Si Hope AI ay AI chat na makikinig at makikipag-usap sa iyo, kahit anong oras:',
+      'Nakakatulong ang mapag-usapan ito. Coach ako para sa mabibilis na hakbang, kaya para sa mas mahabang usapan, ipapasa kita kay Hope AI.',
+      'Si Hope AI ang listening chat namin. Pwede ka niyang kausapin, kahit anong oras:',
     ],
     sharing: [
       'Salamat sa pagbabahagi nito sa akin. Parang ang bigat ng dinadala mo.',
-      'Simpleng guide lang ako, kaya hindi ko kaya ang mahabang usapan. Si Hope AI ang makikinig at makikipag-usap sa iyo, kahit anong oras:',
+      'Mas magaling ako sa mabibilis na hakbang, kaya para sa mas mahabang usapan, ipapasa kita kay Hope AI. Makikinig siya at kakausapin ka, kahit anong oras:',
     ],
     person: [
       'Ang mga e-coach ng Himala Everyday ay totoong tao na nakikinig. Pwede kang mag-chat sa isa sa kanila sa Messenger:',
+    ],
+    concerns: [
+      'Ito ang mga alalahaning dala ng maraming tao. Pumili ng isa at gagabayan kita dito.',
+    ],
+    concernsMore: ['Heto pa:'],
+    cNormal: [
+      'Oo. Bahagi ng pagiging tao ang makaramdam ng kaba, lungkot o pagod, lalo na sa mahihirap na panahon. Hindi ibig sabihin nito na may mali sa iyo.',
+      'Ang mahalaga ay kung gaano ito katagal at gaano ito nakakasagabal. Kung nandiyan ito halos araw-araw nang dalawang linggo o higit pa, o nahihirapan kang matulog, kumain, mag-aral o magtrabaho dahil dito, kausapin ang doktor o counselor. Sa ngayon, makakatulong ang mga ito:',
+    ],
+    cDepressed: [
+      'Karaniwang dumarating at umaalis ang lungkot, at may mga bagay ka pa ring nae-enjoy. Ang depression ay nananatili halos buong araw, halos araw-araw, nang dalawang linggo o higit pa. Pwede nitong alisin ang interes mo sa mga bagay, ang tulog mo, ang gana mo sa pagkain at ang lakas mo.',
+      'Doktor o mental health professional lang ang makakapagsabi nang sigurado. Kung parang ikaw ito, matibay na unang hakbang ang mag-reach out:',
+    ],
+    cHelp: {
+      say: [
+        'Kausapin ang doktor o mental health professional kung tumatagal nang dalawang linggo o higit pa ang pakiramdam, kung nahihirapan kang matulog, kumain, magtrabaho o mag-aral dahil dito, o kung gumagamit ka ng alak o ibang bagay para makaraos.',
+        'Kung may naiisip kang saktan ang sarili mo o tapusin ang buhay mo, mag-reach out ngayong araw:',
+      ],
+      then: ['Heto kung paano magsimula:'],
+    },
+    cOverthinking: [
+      'Ang overthinking ay ang isip mo na sinusubukang lutasin ang lahat nang sabay-sabay para protektahan ka. Kadalasan, pinapalaki nito ang mga bagay kaysa sa totoo.',
+      'Dalawang bagay ang pinakanakakatulong: bigyan ng takdang oras ang mga alalahanin, at tingnan kung fact ba ang isang isip o takot lang. Magsimula sa pagpapakalma ng katawan mo:',
+    ],
+    cCalm: [
+      'Ang pinakamabilis na paraan para kumalma ang katawan mo ay ang paghinga. Kapag mas mahaba ang pagbuga kaysa sa paghinga papasok, sinasabi nito sa puso mo na bumagal.',
+      'Subukan natin ngayon, at itabi mo ang mga ito para sa susunod:',
+    ],
+    cPanic: [
+      'Nakakatakot ang panic attack, at lumilipas ito. Tumutunog ang alarm ng katawan mo kahit wala kang panganib.',
+      'Ibinabalik ng grounding gamit ang senses mo ang isip mo kung nasaan ka. Kung may pananakit ng dibdib, hirap huminga na hindi gumagaan, o hindi ka sigurado kung panic ito, humingi agad ng tulong medikal.',
+    ],
+    cFaith: [
+      'Hindi. Ang anxiety at depression ay hindi tanda ng mahinang pananampalataya o ng kasalanan. Maraming tapat na tao sa Bibliya ang nakaramdam ng matinding lungkot: ibinuhos ito ni David sa Psalms, naupo si Elijah sa ilalim ng puno na pagod at takot, at nabigatan si Jesus sa matinding lungkot sa Gethsemane.',
+      'Sinasamahan ka ng Diyos dito. Bahagi ng pag-aalaga sa buhay na ibinigay Niya ang pagpapatulong sa doktor at counselor. Makakatulong ang mga ito:',
+    ],
+    cTell: [
+      'Magsimula sa isang taong pinagkakatiwalaan mo, sa isang kalmadong sandali. Sapat na ang simpleng salita: “Medyo nahihirapan ako lately. Pwede ba tayong mag-usap?”',
+      'Kung mahirap itong sabihin nang malakas, pwede rin ang message. Matutulungan kita sa isa ngayon:',
+    ],
+    cBadDay: [
+      'Sa masamang araw, maliit lang ang target. Ang layunin ay makaraos ngayong araw, nang dahan-dahan.',
+      'Heto ang simpleng paraan para malampasan ito, paisa-isang hakbang:',
+    ],
+    cSleep: [
+      'Bumabagal ang isip mo kapag pakiramdam ng katawan mo ay ligtas ito. Nakakatulong ang regular na wind-down: parehong oras ng tulog, itabi ang phone at screens, at isulat ang mga alalahanin bago humiga.',
+      'Heto ang bedtime plan:',
+    ],
+    cMotivation: [
+      'Kapag nawala ang motivation, bihirang gumana ang paghihintay dito. Kadalasan, ang paggawa muna ng isang maliit na bagay ang nagbabalik ng kaunting lakas.',
+      'Magsimula tayo sa pinakamaliit:',
+    ],
+    cCompare: [
+      'Ipinapakita ng social media ang pinakamagagandang sandali ng ibang tao at wala ang mahihirap nilang araw. Kapag ikinumpara mo ang ordinaryong buhay mo sa highlights nila, laging parang hindi patas.',
+      'Heto kung paano umatras mula dito:',
+    ],
+    cFar: [
+      'Malungkot ang malayo sa pamilya, kahit ginagawa mo ito para sa mga mahal mo. Ang pagka-miss mo sa kanila ay patunay kung gaano sila kahalaga sa iyo.',
+      'Nakakatulong ang manatiling connected, kahit sa maliliit na paraan:',
+    ],
+    cFailure: [
+      'Masakit ang bumagsak sa exam o mawalan ng trabaho, at wala itong huling sinasabi tungkol sa kung sino ka. Maraming tao ang nagsisimula ulit pagkatapos ng ganitong dagok.',
+      'Heto kung paano gawin ang unang hakbang pabangon:',
     ],
     faq: ['Sige. Ano ang gusto mong malaman?'],
     faqMore: ['Heto pa ang ibang tanong ng mga tao:'],
@@ -171,8 +355,8 @@ export const tl: GuideCopy = {
       'Ang prayer request at Daily Hope lang ang humihingi ng email mo, para makasagot kami.',
     ],
     faqAi: [
-      'Ako si Hope, isang simpleng guide. Tinutulungan kitang mahanap ang daan dito at ituro ang makakatulong.',
-      'Iba si Hope AI: AI chat siya para sa mas mahabang usapan, kahit anong oras. Hindi siya counselor at hindi siya makakatulong sa emergency. Para sa totoong tao, nandiyan ang mga e-coach.',
+      'Ako si Hope, ang AI Coach mo. Tinutulungan kitang pangalanan ang nararamdaman mo, gumawa agad ng maliit na hakbang, at hanapin ang makakatulong sa HopeBegins.',
+      'Si Hope AI ang listening chat namin para sa mas mahabang usapan, kahit anong oras. Pareho kaming hindi counselor at hindi makakatulong sa emergency. Para sa totoong tao, nandiyan ang mga e-coach.',
     ],
     faqPray: [
       'Oo. Magpadala ng prayer request at ipagdadasal ka ng isang Hope Carrier, isa sa mga volunteer namin.',
@@ -214,8 +398,8 @@ export const tl: GuideCopy = {
     ],
     thanks: ['Walang anuman. Nandito lang ako kapag kailangan mo.'],
     fallback: [
-      'Simpleng guide lang ako, kaya hindi ko masyadong nakuha iyon.',
-      'Pwede mong piliin ang nararamdaman mo, magtanong, o kausapin si Hope AI.',
+      'AI coach ako para sa mabibilis na hakbang, at hindi ko masyadong nakuha iyon.',
+      'Pwede mong piliin ang nararamdaman mo, pumili ng karaniwang alalahanin, magtanong, o kausapin si Hope AI.',
     ],
   },
   choices: {
@@ -234,7 +418,9 @@ export const tl: GuideCopy = {
     angry: 'Galit o inis ako',
     unsure: 'Hindi ko alam kung ano ang nararamdaman ko',
     okay: 'Okay naman ako',
+    'plan:skip': 'Diretso na sa plano ko',
     hopeless: 'Wala na akong pag-asa',
+    burden: 'Pakiramdam ko pabigat ako',
     hopelessSafe: 'Wala, pero mabigat ang lahat',
     'hopelessSafe:safe': 'Ligtas ako ngayon',
     'crisis:yes': 'Oo, meron',
@@ -242,7 +428,8 @@ export const tl: GuideCopy = {
     'helpNow:skip': 'Ayokong sabihin',
     danger: 'May nananakit sa akin',
     why: 'Sasabihin ko kung bakit',
-    work: 'School o trabaho',
+    school: 'School o exams',
+    work: 'Trabaho',
     family: 'Pamilya',
     heart: 'Relasyon o breakup',
     money: 'Pera',
@@ -254,7 +441,23 @@ export const tl: GuideCopy = {
     handoff: 'Gusto kong pag-usapan',
     'handoff:else': 'Iba pa',
     person: 'Makausap ang totoong tao',
-    faq: 'May tanong ako',
+    concerns: 'Karaniwang alalahanin',
+    concernsMore: 'Iba pang alalahanin',
+    cNormal: 'Normal ba ang nararamdaman ko?',
+    cDepressed: 'Depressed ba ako o malungkot lang?',
+    cHelp: 'Kailan ako dapat humingi ng professional help?',
+    cOverthinking: 'Paano tumigil sa overthinking?',
+    cCalm: 'Paano kumalma agad?',
+    cPanic: 'Ano ang gagawin sa panic attack?',
+    cFaith: 'Kulang ba ako sa pananampalataya kapag may anxiety?',
+    cTell: 'Paano ko sasabihin na nahihirapan ako?',
+    cBadDay: 'Paano makakaraos sa masamang araw?',
+    cSleep: 'Paano makatulog nang mas maayos?',
+    cMotivation: 'Wala akong motivation',
+    cCompare: 'Lagi kong ikinukumpara ang sarili ko sa iba',
+    cFar: 'Malayo ako sa pamilya ko',
+    cFailure: 'Bumagsak ako o nawalan ng trabaho',
+    faq: 'Tanong tungkol sa HopeBegins',
     faqMore: 'Iba pang tanong',
     faqWhat: 'Ano ang HopeBegins?',
     faqFree: 'Libre ba ito?',
@@ -381,5 +584,128 @@ export const tl: GuideCopy = {
       title: 'Libreng helpline',
       note: 'Crisis at listening lines sa bansa mo',
     },
+  },
+  steps: {
+    calm: {
+      when: 'Ngayon din',
+      text: 'Pakalmahin ang katawan mo sa dahan-dahang paghinga o 5-4-3-2-1',
+    },
+    panicGuide: {
+      when: 'Kapag inatake ng panic',
+      text: 'Sundan ang step-by-step na gabay para sa panic attack',
+    },
+    thoughtCheck: {
+      when: 'Kapag may isip na ayaw mawala',
+      text: 'Subukan ang Thought check sa Tools',
+    },
+    worryTime: {
+      when: 'Tuwing gabi',
+      text: 'Bigyan ng 15 minuto ang mga alalahanin mo sa Worry time, tapos itabi muna ang mga ito',
+    },
+    worryNote: {
+      when: 'Bago matulog',
+      text: 'Magsulat ng worry note para makapagpahinga ang isip mo',
+    },
+    oneThing: {
+      when: 'Ngayong araw',
+      text: 'Pumili ng isang maliit na bagay na matatapos mo sa loob ng 10 minuto',
+    },
+    breatheTired: {
+      when: 'Kapag ubos ka na',
+      text: 'Dalawang minutong dahan-dahang paghinga, tapos isang maliit na bagay',
+    },
+    messageOne: {
+      when: 'Ngayong araw',
+      text: 'Mag-message sa isang taong pinagkakatiwalaan mo',
+    },
+    plan: {
+      when: 'Ngayong linggo',
+      text: 'Gawin ang libreng plano mo: 9 na mabilis na tanong, tapos maliliit na hakbang araw-araw',
+    },
+    checkIn: {
+      when: 'Araw-araw',
+      text: '20-segundong check-in para mapansin ang nararamdaman mo',
+    },
+    dailyHope: {
+      when: 'Tuwing umaga',
+      text: 'Maikling email ng pag-asa, araw-araw sa loob ng 21 araw',
+    },
+    anxietyVerses: {
+      when: 'Kapag kailangan mo ng salita',
+      text: 'Mga Bible verse para sa mga sandaling kinakabahan ka',
+    },
+    downVerses: {
+      when: 'Kapag kailangan mo ng aliw',
+      text: 'Mga Bible verse para sa mabibigat na araw',
+    },
+    prayer: {
+      when: 'Kahit kailan',
+      text: 'Humiling sa isang Hope Carrier na ipagdasal ka',
+    },
+    person: {
+      when: 'Kapag mabigat',
+      text: 'Makipag-usap sa totoong tao, isang e-coach sa Messenger',
+    },
+    hopecasts: {
+      when: 'Kapag sobra na ang pagbabasa',
+      text: 'Makinig sa maikling mensahe ng pag-asa',
+    },
+    devotions: {
+      when: 'Araw-araw',
+      text: 'Magbasa ng maikling devotion mula sa Bibliya, sa English',
+    },
+    burnout: {
+      when: 'Ngayong linggo',
+      text: 'Alamin ang mga palatandaan ng burnout at paano makabawi',
+    },
+    lostPage: {
+      when: 'Ngayong araw',
+      text: 'Hanapin ang susunod mong hakbang',
+    },
+    depressedPage: {
+      when: 'Ngayong araw',
+      text: 'Alamin ang mga palatandaan ng depression at kailan hihingi ng tulong',
+    },
+    games: {
+      when: 'Kapag kailangan ng pahinga ng isip mo',
+      text: 'Maglaro ng 2-minutong laro',
+    },
+    getStarted: {
+      when: 'Ngayon din',
+      text: 'Isang salita para sa iyo, guided na dasal at mga susunod na hakbang',
+    },
+    helplines: {
+      when: 'Ngayong araw',
+      text: 'I-save ang mga libreng helpline sa bansa mo',
+    },
+    fliptalk: {
+      when: 'Ngayong linggo',
+      text: 'Magbukas ng loob sa isang tao gamit ang FlipTalk conversation cards',
+    },
+    friendGuide: {
+      when: 'Para sa kanila',
+      text: 'Ano ang sasabihin sa kaibigang nahihirapan',
+    },
+  },
+  stories: {
+    overthinking: 'Overthinking sa gabi, at ang nakatulong',
+    panic: 'Unang panic attack, at ang nakatulong',
+    farFromHome: 'Nagtatrabaho sa malayo at miss na ang pamilya',
+    newCity: 'Lonely sa bagong lugar',
+    failedExam: 'Bumagsak sa board exam at bumangon ulit',
+    thesis: 'Stress sa thesis at burnout sa college',
+    lostJob: 'Nawalan ng trabaho at hinanap ang susunod na hakbang',
+    nightShift: 'Pagod na sa trabaho sa night shift',
+    breadwinner: 'Ang panganay na bumubuhat sa pamilya',
+    breakup: 'Pag-move on pagkatapos ng breakup',
+    grief: 'Pagluluksa kay Lola',
+    noMotivation: 'Kapag walang gana sa lahat',
+    comparing: 'Pagkukumpara ng sarili sa social media',
+    debt: 'Utang, stress at mga gabing walang tulog',
+    godFar: 'Kapag parang malayo ang Diyos',
+    prayWords: 'Paano magdasal kapag walang masabi',
+    givingUp: 'Kapag gusto mo nang sumuko',
+    startOver: 'Pagsisimula ulit sa buhay',
+    socialAnxiety: 'Social anxiety, paisa-isang maliit na hakbang',
   },
 };
