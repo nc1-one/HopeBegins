@@ -6,7 +6,7 @@ import { Poppins, DM_Sans, Playfair_Display } from 'next/font/google';
 import '@/assets/fonts/korean.css';
 import './globals.css';
 import Providers from '@/components/Providers';
-import { BonfireBubbleChat } from '@/components/bonfire/BonfireBubbleChat';
+import { HopeGuide } from '@/components/hopeGuide/HopeGuide';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -98,7 +98,7 @@ export default function RootLayout({
         <Providers>
           {children}
           <EngagementPopout />
-          <BonfireBubbleChat />
+          <HopeGuide />
         </Providers>
       </body>
     </html>

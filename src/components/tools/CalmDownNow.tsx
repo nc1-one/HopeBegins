@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { useMarkExercise } from '@/lib/exerciseActivity';
 import { BreathingExercise } from './BreathingExercise';
 import { FindThePair } from './FindThePair';
 import { GroundingExercise } from './GroundingExercise';
@@ -62,6 +63,7 @@ export function CalmDownNow({
 }) {
   const t = copy[lang];
   const [open, setOpen] = useState<Exercise | null>(autoOpen ?? null);
+  useMarkExercise(open !== null);
   const [source, setSource] = useState<ToolSource>(autoOpen ? 'home' : 'menu');
   const buttons = useRef<Record<Exercise, HTMLButtonElement | null>>({
     breathe: null,

@@ -8,6 +8,7 @@ import { OneSmallThing } from './OneSmallThing';
 import type { FeelingLang } from '@/lib/feelingPages';
 import { primaryClass } from './toolStyles';
 import type { ToolSource } from '@/services/analyticsService';
+import { useMarkExercise } from '@/lib/exerciseActivity';
 
 const exercises = {
   tl: {
@@ -178,6 +179,7 @@ export function ExerciseLauncher({
   source?: ToolSource;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  useMarkExercise(isOpen);
   const exercise = exercises[lang][kind];
   const startRef = useRef<HTMLButtonElement>(null);
   // Back to the start button once the exercise closes.

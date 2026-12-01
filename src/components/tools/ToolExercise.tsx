@@ -3,6 +3,7 @@
 import type { PlanExercise } from '@/lib/actionPlan';
 import type { FeelingLang } from '@/lib/feelingPages';
 import type { ToolSource } from '@/services/analyticsService';
+import { useMarkExercise } from '@/lib/exerciseActivity';
 import { Biyahe } from './Biyahe';
 import { BreathingExercise } from './BreathingExercise';
 import { FindThePair } from './FindThePair';
@@ -37,6 +38,8 @@ export function ToolExercise({
   onFinish?: () => void;
   doneNote?: string;
 }) {
+  // Floating buttons, such as Hope's, step aside while a tool runs.
+  useMarkExercise();
   switch (kind) {
     case 'breathe':
       return <BreathingExercise {...props} />;

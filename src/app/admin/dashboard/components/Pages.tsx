@@ -94,6 +94,19 @@ export function Pages({
               },
               { label: 'Opened Prayer War Room', values: [n('war_room')] },
               {
+                label: 'Opened Hope, the chat guide',
+                help: 'Once per visit. What people pick or type is never counted.',
+                values: [n('hope_guide_open')],
+              },
+              {
+                label: 'Hope passed someone to Hope AI',
+                values: [n('hope_guide_hope_ai')],
+              },
+              {
+                label: 'Any page opened from Hope',
+                values: [startingWith(t, 'hope_guide_') - n('hope_guide_open')],
+              },
+              {
                 label: 'Tapped "That\'s me" on the blog or a story',
                 values: [n('story_thats_me')],
               },
