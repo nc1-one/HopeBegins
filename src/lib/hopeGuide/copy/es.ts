@@ -3,13 +3,15 @@ import type { GuideCopy } from './types';
 export const es: GuideCopy = {
   ui: {
     launcher: 'Hope',
-    launcherLabel: 'Chatear con Hope, la guía de HopeBegins',
+    launcherLabel: 'Chatear con Hope, tu coach de IA',
     title: 'Hope',
-    subtitle: 'Tu guía en HopeBegins',
+    subtitle: 'Tu coach de IA en HopeBegins',
+    disclosure:
+      'Hope es un coach de IA, no una persona ni un terapeuta. Si estás en peligro, llama a la línea de crisis de tu país.',
     close: 'Cerrar',
     restart: 'Empezar de nuevo',
     inputLabel: 'Escríbele unas palabras a Hope',
-    placeholder: 'O escribe unas palabras',
+    placeholder: 'O cuéntamelo en pocas palabras',
     send: 'Enviar',
     typing: 'Hope está escribiendo',
     you: 'Tú',
@@ -17,7 +19,7 @@ export const es: GuideCopy = {
     stays: 'Lo que escribes se queda en este dispositivo.',
     handoffButton: 'Hablarlo con Hope AI',
     handoffNote:
-      'Hope AI es un chat de IA en Bonfire, un servicio aparte. Te escucha a cualquier hora, pero no puede darte terapia ni ayudarte en una emergencia.',
+      'Hope AI es nuestro chat de escucha en Bonfire, un servicio aparte. Puede conversar contigo a cualquier hora, pero no puede darte terapia ni ayudarte en una emergencia.',
     personButton: 'Ver líneas gratuitas en tu país',
     personNote: 'Personas reales que te escuchan, donde vives.',
     crisisTitle: 'Líneas gratuitas a las que puedes llamar ahora',
@@ -25,53 +27,150 @@ export const es: GuideCopy = {
     prayerTitle: 'Una oración corta',
     prayer:
       'Dios, tú sabes lo que cargo hoy. Dame tu paz y muéstrame un pequeño paso a seguir. Gracias porque siempre estás cerca de mí. En el nombre de Jesús, amén.',
+    stepsTitle: 'Tus siguientes pasos en HopeBegins',
+    storyLabel: 'Una historia real',
+    before: 'Antes',
+    now: 'Ahora',
+    afterFelt: '¿Cómo te sientes ahora?',
+    done: 'Listo',
+    notNow: 'Ahora no',
+    stop: 'Detener',
+  },
+  ratings: {
+    light: 'Un poco',
+    heavy: 'Bastante pesado',
+    veryHeavy: 'Muy pesado',
+    tooMuch: 'Más de lo que puedo soportar',
+  },
+  felt: { calmer: 'Con más calma', same: 'Más o menos igual', worse: 'Peor' },
+  rated: {
+    light:
+      'Qué bueno que lo notaste a tiempo. Los sentimientos pequeños son más fáciles de cuidar antes de que crezcan.',
+    heavy:
+      'Es mucho para cargar. Primero hagamos que pese un poco menos, y después armamos un plan.',
+    veryHeavy:
+      'Gracias por contármelo. Vamos a bajar el ritmo, tú y yo. Si quieres que una persona real también te acompañe, está a un toque.',
+  },
+  invite: {
+    breathe:
+      'Respira conmigo unos 40 segundos: inhala contando hasta 4 y exhala contando hasta 6. Exhalar por más tiempo le dice a tu cuerpo que puede calmarse.',
+    ground:
+      'Vamos a usar tus cinco sentidos. Así tu mente vuelve al aquí y al ahora. Toma más o menos un minuto.',
+    oneThing:
+      'Cuando todo pesa, una cosa pequeña puede ayudarte a ponerte en marcha otra vez. Elige algo que puedas hacer en los próximos 10 minutos.',
+    message:
+      'Vamos a escribirle a una persona. Te doy un mensaje que puedes copiar y enviar.',
+  },
+  start: {
+    breathe: 'Respira conmigo',
+    ground: 'Ayúdame a volver al presente',
+    oneThing: 'Elegir una cosa pequeña',
+    message: 'Ayúdame a escribirle a alguien',
+  },
+  reaction: {
+    better: [
+      'Eso es un avance real, y lo lograste por tu cuenta.',
+      'Recuerda esto: cuando vuelva a pesar, puedes regresar a este paso.',
+    ],
+    steady: [
+      'Qué bien, se mantiene ligero. Los pequeños hábitos ayudan a que siga así.',
+    ],
+    same: [
+      'Algunas cargas tardan más en aliviarse, y es normal. Igual hiciste algo bueno por ti.',
+    ],
+    worse: [
+      'Gracias por tu honestidad. Este puede ser un buen momento para hablar con una persona real:',
+    ],
+  },
+  breathe: {
+    in: 'Inhala',
+    out: 'Exhala',
+    round: (round, rounds) => `Respiración ${round} de ${rounds}`,
+    finished:
+      'Muy bien. Fíjate en tus hombros y en tu mandíbula, y deja que se relajen.',
+  },
+  ground: [
+    'Mira a tu alrededor. Nombra 5 cosas que puedes ver.',
+    'Fíjate en 4 cosas que puedes sentir, como tus pies en el piso o tu ropa sobre la piel.',
+    'Escucha 3 cosas que puedes oír.',
+    'Encuentra 2 cosas que puedes oler, o piensa en 2 olores que te gusten.',
+    'Nombra 1 cosa que puedes saborear, o 1 cosa buena de hoy.',
+  ],
+  groundFinished: 'Muy bien. Trajiste tu mente de vuelta al presente.',
+  oneThing: {
+    options: [
+      'Tomar un vaso de agua',
+      'Lavarme la cara',
+      'Salir afuera 5 minutos',
+      'Comer algo pequeño',
+      'Ordenar un rincón pequeño',
+      'Bañarme',
+      'Estirarme 2 minutos',
+      'Abrir una ventana para que entre aire fresco',
+    ],
+    go: 'Buena elección. Ve a hacerlo ahora, aquí te espero. Toca abajo cuando regreses.',
+    didIt: 'Ya lo hice',
+  },
+  message: {
+    templates: [
+      'Hola, últimamente la he pasado mal. ¿Podemos hablar en algún momento esta semana?',
+      'Hoy no me siento bien. ¿Me podrías escribir más tarde para ver cómo estoy?',
+      'Te extraño. ¿Te puedo llamar esta noche?',
+    ],
+    copy: 'Copiar',
+    copied: 'Copiado',
+    sent: 'Ya lo envié',
   },
   nodes: {
     hello: [
-      'Hola, soy Hope, la guía de HopeBegins. Soy una guía automática y sencilla.',
-      '¿Cómo te sientes hoy?',
+      'Hola, soy Hope, tu coach de IA en HopeBegins.',
+      'Vamos a ponerle nombre a lo que sientes, dar un pequeño paso ahora mismo y encontrar lo que te ayuda aquí. ¿Cómo te sientes hoy?',
+    ],
+    helloNight: [
+      'Hola, soy Hope, tu coach de IA. Ya es tarde, y me alegra que me escribas.',
+      'Si tu mente no quiere descansar esta noche, podemos calmarla poco a poco. ¿Cómo te sientes en este momento?',
     ],
     greet: ['Hola. Qué bueno que pasaste por aquí.', '¿Cómo te sientes hoy?'],
     feelings: ['¿Cómo te sientes en este momento?'],
     moreFeelings: [
-      'Aquí hay algunas más. Elige la que se parezca más a lo que sientes.',
+      'Aquí hay algunas más. Elige la que se parezca más a lo que sientes, o pregunta por una preocupación común.',
     ],
     checkBack: ['Qué bueno verte de nuevo. ¿Cómo te sientes ahora?'],
     better: [
-      'Me alegra. Los pasos pequeños se van sumando.',
-      'Hacer tu chequeo cada día te ayuda a notar lo que te hace bien:',
+      'Me alegra. Los pasos pequeños se van sumando, y tú diste uno.',
+      'Así puedes seguir avanzando:',
     ],
     anxious: [
-      'La ansiedad puede apretarte el pecho y acelerar tus pensamientos. Respirar despacio le dice a tu cuerpo que puede calmarse.',
-      'Esto puede ayudarte en los próximos dos minutos:',
+      'La ansiedad muchas veces se siente como un pecho apretado, el corazón acelerado y pensamientos de “¿y si pasa algo malo?” que no paran. Es tu cuerpo tratando de protegerte, aunque no haya ningún peligro frente a ti.',
+      '¿Qué tan pesado se siente ahora?',
     ],
     low: [
-      'Siento mucho que estés así. Los días pesados son reales, y puedes ir con ellos un pequeño paso a la vez.',
-      'Puedes empezar aquí:',
+      'Sentirte sin ánimo puede volver todo gris, hasta las cosas que antes disfrutabas. Aun así llegaste hasta aquí, y eso cuenta.',
+      '¿Qué tan pesado se siente ahora?',
     ],
     tired: [
-      'Cansarte de todo desgasta tu cuerpo y tu corazón. Descansar también cuenta como un paso.',
-      'Algunas formas suaves de empezar:',
+      'Cansarte de todo es más que falta de sueño. Viene de cargar mucho por mucho tiempo: el trabajo, la familia, las cuentas, las expectativas.',
+      '¿Qué tan pesado se siente ahora?',
     ],
     alone: [
-      'Sentir que no tienes a nadie duele. Gracias por decírmelo.',
-      'Una persona real puede escucharte, y un Hope Carrier puede orar por ti.',
+      'La soledad se puede sentir aun en una casa llena o en una oficina con mucha gente. Desear a alguien cerca es parte de cómo Dios nos creó.',
+      '¿Qué tan pesado se siente ahora?',
     ],
     sleep: [
-      'Cuando tu mente no se apaga de noche, escribir la preocupación puede ayudarte a dejarla a un lado hasta la mañana.',
-      'Prueba una de estas opciones:',
+      'Pasar la noche en vela mientras tu mente repasa todo es agotador. Los pensamientos se oyen más fuerte de noche porque todo lo demás está en silencio.',
+      '¿Qué tan pesado se siente ahora?',
     ],
     stressed: [
-      'Cuando todo se junta, ayuda elegir una sola cosa y dejar que lo demás espere.',
-      'Esto puede ayudarte a ordenarlo:',
+      'Las entregas, las cuentas, lo que necesita tu familia y las horas en el tráfico se pueden acumular rápido. El estrés es tu cuerpo diciéndote que la carga pesa mucho en este momento.',
+      '¿Qué tan pesado se siente ahora?',
     ],
     lost: [
-      'No saber hacia dónde ir es difícil, y mucha gente lo vive en algún momento. Puedes encontrar el siguiente paso sin ver todo el camino.',
-      'Empieza aquí:',
+      'No saber qué hacer con tu vida es muy común, sobre todo después de un cambio grande o cuando parece que todos los demás ya lo tienen resuelto.',
+      '¿Qué tan pesado se siente ahora?',
     ],
     angry: [
-      'El enojo suele aparecer cuando algo te importa o te parece injusto.',
-      'Primero dale un minuto a tu cuerpo para calmarse. Después puedes decidir qué hacer con eso:',
+      'El enojo suele aparecer cuando algo te importa o te parece injusto. Sentirlo está bien. Lo que cuenta es lo que haces después.',
+      '¿Qué tan pesado se siente ahora?',
     ],
     unsure: [
       'A veces cuesta ponerle nombre a lo que sientes. El chequeo diario te ayuda a encontrar la palabra en 20 segundos.',
@@ -79,15 +178,35 @@ export const es: GuideCopy = {
     ],
     okay: [
       'Me alegra mucho escuchar eso.',
-      'Aquí tienes buenas formas de mantener tus días estables:',
+      'Los días buenos son un gran momento para formar hábitos que te sostengan en los días más difíciles. Así puedes hacerlo:',
+    ],
+    quickStep: [],
+    doBreathe: [
+      'Sigue el círculo. Inhala por la nariz y exhala despacio por la boca.',
+    ],
+    doGround: [
+      'Tómate tu tiempo con cada una. Toca Listo cuando quieras pasar a la siguiente.',
+    ],
+    doOneThing: ['¿Cuál puedes hacer en los próximos 10 minutos?'],
+    doMessage: [
+      'Elige un mensaje, cópialo y envíaselo a alguien de confianza. Un mensaje corto es suficiente.',
+    ],
+    afterRate: ['Qué bien que lo hiciste.', '¿Qué tan pesado se siente ahora?'],
+    compare: [],
+    plan: [
+      'Aquí tienes un plan al que puedes volver cuando quieras en HopeBegins:',
     ],
     hopeless: [
       'De verdad me alegra que me lo digas. Cuando la esperanza parece perdida, nadie debería cargar eso sin compañía.',
       '¿Puedo preguntarte algo directamente? ¿Estás pensando en quitarte la vida?',
     ],
+    burden: [
+      'Sentir que eres una carga es un pensamiento doloroso, y mucha gente lo tiene cuando está pasando por un momento difícil. Puede sentirse verdadero, y aun así no es toda la verdad sobre ti. Las personas que te quieren desean saber cuando estás sufriendo.',
+      '¿Puedo preguntarte algo directamente? ¿Estás pensando en quitarte la vida?',
+    ],
     hopelessSafe: [
       'Me alegra que estés a salvo en este momento.',
-      'Cuando todo pesa, un pequeño paso es suficiente por hoy. Esto puede ayudarte:',
+      'Cuando todo pesa, un pequeño paso es suficiente por hoy. Aquí tienes un plan para los próximos días:',
     ],
     crisis: {
       say: [
@@ -104,25 +223,29 @@ export const es: GuideCopy = {
       'Si estás en peligro ahora, llama al número de emergencias. Estas líneas también pueden ayudarte:',
     ],
     why: ['¿Qué es lo que más te pesa?'],
+    school: [
+      'Los exámenes, las entregas y las calificaciones pueden hacerte sentir que todo tu futuro está en juego. Eres más que un resultado.',
+      'Así puedes enfrentarlo una parte a la vez:',
+    ],
     work: [
-      'La presión de la escuela o del trabajo se acumula rápido. Un pequeño paso a la vez lo hace más ligero.',
-      'Esto puede ayudarte:',
+      'Las jornadas largas, un jefe difícil o un trabajo que no puedes dejar pueden desgastarte. Tu valor no se mide por cuánto puedes cargar.',
+      'Estos pasos pueden ayudarte a recuperarte:',
     ],
     family: [
-      'La familia puede darnos el mayor amor y también las heridas más grandes.',
-      'Vale la pena hablarlo con alguien. También puedes pedirle a un Hope Carrier que ore por tu familia:',
+      'La familia puede darnos el mayor amor y también las heridas más grandes. La presión de mantener a los tuyos, los conflictos en casa o un papá o una mamá que no te entiende son cosas que vale la pena hablar con alguien.',
+      'Esto puede ayudarte:',
     ],
     heart: [
       'Un corazón roto puede doler en todo el cuerpo. Date tiempo para llorar lo que esperabas.',
-      'Otras personas también pasaron por esto:',
+      'Otras personas también pasaron por esto. Esto puede ayudarte:',
     ],
     money: [
-      'Las preocupaciones de dinero pueden quitarte el sueño. Anotar lo que debes y un siguiente paso puede hacerlo menos pesado.',
-      'Esto puede ayudarte:',
+      'Las preocupaciones de dinero pueden quitarte el sueño, sobre todo cuando otras personas dependen de ti. Anotar lo que debes y un siguiente paso puede hacerlo menos pesado.',
+      'Prueba esto:',
     ],
     health: [
       'Las preocupaciones por tu salud son reales y pesadas. Para todo lo que tenga que ver con tu cuerpo, un médico o un centro de salud es el lugar indicado para preguntar.',
-      'Para la preocupación en sí, prueba esto:',
+      'Para la preocupación en sí, esto puede ayudarte:',
     ],
     grief: [
       'Siento mucho tu pérdida. El duelo no tiene horario, y extrañar a alguien muestra cuánto lo amas.',
@@ -140,15 +263,78 @@ export const es: GuideCopy = {
       then: ['Un Hope Carrier también puede seguir orando por ti:'],
     },
     handoff: [
-      'Hablarlo puede ayudar. Soy una guía sencilla, así que para eso te paso con Hope AI.',
-      'Hope AI es un chat de IA que puede escucharte y conversar contigo, a cualquier hora:',
+      'Hablarlo puede ayudar. Soy un coach para pasos rápidos, así que para una conversación más larga te paso con Hope AI.',
+      'Hope AI es nuestro chat de escucha. Puede conversar contigo a cualquier hora:',
     ],
     sharing: [
       'Gracias por contarme esto. Parece que cargas con mucho.',
-      'Soy una guía sencilla y no puedo sostener una conversación larga. Hope AI puede escucharte y hablarlo contigo, a cualquier hora:',
+      'Lo mío son los pasos rápidos, así que para una conversación más larga te paso con Hope AI. Puede escucharte y hablarlo contigo, a cualquier hora:',
     ],
     person: [
-      'Nuestros e-coaches hablan inglés y filipino. Para ti, la forma más rápida de hablar con una persona real es una línea gratuita de tu país:',
+      'En las líneas gratuitas de tu país hay personas reales que te escuchan. Aquí puedes encontrarlas:',
+    ],
+    concerns: [
+      'Estas son preocupaciones que mucha gente carga. Elige una y la vemos paso a paso.',
+    ],
+    concernsMore: ['Aquí hay más:'],
+    cNormal: [
+      'Sí. Sentir ansiedad, tristeza o cansancio es parte de ser humano, sobre todo en temporadas difíciles. No significa que algo esté mal contigo.',
+      'Lo importante es cuánto dura y cuánto te afecta. Si está ahí casi todos los días durante dos semanas o más, o te cuesta dormir, comer, estudiar o trabajar, habla con un médico o un terapeuta. Mientras tanto, esto ayuda:',
+    ],
+    cDepressed: [
+      'La tristeza suele ir y venir, y aun así puedes disfrutar algunas cosas. La depresión se queda la mayor parte del día, casi todos los días, durante dos semanas o más. Puede quitarte el interés, el sueño, el apetito y la energía.',
+      'Solo un médico o un profesional de salud mental puede decirlo con certeza. Si esto se parece a lo que vives, pedir ayuda es un gran primer paso:',
+    ],
+    cHelp: {
+      say: [
+        'Habla con un médico o un profesional de salud mental si lo que sientes dura dos semanas o más, si te cuesta dormir, comer, trabajar o estudiar, o si estás usando alcohol u otras cosas para sobrellevarlo.',
+        'Si tienes pensamientos de hacerte daño o de quitarte la vida, busca ayuda hoy:',
+      ],
+      then: ['Así puedes empezar:'],
+    },
+    cOverthinking: [
+      'Pensar demasiado es tu mente tratando de resolverlo todo a la vez para protegerte. Casi siempre hace que las cosas se vean más grandes de lo que son.',
+      'Dos cosas ayudan mucho: darles a tus preocupaciones un horario fijo, y revisar si un pensamiento es un hecho o un miedo. Empieza por calmar tu cuerpo:',
+    ],
+    cCalm: [
+      'La forma más rápida de calmar tu cuerpo es la respiración. Exhalar por más tiempo del que inhalas le dice a tu corazón que vaya más despacio.',
+      'Pruébalo conmigo ahora, y guarda esto para después:',
+    ],
+    cPanic: [
+      'Un ataque de pánico da mucho miedo, y pasa. Tu cuerpo hace sonar una alarma aunque no estés en peligro.',
+      'Usar tus sentidos trae tu mente de vuelta a donde estás. Si tienes dolor en el pecho, dificultad para respirar que no se alivia, o tienes dudas de que sea pánico, busca atención médica de inmediato.',
+    ],
+    cFaith: [
+      'No. La ansiedad y la depresión no son señal de poca fe ni de pecado. Muchas personas fieles en la Biblia sintieron una tristeza enorme: David la derramó en los Salmos, Elías se sentó bajo un árbol agotado y con miedo, y Jesús sintió una tristeza abrumadora en Getsemaní.',
+      'Dios te encuentra ahí. Buscar ayuda de médicos y terapeutas es parte de cuidar la vida que Él te dio. Esto puede ayudarte:',
+    ],
+    cTell: [
+      'Empieza con una persona de confianza, en un momento tranquilo. Unas palabras sencillas son suficientes: “Últimamente la he pasado mal. ¿Podemos hablar?”',
+      'Si decirlo en voz alta te cuesta, un mensaje también sirve. Te ayudo con uno ahora:',
+    ],
+    cBadDay: [
+      'En un día malo, piensa en pequeño. La meta es atravesar el día de hoy, con calma.',
+      'Esta es una forma sencilla de hacerlo, un paso a la vez:',
+    ],
+    cSleep: [
+      'Tu mente se calma cuando tu cuerpo se siente a salvo. Una rutina tranquila antes de dormir ayuda: la misma hora para irte a la cama, las pantallas lejos y tus preocupaciones por escrito antes de acostarte.',
+      'Aquí tienes un plan para la hora de dormir:',
+    ],
+    cMotivation: [
+      'Cuando no tienes ganas de nada, esperar a que lleguen casi nunca funciona. Hacer primero una cosa pequeña muchas veces trae de vuelta un poco de energía.',
+      'Empecemos con algo muy pequeño:',
+    ],
+    cCompare: [
+      'Las redes sociales muestran los mejores momentos de otras personas y ninguno de sus días difíciles. Comparar tu vida diaria con sus mejores momentos siempre se va a sentir injusto.',
+      'Así puedes tomar distancia:',
+    ],
+    cFar: [
+      'Estar lejos de tu familia trae mucha soledad, aunque lo hagas por las personas que amas. Extrañarlas muestra cuánto significan para ti.',
+      'Mantenerte en contacto ayuda, aunque sea con cosas pequeñas:',
+    ],
+    cFailure: [
+      'No pasar un examen o perder un trabajo duele, y eso no dice nada definitivo sobre quién eres. Mucha gente vuelve a empezar después de un tropiezo así.',
+      'Así puedes dar el primer paso para levantarte:',
     ],
     faq: ['Claro. ¿Qué te gustaría saber?'],
     faqMore: ['Aquí hay más preguntas que la gente hace:'],
@@ -169,8 +355,8 @@ export const es: GuideCopy = {
       'Solo las peticiones de oración y Daily Hope piden tu correo, para poder responderte.',
     ],
     faqAi: [
-      'Soy Hope, una guía sencilla. Te ayudo a ubicarte y te muestro lo que puede ayudarte.',
-      'Hope AI es distinto: un chat de IA para conversaciones más largas, a cualquier hora. No puede darte terapia ni ayudarte en una emergencia. Para hablar con una persona real están las líneas gratuitas de tu país.',
+      'Soy Hope, tu coach de IA. Te ayudo a ponerle nombre a lo que sientes, a dar un pequeño paso enseguida y a encontrar lo que te ayuda en HopeBegins.',
+      'Hope AI es nuestro chat de escucha para conversaciones más largas, a cualquier hora. Ni Hope AI ni yo podemos darte terapia ni ayudarte en una emergencia. Para hablar con una persona real están las líneas gratuitas de tu país.',
     ],
     faqPray: [
       'Sí. Envía una petición de oración y un Hope Carrier, uno de nuestros voluntarios, orará por ti. Nuestros Hope Carriers oran en inglés y en filipino.',
@@ -212,8 +398,8 @@ export const es: GuideCopy = {
     ],
     thanks: ['Con gusto. Aquí estoy cuando me necesites.'],
     fallback: [
-      'Soy una guía sencilla y no entendí bien eso.',
-      'Puedes elegir cómo te sientes, hacer una pregunta o hablarlo con Hope AI.',
+      'Soy un coach de IA para pasos rápidos y no entendí bien eso.',
+      'Puedes elegir cómo te sientes, escoger una preocupación común, hacer una pregunta o hablarlo con Hope AI.',
     ],
   },
   choices: {
@@ -232,7 +418,9 @@ export const es: GuideCopy = {
     angry: 'Siento enojo o frustración',
     unsure: 'No sé bien qué siento',
     okay: 'Estoy bien',
+    'plan:skip': 'Ir directo a mi plan',
     hopeless: 'Ya no tengo esperanza',
+    burden: 'Siento que soy una carga',
     hopelessSafe: 'No, pero todo pesa mucho',
     'hopelessSafe:safe': 'Por ahora estoy a salvo',
     'crisis:yes': 'Sí',
@@ -240,7 +428,8 @@ export const es: GuideCopy = {
     'helpNow:skip': 'Prefiero no decirlo',
     danger: 'Alguien me está haciendo daño',
     why: 'Contarle a Hope qué hay detrás',
-    work: 'La escuela o el trabajo',
+    school: 'Los estudios o los exámenes',
+    work: 'El trabajo o mi empleo',
     family: 'La familia',
     heart: 'Una relación o una ruptura',
     money: 'El dinero',
@@ -252,7 +441,23 @@ export const es: GuideCopy = {
     handoff: 'Quiero hablarlo',
     'handoff:else': 'Otra cosa',
     person: 'Hablar con una persona real',
-    faq: 'Tengo una pregunta',
+    concerns: 'Una preocupación común',
+    concernsMore: 'Más preocupaciones',
+    cNormal: '¿Es normal sentirme así?',
+    cDepressed: '¿Tengo depresión o solo tristeza?',
+    cHelp: '¿Cuándo debo buscar ayuda profesional?',
+    cOverthinking: '¿Cómo dejo de pensar demasiado?',
+    cCalm: '¿Cómo me calmo rápido?',
+    cPanic: '¿Qué hago en un ataque de pánico?',
+    cFaith: '¿La ansiedad es falta de fe?',
+    cTell: '¿Cómo le digo a alguien que estoy pasando un mal momento?',
+    cBadDay: '¿Cómo sobrellevo un día malo?',
+    cSleep: '¿Cómo puedo dormir mejor?',
+    cMotivation: 'No tengo ganas de nada',
+    cCompare: 'Me comparo todo el tiempo con los demás',
+    cFar: 'Estoy lejos de mi familia',
+    cFailure: 'No pasé un examen o perdí mi trabajo',
+    faq: 'Una pregunta sobre HopeBegins',
     faqMore: 'Más preguntas',
     faqWhat: '¿Qué es HopeBegins?',
     faqFree: '¿Es gratis?',
@@ -376,5 +581,125 @@ export const es: GuideCopy = {
       title: 'Líneas de ayuda gratuitas',
       note: 'Líneas de crisis y de escucha en tu país',
     },
+  },
+  steps: {
+    calm: {
+      when: 'Ahora mismo',
+      text: 'Calma tu cuerpo con respiración lenta o con el 5-4-3-2-1',
+    },
+    panicGuide: {
+      when: 'Si llega el pánico',
+      text: 'Sigue la guía para el pánico, paso a paso',
+    },
+    thoughtCheck: {
+      when: 'Cuando un pensamiento no te suelta',
+      text: 'Prueba Revisar un pensamiento en Herramientas',
+    },
+    worryTime: {
+      when: 'Cada tarde',
+      text: 'Dales 15 minutos a tus preocupaciones en Tiempo para preocuparte y luego déjalas a un lado',
+    },
+    worryNote: {
+      when: 'Antes de dormir',
+      text: 'Escribe una nota de preocupaciones para que tu mente descanse',
+    },
+    oneThing: {
+      when: 'Hoy',
+      text: 'Elige una cosa pequeña que puedas terminar en 10 minutos',
+    },
+    breatheTired: {
+      when: 'Cuando te quedes sin energía',
+      text: 'Dos minutos de respiración lenta y luego una cosa pequeña',
+    },
+    messageOne: {
+      when: 'Hoy',
+      text: 'Envíale un mensaje a alguien de confianza',
+    },
+    plan: {
+      when: 'Esta semana',
+      text: 'Haz tu plan gratuito: 9 preguntas rápidas y luego pasos pequeños cada día',
+    },
+    checkIn: {
+      when: 'Cada día',
+      text: 'Un chequeo de 20 segundos para notar cómo te sientes',
+    },
+    dailyHope: {
+      when: 'Cada mañana',
+      text: 'Un correo corto de esperanza, cada día durante 21 días',
+    },
+    anxietyVerses: {
+      when: 'Cuando necesites palabras',
+      text: 'Versículos para los momentos de ansiedad',
+    },
+    downVerses: {
+      when: 'Cuando necesites consuelo',
+      text: 'Versículos para los días pesados',
+    },
+    prayer: {
+      when: 'En cualquier momento',
+      text: 'Pídele a un Hope Carrier que ore por ti',
+    },
+    person: {
+      when: 'Cuando pese mucho',
+      text: 'Llama a una línea gratuita en tu país y habla con una persona real',
+    },
+    hopecasts: {
+      when: 'Cuando leer sea demasiado',
+      text: 'Escucha un mensaje corto de esperanza, en inglés',
+    },
+    devotions: {
+      when: 'Cada día',
+      text: 'Lee un devocional corto de la Biblia',
+    },
+    burnout: {
+      when: 'Esta semana',
+      text: 'Conoce las señales del burnout y cómo recuperarte',
+    },
+    lostPage: { when: 'Hoy', text: 'Encuentra tu siguiente paso' },
+    depressedPage: {
+      when: 'Hoy',
+      text: 'Conoce las señales de la depresión y cuándo pedir ayuda',
+    },
+    games: {
+      when: 'Cuando tu mente necesite un respiro',
+      text: 'Juega un juego de 2 minutos',
+    },
+    getStarted: {
+      when: 'Ahora mismo',
+      text: 'Una palabra para ti, una oración guiada y los siguientes pasos',
+    },
+    helplines: {
+      when: 'Hoy',
+      text: 'Guarda las líneas de ayuda gratuitas de tu país',
+    },
+    fliptalk: {
+      when: 'Esta semana',
+      text: 'Ábrete con alguien usando las tarjetas de conversación FlipTalk',
+    },
+    friendGuide: {
+      when: 'Para esa persona',
+      text: 'Qué decirle a alguien que está pasando un mal momento',
+    },
+  },
+  stories: {
+    overthinking: 'Pensar demasiado en la noche, y lo que ayudó',
+    panic: 'Un primer ataque de pánico, y lo que ayudó',
+    farFromHome: 'Trabajar lejos de casa y extrañar a la familia',
+    newCity: 'Soledad en una ciudad nueva',
+    failedExam: 'No pasar un examen importante y volver a empezar',
+    thesis: 'El estrés de la tesis y el agotamiento en la universidad',
+    lostJob: 'Quedarte sin trabajo y encontrar el siguiente paso',
+    nightShift: 'El desgaste de un trabajo en turno de noche',
+    breadwinner: 'El hijo mayor que mantiene a la familia',
+    breakup: 'Superar una ruptura',
+    grief: 'El duelo por una abuela',
+    noMotivation: 'Cuando no tienes ganas de nada',
+    comparing: 'Compararte con los demás en redes sociales',
+    debt: 'Deudas, estrés y noches sin dormir',
+    godFar: 'Cuando Dios se siente lejos',
+    prayWords: 'Orar cuando no encuentras las palabras',
+    givingUp: 'Cuando sientes que ya no puedes más',
+    startOver: 'Empezar de nuevo en la vida',
+    socialAnxiety: 'La ansiedad social, un pequeño paso a la vez',
   },
 };

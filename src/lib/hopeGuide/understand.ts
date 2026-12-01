@@ -247,6 +247,262 @@ const FRIEND = [
   '친구를 위로',
 ];
 
+// Common worries: questions people ask about what they feel. Before the
+// feelings, so "is it normal to feel anxious" gets the answer.
+const BURDEN = [
+  'burden',
+  'pabigat',
+  'un fardeau',
+  'une charge pour',
+  'eine last',
+  'zur last',
+  'una carga',
+  '짐이 되',
+  '짐만 되',
+];
+
+const FAITH_Q = [
+  'lack of faith',
+  'weak faith',
+  'not enough faith',
+  'is it a sin',
+  'a sin to',
+  'kulang sa pananampalataya',
+  'mahina ang pananampalataya',
+  'kasalanan ba',
+  'manque de foi',
+  'foi faible',
+  'est-ce un péché',
+  'zu wenig glaube',
+  'schwacher glaube',
+  'ist das sünde',
+  'falta de fe',
+  'poca fe',
+  'es pecado',
+  '믿음이 부족',
+  '믿음이 약',
+  '죄인가',
+];
+
+const DEPRESSED_Q = [
+  'am i depressed',
+  'do i have depression',
+  'depressed or sad',
+  'depressed ba ako',
+  'may depression ba ako',
+  'suis-je déprimé',
+  'est-ce une dépression',
+  'bin ich depressiv',
+  'habe ich eine depression',
+  'habe ich depression',
+  'tengo depresión',
+  'estoy deprimid',
+  '우울증인가',
+  '우울증일까',
+];
+
+const NORMAL = [
+  'is it normal',
+  'is this normal',
+  'normal ba',
+  'est-ce normal',
+  "c'est normal",
+  'ist das normal',
+  'ist es normal',
+  'es normal',
+  '정상인가',
+  '이상한 건가',
+];
+
+const PROF_HELP = [
+  'professional help',
+  'see a therapist',
+  'need therapy',
+  'see a psychiatrist',
+  'see a doctor',
+  'should i get help',
+  'kailangan ko ba ng doktor',
+  'kailangan ko ba ng therapist',
+  'voir un psy',
+  'consulter un psy',
+  'aide professionnelle',
+  'professionelle hilfe',
+  'zum therapeuten',
+  'ayuda profesional',
+  'ir al psicólogo',
+  '전문가 도움',
+  '상담을 받아야',
+  '병원에 가야',
+];
+
+const PANIC_Q = [
+  'panic attack',
+  'having a panic',
+  'atake ng panic',
+  "crise d'angoisse",
+  'crise de panique',
+  'panikattacke',
+  'ataque de pánico',
+  '공황 발작',
+  '공황발작',
+];
+
+const CALM_Q = [
+  'calm down',
+  'how to calm',
+  'calm myself',
+  'paano kumalma',
+  'kumalma',
+  'me calmer',
+  'beruhigen',
+  'calmarme',
+  'tranquilizarme',
+  '진정하',
+  '마음을 가라앉',
+];
+
+const SLEEP_Q = [
+  'sleep better',
+  'how to sleep',
+  'better sleep',
+  'paano makatulog',
+  'mieux dormir',
+  'besser schlafen',
+  'dormir mejor',
+  '잠을 잘 자',
+  '잘 자는 법',
+];
+
+const TELL_Q = [
+  'tell someone',
+  'tell my parents',
+  'tell my family',
+  'how do i tell',
+  'open up',
+  'paano sasabihin',
+  'sabihin sa magulang',
+  'en parler à',
+  'le dire à',
+  'jemandem davon erzählen',
+  'mich öffnen',
+  'contarle a',
+  'decirle a mis',
+  '털어놓',
+  '어떻게 말하',
+];
+
+const BAD_DAY = [
+  'bad day',
+  'rough day',
+  'hard day',
+  'pangit na araw',
+  'masamang araw',
+  'mauvaise journée',
+  'journée difficile',
+  'schlechter tag',
+  'mal día',
+  'día difícil',
+  '힘든 하루',
+  '안 좋은 하루',
+];
+
+const MOTIVATION = [
+  'motivation',
+  'unmotivated',
+  'walang gana',
+  'wala akong gana',
+  'tinatamad',
+  'démotivé',
+  'antriebslos',
+  'motivación',
+  'sin ganas',
+  '의욕',
+];
+
+const COMPARE = [
+  'compar',
+  'social media',
+  'insecure',
+  'inggit',
+  'kinukumpara',
+  'pagkukumpara',
+  'réseaux sociaux',
+  'vergleich',
+  'soziale medien',
+  'redes sociales',
+  '비교',
+  'sns',
+];
+
+const FAR = [
+  'ofw',
+  'abroad',
+  'homesick',
+  'far from home',
+  'far from my family',
+  'miss my family',
+  'malayo sa pamilya',
+  'mal du pays',
+  'loin de chez moi',
+  'loin de ma famille',
+  'heimweh',
+  'weit weg von',
+  'lejos de casa',
+  'lejos de mi familia',
+  'extraño a mi familia',
+  '향수병',
+  '가족이 그리',
+  '타지',
+];
+
+const FAILURE = [
+  'failed',
+  'fail$',
+  'flunked',
+  'bagsak',
+  'bumagsak',
+  'nawalan ng trabaho',
+  'lost my job',
+  'fired',
+  'laid off',
+  'échoué',
+  'raté',
+  'perdu mon travail',
+  'licencié',
+  'durchgefallen',
+  'gescheitert',
+  'job verloren',
+  'gekündigt',
+  'reprobé',
+  'fracas',
+  'perdí mi trabajo',
+  'me despidieron',
+  '떨어졌',
+  '실패',
+  '해고',
+  '실직',
+];
+
+// "Can't sleep from overthinking" is about sleep; overthinking on its own
+// gets the worry's answer.
+const OVERTHINK_Q = [
+  'overthink',
+  "can't stop thinking",
+  'racing thoughts',
+  'kakaisip',
+  'trop penser',
+  'je pense trop',
+  'rumin',
+  'grübel',
+  'gedanken kreisen',
+  'gedankenkarussell',
+  'pensar mucho',
+  'pienso mucho',
+  'sobrepens',
+  '생각이 많',
+  '생각을 멈추',
+];
+
 const HOPELESS = [
   'hopeless',
   'no hope',
@@ -292,7 +548,6 @@ const HOPELESS = [
 const ANXIOUS = [
   'anxi',
   'worr',
-  'calm down',
   'nervous',
   'panic',
   'scared',
@@ -340,34 +595,21 @@ const SLEEP = [
   'sleep',
   'insomnia',
   'awake',
-  'overthink',
-  "can't stop thinking",
-  'racing thoughts',
   'makatulog',
   'matulog',
   'puyat',
-  'kakaisip',
   'dormir',
   'sommeil',
   'insomnie',
-  'trop penser',
-  'je pense trop',
-  'rumin',
   'schlafen',
   'schlaflos',
-  'grübel',
-  'gedanken kreisen',
   'insomnio',
-  'pensar mucho',
-  'pienso mucho',
-  'sobrepens',
   '잠이 안',
   '잠을 못',
   '잠 못',
   '못 자',
   '못자',
   '불면',
-  '생각이 많',
 ];
 
 const GRIEF = [
@@ -511,15 +753,7 @@ const MONEY = [
   '월세',
 ];
 
-const WORK = [
-  'work$',
-  'working',
-  'at work',
-  'workplace',
-  'coworker',
-  'job',
-  'boss',
-  'office',
+const SCHOOL = [
   'school',
   'exam$',
   'exams',
@@ -529,32 +763,43 @@ const WORK = [
   'thesis',
   'grades',
   'teacher',
-  'trabaho',
-  'opisina',
   'eskwela',
   'paaralan',
-  'travail',
-  'boulot',
-  'patron$',
   'école',
   'examen',
   'études',
-  'arbeit',
-  'chef$',
   'schule',
   'prüfung',
   'studium',
-  'trabajo',
-  'jefe',
   'escuela',
   'universidad',
   'colegio',
-  '회사',
-  '직장',
-  '상사',
   '학교',
   '시험',
   '공부',
+];
+
+const WORK = [
+  'work$',
+  'working',
+  'at work',
+  'workplace',
+  'coworker',
+  'job',
+  'boss',
+  'office',
+  'trabaho',
+  'opisina',
+  'travail',
+  'boulot',
+  'patron$',
+  'arbeit',
+  'chef$',
+  'trabajo',
+  'jefe',
+  '회사',
+  '직장',
+  '상사',
   '취업',
   '업무',
 ];
@@ -779,11 +1024,8 @@ const TIRED = [
   'drained',
   'worn out',
   'no energy',
-  'no motivation',
   'pagod',
   'napapagod',
-  'walang gana',
-  'wala akong gana',
   'fatigu',
   'épuisé',
   'marre',
@@ -796,7 +1038,6 @@ const TIRED = [
   'cansad',
   'agotad',
   'sin energía',
-  'sin ganas',
   '지쳐',
   '지친',
   '피곤',
@@ -951,6 +1192,8 @@ const PERSON = [
 
 const AI = [
   'hope ai',
+  'ai coach',
+  'coach$',
   'bonfire',
   'ai$',
   'chatbot',
@@ -1246,14 +1489,44 @@ export function understand(typed: string): NodeId {
     return 'crisis';
   } else if (has(text, DANGER)) {
     return 'danger';
+  } else if (has(text, BURDEN)) {
+    return 'burden';
   } else if (has(text, FRIEND)) {
     return 'friend';
+  } else if (has(text, FAITH_Q)) {
+    return 'cFaith';
+  } else if (has(text, DEPRESSED_Q)) {
+    return 'cDepressed';
+  } else if (has(text, NORMAL)) {
+    return 'cNormal';
+  } else if (has(text, PROF_HELP)) {
+    return 'cHelp';
+  } else if (has(text, PANIC_Q)) {
+    return 'cPanic';
+  } else if (has(text, CALM_Q)) {
+    return 'cCalm';
+  } else if (has(text, SLEEP_Q)) {
+    return 'cSleep';
+  } else if (has(text, TELL_Q)) {
+    return 'cTell';
+  } else if (has(text, BAD_DAY)) {
+    return 'cBadDay';
+  } else if (has(text, MOTIVATION)) {
+    return 'cMotivation';
+  } else if (has(text, COMPARE)) {
+    return 'cCompare';
+  } else if (has(text, FAR)) {
+    return 'cFar';
+  } else if (has(text, FAILURE)) {
+    return 'cFailure';
   } else if (has(text, HOPELESS)) {
     return 'hopeless';
   } else if (has(text, ANXIOUS)) {
     return 'anxious';
   } else if (has(text, SLEEP)) {
     return 'sleep';
+  } else if (has(text, OVERTHINK_Q)) {
+    return 'cOverthinking';
   } else if (has(text, GRIEF)) {
     return 'grief';
   } else if (has(text, HEART)) {
@@ -1262,6 +1535,8 @@ export function understand(typed: string): NodeId {
     return 'family';
   } else if (has(text, MONEY)) {
     return 'money';
+  } else if (has(text, SCHOOL)) {
+    return 'school';
   } else if (has(text, WORK)) {
     return 'work';
   } else if (has(text, TIRED_OF)) {

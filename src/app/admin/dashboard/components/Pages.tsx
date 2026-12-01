@@ -94,7 +94,7 @@ export function Pages({
               },
               { label: 'Opened Prayer War Room', values: [n('war_room')] },
               {
-                label: 'Opened Hope, the chat guide',
+                label: 'Opened Hope, the AI Coach',
                 help: 'Once per visit. What people pick or type is never counted.',
                 values: [n('hope_guide_open')],
               },
