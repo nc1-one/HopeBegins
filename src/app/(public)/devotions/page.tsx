@@ -11,6 +11,7 @@ import {
 } from '@/lib/devotions';
 import { pageMetadata } from '@/lib/pageMetadata';
 import { ContinueNote } from './ContinueNote';
+import { WarRoom } from './WarRoom';
 
 const TITLE = 'Free daily devotionals: read the Bible a little each day';
 const DESCRIPTION =
@@ -99,6 +100,8 @@ export default function DevotionsPage() {
               More devotionals are on the way.
             </p>
           </section>
+
+          <WarRoom countAs="devotions_war_room" />
         </div>
       </div>
     </div>

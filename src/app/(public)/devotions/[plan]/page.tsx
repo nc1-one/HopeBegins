@@ -13,6 +13,7 @@ import {
 } from '@/lib/devotions';
 import { pageMetadata } from '@/lib/pageMetadata';
 import { DayList } from './DayList';
+import { WarRoom } from '../WarRoom';
 
 type Props = { params: Promise<{ plan: string }> };
 
@@ -96,6 +97,8 @@ export default async function DevotionalPage({ params }: Props) {
               ))}
             </ol>
           </section>
+
+          <WarRoom countAs={`devotion_${devotional.slug}_war_room`} />
 
           <DayList
             slug={devotional.slug}

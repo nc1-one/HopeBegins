@@ -45,10 +45,13 @@ export const esvUrl = (devotional: Devotional, passage: string) =>
   `https://www.esv.org/${devotional.esvBook}+${passage}/`;
 
 /**
- * The day's reading on the Lockman Foundation's free NASB reader, opened at
- * its first verse (the reader marks each verse #v1, #v2 …).
+ * The day's reading on the Lockman Foundation's free NASB reader. A reading
+ * that starts after verse 1 opens at its first verse (the reader marks each
+ * verse #v1, #v2 …). Verse 1 gets no mark: in the framed reader the mark
+ * also scrolls our page down to it, past the day's title.
  */
 export const nasbUrl = (devotional: Devotional, day: DevotionDay) => {
   const first = day.passage?.match(/:(\d+)/)?.[1] ?? '1';
-  return `https://bible.lockman.org/nasb2020/${devotional.nasbBook}/${day.chapter}#v${first}`;
+  const chapter = `https://bible.lockman.org/nasb2020/${devotional.nasbBook}/${day.chapter}`;
+  return first === '1' ? chapter : `${chapter}#v${first}`;
 };

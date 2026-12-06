@@ -22,7 +22,7 @@ import { devotionDayJsonLd, jsonLdHtml } from '@/lib/structuredData';
 import { DayEnd } from './DayEnd';
 import { DayViews } from './DayViews';
 import { Passage } from './Passage';
-import { WarRoom } from './WarRoom';
+import { WarRoom } from '../../WarRoom';
 
 type Props = { params: Promise<{ plan: string; day: string }> };
 
@@ -106,6 +106,8 @@ export default async function DevotionDayPage({ params }: Props) {
   const path = dayPath(devotional.slug, entry.day);
   const index = devotional.days.indexOf(entry);
   const next = devotional.days[index + 1];
+  // Taps on either War Room link count for the day.
+  const warRoomCount = `devotion_${devotional.slug}_war_room_${entry.day}`;
 
   return (
     <div lang="en" className="px-6 pt-6 pb-16">
@@ -146,6 +148,7 @@ export default async function DevotionDayPage({ params }: Props) {
               {entry.title}
             </h1>
           </header>
+          <WarRoom countAs={warRoomCount} variant="line" />
 
           <Step step={1} title={`Read ${passage}`}>
             <p className="mt-4 leading-relaxed">
@@ -242,7 +245,10 @@ export default async function DevotionDayPage({ params }: Props) {
             <blockquote className="mt-4 rounded-2xl bg-white p-5 font-playfair text-xl italic leading-snug shadow-[0_1px_0_#E2DFDA] ring-1 ring-[#E2DFDA] md:text-2xl">
               {entry.prayer}
             </blockquote>
-            <WarRoom slug={devotional.slug} day={entry.day} />
+            <WarRoom
+              countAs={warRoomCount}
+              title="Keep praying in Prayer War Room"
+            />
             <p className="mt-4 leading-relaxed">
               Want someone to pray with you?{' '}
               <Link
