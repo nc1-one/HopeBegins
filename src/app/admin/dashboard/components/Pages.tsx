@@ -135,16 +135,20 @@ export function Pages({
         <Panel
           key={devotional.slug}
           title={`${devotional.title}, by day`}
-          note="Views count each day's page once per visit. Marked read is the button at the end of the day."
+          note="Views count each day's page once per visit. Marked read is the button at the end of the day; War Room is taps on its Prayer War Room card."
         >
           <NumberTable
-            columns={['Day', 'Views', 'Marked read']}
+            columns={['Day', 'Views', 'Marked read', 'War Room']}
             rows={dayLinks(devotional).map((link) => {
-              const { views, read } = devotionDay(t, devotional.slug, link.day);
+              const { views, read, warRoom } = devotionDay(
+                t,
+                devotional.slug,
+                link.day
+              );
               return {
                 label: `Day ${link.day}${link.date ? ` · ${link.date}` : ''}`,
                 help: `${devotional.book} ${link.passage}: ${link.title}`,
-                values: [views, read],
+                values: [views, read, warRoom],
               };
             })}
           />

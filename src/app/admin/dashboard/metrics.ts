@@ -287,13 +287,15 @@ PAGES.push(
 );
 
 /**
- * One devotional day: its views (once per visit) and how often it was
- * marked read. Each day has counted on its own since 2026-11-30; the few
- * counts from before that went to the devotional as a whole.
+ * One devotional day: its views (once per visit), how often it was
+ * marked read, and taps on its Prayer War Room card. Each day has counted
+ * on its own since 2026-11-30; the few counts from before that went to the
+ * devotional as a whole.
  */
 export const devotionDay = (t: Totals, slug: string, day: number) => ({
   views: count(t, `visit_devotions_${slug}_day_${day}`),
   read: count(t, `devotion_${slug}_read_${day}`),
+  warRoom: count(t, `devotion_${slug}_war_room_${day}`),
 });
 
 /**
