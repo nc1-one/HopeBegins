@@ -22,6 +22,7 @@ import { devotionDayJsonLd, jsonLdHtml } from '@/lib/structuredData';
 import { DayEnd } from './DayEnd';
 import { DayViews } from './DayViews';
 import { Passage } from './Passage';
+import { WarRoom } from './WarRoom';
 
 type Props = { params: Promise<{ plan: string; day: string }> };
 
@@ -241,6 +242,7 @@ export default async function DevotionDayPage({ params }: Props) {
             <blockquote className="mt-4 rounded-2xl bg-white p-5 font-playfair text-xl italic leading-snug shadow-[0_1px_0_#E2DFDA] ring-1 ring-[#E2DFDA] md:text-2xl">
               {entry.prayer}
             </blockquote>
+            <WarRoom slug={devotional.slug} day={entry.day} />
             <p className="mt-4 leading-relaxed">
               Want someone to pray with you?{' '}
               <Link
