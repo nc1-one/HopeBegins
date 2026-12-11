@@ -579,6 +579,10 @@ export const es: GuideCopy = {
       title: 'Líneas de ayuda gratuitas',
       note: 'Líneas de crisis y de escucha en tu país',
     },
+    safetyPlan: {
+      title: 'Haz tu plan de seguridad',
+      note: 'Seis pasos para los momentos difíciles, guardados en tu celular',
+    },
   },
   steps: {
     calm: {

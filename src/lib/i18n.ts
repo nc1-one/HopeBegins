@@ -105,6 +105,7 @@ export const INTL_PAGES = [
   '/action-plan',
   '/blog',
   '/help',
+  '/safety-plan',
   '/our-approach',
   '/privacy',
   '/guidelines',

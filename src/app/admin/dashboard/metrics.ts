@@ -251,6 +251,7 @@ export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['action_plan', 'Plan'],
   ['get_started', 'Five steps (get started)'],
   ['help', 'Help'],
+  ['safety_plan', 'Safety plan'],
   ['prayers', 'Prayers'],
   ['hope_ai', 'Hope AI'],
   ['daily_hope', 'Daily Hope'],

@@ -571,6 +571,10 @@ export const en: GuideCopy = {
       title: 'Free helplines',
       note: 'Crisis and listening lines in your country',
     },
+    safetyPlan: {
+      title: 'Make your safety plan',
+      note: 'Six steps for hard moments, saved on your phone',
+    },
   },
   steps: {
     calm: {

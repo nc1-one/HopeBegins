@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import Link from '@/components/ui/LocalLink';
 import { feelingSlugs } from '@/lib/feelingPages';
 import { storySlugAt } from '@/lib/blog/meta';
 import { usePageLanguage } from '@/lib/pageLanguage';
@@ -14,6 +15,16 @@ const label = {
   de: 'Hilfe in der Krise',
   es: 'Ayuda en crisis',
   ko: '위기 지원',
+};
+
+// After the number, a next step: a plan to keep for the next hard moment.
+const planLink = {
+  en: 'Make your safety plan',
+  tl: 'Gumawa ng safety plan mo',
+  fr: 'Fais ton plan de sécurité',
+  de: 'Mach deinen Sicherheitsplan',
+  es: 'Haz tu plan de seguridad',
+  ko: '내 안전 계획 만들기',
 };
 
 // Help pages where someone in distress may land straight from a link.
@@ -40,9 +51,17 @@ export function CrisisBand() {
       lang={lang}
       className="bg-[#EFF3E7] px-6 py-6 print:hidden"
     >
-      <p className="mx-auto max-w-5xl text-sm leading-relaxed text-[#6E5F47]">
-        <CrisisSentence lang={lang} lead />
-      </p>
+      <div className="mx-auto max-w-5xl text-sm leading-relaxed text-[#6E5F47]">
+        <p>
+          <CrisisSentence lang={lang} lead />
+        </p>
+        <Link
+          href="/safety-plan"
+          className="-ml-2 mt-1 inline-flex min-h-11 items-center rounded-xl px-2 font-bold underline underline-offset-4 hover:bg-[#DFE7CF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
+        >
+          {planLink[lang]}
+        </Link>
+      </div>
     </aside>
   );
 }

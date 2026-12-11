@@ -349,6 +349,60 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: '상담 전화',
     },
   },
+  '/safety-plan': {
+    fr: {
+      title: 'Plan de sécurité : six étapes pour les moments durs',
+      description:
+        'Ton plan de sécurité gratuit : tes signaux d’alerte, ce qui t’aide, les personnes à appeler et la ligne d’écoute de ton pays. Il reste sur ton téléphone.',
+      keywords: [
+        'plan de sécurité',
+        'plan de crise personnel',
+        'prévention du suicide',
+        'idées noires que faire',
+        '3114',
+      ],
+      crumb: 'Plan de sécurité',
+    },
+    de: {
+      title: 'Sicherheitsplan: sechs Schritte für schwere Momente',
+      description:
+        'Dein kostenloser Sicherheitsplan: deine Warnzeichen, was dir hilft, wen du anrufen kannst und das Krisentelefon in deinem Land. Er bleibt auf deinem Handy.',
+      keywords: [
+        'Sicherheitsplan',
+        'Krisenplan',
+        'Notfallplan bei Suizidgedanken',
+        'Hilfe bei Suizidgedanken',
+        'Suizidprävention',
+      ],
+      crumb: 'Sicherheitsplan',
+    },
+    es: {
+      title: 'Plan de seguridad: seis pasos para momentos difíciles',
+      description:
+        'Tu plan de seguridad gratis: tus señales de alerta, lo que te ayuda, a quién llamar y la línea de crisis de tu país. Se queda en tu celular.',
+      keywords: [
+        'plan de seguridad',
+        'plan de seguridad suicidio',
+        'plan de crisis personal',
+        'pensamientos suicidas qué hacer',
+        'prevención del suicidio',
+      ],
+      crumb: 'Plan de seguridad',
+    },
+    ko: {
+      title: '안전 계획: 힘든 순간을 위한 여섯 단계',
+      description:
+        '무료로 만드는 내 안전 계획이에요. 경고 신호, 도움이 되는 것, 연락할 사람, 내 나라의 위기 상담 전화를 적어 두면 내 휴대폰에만 저장돼요.',
+      keywords: [
+        '안전 계획',
+        '자살 예방 안전 계획',
+        '위기 대처 계획',
+        '자살예방상담전화 109',
+        '죽고 싶을 때',
+      ],
+      crumb: '안전 계획',
+    },
+  },
   '/our-approach': {
     fr: {
       title: 'Notre approche',

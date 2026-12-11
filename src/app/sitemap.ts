@@ -31,6 +31,7 @@ const UPDATED: Record<string, string> = {
   '/devotions': '2026-11-30',
   '/tools': '2026-10-30',
   '/help': '2026-10-30',
+  '/safety-plan': '2026-12-11',
   [BLOG_PATH]: '2026-10-23',
   '/be-carrier': '2026-10-18',
 };

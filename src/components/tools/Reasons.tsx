@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import {
   MAX_REASONS,
   MAX_REASON_LENGTH,
-  updatePlan,
   useSavedPlan,
 } from '@/lib/actionPlanStore';
+import { setReasons, useSafetyNotes } from '@/lib/safetyPlanStore';
 import type { FeelingLang } from '@/lib/feelingPages';
 import { analyticsService, type ToolSource } from '@/services/analyticsService';
 import { ToolFinish } from './ToolFinish';
@@ -20,8 +20,9 @@ import {
 } from './toolStyles';
 
 /**
- * "My reasons to keep going": a short list kept with the plan on this phone,
- * read on hard days and shown on the Hope Card.
+ * "My reasons to keep going": a short list kept on this phone, read on hard
+ * days. With a plan, it is kept with the plan and shown on the Hope Card;
+ * without one, beside the safety plan (safetyPlanStore.ts).
  */
 
 const copy = {
@@ -35,7 +36,8 @@ const copy = {
     add: 'Add',
     listTitle: 'My reasons',
     remove: (reason: string) => `Remove "${reason}"`,
-    saved: 'Saved only on this phone. They also show on your Hope Card.',
+    saved: 'Saved only on this phone.',
+    card: 'They also show on your Hope Card.',
     done: 'Done',
     close: 'Close',
     doneTitle: 'Your reasons are saved.',
@@ -51,8 +53,8 @@ const copy = {
     add: 'Idagdag',
     listTitle: 'Ang mga dahilan ko',
     remove: (reason: string) => `Alisin ang "${reason}"`,
-    saved:
-      'Naka-save lang sa phone na ito. Lumalabas din ang mga ito sa Hope Card mo.',
+    saved: 'Naka-save lang sa phone na ito.',
+    card: 'Lumalabas din ang mga ito sa Hope Card mo.',
     done: 'Tapos na',
     close: 'Isara',
     doneTitle: 'Naka-save na ang mga dahilan mo.',
@@ -69,8 +71,8 @@ const copy = {
     add: 'Ajouter',
     listTitle: 'Mes raisons',
     remove: (reason: string) => `Retirer « ${reason} »`,
-    saved:
-      'Enregistrées seulement sur ce téléphone. Elles apparaissent aussi sur ta carte d’espoir.',
+    saved: 'Enregistrées seulement sur ce téléphone.',
+    card: 'Elles apparaissent aussi sur ta carte d’espoir.',
     done: 'Terminé',
     close: 'Fermer',
     doneTitle: 'Tes raisons sont enregistrées.',
@@ -87,8 +89,8 @@ const copy = {
     add: 'Hinzufügen',
     listTitle: 'Meine Gründe',
     remove: (reason: string) => `„${reason}“ entfernen`,
-    saved:
-      'Nur auf diesem Handy gespeichert. Sie erscheinen auch auf deiner Hoffnungskarte.',
+    saved: 'Nur auf diesem Handy gespeichert.',
+    card: 'Sie erscheinen auch auf deiner Hoffnungskarte.',
     done: 'Fertig',
     close: 'Schließen',
     doneTitle: 'Deine Gründe sind gespeichert.',
@@ -105,8 +107,8 @@ const copy = {
     add: 'Agregar',
     listTitle: 'Mis razones',
     remove: (reason: string) => `Quitar “${reason}”`,
-    saved:
-      'Se guardan solo en este celular. También aparecen en tu tarjeta de esperanza.',
+    saved: 'Se guardan solo en este celular.',
+    card: 'También aparecen en tu tarjeta de esperanza.',
     done: 'Listo',
     close: 'Cerrar',
     doneTitle: 'Tus razones quedaron guardadas.',
@@ -122,7 +124,8 @@ const copy = {
     add: '추가',
     listTitle: '나의 이유',
     remove: (reason: string) => `“${reason}” 삭제`,
-    saved: '이 휴대폰에만 저장돼요. 희망 카드에도 보여요.',
+    saved: '이 휴대폰에만 저장돼요.',
+    card: '희망 카드에도 보여요.',
     done: '완료',
     close: '닫기',
     doneTitle: '이유를 저장했어요',
@@ -130,37 +133,15 @@ const copy = {
   },
 };
 
-export function Reasons({
-  onClose,
-  lang = 'en',
-  source,
-  onFinish,
-  doneNote,
-}: {
-  onClose: () => void;
-  lang?: FeelingLang;
-  source: ToolSource;
-  onFinish?: () => void;
-  doneNote?: string;
-}) {
+/**
+ * What to write, the list with a way to remove each reason, and a box to
+ * add one. The guided tool wraps it; /safety-plan shows it on its own.
+ */
+export function ReasonsEditor({ lang = 'en' }: { lang?: FeelingLang }) {
   const t = copy[lang];
-  const saved = useSavedPlan();
-  const reasons = saved?.reasons ?? [];
+  const { reasons } = useSafetyNotes();
   const [draft, setDraft] = useState('');
-  const [isDone, setIsDone] = useState(false);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const counted = useRef(false);
-
-  useEffect(() => {
-    boxRef.current?.focus({ preventScroll: true });
-    boxRef.current?.scrollIntoView({ block: 'nearest' });
-    if (counted.current) return;
-    counted.current = true;
-    analyticsService.recordClick(`tool_reasons_start_${source}`);
-  }, [source]);
-
-  const setReasons = (next: string[]) =>
-    updatePlan((plan) => ({ ...plan, reasons: next.slice(0, MAX_REASONS) }));
+  const fieldId = useId();
 
   const add = () => {
     const text = draft.trim();
@@ -169,29 +150,8 @@ export function Reasons({
     setDraft('');
   };
 
-  if (isDone) {
-    return (
-      <ToolFinish
-        kind="reasons"
-        lang={lang}
-        source={source}
-        title={t.doneTitle}
-        text={t.doneText}
-        doneNote={doneNote}
-        ask={false}
-        onClose={onClose}
-      />
-    );
-  }
-
   return (
-    <div
-      ref={boxRef}
-      tabIndex={-1}
-      role="group"
-      aria-label={t.label}
-      className={panelClass}
-    >
+    <>
       <p className="leading-relaxed">{t.intro}</p>
       <p className="mt-1 text-sm">{t.example}</p>
 
@@ -229,12 +189,12 @@ export function Reasons({
             add();
           }}
         >
-          <label htmlFor="reason-new" className="text-sm font-bold">
+          <label htmlFor={fieldId} className="text-sm font-bold">
             {t.addLabel}
           </label>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row">
             <input
-              id="reason-new"
+              id={fieldId}
               value={draft}
               maxLength={MAX_REASON_LENGTH}
               onChange={(event) => setDraft(event.target.value)}
@@ -250,8 +210,68 @@ export function Reasons({
           </div>
         </form>
       )}
+    </>
+  );
+}
 
-      <p className="mt-4 text-sm">{t.saved}</p>
+export function Reasons({
+  onClose,
+  lang = 'en',
+  source,
+  onFinish,
+  doneNote,
+}: {
+  onClose: () => void;
+  lang?: FeelingLang;
+  source: ToolSource;
+  onFinish?: () => void;
+  doneNote?: string;
+}) {
+  const t = copy[lang];
+  const { reasons } = useSafetyNotes();
+  // The Hope Card comes with the plan, so only plan users hear about it.
+  const hasPlan = useSavedPlan() !== null;
+  const [isDone, setIsDone] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const counted = useRef(false);
+
+  useEffect(() => {
+    boxRef.current?.focus({ preventScroll: true });
+    boxRef.current?.scrollIntoView({ block: 'nearest' });
+    if (counted.current) return;
+    counted.current = true;
+    analyticsService.recordClick(`tool_reasons_start_${source}`);
+  }, [source]);
+
+  if (isDone) {
+    return (
+      <ToolFinish
+        kind="reasons"
+        lang={lang}
+        source={source}
+        title={t.doneTitle}
+        text={t.doneText}
+        doneNote={doneNote}
+        ask={false}
+        onClose={onClose}
+      />
+    );
+  }
+
+  return (
+    <div
+      ref={boxRef}
+      tabIndex={-1}
+      role="group"
+      aria-label={t.label}
+      className={panelClass}
+    >
+      <ReasonsEditor lang={lang} />
+
+      <p className="mt-4 text-sm">
+        {t.saved}
+        {hasPlan && ` ${t.card}`}
+      </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"

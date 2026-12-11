@@ -7,10 +7,10 @@ import {
   planBackup,
   readBackup,
   requestPersistentStorage,
-  savePlan,
   useSavedPlan,
 } from '@/lib/actionPlanStore';
 import { restoreCheckIns, type CheckIn } from '@/lib/checkIns';
+import { savePlanKeepingSafetyPlan } from '@/lib/safetyPlanStore';
 import { downloadFile } from '@/lib/download';
 import type { FeelingLang } from '@/lib/feelingPages';
 import type { PerLang } from '@/lib/i18n';
@@ -111,7 +111,7 @@ export function RestoreCheckIns({
     analyticsService.recordClick('checkin_backup_restore');
     onRestored?.();
     restoreCheckIns(backup.checkIns);
-    if (backup.plan && !hasPlan) savePlan(backup.plan);
+    if (backup.plan && !hasPlan) savePlanKeepingSafetyPlan(backup.plan);
     requestPersistentStorage();
     setStatus('restored');
   };

@@ -13,9 +13,9 @@
 const PAGES = 'hb-pages-v1';
 const FILES = 'hb-files-v1';
 const MAX_FILES = 150;
-// Saved up front, so the installed app (which opens /action-plan) works
-// offline even before those pages are visited again.
-const PRECACHE = ['/', '/action-plan'];
+// Saved up front, so the installed app (which opens /action-plan) and the
+// safety plan work offline even before those pages are visited again.
+const PRECACHE = ['/', '/action-plan', '/safety-plan'];
 const SKIP = /^\/(admin|carrier|login|reset-password|api)(\/|$)/;
 
 self.addEventListener('install', (event) => {
