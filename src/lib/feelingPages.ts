@@ -979,7 +979,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Samahan mo siya, kahit hindi mo alam ang sasabihin. Mag-message, magdala ng pagkain, o umupo lang sa tabi niya. Banggitin ang pangalan ng taong nawala, at makinig. Kumustahin pa rin siya pagkatapos ng libing, kapag bumalik na sa dati ang ibang tao.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -1064,7 +1063,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Maikling plano na isusulat mo habang kalmado ka, para magamit kapag dumating ang urge: ang mga senyales mo, ang mga bagay na nakakatulong, mga tao at lugar na nakakalibang sa iyo, kung sino ang tatawagan, ang crisis hotline, at kung paano gagawing mas ligtas ang paligid mo. Siyam na tanong ang libreng plano namin. Kung sasabihin mo roon na naiisip mong saktan ang sarili mo, safety plan ang uunahin nito.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'paano-mag-move-on-sa-ex',
@@ -1141,7 +1139,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Oo. Puwede mong sabihin nang tapat sa Diyos kung gaano kasakit, at humingi ng tulong para gumaling. Sumandal ka rin sa mga kaibigan at sa church mo. May mga verse para sa ganitong araw sa page namin na Bible verse para sa malungkot.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -1214,7 +1211,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Show up, even if you do not know what to say. Send a message, bring food, or sit with them. Say the name of the person who died, and listen. Keep checking in after the funeral, when most people go back to their lives.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -1299,7 +1295,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'A short plan you write while you are calm, for when the urge comes: your warning signs, things that help, people and places that distract you, who to call, crisis lines, and how to make your space safer. Our free plan asks 9 questions. If you tell it you have had thoughts of hurting yourself, it puts a safety plan first.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'how-to-get-over-a-breakup',
@@ -1375,7 +1370,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Yes. You can tell God honestly how much it hurts and ask for help to heal. Lean on friends and your church too. Our page of Bible verses for when you feel down has verses for days like this.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -1449,7 +1443,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Madalas itong tinatawag na mainitin ang ulo o madaling magalit. Kapag madalas ang galit at mahirap itong kontrolin, minsan tinatawag itong anger issues.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'hindi-ako-ligtas-sa-bahay',
@@ -1526,7 +1519,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Sabihin sa isang adult na pinagkakatiwalaan mo, gaya ng teacher, guidance counselor, kamag-anak o magulang ng kaibigan mo. Kung nasa panganib ka, tumawag sa 911. Hindi mo kasalanan ang nangyayari, at karapat-dapat kang maging ligtas.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'paano-tumigil-sa-bisyo',
@@ -1614,7 +1606,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Hindi. Problema sa kalusugan ang adiksyon, at dinadaanan din ito ng mga taong matibay ang pananampalataya. Puwede kang samahan ng dasal at ng mga kasama mo sa church, kasabay ng doktor o counselor. Kung bumalik ka ulit dito, dahilan iyon para humingi ng dagdag na suporta at magsimula ulit.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'how-to-control-anger',
@@ -1683,7 +1674,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'People often say mainitin ang ulo or madaling magalit. When anger comes often and is hard to control, people sometimes call it anger issues.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'not-safe-at-home',
@@ -1761,7 +1751,6 @@ export const feelingPages: FeelingPage[] = [
         a: "Tell an adult you trust, like a teacher, guidance counselor, relative or a friend's parent. If you are in danger, call 911. What is happening is not your fault, and you deserve to be safe.",
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'how-to-stop-an-addiction',
@@ -1849,7 +1838,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'No. Addiction is a health problem, and people with strong faith struggle with it too. Prayer and people at church can walk with you, alongside a doctor or counselor. If you slip, that is a reason to get more support and start again.',
       },
     ],
-    firstStep: 'ecoach',
   },
 ];
 
