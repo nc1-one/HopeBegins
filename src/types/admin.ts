@@ -294,3 +294,71 @@ export interface AddAdminPayload {
   last_name: string;
   email: string;
 }
+
+// ─────────────────────────────────────────────
+// Signing in, with two-step
+// ─────────────────────────────────────────────
+
+/** Who signed in, as the sign-in answer gives it. */
+export interface AdminSessionUser {
+  id: string;
+  email: string;
+  username: string;
+  role: string;
+  is_approved: boolean;
+  first_name: string;
+  last_name: string;
+}
+
+/** A finished sign-in: the tokens and who it is. */
+export interface AdminSignIn {
+  access: string;
+  refresh: string;
+  user: AdminSessionUser;
+  /** Only after signing in with a recovery code. */
+  recovery_codes_left?: number;
+}
+
+/** The password was right; now the code from the authenticator app. */
+export interface TwoStepChallenge {
+  two_step_required: true;
+  ticket: string;
+  expires_in: number;
+}
+
+/** The password was right, and two-step is required but not set up yet. */
+export interface TwoStepSetupChallenge {
+  two_step_setup_required: true;
+  ticket: string;
+  expires_in: number;
+}
+
+export type AdminLoginResult =
+  | AdminSignIn
+  | TwoStepChallenge
+  | TwoStepSetupChallenge;
+
+export interface TwoStepStatus {
+  enabled: boolean;
+  enabled_at: string | null;
+  recovery_codes_left: number;
+  /** True when the whole admin team must use two-step. */
+  required: boolean;
+}
+
+/** Shown once, while setting up. The server never sends the key again. */
+export interface TwoStepSetupKey {
+  secret: string;
+  otpauth_url: string;
+  issuer: string;
+  account: string;
+}
+
+export interface TwoStepConfirmResult extends TwoStepStatus {
+  /** Shown once. Each works one time, instead of a code. */
+  recovery_codes: string[];
+  /** Present when setup happened during sign-in. */
+  access?: string;
+  refresh?: string;
+  user?: AdminSessionUser;
+}
