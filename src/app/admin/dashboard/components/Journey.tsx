@@ -519,6 +519,24 @@ export function Journey({
                   ),
                 ],
               },
+              {
+                label: 'Added a daily check-in reminder',
+                values: [
+                  n('checkin_reminder_google') + n('checkin_reminder_ics'),
+                ],
+              },
+              {
+                label: 'Switched the look-back between 30 and 90 days',
+                values: [n('checkin_history_view')],
+              },
+              {
+                label: 'Backed up their check-ins',
+                values: [n('checkin_backup_download')],
+              },
+              {
+                label: 'Restored check-ins from a backup',
+                values: [n('checkin_backup_restore')],
+              },
               ecoach && {
                 label: 'E-coach from the check-in',
                 values: [n('ecoach_checkin')],

@@ -60,7 +60,7 @@ import { usePageLanguage } from '@/lib/pageLanguage';
 import { TAGLISH_TWINS, twinLinks } from '@/lib/taglishTwins';
 import { usePhoto } from '@/components/ui/PhotoTurn';
 import { forgetTool } from '@/lib/myTool';
-import { clearCheckIns } from '@/lib/checkIns';
+import { clearCheckIns, restoreCheckIns, useCheckIns } from '@/lib/checkIns';
 import { clearToolNotes } from '@/lib/toolNotes';
 import { calmerCount, clearToolChecks, useToolChecks } from '@/lib/toolChecks';
 import {
@@ -97,6 +97,8 @@ const ui = {
     restorePrompt: 'Made a plan before and saved a backup?',
     restore: 'Restore from a backup',
     restoreError: 'That file is not a HopeBegins plan backup.',
+    restoredCheckIns:
+      'Your daily check-ins are back on this phone. This file has no plan in it, so you can start a new plan above.',
     questionOf: (n: number, total: number) => `Question ${n} of ${total}`,
     progress: 'Progress',
     previous: 'Back',
@@ -195,7 +197,7 @@ const ui = {
       'Add HopeBegins to your home screen: open your browser menu, then "Add to Home screen".',
     backupTitle: 'Download a backup',
     backupText:
-      'A small file with your plan and progress. Keep it private. If your plan disappears or you change phones, open hopebegins.today/action-plan and choose "Restore from a backup".',
+      'A small file with your plan, your progress and your daily check-ins. Keep it private. If your plan disappears or you change phones, open hopebegins.today/action-plan and choose "Restore from a backup".',
     backupButton: 'Download my backup',
     print: 'Print or save as PDF',
     deletePlan: 'Delete my plan from this device',
@@ -228,6 +230,8 @@ const ui = {
     restorePrompt: 'Nakagawa ka na ba ng plano at may backup ka?',
     restore: 'Ibalik mula sa backup',
     restoreError: 'Hindi HopeBegins plan backup ang file na iyan.',
+    restoredCheckIns:
+      'Naibalik na sa phone na ito ang mga daily check-in mo. Walang plano sa file na ito, kaya puwede kang magsimula ng bagong plano sa itaas.',
     questionOf: (n: number, total: number) => `Tanong ${n} sa ${total}`,
     progress: 'Progress',
     previous: 'Bumalik',
@@ -332,7 +336,7 @@ const ui = {
       'Idagdag ang HopeBegins sa home screen mo: buksan ang menu ng browser, tapos "Add to Home screen".',
     backupTitle: 'Mag-download ng backup',
     backupText:
-      'Isang maliit na file na may plano at progress mo. Huwag itong ipasa sa iba. Kung mawala ang plano mo o magpalit ka ng phone, buksan ang hopebegins.today/action-plan at piliin ang "Ibalik mula sa backup".',
+      'Isang maliit na file na may plano, progress at mga daily check-in mo. Huwag itong ipasa sa iba. Kung mawala ang plano mo o magpalit ka ng phone, buksan ang hopebegins.today/action-plan at piliin ang "Ibalik mula sa backup".',
     backupButton: 'I-download ang backup ko',
     print: 'I-print o i-save bilang PDF',
     deletePlan: 'Burahin ang plano ko sa device na ito',
@@ -365,6 +369,8 @@ const ui = {
     restorePrompt: 'Tu as déjà fait un plan et gardé une sauvegarde ?',
     restore: 'Restaurer depuis une sauvegarde',
     restoreError: 'Ce fichier n’est pas une sauvegarde de plan HopeBegins.',
+    restoredCheckIns:
+      'Tes bilans du jour sont de retour sur ce téléphone. Ce fichier ne contient pas de plan, tu peux donc en commencer un nouveau plus haut.',
     questionOf: (n: number, total: number) => `Question ${n} sur ${total}`,
     progress: 'Progression',
     previous: 'Retour',
@@ -468,7 +474,7 @@ const ui = {
       'Ajoute HopeBegins à ton écran d’accueil : ouvre le menu de ton navigateur, puis « Ajouter à l’écran d’accueil ».',
     backupTitle: 'Télécharger une sauvegarde',
     backupText:
-      'Un petit fichier avec ton plan et tes progrès. Garde-le pour toi. Si ton plan disparaît ou si tu changes de téléphone, ouvre hopebegins.today/fr/action-plan et choisis « Restaurer depuis une sauvegarde ».',
+      'Un petit fichier avec ton plan, tes progrès et tes bilans du jour. Garde-le pour toi. Si ton plan disparaît ou si tu changes de téléphone, ouvre hopebegins.today/fr/action-plan et choisis « Restaurer depuis une sauvegarde ».',
     backupButton: 'Télécharger ma sauvegarde',
     print: 'Imprimer ou enregistrer en PDF',
     deletePlan: 'Supprimer mon plan de cet appareil',
@@ -504,6 +510,8 @@ const ui = {
       'Schon mal einen Plan gemacht und eine Sicherung gespeichert?',
     restore: 'Aus einer Sicherung wiederherstellen',
     restoreError: 'Diese Datei ist keine Sicherung eines HopeBegins-Plans.',
+    restoredCheckIns:
+      'Deine täglichen Check-ins sind wieder auf diesem Handy. In dieser Datei ist kein Plan, du kannst also oben einen neuen anfangen.',
     questionOf: (n: number, total: number) => `Frage ${n} von ${total}`,
     progress: 'Fortschritt',
     previous: 'Zurück',
@@ -609,7 +617,7 @@ const ui = {
       'Füge HopeBegins zu deinem Startbildschirm hinzu: Öffne das Menü deines Browsers und dann „Zum Startbildschirm hinzufügen“.',
     backupTitle: 'Eine Sicherung herunterladen',
     backupText:
-      'Eine kleine Datei mit deinem Plan und deinem Fortschritt. Behalte sie für dich. Wenn dein Plan verschwindet oder du ein neues Handy hast, öffne hopebegins.today/de/action-plan und wähle „Aus einer Sicherung wiederherstellen“.',
+      'Eine kleine Datei mit deinem Plan, deinem Fortschritt und deinen täglichen Check-ins. Behalte sie für dich. Wenn dein Plan verschwindet oder du ein neues Handy hast, öffne hopebegins.today/de/action-plan und wähle „Aus einer Sicherung wiederherstellen“.',
     backupButton: 'Meine Sicherung herunterladen',
     print: 'Drucken oder als PDF speichern',
     deletePlan: 'Meinen Plan von diesem Gerät löschen',
@@ -644,6 +652,8 @@ const ui = {
     restorePrompt: '¿Ya hiciste un plan y guardaste un respaldo?',
     restore: 'Restaurar desde un respaldo',
     restoreError: 'Ese archivo no es un respaldo de un plan de HopeBegins.',
+    restoredCheckIns:
+      'Tus chequeos diarios volvieron a este celular. Este archivo no tiene un plan, así que puedes empezar uno nuevo arriba.',
     questionOf: (n: number, total: number) => `Pregunta ${n} de ${total}`,
     progress: 'Progreso',
     previous: 'Atrás',
@@ -748,7 +758,7 @@ const ui = {
       'Agrega HopeBegins a tu pantalla de inicio: abre el menú del navegador y luego “Agregar a la pantalla principal”.',
     backupTitle: 'Descargar un respaldo',
     backupText:
-      'Un archivo pequeño con tu plan y tu avance. Guárdalo en privado. Si tu plan desaparece o cambias de celular, abre hopebegins.today/es/action-plan y elige “Restaurar desde un respaldo”.',
+      'Un archivo pequeño con tu plan, tu avance y tus chequeos diarios. Guárdalo en privado. Si tu plan desaparece o cambias de celular, abre hopebegins.today/es/action-plan y elige “Restaurar desde un respaldo”.',
     backupButton: 'Descargar mi respaldo',
     print: 'Imprimir o guardar como PDF',
     deletePlan: 'Borrar mi plan de este dispositivo',
@@ -781,6 +791,8 @@ const ui = {
     restorePrompt: '전에 계획을 만들고 백업을 저장해 두었나요?',
     restore: '백업에서 복원하기',
     restoreError: '이 파일은 HopeBegins 계획 백업이 아니에요.',
+    restoredCheckIns:
+      '체크인 기록을 이 휴대폰에 다시 불러왔어요. 이 파일에는 계획이 없으니 위에서 새 계획을 시작할 수 있어요.',
     questionOf: (n: number, total: number) => `질문 ${n}/${total}`,
     progress: '진행 상황',
     previous: '뒤로',
@@ -880,7 +892,7 @@ const ui = {
       'HopeBegins를 홈 화면에 추가하세요. 브라우저 메뉴를 열고 ‘홈 화면에 추가’를 누르면 돼요.',
     backupTitle: '백업 다운로드하기',
     backupText:
-      '계획과 진행 상황이 담긴 작은 파일이에요. 다른 사람과 공유하지 마세요. 계획이 사라지거나 휴대폰을 바꾸면 hopebegins.today/ko/action-plan을 열고 ‘백업에서 복원하기’를 고르세요.',
+      '계획과 진행 상황, 매일의 체크인 기록이 담긴 작은 파일이에요. 다른 사람과 공유하지 마세요. 계획이 사라지거나 휴대폰을 바꾸면 hopebegins.today/ko/action-plan을 열고 ‘백업에서 복원하기’를 고르세요.',
     backupButton: '내 백업 다운로드하기',
     print: '인쇄하거나 PDF로 저장하기',
     deletePlan: '이 기기에서 내 계획 삭제하기',
@@ -1773,13 +1785,14 @@ function CheckInCard({
 function SavePlanCard({ saved, t }: { saved: SavedPlan; t: Copy }) {
   const homeScreen = useHomeScreenStatus();
   const canPromptInstall = useCanPromptInstall();
+  const checkIns = useCheckIns();
 
   const downloadBackup = () => {
     analyticsService.recordClick('plan_backup_download');
     const date = new Date().toISOString().slice(0, 10);
     downloadFile(
       `hopebegins-plan-${date}.json`,
-      planBackup(saved),
+      planBackup(saved, checkIns),
       'application/json'
     );
   };
@@ -1843,18 +1856,25 @@ function SavePlanCard({ saved, t }: { saved: SavedPlan; t: Copy }) {
 
 function RestoreBackup({ t }: { t: Copy }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [error, setError] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'checkIns' | 'error'>('idle');
 
   const restore = async (file: File | undefined) => {
     if (!file) return;
-    const plan = readBackup(await file.text());
-    if (!plan) {
-      setError(true);
+    const backup = readBackup(await file.text());
+    if (!backup) {
+      setStatus('error');
+      return;
+    }
+    restoreCheckIns(backup.checkIns);
+    requestPersistentStorage();
+    // A file made on the check-in page holds only check-ins.
+    if (!backup.plan) {
+      analyticsService.recordClick('checkin_backup_restore');
+      setStatus('checkIns');
       return;
     }
     analyticsService.recordClick('plan_backup_restore');
-    savePlanKeepingSafetyPlan(plan);
-    requestPersistentStorage();
+    savePlanKeepingSafetyPlan(backup.plan);
     window.scrollTo({ top: 0 });
   };
 
@@ -1875,7 +1895,7 @@ function RestoreBackup({ t }: { t: Copy }) {
       <button
         type="button"
         onClick={() => {
-          setError(false);
+          setStatus('idle');
           inputRef.current?.click();
         }}
         className="inline-flex min-h-11 items-center gap-1.5 font-bold underline underline-offset-4 hover:text-[#5c4f3b]"
@@ -1883,11 +1903,14 @@ function RestoreBackup({ t }: { t: Copy }) {
         <Upload className="h-4 w-4" />
         {t.restore}
       </button>
-      {error && (
+      {status === 'error' && (
         <p className="mt-3 text-sm text-red-700" role="alert">
           {t.restoreError}
         </p>
       )}
+      <p role="status" className="mt-3 empty:hidden">
+        {status === 'checkIns' ? t.restoredCheckIns : ''}
+      </p>
     </div>
   );
 }
