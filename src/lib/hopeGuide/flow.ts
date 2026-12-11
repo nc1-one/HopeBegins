@@ -470,7 +470,6 @@ export const FLOW: Record<NodeId, GuideNode> = {
     choices: ['crisis:yes', 'hopelessSafe', 'helpNow:skip'],
   },
   burden: {
-    cards: ['safetyPlan'],
     verse: 'psa-34-18',
     choices: ['crisis:yes', 'hopelessSafe', 'helpNow:skip'],
   },
