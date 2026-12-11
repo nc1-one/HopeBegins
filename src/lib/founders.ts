@@ -4,7 +4,8 @@ import type { Lang } from './i18n';
  * Who runs HopeBegins, as the site and Google name them. Only true facts,
  * as the founders gave them on 11 December 2026: Genesis and Hope Alegata,
  * a married couple, run HopeBegins through HopeBegins Today Inc.
- * (SEC-registered). Hope is a registered psychometrician (RPm) and a
+ * (SEC-registered). Genesis comes from tech and builds HopeBegins.
+ * Hope is a registered psychometrician (RPm) and a
  * certified CBT coach, and reviewed the feeling and guide pages.
  */
 export const LEGAL_NAME = 'HopeBegins Today Inc.';

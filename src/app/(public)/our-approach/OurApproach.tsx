@@ -55,7 +55,7 @@ const copy: PerLangNoTl<{
     whoIntro:
       'HopeBegins was founded by Genesis and Hope Alegata, a married couple. Together, our mission is simple: help in less than a minute.',
     genesis:
-      'Co-founder. Together with Hope, Genesis has been helping people through hard days: listening, praying with them and counseling them.',
+      'Co-founder. Genesis comes from tech and builds HopeBegins, and together with Hope has been helping people through hard days: listening, praying with them and counseling them.',
     hope: 'Co-founder. Hope is a registered psychometrician and a certified CBT coach, and reviewed the feeling and guide pages on HopeBegins.',
     legal:
       'The organization behind HopeBegins is HopeBegins Today Inc., registered with the Securities and Exchange Commission (SEC) of the Philippines.',
@@ -80,7 +80,7 @@ const copy: PerLangNoTl<{
     whoIntro:
       'HopeBegins a été fondé par Genesis et Hope Alegata, un couple marié. Ensemble, notre mission est simple : de l’aide en moins d’une minute.',
     genesis:
-      'A cofondé HopeBegins. Avec Hope, Genesis aide des personnes à traverser les jours difficiles : en les écoutant, en priant avec elles et en les conseillant.',
+      'A cofondé HopeBegins. Genesis vient de la tech et construit HopeBegins. Avec Hope, Genesis aide des personnes à traverser les jours difficiles : en les écoutant, en priant avec elles et en les conseillant.',
     hope: 'A cofondé HopeBegins. Hope est titulaire d’une licence de psychométrie aux Philippines (RPm) et d’une certification de coach en TCC.',
     legal:
       'La structure derrière HopeBegins est HopeBegins Today Inc., enregistrée auprès de la Securities and Exchange Commission (SEC) des Philippines.',
@@ -105,7 +105,7 @@ const copy: PerLangNoTl<{
     whoIntro:
       'HopeBegins wurde von Genesis und Hope Alegata gegründet, einem Ehepaar. Gemeinsam haben wir eine einfache Mission: Hilfe in weniger als einer Minute.',
     genesis:
-      'Hat HopeBegins mitgegründet. Zusammen mit Hope hilft Genesis Menschen durch schwere Tage: zuhören, mit ihnen beten und sie beraten.',
+      'Hat HopeBegins mitgegründet. Genesis kommt aus der Tech-Branche und baut HopeBegins. Zusammen mit Hope hilft Genesis Menschen durch schwere Tage: zuhören, mit ihnen beten und sie beraten.',
     hope: 'Hat HopeBegins mitgegründet. Hope hat auf den Philippinen eine staatliche Zulassung in Psychometrie (RPm) und ein Zertifikat als KVT-Coach.',
     legal:
       'Hinter HopeBegins steht die HopeBegins Today Inc., eingetragen bei der philippinischen Wertpapier- und Börsenaufsicht (SEC).',
@@ -130,7 +130,7 @@ const copy: PerLangNoTl<{
     whoIntro:
       'HopeBegins lo fundaron Genesis y Hope Alegata, un matrimonio. Nuestra misión es sencilla: ayuda en menos de un minuto.',
     genesis:
-      'Cofundó HopeBegins. Con Hope, Genesis ayuda a personas a atravesar días difíciles: escuchándolas, orando con ellas y aconsejándolas.',
+      'Cofundó HopeBegins. Genesis viene del mundo de la tecnología y construye HopeBegins. Con Hope, ayuda a personas a atravesar días difíciles: escuchándolas, orando con ellas y aconsejándolas.',
     hope: 'Cofundó HopeBegins. Hope tiene licencia de psicometría en Filipinas (RPm) y certificación como coach en TCC.',
     legal:
       'Detrás de HopeBegins está HopeBegins Today Inc., registrada ante la Comisión de Bolsa y Valores (SEC) de Filipinas.',
@@ -155,7 +155,7 @@ const copy: PerLangNoTl<{
     whoIntro:
       'HopeBegins는 부부인 Genesis와 Hope Alegata가 세웠어요. 저희의 사명은 단순해요. 1분 안에 도움이 닿게 하는 거예요.',
     genesis:
-      'HopeBegins 공동 창립자. Hope와 함께 힘든 날을 보내는 사람들의 이야기를 들어 주고, 함께 기도하고, 상담하며 도와 왔어요.',
+      'HopeBegins 공동 창립자. IT 분야 출신으로 HopeBegins를 직접 만들고 있어요. Hope와 함께 힘든 날을 보내는 사람들의 이야기를 들어 주고, 함께 기도하고, 상담하며 도와 왔어요.',
     hope: 'HopeBegins 공동 창립자. 필리핀 국가 면허를 가진 심리측정사(RPm)이자 인증받은 CBT 코치예요.',
     legal:
       'HopeBegins는 필리핀 증권거래위원회(SEC)에 등록된 HopeBegins Today Inc.가 운영해요.',
