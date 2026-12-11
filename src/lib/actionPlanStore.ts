@@ -7,6 +7,7 @@ import {
   type QuestionKey,
   type TimeOfDay,
 } from './actionPlan';
+import { cleanCheckIns, type CheckIn } from './checkIns';
 
 /**
  * The visitor's plan, saved only in this browser so they can come back to it
@@ -136,7 +137,11 @@ export function requestPersistentStorage() {
 }
 
 // A backup is a file the visitor keeps. It never passes through HopeBegins.
+// Version 2 adds the daily check-ins, and may hold only those when there is
+// no plan (made from the check-in page). Version 1 files hold just the plan
+// and still restore.
 const BACKUP_KIND = 'hopebegins-plan';
+const BACKUP_VERSION = 2;
 const QUESTION_KEYS: QuestionKey[] = [
   'down',
   'interest',
@@ -150,9 +155,15 @@ const QUESTION_KEYS: QuestionKey[] = [
 ];
 const TIMES: TimeOfDay[] = ['morning', 'midday', 'evening', 'bedtime'];
 
-export function planBackup(plan: SavedPlan) {
+export function planBackup(plan: SavedPlan | null, checkIns: CheckIn[]) {
   return JSON.stringify(
-    { kind: BACKUP_KIND, version: 1, savedAt: new Date().toISOString(), plan },
+    {
+      kind: BACKUP_KIND,
+      version: BACKUP_VERSION,
+      savedAt: new Date().toISOString(),
+      ...(plan && { plan }),
+      checkIns,
+    },
     null,
     2
   );
@@ -161,19 +172,33 @@ export function planBackup(plan: SavedPlan) {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** Reads a backup file, keeping only fields the plan understands. */
-export function readBackup(text: string): SavedPlan | null {
+/** What a backup file brings back: the plan if it has one, and any check-ins. */
+export interface Backup {
+  plan: SavedPlan | null;
+  checkIns: CheckIn[];
+}
+
+/**
+ * Reads a backup file, keeping only fields the plan and check-ins
+ * understand. Null when it isn't a backup or has nothing to bring back.
+ */
+export function readBackup(text: string): Backup | null {
   let data: unknown;
   try {
     data = JSON.parse(text);
   } catch {
     return null;
   }
-  if (!isRecord(data) || data.kind !== BACKUP_KIND || !isRecord(data.plan)) {
-    return null;
-  }
-  const plan = data.plan;
+  if (!isRecord(data) || data.kind !== BACKUP_KIND) return null;
+  const plan = readPlan(data.plan);
+  const checkIns = cleanCheckIns(data.checkIns);
+  if (!plan && checkIns.length === 0) return null;
+  return { plan, checkIns };
+}
+
+function readPlan(plan: unknown): SavedPlan | null {
   if (
+    !isRecord(plan) ||
     typeof plan.startedAt !== 'string' ||
     Number.isNaN(Date.parse(plan.startedAt)) ||
     !isRecord(plan.answers)

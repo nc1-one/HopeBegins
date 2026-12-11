@@ -1,17 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from '@/components/ui/LocalLink';
-import {
-  ArrowLeft,
-  Cloud,
-  CloudLightning,
-  CloudRain,
-  CloudSun,
-  MessageCircle,
-  Sun,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowLeft, MessageCircle } from 'lucide-react';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { ToolExercise, type ToolKind } from '@/components/tools/ToolExercise';
 import {
@@ -39,24 +30,22 @@ import { LANG_INFO, type PerLang } from '@/lib/i18n';
 import { pathIn } from '@/lib/taglishTwins';
 import { localDay } from '@/lib/toolNotes';
 import { analyticsService } from '@/services/analyticsService';
+import { CheckInBackup, RestoreCheckIns } from './CheckInBackup';
+import { CheckInReminder } from './CheckInReminder';
+import { MoodOverTime } from './MoodOverTime';
 import { Sampaguita } from './Sampaguita';
+import { WEATHER, WeatherIcon } from './weather';
 import { CrisisSentence } from '@/components/help/Crisis';
 
 /**
  * The daily check-in, in taps: the weather inside you today and what is on
  * your mind, then one small thing to try. Each day checked in grows a
  * sampaguita and unlocks a verse at each step. The tally is days, all time
- * and this week, so missing a day costs nothing. Everything stays on the
- * phone; the site counts only that a check-in happened.
+ * and this week, so missing a day costs nothing. Under it: the last 30 or
+ * 90 days at a glance, a daily calendar reminder they can choose, and a
+ * backup file. Everything stays on the phone; the site counts only that a
+ * check-in happened.
  */
-
-const WEATHER: { value: Weather; icon: LucideIcon }[] = [
-  { value: 1, icon: CloudLightning },
-  { value: 2, icon: CloudRain },
-  { value: 3, icon: Cloud },
-  { value: 4, icon: CloudSun },
-  { value: 5, icon: Sun },
-];
 
 // A verse for each step of the plant, then one more for every bloom after.
 const STAGE_VERSES: VerseKey[] = [
@@ -647,23 +636,14 @@ function toolsFor(weather: Weather, areas: Area[]): ToolKind[] {
 
 type Outcome = 'first' | 'back' | 'grew' | 'done' | 'again';
 
+const noSubscribe = () => () => {};
+
 function CrisisLine({ lang }: { lang: FeelingLang }) {
   return (
     <p className="text-sm leading-relaxed">
       <CrisisSentence lang={lang} lead />
     </p>
   );
-}
-
-function WeatherIcon({
-  weather,
-  className,
-}: {
-  weather: Weather;
-  className?: string;
-}) {
-  const Icon = WEATHER[weather - 1].icon;
-  return <Icon aria-hidden className={className} />;
 }
 
 export function DailyCheckIn({ lang }: { lang: FeelingLang }) {
@@ -678,6 +658,13 @@ export function DailyCheckIn({ lang }: { lang: FeelingLang }) {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [openTool, setOpenTool] = useState<ToolKind | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // The server can't see the phone's check-ins, so the restore link waits
+  // for the browser and never flashes up for someone who has some.
+  const isClient = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false
+  );
 
   // Each new step or result is announced by moving focus to its heading.
   useEffect(() => {
@@ -717,40 +704,48 @@ export function DailyCheckIn({ lang }: { lang: FeelingLang }) {
     return (
       <div className="hb-step-in" key={step}>
         {step === 'weather' ? (
-          <fieldset>
-            <legend className="contents">
-              <h2
-                ref={headingRef}
-                tabIndex={-1}
-                className="text-balance font-playfair text-3xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em] focus:outline-none md:text-4xl"
-              >
-                {t.weatherTitle}
-              </h2>
-            </legend>
-            <p className="mt-3 text-[#6E5F47]">{t.weatherHint}</p>
-            <div className="mt-6 grid grid-cols-5 gap-2 sm:gap-3">
-              {WEATHER.map(({ value, icon: Icon }) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={weather === value}
-                  onClick={() => {
-                    setWeather(value);
-                    setStep('areas');
-                  }}
-                  className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border border-[#DFE7CF] bg-white px-1 py-3 text-center font-poppins text-xs font-medium text-[#6E5F47] transition-colors hover:border-[#AEC488] hover:bg-[#F6F8F1] aria-pressed:border-[#6E5F47] aria-pressed:bg-[#F6F8F1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40 sm:text-sm"
+          <>
+            <fieldset>
+              <legend className="contents">
+                <h2
+                  ref={headingRef}
+                  tabIndex={-1}
+                  className="text-balance font-playfair text-3xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em] focus:outline-none md:text-4xl"
                 >
-                  <Icon
-                    aria-hidden
-                    strokeWidth={1.6}
-                    className="h-8 w-8 text-[#91AFAA]"
-                  />
-                  {t.weather[value]}
-                </button>
-              ))}
-            </div>
-            <p className="mt-6 text-sm text-[#6E5F47]">{t.privacy}</p>
-          </fieldset>
+                  {t.weatherTitle}
+                </h2>
+              </legend>
+              <p className="mt-3 text-[#6E5F47]">{t.weatherHint}</p>
+              <div className="mt-6 grid grid-cols-5 gap-2 sm:gap-3">
+                {WEATHER.map(({ value, icon: Icon }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={weather === value}
+                    onClick={() => {
+                      setWeather(value);
+                      setStep('areas');
+                    }}
+                    className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border border-[#DFE7CF] bg-white px-1 py-3 text-center font-poppins text-xs font-medium text-[#6E5F47] transition-colors hover:border-[#AEC488] hover:bg-[#F6F8F1] aria-pressed:border-[#6E5F47] aria-pressed:bg-[#F6F8F1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40 sm:text-sm"
+                  >
+                    <Icon
+                      aria-hidden
+                      strokeWidth={1.6}
+                      className="h-8 w-8 text-[#91AFAA]"
+                    />
+                    {t.weather[value]}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-6 text-sm text-[#6E5F47]">{t.privacy}</p>
+            </fieldset>
+            {/* A new phone: bring back check-ins from a backup file. */}
+            {isClient && checkIns.length === 0 && (
+              <div className="mt-2">
+                <RestoreCheckIns lang={lang} withPrompt />
+              </div>
+            )}
+          </>
         ) : (
           <fieldset>
             <legend className="contents">
@@ -997,6 +992,8 @@ export function DailyCheckIn({ lang }: { lang: FeelingLang }) {
         </section>
       )}
 
+      <CheckInReminder lang={lang} />
+
       {recent.length > 1 && (
         <section aria-labelledby="recent-title" className="mt-10">
           <h3
@@ -1025,6 +1022,14 @@ export function DailyCheckIn({ lang }: { lang: FeelingLang }) {
         </section>
       )}
 
+      {checkIns.length > 1 && (
+        <MoodOverTime
+          lang={lang}
+          checkIns={checkIns}
+          weatherNames={t.weather}
+        />
+      )}
+
       {verses.length > 0 && (
         <details className="group mt-8 border-t border-[#E2DFDA] pt-6 text-[#6E5F47]">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-poppins font-semibold underline-offset-4 hover:underline">
@@ -1043,6 +1048,8 @@ export function DailyCheckIn({ lang }: { lang: FeelingLang }) {
           <p className="mt-4 text-xs">{VERSE_ATTRIBUTION[lang]}</p>
         </details>
       )}
+
+      <CheckInBackup lang={lang} checkIns={checkIns} />
 
       <button
         type="button"
