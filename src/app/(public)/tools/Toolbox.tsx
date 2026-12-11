@@ -11,7 +11,6 @@ import { TrackedLink } from '@/components/ui/TrackedLink';
 import { groupClass, rowClass } from '@/components/ui/listStyles';
 import { LanguageSwitch } from '@/components/ui/LanguageSwitch';
 import { WAR_ROOM_URL } from '@/lib/actionPlan';
-import { useSavedPlan } from '@/lib/actionPlanStore';
 import type { FeelingLang } from '@/lib/feelingPages';
 import { setLanguage, useLanguage } from '@/lib/languagePreference';
 import { pathIn, TAGLISH_TWINS, twinLinks } from '@/lib/taglishTwins';
@@ -788,8 +787,6 @@ const copy = {
     subtitle:
       'Most take a few taps and a few minutes. Nothing you pick leaves your phone.',
     pick: "What's happening?",
-    needsPlan: 'Your reasons are kept with your plan on this phone.',
-    makePlan: 'Make your free plan first',
     ecoach: 'Or talk to an e-coach on Messenger',
     close: 'Close',
   },
@@ -798,9 +795,6 @@ const copy = {
     subtitle:
       'Ilang tap at ilang minuto lang ang karamihan. Hindi umaalis sa phone mo ang anumang pipiliin mo.',
     pick: 'Ano ang nangyayari?',
-    needsPlan:
-      'Naka-save ang mga dahilan mo kasama ng plano mo sa phone na ito.',
-    makePlan: 'Gumawa muna ng libreng plano',
     ecoach: 'O kausapin ang isang e-coach sa Messenger',
     close: 'Isara',
   },
@@ -809,8 +803,6 @@ const copy = {
     subtitle:
       'La plupart se font en quelques touches et quelques minutes. Rien de ce que tu choisis ne quitte ton téléphone.',
     pick: 'Qu’est-ce qui se passe ?',
-    needsPlan: 'Tes raisons sont gardées avec ton plan, sur ce téléphone.',
-    makePlan: 'Crée d’abord ton plan gratuit',
     ecoach: 'Ou parle à quelqu’un',
     close: 'Fermer',
   },
@@ -819,9 +811,6 @@ const copy = {
     subtitle:
       'Meist reichen ein paar Minuten und ein paar Mal Tippen. Nichts, was du auswählst, verlässt dein Handy.',
     pick: 'Was ist gerade los?',
-    needsPlan:
-      'Deine Gründe werden zusammen mit deinem Plan auf diesem Handy gespeichert.',
-    makePlan: 'Erstell zuerst deinen kostenlosen Plan',
     ecoach: 'Oder rede mit jemandem',
     close: 'Schließen',
   },
@@ -830,8 +819,6 @@ const copy = {
     subtitle:
       'Casi todas se usan con unos cuantos toques, en pocos minutos. Nada de lo que eliges sale de tu celular.',
     pick: '¿Qué está pasando?',
-    needsPlan: 'Tus razones se guardan junto con tu plan en este celular.',
-    makePlan: 'Primero haz tu plan gratuito',
     ecoach: 'O habla con alguien',
     close: 'Cerrar',
   },
@@ -840,8 +827,6 @@ const copy = {
     subtitle:
       '대부분 몇 번 누르고 몇 분이면 끝나요. 고른 내용은 휴대폰 밖으로 나가지 않아요.',
     pick: '지금 어떤가요?',
-    needsPlan: '이유는 이 휴대폰에 계획과 함께 저장돼요.',
-    makePlan: '먼저 무료 계획 만들기',
     ecoach: '아니면 누군가와 이야기해 보세요',
     close: '닫기',
   },
@@ -920,8 +905,6 @@ function ToolCard({
   const tool = TOOLS[kind];
   const t = copy[lang];
   const rowRef = useRef<HTMLButtonElement>(null);
-  const plan = useSavedPlan();
-  const needsPlan = kind === 'reasons' && !plan;
 
   // Back to the row once the tool closes.
   const close = () => {
@@ -960,35 +943,16 @@ function ToolCard({
           <p className="px-2 text-sm text-[#6E5F47] leading-relaxed sm:px-0">
             {tool.text[lang]} {tool.why[lang]}
           </p>
-          {needsPlan ? (
-            <p className="mt-3 px-2 text-sm text-[#6E5F47] sm:px-0">
-              {t.needsPlan}{' '}
-              <Link
-                href={pathIn('/action-plan', lang)}
-                className="inline-flex min-h-11 items-center font-bold underline underline-offset-4"
-              >
-                {t.makePlan}
-              </Link>
-            </p>
-          ) : (
-            <>
-              <ToolExercise
-                kind={kind}
-                lang={lang}
-                source="page"
-                onClose={close}
-              />
-              {/* These two have no close button of their own. */}
-              {(kind === 'message' || kind === 'worry-note') && (
-                <button
-                  type="button"
-                  onClick={close}
-                  className="mt-3 inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-[#6E5F47] underline underline-offset-4 hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40"
-                >
-                  {t.close}
-                </button>
-              )}
-            </>
+          <ToolExercise kind={kind} lang={lang} source="page" onClose={close} />
+          {/* These two have no close button of their own. */}
+          {(kind === 'message' || kind === 'worry-note') && (
+            <button
+              type="button"
+              onClick={close}
+              className="mt-3 inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-[#6E5F47] underline underline-offset-4 hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40"
+            >
+              {t.close}
+            </button>
           )}
         </div>
       )}

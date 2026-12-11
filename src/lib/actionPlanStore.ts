@@ -101,13 +101,16 @@ export function savePlan(plan: SavedPlan) {
   write(JSON.stringify(plan));
 }
 
-export function updatePlan(update: (plan: SavedPlan) => SavedPlan) {
+/** Changes the saved plan. Returns false when there is no plan to change. */
+export function updatePlan(update: (plan: SavedPlan) => SavedPlan): boolean {
   const raw = read();
-  if (!raw) return;
+  if (!raw) return false;
   try {
     savePlan(update(JSON.parse(raw) as SavedPlan));
+    return true;
   } catch {
     // Ignore a corrupted entry; the next savePlan replaces it.
+    return false;
   }
 }
 

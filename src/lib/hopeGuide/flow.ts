@@ -239,6 +239,7 @@ export const CARDS = {
   approach: { href: '/our-approach' },
   privacy: { href: '/privacy' },
   help: { href: '/help' },
+  safetyPlan: { href: '/safety-plan' },
 } satisfies Record<string, { href: string; langs?: Lang[] }>;
 export type CardId = keyof typeof CARDS;
 
@@ -469,28 +470,34 @@ export const FLOW: Record<NodeId, GuideNode> = {
     choices: ['crisis:yes', 'hopelessSafe', 'helpNow:skip'],
   },
   burden: {
+    cards: ['safetyPlan'],
     verse: 'psa-34-18',
     choices: ['crisis:yes', 'hopelessSafe', 'helpNow:skip'],
   },
   hopelessSafe: {
     steps: ['getStarted', 'person', 'plan', 'prayer'],
     story: 'givingUp',
+    cards: ['safetyPlan'],
     verse: 'heb-6-19',
     choices: ['why', 'verse', 'handoff', 'concerns'],
   },
-  // No Hope AI here: it can't help in an emergency. People first.
+  // No Hope AI here: it can't help in an emergency. People first, then a
+  // safety plan to keep for the next hard moment.
   crisis: {
     show: 'crisis',
+    cards: ['safetyPlan'],
     verse: 'psa-34-18',
     choices: ['hopelessSafe:safe', 'prayNow'],
   },
   helpNow: {
     show: 'crisis',
+    cards: ['safetyPlan'],
     verse: 'psa-46-1',
     choices: ['hopelessSafe:safe', 'feelings'],
   },
   danger: {
     show: 'crisis',
+    cards: ['safetyPlan'],
     verse: 'psa-46-1',
     choices: ['hopelessSafe:safe', 'prayNow'],
   },

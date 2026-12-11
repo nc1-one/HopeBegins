@@ -589,6 +589,10 @@ export const fr: GuideCopy = {
       title: 'Lignes d’écoute gratuites',
       note: 'Lignes de crise et d’écoute dans ton pays',
     },
+    safetyPlan: {
+      title: 'Fais ton plan de sécurité',
+      note: 'Six étapes pour les moments difficiles, gardées sur ton téléphone',
+    },
   },
   steps: {
     calm: {

@@ -573,6 +573,10 @@ export const ko: GuideCopy = {
       title: '무료 상담 전화',
       note: '내 나라의 위기 상담과 이야기 들어 주는 전화',
     },
+    safetyPlan: {
+      title: '내 안전 계획 만들기',
+      note: '힘든 순간을 위한 여섯 단계, 내 휴대폰에 저장돼요',
+    },
   },
   steps: {
     calm: {

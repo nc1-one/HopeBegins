@@ -585,6 +585,10 @@ export const de: GuideCopy = {
       title: 'Kostenlose Hilfetelefone',
       note: 'Krisen- und Gesprächstelefone in deinem Land',
     },
+    safetyPlan: {
+      title: 'Mach deinen Sicherheitsplan',
+      note: 'Sechs Schritte für schwere Momente, gespeichert auf deinem Handy',
+    },
   },
   steps: {
     calm: {

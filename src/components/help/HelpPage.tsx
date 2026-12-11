@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowRight } from 'lucide-react';
 import Link from '@/components/ui/LocalLink';
 import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
 import { EcoachLink } from '@/components/ui/EcoachLink';
@@ -24,6 +25,8 @@ const copy: PerLang<{
   hours: string;
   free: string;
   emergency: (n: string) => string;
+  safetyPlanTitle: string;
+  safetyPlanNote: string;
   elsewhere: string;
   chat: string;
   moreHeading: string;
@@ -45,6 +48,8 @@ const copy: PerLang<{
     hours: 'Hours:',
     free: 'Free',
     emergency: (n) => `In immediate danger, call ${n}.`,
+    safetyPlanTitle: 'Make your safety plan',
+    safetyPlanNote: 'Six steps for hard moments, saved on your phone.',
     elsewhere: 'Your country not here? Find a free helpline:',
     chat: 'Chat or text',
     moreHeading: 'More ways to talk',
@@ -67,6 +72,9 @@ const copy: PerLang<{
     hours: 'Oras:',
     free: 'Libre',
     emergency: (n) => `Kung nasa panganib ka ngayon, tumawag sa ${n}.`,
+    safetyPlanTitle: 'Gumawa ng safety plan mo',
+    safetyPlanNote:
+      'Anim na hakbang para sa mabibigat na sandali, naka-save sa phone mo.',
     elsewhere: 'Wala rito ang bansa mo? Maghanap ng libreng helpline:',
     chat: 'Mag-chat o mag-text',
     moreHeading: 'Iba pang puwedeng kausapin',
@@ -89,6 +97,9 @@ const copy: PerLang<{
     hours: 'Horaires :',
     free: 'Gratuit',
     emergency: (n) => `En cas de danger immédiat, appelle le ${n}.`,
+    safetyPlanTitle: 'Fais ton plan de sécurité',
+    safetyPlanNote:
+      'Six étapes pour les moments difficiles, gardées sur ton téléphone.',
     elsewhere: 'Ton pays n’est pas là ? Trouve une ligne d’écoute gratuite :',
     chat: 'Discuter ou écrire',
     moreHeading: 'D’autres façons de parler',
@@ -110,6 +121,9 @@ const copy: PerLang<{
     hours: 'Erreichbar:',
     free: 'Kostenlos',
     emergency: (n) => `Bei akuter Gefahr ruf die ${n} an.`,
+    safetyPlanTitle: 'Mach deinen Sicherheitsplan',
+    safetyPlanNote:
+      'Sechs Schritte für schwere Momente, gespeichert auf deinem Handy.',
     elsewhere: 'Dein Land fehlt? Hier findest du ein kostenloses Hilfetelefon:',
     chat: 'Chatten oder schreiben',
     moreHeading: 'Weitere Wege zum Reden',
@@ -131,6 +145,9 @@ const copy: PerLang<{
     hours: 'Horario:',
     free: 'Gratis',
     emergency: (n) => `Si estás en peligro inmediato, llama al ${n}.`,
+    safetyPlanTitle: 'Haz tu plan de seguridad',
+    safetyPlanNote:
+      'Seis pasos para los momentos difíciles, guardados en tu celular.',
     elsewhere: '¿Tu país no aparece? Encuentra una línea gratuita:',
     chat: 'Chatear o escribir',
     moreHeading: 'Otras formas de hablar',
@@ -152,6 +169,8 @@ const copy: PerLang<{
     hours: '운영 시간:',
     free: '무료',
     emergency: (n) => `지금 위험하다면 ${n}에 전화하세요.`,
+    safetyPlanTitle: '내 안전 계획 만들기',
+    safetyPlanNote: '힘든 순간을 위한 여섯 단계, 내 휴대폰에 저장돼요.',
     elsewhere: '목록에 내 나라가 없나요? 무료 상담 전화 찾기:',
     chat: '채팅이나 문자로 상담하기',
     moreHeading: '이야기할 수 있는 다른 방법',
@@ -274,6 +293,25 @@ export function HelpPage({ lang }: { lang: Lang }) {
               )}
             </section>
           )}
+
+          {/* A next step after the numbers, whatever the country. */}
+          <Link
+            href="/safety-plan"
+            className="group mt-6 flex min-h-11 items-center gap-3 rounded-2xl border border-[#DFE7CF] bg-white px-5 py-4 transition-colors hover:border-[#AEC488] hover:bg-[#F6F8F1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block font-poppins text-lg font-semibold">
+                {t.safetyPlanTitle}
+              </span>
+              <span className="block text-sm text-[#6E5F47]/85">
+                {t.safetyPlanNote}
+              </span>
+            </span>
+            <ArrowRight
+              aria-hidden
+              className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+            />
+          </Link>
 
           {listening.length > 0 && (
             <section aria-labelledby="listening-title" className="mt-10">

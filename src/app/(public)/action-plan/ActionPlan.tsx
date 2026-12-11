@@ -45,10 +45,10 @@ import {
   planBackup,
   readBackup,
   requestPersistentStorage,
-  savePlan,
   updatePlan,
   useSavedPlan,
 } from '@/lib/actionPlanStore';
+import { savePlanKeepingSafetyPlan } from '@/lib/safetyPlanStore';
 import { downloadFile } from '@/lib/download';
 import {
   promptInstall,
@@ -1853,7 +1853,7 @@ function RestoreBackup({ t }: { t: Copy }) {
       return;
     }
     analyticsService.recordClick('plan_backup_restore');
-    savePlan(plan);
+    savePlanKeepingSafetyPlan(plan);
     requestPersistentStorage();
     window.scrollTo({ top: 0 });
   };
@@ -1974,7 +1974,7 @@ export default function ActionPlan({
       }));
       if (finish === 'checkin') setFinish('tool');
     } else {
-      savePlan({
+      savePlanKeepingSafetyPlan({
         name: name.trim(),
         answers: nextAnswers,
         startedAt: record.date,
