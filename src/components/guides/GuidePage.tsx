@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Languages } from 'lucide-react';
 import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
+import { ReviewedBy } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
 import { feelingUi, getFeelingPage } from '@/lib/feelingPages';
+import { isReviewed } from '@/lib/founders';
 import { getGuide, type Guide } from '@/lib/guidePages';
 import { pageMetadata } from '@/lib/pageMetadata';
 import { photo, photoTurn } from '@/lib/photos';
@@ -234,6 +236,7 @@ export function GuidePage({
   const related = (guide.related ?? [])
     .map((other) => sitePage(other, guide.lang))
     .filter((link) => link !== undefined);
+  const reviewed = isReviewed(guide.lang);
   const structuredData = webPageJsonLd({
     path: intl ? withLocale(intl, `/${guide.slug}`) : `/${guide.slug}`,
     name: guide.metaTitle,
@@ -242,6 +245,7 @@ export function GuidePage({
     image: `/og/guides/${intl ? guide.pair : guide.slug}.jpg`,
     crumb: guide.label,
     faq: guide.faq,
+    reviewed,
   });
 
   return (
@@ -358,8 +362,12 @@ export function GuidePage({
               ))}
             </p>
           )}
-          {(guide.sources || guide.attribution || guide.checkedOn) && (
+          {(reviewed ||
+            guide.sources ||
+            guide.attribution ||
+            guide.checkedOn) && (
             <div className="mt-6 space-y-2 text-sm text-[#6E5F47]/85 leading-relaxed">
+              <ReviewedBy lang={guide.lang} />
               {guide.checkedOn && (
                 <p>
                   {checkedLabel[guide.lang] ?? checkedLabel.en}{' '}

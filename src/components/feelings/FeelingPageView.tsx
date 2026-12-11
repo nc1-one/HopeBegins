@@ -3,6 +3,7 @@ import Link from '@/components/ui/LocalLink';
 import { Languages } from 'lucide-react';
 import { CrisisSentence } from '@/components/help/Crisis';
 import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
+import { ReviewedBy } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
@@ -15,6 +16,7 @@ import {
   getFeelingPage,
   type FeelingPage,
 } from '@/lib/feelingPages';
+import { isReviewed } from '@/lib/founders';
 import { getGuide } from '@/lib/guidePages';
 import { isIntlLang, withLocale } from '@/lib/i18n';
 import { intlPageFor } from '@/lib/intl';
@@ -69,6 +71,7 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
       {ui.prayerTitle}
     </Link>
   );
+  const reviewed = isReviewed(page.lang);
   const nextSteps = (
     page.firstStep === 'ecoach'
       ? [ecoach, plan, prayer]
@@ -83,6 +86,7 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
     image: `/og/feelings/${intl ? page.pair : page.slug}.jpg`,
     crumb: page.heading.replace(/^¿/, '').replace(/[\s\u00a0]*[.?]$/, ''),
     faq: page.faq,
+    reviewed,
   });
 
   return (
@@ -271,23 +275,28 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
               ))}
             </p>
           )}
-          {page.sources && (
-            <p className="mt-6 text-sm text-[#6E5F47]/85 leading-relaxed">
-              {ui.sources}{' '}
-              {page.sources.map((source, index) => (
-                <span key={source.href}>
-                  {index > 0 && '; '}
-                  <a
-                    href={source.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 hover:text-[#5c4f3b]"
-                  >
-                    {source.label}
-                  </a>
-                </span>
-              ))}
-            </p>
+          {(reviewed || page.sources) && (
+            <div className="mt-6 space-y-2 text-sm text-[#6E5F47]/85 leading-relaxed">
+              <ReviewedBy lang={page.lang} />
+              {page.sources && (
+                <p>
+                  {ui.sources}{' '}
+                  {page.sources.map((source, index) => (
+                    <span key={source.href}>
+                      {index > 0 && '; '}
+                      <a
+                        href={source.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4 hover:text-[#5c4f3b]"
+                      >
+                        {source.label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
           )}
         </Reveal>
       </div>

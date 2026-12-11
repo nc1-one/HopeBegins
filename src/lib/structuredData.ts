@@ -1,4 +1,5 @@
 import { DEVOTIONS_PATH } from './devotions/paths';
+import { FOUNDERS_PATH, GENESIS_NAME, HOPE_NAME, LEGAL_NAME } from './founders';
 import { LANG_INFO, LANGS, type Lang } from './i18n';
 /**
  * What Google reads about HopeBegins beyond the words on the page: who runs
@@ -10,6 +11,34 @@ import { LANG_INFO, LANGS, type Lang } from './i18n';
 const SITE = 'https://hopebegins.today';
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
+const GENESIS_ID = `${SITE}/our-approach#genesis-alegata`;
+const HOPE_ID = `${SITE}/our-approach#hope-alegata`;
+
+/** Hope, as a page names its reviewer: whole, so the page stands alone. */
+const hopePerson = {
+  '@type': 'Person',
+  '@id': HOPE_ID,
+  name: HOPE_NAME,
+  url: `${SITE}${FOUNDERS_PATH}`,
+  jobTitle: 'Co-founder',
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'license',
+      name: 'Registered Psychometrician (RPm)',
+      recognizedBy: {
+        '@type': 'GovernmentOrganization',
+        name: 'Professional Regulation Commission (Philippines)',
+      },
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'certification',
+      name: 'Certified CBT coach',
+    },
+  ],
+  worksFor: { '@id': ORG_ID },
+};
 
 const DESCRIPTION =
   'Free, faith-driven support for anyone who feels anxious, low or alone: calming tools, a personal plan, someone to pray for you, and the free helplines where they live. Started in the Philippines; now in English, Taglish, French, German, Spanish and Korean.';
@@ -21,6 +50,8 @@ export const siteJsonLd = {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: 'HopeBegins',
+      legalName: LEGAL_NAME,
+      founder: [{ '@id': GENESIS_ID }, { '@id': HOPE_ID }],
       url: SITE,
       logo: {
         '@type': 'ImageObject',
@@ -64,6 +95,15 @@ export const siteJsonLd = {
       inLanguage: LANGS.map((lang) => LANG_INFO[lang].htmlLang),
       publisher: { '@id': ORG_ID },
     },
+    {
+      '@type': 'Person',
+      '@id': GENESIS_ID,
+      name: GENESIS_NAME,
+      url: `${SITE}${FOUNDERS_PATH}`,
+      jobTitle: 'Co-founder',
+      worksFor: { '@id': ORG_ID },
+    },
+    hopePerson,
   ],
 };
 
@@ -104,6 +144,7 @@ export function webPageJsonLd({
   crumb,
   trail = [],
   faq,
+  reviewed = false,
 }: {
   path: string;
   name: string;
@@ -116,6 +157,8 @@ export function webPageJsonLd({
   trail?: Crumb[];
   /** Questions the page answers in full, word for word. */
   faq?: { q: string; a: string }[];
+  /** Hope really reviewed this page, and the page says so. */
+  reviewed?: boolean;
 }) {
   const url = `${SITE}${path}`;
   return {
@@ -129,6 +172,7 @@ export function webPageJsonLd({
         description,
         inLanguage: LANG_INFO[lang].htmlLang,
         isPartOf: { '@id': SITE_ID },
+        ...(reviewed && { reviewedBy: hopePerson }),
         ...(image && {
           primaryImageOfPage: {
             '@type': 'ImageObject',
