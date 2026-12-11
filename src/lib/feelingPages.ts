@@ -57,8 +57,6 @@ export interface FeelingPage {
   sources?: { label: string; href: string }[];
   /** Short answers to what people ask Google about this feeling. */
   faq?: { q: string; a: string }[];
-  /** The next step to put first. */
-  firstStep: 'ecoach' | 'plan';
   /** Show a talk-to-an-e-coach button right under the intro. */
   talkNow?: boolean;
 }
@@ -69,9 +67,9 @@ export const feelingPages: FeelingPage[] = [
     photo: 'tired',
     lang: 'tl',
     pair: 'tired-of-everything',
-    metaTitle: 'Pagod na ako: ano ang gagawin kapag pagod ka na sa lahat',
+    metaTitle: 'Pagod na ako: ano ang gagawin sa susunod na 2 minuto',
     metaDescription:
-      'Pagod na sa lahat? Subukan ang 2 minutong paghinga, mag-message sa e-coach sa Messenger, o gumawa ng libreng plano para sa linggong ito.',
+      'Pagod na sa lahat at walang gana? Huminga nang dahan-dahan nang 2 minuto o pumili ng isang maliit na bagay na kaya mo ngayon. May makakausap ka rin, libre.',
     keywords: [
       'pagod na ako',
       'pagod na sa lahat',
@@ -104,7 +102,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Puwedeng galing ang pagod sa stress, sobrang pag-iisip, kulang na tulog, o lungkot na matagal mo nang dala. Puwede ring galing ito sa katawan mo mismo. Kung halos araw-araw ka nang ganito nang dalawang linggo o higit pa, magpatingin sa doktor para matingnan pareho.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'wala-akong-kausap',
@@ -149,7 +146,6 @@ export const feelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -157,9 +153,9 @@ export const feelingPages: FeelingPage[] = [
     photo: 'anxious',
     lang: 'tl',
     pair: 'how-to-calm-anxiety',
-    metaTitle: 'Paano mawala ang anxiety at kaba: 2-minute na paraan',
+    metaTitle: 'Paano mawala ang anxiety: 3 paraang masusubukan ngayon',
     metaDescription:
-      'Paano maalis ang kaba at kontrolin ang anxiety? Subukan ang 2-minute na paghinga, ang 5-4-3-2-1 grounding o isang laro, tapos gumawa ng libreng plano.',
+      'Kumakabog ang dibdib? Subukan ngayon ang 2 minutong paghinga, ang 5-4-3-2-1 grounding o isang maikling laro para sa anxiety at kaba. Libre, walang sign-up.',
     keywords: [
       'paano mawala ang anxiety',
       'paano kumalma',
@@ -202,7 +198,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Sanayin ang paghinga habang kalmado ka pa, para madali itong magamit kapag kinakabahan ka. Matulog nang sapat, bawasan ang kape, at isulat ang mga inaalala mo sa parehong oras araw-araw. Kung nakakaabala na ang anxiety sa trabaho, pag-aaral o tulog, magpatingin sa doktor o counselor.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'hindi-makatulog-sa-kakaisip',
@@ -243,16 +238,15 @@ export const feelingPages: FeelingPage[] = [
         a: 'Sa araw, abala ang isip sa trabaho at sa mga tao. Pagdating ng gabi, tahimik na, kaya bumabalik ang mga inaalala. Kapag kulang ka pa sa tulog, mas lumalaki ang mga ito sa isip mo.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'tired-of-everything',
     photo: 'tired',
     lang: 'en',
     pair: 'pagod-na-ako',
-    metaTitle: "Tired of everything? What to do when you're exhausted",
+    metaTitle: 'Tired of everything? What to do in the next 2 minutes',
     metaDescription:
-      'Tired of everything? Try a 2-minute breathing exercise, talk to an e-coach on Messenger, or make a free plan for this week.',
+      'Tired of everything and running on empty? Breathe slowly for 2 minutes, or pick one small thing you can do now. Someone can talk with you too, free.',
     keywords: [
       'tired of everything',
       'exhausted all the time',
@@ -280,7 +274,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Tiredness can come from stress, worry, poor sleep or a low mood that has gone on for a while, as well as from your body. If you feel this way most days for two weeks or more, see a doctor, who can check both.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'i-feel-alone',
@@ -321,7 +314,6 @@ export const feelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -365,7 +357,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Practice slow breathing while you are calm, so it comes easily when you need it. Sleep enough, cut back on coffee, and write your worries down at a set time each day. If anxiety gets in the way of work, school or sleep, see a doctor or counselor.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'cant-sleep-overthinking',
@@ -402,7 +393,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'During the day, work and people keep your mind busy. At night it gets quiet, so the worries you pushed aside come back. Being tired also makes them feel bigger.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'depressed-ako',
@@ -479,7 +469,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Libre at bukas 24/7 ang NCMH Crisis Hotline sa 1553. Puwede ka ring mag-message nang libre sa isang e-coach sa Messenger. Nasa page namin na Free mental health help in the Philippines ang iba pang libreng hotline at counseling.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -547,7 +536,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Habang nangyayari: huminga nang dahan-dahan, 4 papasok at 6 palabas, ilapat ang paa sa sahig, at sabihin sa sarili na panic attack ito at lilipas din. Para hindi ito madalas bumalik, sanayin ang paghinga araw-araw at kausapin ang isang doktor o counselor.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'i-feel-depressed',
@@ -623,7 +611,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Tell one person today, even in a short message. If no one comes to mind, message an e-coach on Messenger, free. If you are thinking of ending your life, call the crisis line in your country now: in the Philippines, the NCMH Crisis Hotline on 1553, open 24/7.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -691,7 +678,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Slow your breathing, in for 4 and out for 6, put your feet flat on the floor, and tell yourself it is a panic attack and it will pass. To have fewer of them, practice the breathing every day and talk to a doctor or counselor.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'hindi-ko-alam-gagawin-ko-sa-buhay',
@@ -750,16 +736,15 @@ export const feelingPages: FeelingPage[] = [
         a: 'Pumili ng isang maliit na hakbang para sa araw na ito, at isa pa para bukas. Sabihin sa isang taong pinagkakatiwalaan mo ang nararamdaman mo. Sapat na ang susunod na hakbang; saka na ang buong plano.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burnout-sa-trabaho',
     photo: 'tired',
     lang: 'tl',
     pair: 'burnout',
-    metaTitle: 'Burnout sa trabaho: mga senyales at ano ang gagawin',
+    metaTitle: 'Burnout sa trabaho: 3 senyales at ano ang gagawin ngayon',
     metaDescription:
-      'Ubos na ang lakas at wala nang gana sa trabaho o pag-aaral? Puwedeng burnout ito. Alamin ang mga senyales, magpahinga nang totoo ngayon at gumawa ng plano.',
+      'Burnout ba ito o pagod lang? Alamin ang 3 senyales ayon sa WHO, huminga nang 2 minuto, at pumili ng isang limit para sa linggong ito. Libre.',
     keywords: [
       'burnout sa trabaho',
       'senyales ng burnout',
@@ -805,7 +790,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Kadalasan itong tinatawag na sobrang pagod o pagkaubos dahil sa trabaho: pagod na hindi nawawala kahit magpahinga, kasama ang pagkainis o kawalang-gana sa trabaho at pagbaba ng nagagawa.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'i-feel-lost',
@@ -868,7 +852,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Pick one small step for today and one for tomorrow, and tell someone you trust how you feel. The next step is enough for now; the bigger plan can come later.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burnout',
@@ -924,7 +907,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'People often call it sobrang pagod or pagkaubos sa trabaho: tiredness that rest does not fix, along with feeling fed up with work and getting less done.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'pagkawala-ng-mahal-sa-buhay',
@@ -1889,6 +1871,9 @@ export const feelingUi = {
     prayerTitle: 'Gusto mo bang ipagdasal ka namin?',
     prayerText:
       'Magpadala ng prayer request. Ipagdadasal ka ng isang Hope Carrier.',
+    nextStepHeading: 'Ang susunod mong hakbang',
+    askPrayer: 'Magpadasal',
+    startPlan: 'Simulan ang libreng plano mo',
     seeAll: 'Tingnan lahat ng maitutulong namin',
     allTools: 'Tingnan lahat ng tool',
     alsoRead: 'Basahin din:',
@@ -1907,6 +1892,9 @@ export const feelingUi = {
     planText: "9 questions, free. You'll get small steps for this week.",
     prayerTitle: 'Would you like us to pray for you?',
     prayerText: 'Send a prayer request. A Hope Carrier will pray for you.',
+    nextStepHeading: 'Your next step',
+    askPrayer: 'Ask for prayer',
+    startPlan: 'Start your free plan',
     seeAll: 'See all the ways we can help',
     allTools: 'See all the tools',
     alsoRead: 'Also read:',
@@ -1931,6 +1919,9 @@ export const feelingUi = {
     prayerTitle: 'Veux-tu qu’on prie pour toi ?',
     prayerText:
       'Envoie une demande de prière. Un Hope Carrier priera pour toi.',
+    nextStepHeading: 'Ta prochaine étape',
+    askPrayer: 'Demander une prière',
+    startPlan: 'Commencer ton plan gratuit',
     seeAll: 'Voir toutes les façons dont on peut t’aider',
     allTools: 'Voir tous les outils',
     alsoRead: 'À lire aussi :',
@@ -1952,6 +1943,9 @@ export const feelingUi = {
     prayerTitle: 'Sollen wir für dich beten?',
     prayerText:
       'Schick uns dein Gebetsanliegen. Ein Hope Carrier betet für dich.',
+    nextStepHeading: 'Dein nächster Schritt',
+    askPrayer: 'Um Gebet bitten',
+    startPlan: 'Deinen kostenlosen Plan starten',
     seeAll: 'Alle Wege ansehen, wie wir helfen können',
     allTools: 'Alle Übungen ansehen',
     alsoRead: 'Lies auch:',
@@ -1971,6 +1965,9 @@ export const feelingUi = {
     planText: '9 preguntas, gratis. Recibirás pasos pequeños para esta semana.',
     prayerTitle: '¿Quieres que oremos por ti?',
     prayerText: 'Envía una petición de oración. Un Hope Carrier orará por ti.',
+    nextStepHeading: 'Tu siguiente paso',
+    askPrayer: 'Pedir oración',
+    startPlan: 'Empieza tu plan gratis',
     seeAll: 'Ver todas las formas en que podemos ayudarte',
     allTools: 'Ver todas las herramientas',
     alsoRead: 'Lee también:',
@@ -1989,6 +1986,9 @@ export const feelingUi = {
     planText: '질문 9개, 무료예요. 이번 주에 해 볼 작은 걸음을 알려 드려요.',
     prayerTitle: '저희가 기도해 드려도 될까요?',
     prayerText: '기도 제목을 보내 주세요. Hope Carrier가 기도해 줄 거예요.',
+    nextStepHeading: '다음 한 걸음',
+    askPrayer: '기도 부탁하기',
+    startPlan: '무료 계획 시작하기',
     seeAll: '저희가 도울 수 있는 모든 방법 보기',
     allTools: '모든 도구 보기',
     alsoRead: '함께 읽어 보세요:',

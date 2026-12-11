@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from '@/components/ui/LocalLink';
 import { Languages } from 'lucide-react';
@@ -6,11 +7,12 @@ import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
 import { ReviewedBy } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
+import { TrackedLink } from '@/components/ui/TrackedLink';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
 import { ExerciseLauncher } from '@/components/tools/ExerciseLauncher';
 import { MessageSomeone } from '@/components/tools/MessageSomeone';
 import { WorryNote } from '@/components/tools/WorryNote';
-import { primaryClass } from '@/components/tools/toolStyles';
+import { optionClass, primaryClass } from '@/components/tools/toolStyles';
 import {
   feelingUi,
   getFeelingPage,
@@ -20,13 +22,13 @@ import { isReviewed } from '@/lib/founders';
 import { getGuide } from '@/lib/guidePages';
 import { isIntlLang, withLocale } from '@/lib/i18n';
 import { intlPageFor } from '@/lib/intl';
+import { englishPathOf } from '@/lib/intlRoutes';
 import { photo, photoTurn } from '@/lib/photos';
 import { jsonLdHtml, webPageJsonLd } from '@/lib/structuredData';
 import { pathIn } from '@/lib/taglishTwins';
 
-// Next steps read as plain links: no boxes, no icons.
-const nextLinkClass =
-  'inline-flex min-h-12 items-center font-poppins text-lg font-medium text-[#6E5F47] underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none';
+// The choices after the first tool fill the row, like a tool's own choices.
+const choiceClass = `${optionClass} flex flex-col justify-center`;
 
 /**
  * A feeling page in any language. French, German, Spanish and Korean pages
@@ -48,35 +50,56 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
   const hrefOf = (other: { slug: string }) =>
     intl ? withLocale(intl, `/${other.slug}`) : `/${other.slug}`;
 
-  const ecoach = (
-    <EcoachLink
-      key="ecoach"
-      linkName={`ecoach_feeling_${page.slug}`}
-      className={nextLinkClass}
-    >
-      {ui.ecoachTitle}
-    </EcoachLink>
-  );
-  const plan = (
-    <Link
-      key="plan"
-      href={pathIn('/action-plan', page.lang)}
-      className={nextLinkClass}
-    >
-      {ui.planTitle}
-    </Link>
-  );
-  const prayer = (
-    <Link key="prayer" href="/prayers" className={nextLinkClass}>
-      {ui.prayerTitle}
-    </Link>
-  );
   const reviewed = isReviewed(page.lang);
-  const nextSteps = (
-    page.firstStep === 'ecoach'
-      ? [ecoach, plan, prayer]
-      : [plan, ecoach, prayer]
-  ).map((step) => <li key={step.key}>{step}</li>);
+  // Taps count under the English slug, so one page counts as one in every
+  // language: next_step_plan_tired-of-everything.
+  const english = englishPathOf(path).slice(1);
+  // A person, prayer or the plan, right after the first tool: the step
+  // after a moment of relief, before the reader leaves.
+  const nextStep = (
+    <aside
+      aria-labelledby="next-step-title"
+      className="rounded-2xl bg-[#EFF3E7] p-6 text-[#6E5F47]"
+    >
+      <h3
+        id="next-step-title"
+        className="font-poppins text-lg font-semibold text-[#6E5F47]"
+      >
+        {ui.nextStepHeading}
+      </h3>
+      <ul className="mt-3 space-y-2">
+        <li>
+          <EcoachLink
+            linkName={`next_step_person_${english}`}
+            className={choiceClass}
+          >
+            <span className="font-semibold">{ui.talkNow}</span>
+            <span className="text-sm font-normal">{ui.ecoachText}</span>
+          </EcoachLink>
+        </li>
+        <li>
+          <TrackedLink
+            href="/prayers"
+            linkName={`next_step_prayer_${english}`}
+            className={choiceClass}
+          >
+            <span className="font-semibold">{ui.askPrayer}</span>
+            <span className="text-sm font-normal">{ui.prayerText}</span>
+          </TrackedLink>
+        </li>
+        <li>
+          <TrackedLink
+            href={pathIn('/action-plan', page.lang)}
+            linkName={`next_step_plan_${english}`}
+            className={choiceClass}
+          >
+            <span className="font-semibold">{ui.startPlan}</span>
+            <span className="text-sm font-normal">{ui.planText}</span>
+          </TrackedLink>
+        </li>
+      </ul>
+    </aside>
+  );
 
   const structuredData = webPageJsonLd({
     path,
@@ -157,15 +180,18 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
               {page.toolsHeading}
             </h2>
             <div className="mt-5 space-y-4">
-              {page.tools.map((tool) =>
-                tool === 'message' ? (
-                  <MessageSomeone key={tool} lang={page.lang} />
-                ) : tool === 'worry-note' ? (
-                  <WorryNote key={tool} lang={page.lang} />
-                ) : (
-                  <ExerciseLauncher key={tool} kind={tool} lang={page.lang} />
-                )
-              )}
+              {page.tools.map((tool, index) => (
+                <Fragment key={tool}>
+                  {tool === 'message' ? (
+                    <MessageSomeone lang={page.lang} />
+                  ) : tool === 'worry-note' ? (
+                    <WorryNote lang={page.lang} />
+                  ) : (
+                    <ExerciseLauncher kind={tool} lang={page.lang} />
+                  )}
+                  {index === 0 && nextStep}
+                </Fragment>
+              ))}
             </div>
           </Reveal>
 
@@ -244,61 +270,55 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
           />
         </div>
 
-        <Reveal
-          as="section"
-          aria-labelledby="next-title"
-          className="mt-12 max-w-2xl border-t border-[#E2DFDA] pt-10"
-        >
-          <h2
-            id="next-title"
-            className="font-playfair text-2xl md:text-3xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]"
-          >
-            {ui.nextHeading}
-          </h2>
-          <ul className="mt-3">{nextSteps}</ul>
-          {related.length > 0 && (
-            <p className="mt-4 leading-loose text-[#6E5F47]">
-              {ui.alsoRead}
-              {related.map((other, index) => (
-                <span key={other.slug}>
-                  {' '}
-                  <span className="whitespace-nowrap">
-                    {index > 0 && <span aria-hidden>· </span>}
-                    <Link
-                      href={hrefOf(other)}
-                      className="py-2.5 underline underline-offset-4 hover:text-[#5c4f3b]"
-                    >
-                      {other.label}
-                    </Link>
-                  </span>
-                </span>
-              ))}
-            </p>
-          )}
-          {(reviewed || page.sources) && (
-            <div className="mt-6 space-y-2 text-sm text-[#6E5F47]/85 leading-relaxed">
-              <ReviewedBy lang={page.lang} />
-              {page.sources && (
-                <p>
-                  {ui.sources}{' '}
-                  {page.sources.map((source, index) => (
-                    <span key={source.href}>
-                      {index > 0 && '; '}
-                      <a
-                        href={source.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-4 hover:text-[#5c4f3b]"
+        {/* A person, prayer and the plan are offered after the first tool;
+            the end of the page keeps what that block doesn't: other pages
+            to read, who reviewed this one and where it comes from. */}
+        {(related.length > 0 || reviewed || page.sources) && (
+          <div className="mt-12 max-w-2xl space-y-6 border-t border-[#E2DFDA] pt-10">
+            {related.length > 0 && (
+              <p className="leading-loose text-[#6E5F47]">
+                {ui.alsoRead}
+                {related.map((other, index) => (
+                  <span key={other.slug}>
+                    {' '}
+                    <span className="whitespace-nowrap">
+                      {index > 0 && <span aria-hidden>· </span>}
+                      <Link
+                        href={hrefOf(other)}
+                        className="py-2.5 underline underline-offset-4 hover:text-[#5c4f3b]"
                       >
-                        {source.label}
-                      </a>
+                        {other.label}
+                      </Link>
                     </span>
-                  ))}
-                </p>
-              )}
-            </div>
-          )}
-        </Reveal>
+                  </span>
+                ))}
+              </p>
+            )}
+            {(reviewed || page.sources) && (
+              <div className="space-y-2 text-sm text-[#6E5F47]/85 leading-relaxed">
+                <ReviewedBy lang={page.lang} />
+                {page.sources && (
+                  <p>
+                    {ui.sources}{' '}
+                    {page.sources.map((source, index) => (
+                      <span key={source.href}>
+                        {index > 0 && '; '}
+                        <a
+                          href={source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-4 hover:text-[#5c4f3b]"
+                        >
+                          {source.label}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

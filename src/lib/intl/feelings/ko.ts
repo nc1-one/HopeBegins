@@ -12,9 +12,9 @@ export const koFeelingPages: FeelingPage[] = [
     photo: 'tired',
     lang: 'ko',
     pair: 'tired-of-everything',
-    metaTitle: '모든 게 지쳐요: 지칠 대로 지쳤을 때 할 수 있는 일',
+    metaTitle: '지쳐요: 모든 게 버거울 때 지금 해 볼 작은 일',
     metaDescription:
-      '모든 게 지치나요? 2분 호흡을 해 보거나, 무료 상담 전화로 누군가와 이야기하거나, 이번 주를 위한 나만의 계획을 무료로 만들어 보세요.',
+      '모든 게 지치고 버거운가요? 2분 동안 천천히 숨 쉬거나, 10분 안에 끝낼 작은 일 하나를 골라 보세요. 이야기할 곳도 있어요. 무료예요.',
     keywords: [
       '모든 게 지쳐요',
       '모든 게 지칠 때',
@@ -43,16 +43,15 @@ export const koFeelingPages: FeelingPage[] = [
         a: '피로는 몸에서도 오지만, 스트레스나 걱정, 잠을 잘 못 자는 것, 한동안 이어진 가라앉은 기분에서도 와요. 2주 이상 거의 매일 이렇다면 병원에 가 보세요. 의사가 몸과 마음을 함께 살펴볼 수 있어요.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'i-feel-alone',
     photo: 'alone',
     lang: 'ko',
     pair: 'i-feel-alone',
-    metaTitle: '너무 외로워요: 오늘 누군가와 이야기할 수 있어요',
+    metaTitle: '너무 외로워요: 지금 이야기할 곳과 보낼 메시지',
     metaDescription:
-      '이야기할 사람이 없는 것 같나요? 무료 상담 전화로 누군가와 이야기하거나, 언제든 Hope AI와 이야기하거나, 믿을 수 있는 사람에게 메시지 하나를 보내 보세요.',
+      '이야기할 사람이 없는 것 같나요? 믿는 사람에게 짧은 메시지 한 줄을 보내 보거나, 무료 상담 전화나 Hope AI와 지금 이야기해 보세요.',
     keywords: [
       '너무 외로워요',
       '이야기할 사람이 없어요',
@@ -84,7 +83,6 @@ export const koFeelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -92,9 +90,9 @@ export const koFeelingPages: FeelingPage[] = [
     photo: 'anxious',
     lang: 'ko',
     pair: 'how-to-calm-anxiety',
-    metaTitle: '불안할 때 진정하는 법: 지금 바로 하는 2분 연습',
+    metaTitle: '불안할 때 진정하는 법: 지금 해 볼 2분 호흡',
     metaDescription:
-      '가슴이 두근거리고 마음이 가라앉지 않나요? 2분 호흡, 5-4-3-2-1 그라운딩, 짧은 게임을 해 보고, 불안을 다스릴 계획도 무료로 세워 보세요.',
+      '가슴이 두근거리고 마음이 가라앉지 않나요? 지금 2분 호흡, 5-4-3-2-1 그라운딩, 짧은 게임 중 하나를 해 보세요. 가입 없이 무료예요.',
     keywords: [
       '불안할 때 진정하는 법',
       '불안 빨리 없애는 법',
@@ -129,16 +127,15 @@ export const koFeelingPages: FeelingPage[] = [
         a: '마음이 차분할 때 천천히 숨쉬기를 연습해 두면, 필요할 때 쉽게 할 수 있어요. 잠을 충분히 자고, 커피를 줄이고, 매일 정해진 시간에 걱정을 적어 보세요. 불안 때문에 일이나 학교생활, 잠에 지장이 있다면 의사나 상담사를 만나 보세요.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'cant-sleep-overthinking',
     photo: 'sleep',
     lang: 'ko',
     pair: 'cant-sleep-overthinking',
-    metaTitle: '생각이 많아서 잠이 안 올 때: 오늘 밤 해 볼 것',
+    metaTitle: '생각이 많아서 잠이 안 와요: 오늘 밤 해 볼 두 가지',
     metaDescription:
-      '늦은 밤인데 생각이 멈추지 않나요? 머릿속 생각을 적어 보고 천천히 숨 쉬어 보세요. 오늘 밤 잠드는 데 도움이 되는 방법도 알려 드려요.',
+      '늦은 밤인데 생각이 멈추지 않나요? 머릿속 생각을 적어 내려놓고 2분 동안 천천히 숨 쉬어 보세요. 그래도 잠이 안 올 때 할 일도 알려 드려요.',
     keywords: [
       '생각이 많아서 잠이 안 와요',
       '자기 전 생각이 많을 때',
@@ -167,16 +164,15 @@ export const koFeelingPages: FeelingPage[] = [
         a: '낮에는 일과 사람들 때문에 머리가 바빠요. 밤이 되어 조용해지면 미뤄 두었던 걱정이 다시 떠올라요. 피곤하면 그 걱정이 더 크게 느껴지기도 해요.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'i-feel-depressed',
     photo: 'alone',
     lang: 'ko',
     pair: 'i-feel-depressed',
-    metaTitle: '우울해요: 오늘 할 수 있는 일과 도움이 필요한 신호',
+    metaTitle: '우울해요: 오늘 해 볼 작은 일 하나와 도움받을 곳',
     metaDescription:
-      '거의 매일 기분이 가라앉고, 힘도 흥미도 없나요? 오늘 작은 일 하나부터 시작하고, 누군가와 이야기해 보세요. 병원에 가 봐야 할 때도 알려 드려요.',
+      '거의 매일 기분이 가라앉고 아무것도 하기 싫나요? 10분이면 되는 작은 일 하나부터 해 보세요. 이야기할 곳과 병원에 가 볼 때도 알려 드려요.',
     keywords: [
       '우울해요',
       '우울증 증상',
@@ -238,7 +234,6 @@ export const koFeelingPages: FeelingPage[] = [
         a: '오늘 한 사람에게만이라도 털어놓아 보세요. 짧은 메시지여도 괜찮아요. 떠오르는 사람이 없다면 정신건강 위기상담전화 1577-0199에서 이야기를 들어 줘요. 죽고 싶다는 생각이 든다면 자살예방상담전화 109에 전화하세요. 24시간, 무료예요.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -246,9 +241,9 @@ export const koFeelingPages: FeelingPage[] = [
     photo: 'anxious',
     lang: 'ko',
     pair: 'panic-attack-what-to-do',
-    metaTitle: '공황발작 대처법: 지금 바로 할 수 있는 것, 차근차근',
+    metaTitle: '공황발작 대처법: 지금 2분 동안 함께 숨 쉬어요',
     metaDescription:
-      '심장이 쿵쾅거리고 숨쉬기 힘들고, 큰일이 날 것만 같나요? 공황발작일 수 있어요. 지나갈 때까지 2분 동안 함께 숨 쉬어요.',
+      '심장이 쿵쾅거리고 숨쉬기 힘든가요? 공황발작일 수 있어요. 4초 들이쉬고 6초 내쉬는 호흡을 2분 동안 함께 해요. 보통 20분 안에 가라앉아요.',
     keywords: [
       '공황발작 대처법',
       '공황발작 멈추는 법',
@@ -307,16 +302,15 @@ export const koFeelingPages: FeelingPage[] = [
         a: '4초 동안 들이마시고 6초 동안 내쉬면서 숨을 늦추고, 두 발을 바닥에 붙이고, ‘이건 공황발작이고 곧 지나갈 거야’ 하고 속으로 말해 보세요. 발작을 줄이려면 매일 호흡을 연습하고 의사나 상담사와 이야기해 보세요.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'i-feel-lost',
     photo: 'unsure',
     lang: 'ko',
     pair: 'i-feel-lost',
-    metaTitle: '인생이 막막하고 공허할 때: 지금 할 수 있는 것',
+    metaTitle: '인생이 막막해요: 오늘 내디딜 작은 한 걸음',
     metaDescription:
-      '인생에서 길을 잃은 것 같거나 마음이 텅 빈 것 같나요? 오늘 작은 한 걸음부터 시작하고, 마음을 함께 정리해 줄 누군가와 이야기해 보세요.',
+      '인생에서 길을 잃은 것 같거나 마음이 텅 빈 것 같나요? 10분이면 되는 작은 한 걸음부터 시작하고, 믿는 사람에게 메시지 하나를 보내 보세요.',
     keywords: [
       '인생이 막막해요',
       '인생이 막막할 때',
@@ -361,16 +355,15 @@ export const koFeelingPages: FeelingPage[] = [
         a: '오늘 할 작은 일 하나와 내일 할 작은 일 하나를 정하고, 믿을 수 있는 사람에게 지금 기분을 이야기해 보세요. 지금은 다음 한 걸음이면 충분해요. 큰 계획은 그다음에 세워도 돼요.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burnout',
     photo: 'tired',
     lang: 'ko',
     pair: 'burnout',
-    metaTitle: '번아웃 증상과 대처법: 일에 다 소진됐을 때',
+    metaTitle: '번아웃 증상 3가지와 지금 할 수 있는 대처법',
     metaDescription:
-      '늘 지치고, 일이 싫어지고, 애써도 해내는 게 줄었나요? 번아웃일 수 있어요. 오늘 제대로 쉬고, 지킬 선 하나를 정하고, 무료로 계획을 세워 보세요.',
+      '늘 지치고, 일이 싫어지고, 애써도 해내는 게 줄었나요? WHO가 말하는 번아웃 증상 3가지를 보고, 2분 동안 숨 고르며 쉬어 보세요. 무료예요.',
     keywords: [
       '번아웃',
       '번아웃 증상',
@@ -418,6 +411,5 @@ export const koFeelingPages: FeelingPage[] = [
         a: '우리말로 ‘소진 증후군’이라고도 해요. 쉬어도 풀리지 않는 피로와 함께, 일이 지긋지긋하게 느껴지고 해내는 일도 줄어드는 상태예요.',
       },
     ],
-    firstStep: 'plan',
   },
 ];

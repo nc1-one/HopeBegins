@@ -1,7 +1,11 @@
-import type { FeelingPage } from '../feelingPages';
-import type { Guide } from '../guidePages';
+import {
+  getFeelingPage,
+  type FeelingLang,
+  type FeelingPage,
+} from '../feelingPages';
+import { getGuide, type Guide } from '../guidePages';
 import type { Story } from '../blog/types';
-import type { IntlLang } from '../i18n';
+import { isIntlLang, withLocale, type IntlLang } from '../i18n';
 import { INTL_PAGE_SLUGS, INTL_STORY_SLUGS } from '../intlRoutes.generated';
 import { frFeelingPages } from './feelings/fr';
 import { deFeelingPages } from './feelings/de';
@@ -63,6 +67,21 @@ export const intlPageFor = (lang: IntlLang, english: string) =>
     (page) => page.lang === lang && page.pair === english
   ) ??
   intlGuides.find((guide) => guide.lang === lang && guide.pair === english);
+
+/**
+ * Any feeling page or guide, as a link. French, German, Spanish and Korean
+ * guides and stories name them by their English slug.
+ */
+export function sitePage(slug: string, lang: FeelingLang) {
+  if (isIntlLang(lang)) {
+    const page = intlPageFor(lang, slug);
+    return (
+      page && { href: withLocale(lang, `/${page.slug}`), label: page.label }
+    );
+  }
+  const page = getFeelingPage(slug) ?? getGuide(slug);
+  return page && { href: `/${page.slug}`, label: page.label };
+}
 
 export const getIntlStory = (lang: IntlLang, slug: string) =>
   intlStories.find((story) => story.lang === lang && story.slug === slug);

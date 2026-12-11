@@ -26,6 +26,7 @@ const TRACKED: Record<string, string> = {
   '/tools': 'tools',
   '/check-in': 'check_in',
   '/help': 'help',
+  '/safety-plan': 'safety_plan',
   [BLOG_PATH]: 'blog',
   ...Object.fromEntries(
     feelingSlugs.map((path) => [path, `feeling_${path.slice(1)}`])

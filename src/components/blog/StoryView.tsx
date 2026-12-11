@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from '@/components/ui/LocalLink';
 import { ArrowLeft } from 'lucide-react';
+import { DailyHopeLink } from '@/components/ui/DailyHopeLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { BLOG_COPY } from '@/components/blog/BlogIndex';
@@ -24,8 +25,10 @@ import {
   type Story,
   type StoryPart,
 } from '@/lib/blog';
+import { feelingUi } from '@/lib/feelingPages';
 import { isIntlLang, withLocale } from '@/lib/i18n';
-import { intlStories } from '@/lib/intl';
+import { intlStories, sitePage } from '@/lib/intl';
+import { englishPathOf } from '@/lib/intlRoutes';
 import { pathIn } from '@/lib/taglishTwins';
 import { jsonLdHtml, storyJsonLd } from '@/lib/structuredData';
 
@@ -34,6 +37,8 @@ const eyebrowClass =
 const h2Class =
   'mt-2 text-balance font-playfair text-3xl leading-[0.95] tracking-[-0.04em] md:text-4xl';
 const paragraphClass = 'mt-5 text-lg leading-[1.75]';
+const nextLinkClass =
+  'inline-flex min-h-12 items-center font-poppins text-lg font-medium underline underline-offset-4 hover:text-[#5c4f3b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]';
 const dropCapClass =
   'first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-playfair first-letter:text-[4.25rem] first-letter:leading-[0.8]';
 
@@ -113,6 +118,10 @@ export function StoryView({ story }: { story: Story }) {
   const hopeAt = story.parts.findIndex((part) => part.kind === 'hope');
   const beforeHope = hopeAt === -1 ? story.parts : story.parts.slice(0, hopeAt);
   const hopeParts = hopeAt === -1 ? [] : story.parts.slice(hopeAt);
+  // The feeling page or guide the story fits, in the story's language.
+  const page = sitePage(story.related, story.lang);
+  // Taps count under the English story's slug, as visits do.
+  const english = englishPathOf(storyPath(story)).slice(BLOG_PATH.length + 1);
   const structuredData = storyJsonLd({
     path: storyPath(story),
     blogPath,
@@ -247,6 +256,48 @@ export function StoryView({ story }: { story: Story }) {
               first={false}
             />
           ))}
+
+          <Reveal
+            as="section"
+            aria-labelledby="next-title"
+            className="mt-14 border-t border-[#E2DFDA] pt-10"
+          >
+            <h2
+              id="next-title"
+              className="text-balance font-playfair text-2xl leading-[0.95] tracking-[-0.04em] md:text-3xl"
+            >
+              {ui.nextTitle}
+            </h2>
+            <ul className="mt-3">
+              {page && (
+                <li>
+                  <TrackedLink
+                    href={page.href}
+                    linkName={`story_next_page_${english}`}
+                    className={nextLinkClass}
+                  >
+                    {page.label}
+                  </TrackedLink>
+                </li>
+              )}
+              <li>
+                <TrackedLink
+                  href={pathIn('/action-plan', story.lang)}
+                  linkName={`story_next_plan_${english}`}
+                  className={nextLinkClass}
+                >
+                  {feelingUi[story.lang].startPlan}
+                </TrackedLink>
+              </li>
+            </ul>
+            <p className="mt-2">
+              <DailyHopeLink
+                lang={story.lang}
+                linkName={`story_daily_hope_${english}`}
+                className="inline-flex min-h-11 items-center font-poppins font-medium underline underline-offset-4 hover:text-[#5c4f3b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
+              />
+            </p>
+          </Reveal>
 
           <Reveal
             as="section"

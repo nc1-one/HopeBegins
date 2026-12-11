@@ -4,8 +4,8 @@ import { englishPathOf } from './intlRoutes';
 
 /**
  * Pages for people who are struggling right now: the door and menu, the
- * daily check-in, the feeling pages and guides, the plan, the journey,
- * prayer, Hope AI, the tools, the games and the devotionals. Also the pages where someone is giving, signing up or signing in.
+ * daily check-in, the feeling pages and guides, the plan, the safety plan,
+ * the journey, prayer, Hope AI, the tools, the games and the devotionals. Also the pages where someone is giving, signing up or signing in.
  * They stay free of pop-ups so nothing covers the help or the form. Hope's
  * chat button has its own list (src/lib/hopeGuide/flow.ts): it shows on
  * these pages too, except forms, games and while a tool is running.
@@ -24,6 +24,7 @@ const CALM_PAGES = new Set([
   '/give-hope',
   '/give-hope/success',
   '/help',
+  '/safety-plan',
   '/be-carrier',
   '/login/carrier',
   '/forgot-password',
