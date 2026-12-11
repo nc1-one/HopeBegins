@@ -556,6 +556,156 @@ export function checkInScores(answers: Answers) {
   };
 }
 
+/**
+ * The six-step safety plan (Stanley-Brown), in the order the steps are
+ * used: notice the signs, cope alone, be around people, ask for help, call
+ * a crisis line, make the space safer. The plan puts it first when someone
+ * answers the self-harm question above "Not at all"; /safety-plan shows it
+ * to anyone.
+ */
+export function safetyPlanSection(lang: PlanLang): PlanSection {
+  const t = (text: Words) => text[lang];
+  return {
+    id: 'safety',
+    heading: t({
+      en: 'Your safety plan',
+      tl: 'Ang safety plan mo',
+      fr: 'Ton plan de sécurité',
+      de: 'Dein Sicherheitsplan',
+      es: 'Tu plan de seguridad',
+      ko: '내 안전 계획',
+    }),
+    intro: t({
+      en: 'Do this first. Fill it in today, save it on your phone, and use it when it all feels too heavy.',
+      tl: 'Unahin ito. Sagutan ngayong araw, i-save sa phone mo, at gamitin kapag sobrang bigat na.',
+      fr: 'Commence par ça. Remplis-le aujourd’hui, garde-le sur ton téléphone et sers-t’en quand tout devient trop lourd.',
+      de: 'Fang hiermit an. Füll ihn heute aus, speichere ihn auf deinem Handy und nutze ihn, wenn dir alles zu schwer wird.',
+      es: 'Empieza por aquí. Llénalo hoy, guárdalo en tu celular y úsalo cuando todo se sienta demasiado pesado.',
+      ko: '이것부터 해요. 오늘 채워서 휴대폰에 저장해 두고, 모든 게 너무 버겁게 느껴질 때 꺼내 보세요.',
+    }),
+    items: [
+      {
+        id: 'warning-signs',
+        title: t({
+          en: '1. Know your warning signs',
+          tl: '1. Kilalanin ang warning signs mo',
+          fr: '1. Connais tes signaux d’alerte',
+          de: '1. Kenne deine Warnzeichen',
+          es: '1. Conoce tus señales de alerta',
+          ko: '1. 내 경고 신호 알기',
+        }),
+        detail: t({
+          en: 'Write down the thoughts, feelings or situations that come before your worst moments.',
+          tl: 'Isulat ang mga naiisip, nararamdaman, o sitwasyon na dumarating bago ang pinakamabibigat mong sandali.',
+          fr: 'Note les pensées, les émotions ou les situations qui arrivent avant tes pires moments.',
+          de: 'Schreib die Gedanken, Gefühle oder Situationen auf, die vor deinen schlimmsten Momenten kommen.',
+          es: 'Escribe los pensamientos, sentimientos o situaciones que aparecen antes de tus peores momentos.',
+          ko: '가장 힘든 순간이 오기 전에 드는 생각, 감정, 상황을 적어 보세요.',
+        }),
+      },
+      {
+        id: 'cope-alone',
+        title: t({
+          en: '2. Things that help you on your own',
+          tl: '2. Mga bagay na nakakatulong kapag mag-isa ka',
+          fr: '2. Ce que tu peux faire de ton côté',
+          de: '2. Was dir allein hilft',
+          es: '2. Lo que te ayuda cuando estás a solas',
+          ko: '2. 혼자서도 도움이 되는 것',
+        }),
+        detail: t({
+          en: 'List 3 things that take your mind off it for a while, like a walk, music, a shower or cleaning.',
+          tl: 'Maglista ng 3 bagay na nakakalibang sa iyo sandali, gaya ng paglalakad, music, pagligo, o paglilinis.',
+          fr: 'Liste 3 choses qui te changent les idées un moment, comme marcher, écouter de la musique, prendre une douche ou ranger.',
+          de: 'Schreib 3 Dinge auf, die dich eine Weile ablenken, zum Beispiel ein Spaziergang, Musik, eine Dusche oder Aufräumen.',
+          es: 'Anota 3 cosas que te distraigan un rato, como caminar, escuchar música, bañarte o hacer limpieza.',
+          ko: '잠시 다른 데로 마음을 돌려 주는 것 3가지를 적어 보세요. 산책, 음악, 샤워, 청소 같은 것들이요.',
+        }),
+      },
+      {
+        id: 'be-around-people',
+        title: t({
+          en: '3. People and places that distract you',
+          tl: '3. Mga tao at lugar na nakakalibang sa iyo',
+          fr: '3. Des personnes et des lieux qui te changent les idées',
+          de: '3. Menschen und Orte, die dich ablenken',
+          es: '3. Personas y lugares que te distraen',
+          ko: '3. 마음을 돌려 주는 사람과 장소',
+        }),
+        detail: t({
+          en: 'Name a person you can sit with or a place you can go to be around others, even without talking about it.',
+          tl: 'Isipin ang isang taong puwede mong samahan o lugar na may ibang tao, kahit hindi mo pag-usapan ang nararamdaman mo.',
+          fr: 'Pense à une personne avec qui passer un moment, ou à un endroit où aller pour être avec d’autres, même sans en parler.',
+          de: 'Nenne einen Menschen, zu dem du dich setzen kannst, oder einen Ort, an dem andere Menschen sind, auch ohne darüber zu reden.',
+          es: 'Piensa en una persona con quien puedas pasar un rato o en un lugar adonde ir para estar con otras personas, aunque no hables de lo que sientes.',
+          ko: '말하지 않아도 함께 있을 수 있는 사람이나, 다른 사람들 곁에 있을 수 있는 장소를 하나 떠올려 보세요.',
+        }),
+      },
+      {
+        id: 'ask-for-help',
+        title: t({
+          en: '4. People you can ask for help',
+          tl: '4. Mga taong puwede mong hingan ng tulong',
+          fr: '4. Les personnes à qui demander de l’aide',
+          de: '4. Menschen, die du um Hilfe bitten kannst',
+          es: '4. Personas a las que puedes pedir ayuda',
+          ko: '4. 도움을 청할 수 있는 사람',
+        }),
+        detail: t({
+          en: 'Write down 2 people you can call and tell how you feel. Save their numbers at the top of your contacts.',
+          tl: 'Isulat ang 2 taong puwede mong tawagan at sabihan ng nararamdaman mo. I-save ang numero nila sa itaas ng contacts mo.',
+          fr: 'Note 2 personnes que tu peux appeler pour leur dire ce que tu ressens. Mets leurs numéros en favoris dans tes contacts.',
+          de: 'Schreib 2 Menschen auf, die du anrufen kannst, um ihnen zu sagen, wie es dir geht. Speichere ihre Nummern als Favoriten.',
+          es: 'Escribe el nombre de 2 personas a las que puedas llamar para contarles cómo te sientes. Guarda sus números en favoritos.',
+          ko: '전화해서 내 마음을 털어놓을 수 있는 사람 2명을 적어 보세요. 그 번호를 즐겨찾기에 저장해 두세요.',
+        }),
+      },
+      {
+        id: 'professionals',
+        title: t({
+          en: '5. Crisis lines, open 24/7',
+          tl: '5. Crisis hotlines, bukas 24/7',
+          fr: '5. Lignes d’écoute, 24h/24 et 7j/7',
+          de: '5. Krisentelefone, rund um die Uhr',
+          es: '5. Líneas de crisis, abiertas las 24 horas',
+          ko: '5. 위기 상담 전화, 24시간',
+        }),
+        // Not shown on the page (see crisisLines below), but it goes out
+        // in the emailed plan: the lines from the translation guide.
+        detail: t({
+          en: 'In the Philippines: NCMH Crisis Hotline, 1553 from a landline or 0917 899 8727 from a mobile, or Hopeline, (02) 8804-4673. If you are in immediate danger, call 911. In other countries, find your free lines at hopebegins.today/help, and in immediate danger call your local emergency number.',
+          tl: 'NCMH Crisis Hotline: 1553 mula sa landline o 0917 899 8727 mula sa mobile. Hopeline: (02) 8804-4673. Kung nasa panganib ka ngayon, tumawag sa 911.',
+          fr: 'Le 3114, numéro national de prévention du suicide, gratuit, 24h/24 et 7j/7. En cas de danger immédiat, appelle le 112 ou le 15. Hors de France, les numéros de ton pays sont sur hopebegins.today/fr/help.',
+          de: 'TelefonSeelsorge, kostenlos und rund um die Uhr: 0800 111 0 111 oder 0800 111 0 222. In Österreich: 142, in der Schweiz: 143. Bei akuter Gefahr ruf die 112 an.',
+          es: 'Llama a la línea de crisis de tu país. Encuentra la tuya en hopebegins.today/es/help. Si estás en peligro inmediato, llama al número de emergencias de tu país.',
+          ko: '자살예방상담전화 109 (24시간, 무료). 정신건강 위기상담전화 1577-0199. 지금 위험하다면 119나 112에 전화하세요.',
+        }),
+        // Shown as the visitor's own country's crisis lines.
+        crisisLines: true,
+      },
+      {
+        id: 'safe-space',
+        title: t({
+          en: '6. Make your space safer',
+          tl: '6. Gawing mas ligtas ang paligid mo',
+          fr: '6. Rends ton environnement plus sûr',
+          de: '6. Mach deine Umgebung sicherer',
+          es: '6. Haz tu entorno más seguro',
+          ko: '6. 주변을 더 안전하게 하기',
+        }),
+        detail: t({
+          en: 'Put away anything you might use to hurt yourself, or ask someone you trust to keep it for now.',
+          tl: 'Itabi ang anumang bagay na puwede mong gamitin para saktan ang sarili mo, o ipatago muna ito sa taong pinagkakatiwalaan mo.',
+          fr: 'Mets de côté tout ce qui pourrait te servir à te faire du mal, ou confie-le pour l’instant à une personne de confiance.',
+          de: 'Räum alles weg, womit du dich verletzen könntest, oder bitte einen Menschen, dem du vertraust, es vorerst aufzubewahren.',
+          es: 'Guarda lejos todo lo que podrías usar para hacerte daño, o pídele a alguien de confianza que lo guarde por ahora.',
+          ko: '자신을 해치는 데 쓸 수 있는 물건은 치워 두거나, 믿을 수 있는 사람에게 당분간 맡겨 두세요.',
+        }),
+      },
+    ],
+  };
+}
+
 export function buildPlan(answers: Answers, lang: PlanLang = 'en'): Plan {
   const t = (text: Words) => text[lang];
   const { mood, anxiety } = checkInScores(answers);
@@ -657,147 +807,7 @@ export function buildPlan(answers: Answers, lang: PlanLang = 'en'): Plan {
 
   const sections: PlanSection[] = [];
 
-  if (needsSafetyPlan) {
-    sections.push({
-      id: 'safety',
-      heading: t({
-        en: 'Your safety plan',
-        tl: 'Ang safety plan mo',
-        fr: 'Ton plan de sécurité',
-        de: 'Dein Sicherheitsplan',
-        es: 'Tu plan de seguridad',
-        ko: '내 안전 계획',
-      }),
-      intro: t({
-        en: 'Do this first. Fill it in today, save it on your phone, and use it when it all feels too heavy.',
-        tl: 'Unahin ito. Sagutan ngayong araw, i-save sa phone mo, at gamitin kapag sobrang bigat na.',
-        fr: 'Commence par ça. Remplis-le aujourd’hui, garde-le sur ton téléphone et sers-t’en quand tout devient trop lourd.',
-        de: 'Fang hiermit an. Füll ihn heute aus, speichere ihn auf deinem Handy und nutze ihn, wenn dir alles zu schwer wird.',
-        es: 'Empieza por aquí. Llénalo hoy, guárdalo en tu celular y úsalo cuando todo se sienta demasiado pesado.',
-        ko: '이것부터 해요. 오늘 채워서 휴대폰에 저장해 두고, 모든 게 너무 버겁게 느껴질 때 꺼내 보세요.',
-      }),
-      items: [
-        {
-          id: 'warning-signs',
-          title: t({
-            en: '1. Know your warning signs',
-            tl: '1. Kilalanin ang warning signs mo',
-            fr: '1. Connais tes signaux d’alerte',
-            de: '1. Kenne deine Warnzeichen',
-            es: '1. Conoce tus señales de alerta',
-            ko: '1. 내 경고 신호 알기',
-          }),
-          detail: t({
-            en: 'Write down the thoughts, feelings or situations that come before your worst moments.',
-            tl: 'Isulat ang mga naiisip, nararamdaman, o sitwasyon na dumarating bago ang pinakamabibigat mong sandali.',
-            fr: 'Note les pensées, les émotions ou les situations qui arrivent avant tes pires moments.',
-            de: 'Schreib die Gedanken, Gefühle oder Situationen auf, die vor deinen schlimmsten Momenten kommen.',
-            es: 'Escribe los pensamientos, sentimientos o situaciones que aparecen antes de tus peores momentos.',
-            ko: '가장 힘든 순간이 오기 전에 드는 생각, 감정, 상황을 적어 보세요.',
-          }),
-        },
-        {
-          id: 'cope-alone',
-          title: t({
-            en: '2. Things that help you on your own',
-            tl: '2. Mga bagay na nakakatulong kapag mag-isa ka',
-            fr: '2. Ce que tu peux faire de ton côté',
-            de: '2. Was dir allein hilft',
-            es: '2. Lo que te ayuda cuando estás a solas',
-            ko: '2. 혼자서도 도움이 되는 것',
-          }),
-          detail: t({
-            en: 'List 3 things that take your mind off it for a while, like a walk, music, a shower or cleaning.',
-            tl: 'Maglista ng 3 bagay na nakakalibang sa iyo sandali, gaya ng paglalakad, music, pagligo, o paglilinis.',
-            fr: 'Liste 3 choses qui te changent les idées un moment, comme marcher, écouter de la musique, prendre une douche ou ranger.',
-            de: 'Schreib 3 Dinge auf, die dich eine Weile ablenken, zum Beispiel ein Spaziergang, Musik, eine Dusche oder Aufräumen.',
-            es: 'Anota 3 cosas que te distraigan un rato, como caminar, escuchar música, bañarte o hacer limpieza.',
-            ko: '잠시 다른 데로 마음을 돌려 주는 것 3가지를 적어 보세요. 산책, 음악, 샤워, 청소 같은 것들이요.',
-          }),
-        },
-        {
-          id: 'be-around-people',
-          title: t({
-            en: '3. People and places that distract you',
-            tl: '3. Mga tao at lugar na nakakalibang sa iyo',
-            fr: '3. Des personnes et des lieux qui te changent les idées',
-            de: '3. Menschen und Orte, die dich ablenken',
-            es: '3. Personas y lugares que te distraen',
-            ko: '3. 마음을 돌려 주는 사람과 장소',
-          }),
-          detail: t({
-            en: 'Name a person you can sit with or a place you can go to be around others, even without talking about it.',
-            tl: 'Isipin ang isang taong puwede mong samahan o lugar na may ibang tao, kahit hindi mo pag-usapan ang nararamdaman mo.',
-            fr: 'Pense à une personne avec qui passer un moment, ou à un endroit où aller pour être avec d’autres, même sans en parler.',
-            de: 'Nenne einen Menschen, zu dem du dich setzen kannst, oder einen Ort, an dem andere Menschen sind, auch ohne darüber zu reden.',
-            es: 'Piensa en una persona con quien puedas pasar un rato o en un lugar adonde ir para estar con otras personas, aunque no hables de lo que sientes.',
-            ko: '말하지 않아도 함께 있을 수 있는 사람이나, 다른 사람들 곁에 있을 수 있는 장소를 하나 떠올려 보세요.',
-          }),
-        },
-        {
-          id: 'ask-for-help',
-          title: t({
-            en: '4. People you can ask for help',
-            tl: '4. Mga taong puwede mong hingan ng tulong',
-            fr: '4. Les personnes à qui demander de l’aide',
-            de: '4. Menschen, die du um Hilfe bitten kannst',
-            es: '4. Personas a las que puedes pedir ayuda',
-            ko: '4. 도움을 청할 수 있는 사람',
-          }),
-          detail: t({
-            en: 'Write down 2 people you can call and tell how you feel. Save their numbers at the top of your contacts.',
-            tl: 'Isulat ang 2 taong puwede mong tawagan at sabihan ng nararamdaman mo. I-save ang numero nila sa itaas ng contacts mo.',
-            fr: 'Note 2 personnes que tu peux appeler pour leur dire ce que tu ressens. Mets leurs numéros en favoris dans tes contacts.',
-            de: 'Schreib 2 Menschen auf, die du anrufen kannst, um ihnen zu sagen, wie es dir geht. Speichere ihre Nummern als Favoriten.',
-            es: 'Escribe el nombre de 2 personas a las que puedas llamar para contarles cómo te sientes. Guarda sus números en favoritos.',
-            ko: '전화해서 내 마음을 털어놓을 수 있는 사람 2명을 적어 보세요. 그 번호를 즐겨찾기에 저장해 두세요.',
-          }),
-        },
-        {
-          id: 'professionals',
-          title: t({
-            en: '5. Crisis lines, open 24/7',
-            tl: '5. Crisis hotlines, bukas 24/7',
-            fr: '5. Lignes d’écoute, 24h/24 et 7j/7',
-            de: '5. Krisentelefone, rund um die Uhr',
-            es: '5. Líneas de crisis, abiertas las 24 horas',
-            ko: '5. 위기 상담 전화, 24시간',
-          }),
-          // Not shown on the page (see crisisLines below), but it goes out
-          // in the emailed plan: the lines from the translation guide.
-          detail: t({
-            en: 'In the Philippines: NCMH Crisis Hotline, 1553 from a landline or 0917 899 8727 from a mobile, or Hopeline, (02) 8804-4673. If you are in immediate danger, call 911. In other countries, find your free lines at hopebegins.today/help, and in immediate danger call your local emergency number.',
-            tl: 'NCMH Crisis Hotline: 1553 mula sa landline o 0917 899 8727 mula sa mobile. Hopeline: (02) 8804-4673. Kung nasa panganib ka ngayon, tumawag sa 911.',
-            fr: 'Le 3114, numéro national de prévention du suicide, gratuit, 24h/24 et 7j/7. En cas de danger immédiat, appelle le 112 ou le 15. Hors de France, les numéros de ton pays sont sur hopebegins.today/fr/help.',
-            de: 'TelefonSeelsorge, kostenlos und rund um die Uhr: 0800 111 0 111 oder 0800 111 0 222. In Österreich: 142, in der Schweiz: 143. Bei akuter Gefahr ruf die 112 an.',
-            es: 'Llama a la línea de crisis de tu país. Encuentra la tuya en hopebegins.today/es/help. Si estás en peligro inmediato, llama al número de emergencias de tu país.',
-            ko: '자살예방상담전화 109 (24시간, 무료). 정신건강 위기상담전화 1577-0199. 지금 위험하다면 119나 112에 전화하세요.',
-          }),
-          // Shown as the visitor's own country's crisis lines.
-          crisisLines: true,
-        },
-        {
-          id: 'safe-space',
-          title: t({
-            en: '6. Make your space safer',
-            tl: '6. Gawing mas ligtas ang paligid mo',
-            fr: '6. Rends ton environnement plus sûr',
-            de: '6. Mach deine Umgebung sicherer',
-            es: '6. Haz tu entorno más seguro',
-            ko: '6. 주변을 더 안전하게 하기',
-          }),
-          detail: t({
-            en: 'Put away anything you might use to hurt yourself, or ask someone you trust to keep it for now.',
-            tl: 'Itabi ang anumang bagay na puwede mong gamitin para saktan ang sarili mo, o ipatago muna ito sa taong pinagkakatiwalaan mo.',
-            fr: 'Mets de côté tout ce qui pourrait te servir à te faire du mal, ou confie-le pour l’instant à une personne de confiance.',
-            de: 'Räum alles weg, womit du dich verletzen könntest, oder bitte einen Menschen, dem du vertraust, es vorerst aufzubewahren.',
-            es: 'Guarda lejos todo lo que podrías usar para hacerte daño, o pídele a alguien de confianza que lo guarde por ahora.',
-            ko: '자신을 해치는 데 쓸 수 있는 물건은 치워 두거나, 믿을 수 있는 사람에게 당분간 맡겨 두세요.',
-          }),
-        },
-      ],
-    });
-  }
+  if (needsSafetyPlan) sections.push(safetyPlanSection(lang));
 
   // Most important first: only the top 4 that apply make the plan.
   const sleepTrouble =

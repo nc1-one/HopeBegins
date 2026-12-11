@@ -582,6 +582,10 @@ export const tl: GuideCopy = {
       title: 'Libreng helpline',
       note: 'Crisis at listening lines sa bansa mo',
     },
+    safetyPlan: {
+      title: 'Gumawa ng safety plan mo',
+      note: 'Anim na hakbang para sa mabibigat na sandali, naka-save sa phone mo',
+    },
   },
   steps: {
     calm: {
