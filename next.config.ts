@@ -17,11 +17,49 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   async headers() {
-    // Keeps private pages out of search results even when linked elsewhere.
-    return PRIVATE_PATHS.map((path) => ({
-      source: `${path}/:rest*`,
-      headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
-    }));
+    return [
+      // Basic protection on every page. HTTPS is remembered for 6 months on
+      // hopebegins.today only (not its subdomains). Pages may be framed only
+      // by the site itself. Camera and location are never used.
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=15552000',
+          },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self'",
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), geolocation=()',
+          },
+        ],
+      },
+      // The Korean fonts never change, so phones keep them for a year.
+      {
+        source: '/fonts/ko/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      // Keeps private pages out of search results even when linked elsewhere.
+      ...PRIVATE_PATHS.map((path) => ({
+        source: `${path}/:rest*`,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      })),
+    ];
   },
   async redirects() {
     // One address for Google: www.hopebegins.today goes to hopebegins.today.

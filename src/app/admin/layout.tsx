@@ -1,5 +1,6 @@
 'use client';
 
+import { MotionConfig } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -139,101 +140,104 @@ export default function AdminLayout({
     return <AdminAuthGuard>{children}</AdminAuthGuard>;
   }
 
+  // Animations in the admin follow the phone's reduce-motion setting.
   return (
-    <AdminAuthGuard>
-      <div className="flex min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 font-dm-sans print:block print:min-h-0 print:bg-white">
-        {/* ── Desktop Sidebar Overlay (Mobile) ── */}
-        {isMobileMenuOpen && (
-          <div
-            className="fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-sm print:hidden"
-            onClick={() => setIsMobileMenuOpen(false)}
-          />
-        )}
-
-        {/* ── Sidebar ── */}
-        <aside
-          className={`fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-zinc-900 border-r flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:h-screen print:hidden ${
-            isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
-        >
-          <div className="p-6 flex items-center justify-between lg:justify-start gap-3">
-            <h2 className="text-xl font-black italic tracking-tighter text-brand">
-              Hope Admin
-            </h2>
-            <button
+    <MotionConfig reducedMotion="user">
+      <AdminAuthGuard>
+        <div className="flex min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 font-dm-sans print:block print:min-h-0 print:bg-white">
+          {/* ── Desktop Sidebar Overlay (Mobile) ── */}
+          {isMobileMenuOpen && (
+            <div
+              className="fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-sm print:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="lg:hidden p-2 rounded-xl text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
+            />
+          )}
 
-          <nav className="flex-1 px-4 space-y-2">
-            {MENU_ITEMS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
+          {/* ── Sidebar ── */}
+          <aside
+            className={`fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-zinc-900 border-r flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:h-screen print:hidden ${
+              isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+            }`}
+          >
+            <div className="p-6 flex items-center justify-between lg:justify-start gap-3">
+              <h2 className="text-xl font-black italic tracking-tighter text-brand">
+                Hope Admin
+              </h2>
+              <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 text-sm font-bold tracking-tight rounded-2xl transition-all ${
-                  pathname === item.href
-                    ? 'bg-brand-muted text-brand'
-                    : 'text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-brand'
-                }`}
+                className="lg:hidden p-2 rounded-xl text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
               >
-                <item.icon className="h-5 w-5" />
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="p-6 border-t border-zinc-100 dark:border-zinc-800">
-            <button
-              onClick={handleLogout}
-              disabled={logoutMutation.isPending}
-              className="w-full bg-brand-muted/50 p-4 rounded-2xl flex items-center justify-between group cursor-pointer border border-brand/10 hover:bg-rose-50 dark:hover:bg-rose-900/10 hover:border-rose-200 dark:hover:border-rose-800 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-brand-muted/50 disabled:hover:border-brand/10"
-            >
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-brand flex items-center justify-center text-brand-foreground font-black shadow-lg shadow-brand/20 group-hover:group-enabled:bg-rose-600 transition-colors">
-                  {logoutMutation.isPending ? (
-                    <div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    'A'
-                  )}
-                </div>
-                <div className="text-xs text-left">
-                  <p className="font-bold text-zinc-800 dark:text-zinc-200 group-hover:group-enabled:text-rose-600 transition-colors">
-                    {logoutMutation.isPending ? 'Logging out...' : 'Logout'}
-                  </p>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                    {isSuperAdmin ? 'Super Admin' : 'Admin'}
-                  </p>
-                </div>
-              </div>
-              {!logoutMutation.isPending && (
-                <LogOut className="h-4 w-4 text-zinc-400 group-hover:group-enabled:text-rose-600 transition-colors" />
-              )}
-            </button>
-          </div>
-        </aside>
-        {/* Printing (the PDF report) shows the page alone, at full length. */}
-        <main className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden print:block print:h-auto print:overflow-visible">
-          {/* ── Mobile Header ── */}
-          <header className="lg:hidden h-16 border-b bg-white dark:bg-zinc-900 px-4 flex items-center justify-between sticky top-0 z-30 print:hidden">
-            <h2 className="text-lg font-black italic tracking-tighter text-brand">
-              Hope Admin
-            </h2>
-            <button
-              onClick={() => setIsMobileMenuOpen(true)}
-              className="p-2 rounded-xl text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-100 dark:border-zinc-800"
-            >
-              <Menu className="h-6 w-6" />
-            </button>
-          </header>
+                <X className="h-5 w-5" />
+              </button>
+            </div>
 
-          <div className="flex-1 overflow-y-auto w-full print:overflow-visible">
-            {children}
-          </div>
-        </main>
-      </div>
-    </AdminAuthGuard>
+            <nav className="flex-1 px-4 space-y-2">
+              {MENU_ITEMS.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`flex items-center gap-3 px-4 py-3 text-sm font-bold tracking-tight rounded-2xl transition-all ${
+                    pathname === item.href
+                      ? 'bg-brand-muted text-brand'
+                      : 'text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-brand'
+                  }`}
+                >
+                  <item.icon className="h-5 w-5" />
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="p-6 border-t border-zinc-100 dark:border-zinc-800">
+              <button
+                onClick={handleLogout}
+                disabled={logoutMutation.isPending}
+                className="w-full bg-brand-muted/50 p-4 rounded-2xl flex items-center justify-between group cursor-pointer border border-brand/10 hover:bg-rose-50 dark:hover:bg-rose-900/10 hover:border-rose-200 dark:hover:border-rose-800 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-brand-muted/50 disabled:hover:border-brand/10"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-full bg-brand flex items-center justify-center text-brand-foreground font-black shadow-lg shadow-brand/20 group-hover:group-enabled:bg-rose-600 transition-colors">
+                    {logoutMutation.isPending ? (
+                      <div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    ) : (
+                      'A'
+                    )}
+                  </div>
+                  <div className="text-xs text-left">
+                    <p className="font-bold text-zinc-800 dark:text-zinc-200 group-hover:group-enabled:text-rose-600 transition-colors">
+                      {logoutMutation.isPending ? 'Logging out...' : 'Logout'}
+                    </p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                      {isSuperAdmin ? 'Super Admin' : 'Admin'}
+                    </p>
+                  </div>
+                </div>
+                {!logoutMutation.isPending && (
+                  <LogOut className="h-4 w-4 text-zinc-400 group-hover:group-enabled:text-rose-600 transition-colors" />
+                )}
+              </button>
+            </div>
+          </aside>
+          {/* Printing (the PDF report) shows the page alone, at full length. */}
+          <main className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden print:block print:h-auto print:overflow-visible">
+            {/* ── Mobile Header ── */}
+            <header className="lg:hidden h-16 border-b bg-white dark:bg-zinc-900 px-4 flex items-center justify-between sticky top-0 z-30 print:hidden">
+              <h2 className="text-lg font-black italic tracking-tighter text-brand">
+                Hope Admin
+              </h2>
+              <button
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="p-2 rounded-xl text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-100 dark:border-zinc-800"
+              >
+                <Menu className="h-6 w-6" />
+              </button>
+            </header>
+
+            <div className="flex-1 overflow-y-auto w-full print:overflow-visible">
+              {children}
+            </div>
+          </main>
+        </div>
+      </AdminAuthGuard>
+    </MotionConfig>
   );
 }

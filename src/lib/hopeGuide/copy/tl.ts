@@ -2,8 +2,6 @@ import type { GuideCopy } from './types';
 
 export const tl: GuideCopy = {
   ui: {
-    launcher: 'Hope',
-    launcherLabel: 'Kausapin si Hope, ang AI Coach mo',
     title: 'Hope',
     subtitle: 'Ang AI Coach mo sa HopeBegins',
     disclosure:
