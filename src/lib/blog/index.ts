@@ -166,6 +166,8 @@ export const storyUi: Record<
     kinds: Record<StoryPart['kind'], string>;
     tryThis: string;
     verse: string;
+    /** Over the links to the story's page and the plan, after the story. */
+    nextTitle: string;
     /** "Not okay today?" in the page's language. */
     ctaTitle: string;
     ctaText: string;
@@ -191,6 +193,7 @@ export const storyUi: Record<
     },
     tryThis: 'Try this today',
     verse: 'A verse for today',
+    nextTitle: 'If this sounds like you',
     ctaTitle: 'Not okay today?',
     ctaText:
       'HopeBegins is free. Pick how you feel and get one small thing to try today, calming tools, someone to pray for you, and an e-coach you can message.',
@@ -215,6 +218,7 @@ export const storyUi: Record<
     },
     tryThis: 'Subukan ngayon',
     verse: 'Verse para sa araw na ito',
+    nextTitle: 'Kung ganito rin ang nararamdaman mo',
     ctaTitle: 'Not okay today?',
     ctaText:
       'Libre ang HopeBegins. Piliin kung ano ang nararamdaman mo, at may isang maliit na bagay kang masusubukan ngayon. May mga tool din para kumalma, mga taong magdadasal para sa iyo, at e-coach na puwede mong i-message.',
@@ -241,6 +245,7 @@ export const storyUi: Record<
     },
     tryThis: 'À essayer aujourd’hui',
     verse: 'Un verset pour aujourd’hui',
+    nextTitle: 'Si tu te reconnais dans cette histoire',
     ctaTitle: 'Ça ne va pas aujourd’hui ?',
     ctaText:
       'HopeBegins est gratuit. Choisis ce que tu ressens et reçois une petite chose à essayer aujourd’hui, des outils pour t’apaiser, quelqu’un qui prie pour toi et une ligne d’écoute gratuite dans ton pays.',
@@ -265,6 +270,7 @@ export const storyUi: Record<
     },
     tryThis: 'Probier das heute aus',
     verse: 'Ein Bibelvers für heute',
+    nextTitle: 'Wenn du dich darin wiederfindest',
     ctaTitle: 'Heute nicht okay?',
     ctaText:
       'HopeBegins ist kostenlos. Wähl aus, wie es dir geht, und du bekommst eine kleine Sache, die du heute ausprobieren kannst, Übungen zur Beruhigung, jemanden, der für dich betet, und kostenlose Hilfetelefone in deinem Land.',
@@ -289,6 +295,7 @@ export const storyUi: Record<
     },
     tryThis: 'Prueba esto hoy',
     verse: 'Un versículo para hoy',
+    nextTitle: 'Si te identificas con esta historia',
     ctaTitle: '¿No estás bien hoy?',
     ctaText:
       'HopeBegins es gratis. Elige cómo te sientes y recibe una cosa pequeña para probar hoy, herramientas para calmarte, alguien que ore por ti y líneas de ayuda gratuitas en tu país.',
@@ -313,6 +320,7 @@ export const storyUi: Record<
     },
     tryThis: '오늘 해 보세요',
     verse: '오늘의 말씀',
+    nextTitle: '내 이야기 같다면',
     ctaTitle: '오늘 괜찮지 않나요?',
     ctaText:
       'HopeBegins는 무료예요. 지금 기분을 고르면 오늘 해 볼 작은 일 하나, 마음을 가라앉히는 도구, 기도해 줄 사람, 무료 상담 전화를 찾을 수 있어요.',

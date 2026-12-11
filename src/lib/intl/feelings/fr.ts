@@ -38,7 +38,6 @@ export const frFeelingPages: FeelingPage[] = [
         a: 'La fatigue peut venir du stress, des soucis, d’un mauvais sommeil ou d’un moral en berne depuis un moment, mais aussi du corps. Si tu te sens comme ça presque tous les jours depuis deux semaines ou plus, consulte un médecin : il pourra regarder du côté du corps comme du moral.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'personne-a-qui-parler',
@@ -79,7 +78,6 @@ export const frFeelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -124,7 +122,6 @@ export const frFeelingPages: FeelingPage[] = [
         a: 'Entraîne-toi à respirer lentement quand tu es calme, pour que ça vienne facilement le moment venu. Dors suffisamment, réduis le café, et note tes soucis à une heure fixe chaque jour. Si l’anxiété gêne ton travail, tes études ou ton sommeil, consulte un médecin ou un psychologue.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'je-n-arrive-pas-a-dormir-je-pense-trop',
@@ -163,7 +160,6 @@ export const frFeelingPages: FeelingPage[] = [
         a: 'En journée, le travail et les gens occupent ton esprit. La nuit, tout devient calme, alors les soucis que tu avais mis de côté reviennent. La fatigue les fait aussi paraître plus gros.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'je-deprime',
@@ -240,7 +236,6 @@ export const frFeelingPages: FeelingPage[] = [
         a: 'Parles-en à une personne aujourd’hui, même par un court message. Si personne ne te vient à l’esprit, appelle une ligne d’écoute gratuite : une vraie personne te répondra. Si tu penses à mettre fin à ta vie, appelle le 3114, le numéro national de prévention du suicide : gratuit, 24h/24 et 7j/7.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -311,7 +306,6 @@ export const frFeelingPages: FeelingPage[] = [
         a: 'Ralentis ta respiration, inspire sur 4 temps et expire sur 6, pose tes pieds bien à plat sur le sol, et dis-toi que c’est une crise d’angoisse et qu’elle va passer. Pour en avoir moins, entraîne-toi chaque jour à respirer ainsi et parles-en à un médecin ou à un psychologue.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'je-ne-sais-plus-ou-j-en-suis',
@@ -371,7 +365,6 @@ export const frFeelingPages: FeelingPage[] = [
         a: 'Choisis un petit pas pour aujourd’hui et un autre pour demain, et dis à quelqu’un de confiance ce que tu ressens. Le prochain pas suffit pour l’instant ; le plan plus large viendra plus tard.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burn-out',
@@ -428,6 +421,5 @@ export const frFeelingPages: FeelingPage[] = [
         a: 'On parle aussi d’épuisement professionnel : une fatigue que le repos ne répare pas, avec un ras-le-bol du travail et l’impression d’en faire de moins en moins.',
       },
     ],
-    firstStep: 'plan',
   },
 ];

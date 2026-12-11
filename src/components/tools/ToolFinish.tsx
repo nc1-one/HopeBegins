@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Plus } from 'lucide-react';
+import { DailyHopeLink } from '@/components/ui/DailyHopeLink';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { buildPlan } from '@/lib/actionPlan';
@@ -133,6 +134,9 @@ const primaryClass =
   'rounded-2xl bg-[#6E5F47] px-6 py-3 font-poppins font-bold text-white transition-colors hover:bg-[#5c4f3b] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50';
 const secondaryClass =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[#AEC488] bg-white px-5 font-poppins font-bold text-[#6E5F47] transition-colors hover:bg-[#DFE7CF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40';
+// Daily Hope, once the tool helped or did no harm: a quiet link, not a button.
+const dailyHopeClass =
+  'inline-flex min-h-11 items-center font-poppins text-sm font-medium text-[#6E5F47] underline underline-offset-4 hover:text-[#5c4f3b]';
 
 export function ToolFinish({
   kind,
@@ -275,6 +279,15 @@ export function ToolFinish({
               </EcoachLink>
               <CallCrisisButton lang={lang} className={secondaryClass} />
             </div>
+          )}
+          {felt !== 'worse' && (
+            <p>
+              <DailyHopeLink
+                lang={lang}
+                linkName={`tool_daily_hope_${kind}`}
+                className={dailyHopeClass}
+              />
+            </p>
           )}
         </div>
       )}

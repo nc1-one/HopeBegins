@@ -38,7 +38,6 @@ export const deFeelingPages: FeelingPage[] = [
         a: 'Müdigkeit kann vom Körper kommen, aber auch von Stress, Sorgen, schlechtem Schlaf oder einer gedrückten Stimmung, die schon länger anhält. Wenn es dir zwei Wochen oder länger an den meisten Tagen so geht, lass dich ärztlich untersuchen. Dabei kann beides geprüft werden.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'ich-fuehle-mich-einsam',
@@ -79,7 +78,6 @@ export const deFeelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -124,7 +122,6 @@ export const deFeelingPages: FeelingPage[] = [
         a: 'Übe das langsame Atmen, wenn du ruhig bist. Dann gelingt es dir leichter, wenn du es brauchst. Schlaf genug, trink weniger Kaffee und schreib deine Sorgen jeden Tag zu einer festen Zeit auf. Wenn die Angst dich bei der Arbeit, in der Schule oder beim Schlafen einschränkt, wende dich an deine Hausarztpraxis oder eine Beratungsstelle.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'kann-nicht-schlafen-gedanken-kreisen',
@@ -162,7 +159,6 @@ export const deFeelingPages: FeelingPage[] = [
         a: 'Tagsüber halten Arbeit und andere Menschen deinen Kopf beschäftigt. Nachts wird es still, und die Sorgen, die du zur Seite geschoben hast, kommen zurück. Wenn du müde bist, wirken sie außerdem größer.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'bin-ich-depressiv',
@@ -238,7 +234,6 @@ export const deFeelingPages: FeelingPage[] = [
         a: 'Erzähl heute einem Menschen davon, auch mit einer kurzen Nachricht. Wenn dir niemand einfällt, ruf die TelefonSeelsorge an, kostenlos und rund um die Uhr: 0800 111 0 111 oder 0800 111 0 222. In Österreich hilft die 142, in der Schweiz die 143. Wenn du daran denkst, dir das Leben zu nehmen, ruf jetzt dort an.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -307,7 +302,6 @@ export const deFeelingPages: FeelingPage[] = [
         a: 'Atme langsam (zähl beim Einatmen bis 4 und beim Ausatmen bis 6), stell beide Füße flach auf den Boden und sag dir: Das ist eine Panikattacke, und sie geht vorbei. Damit sie seltener kommen, übe das Atmen jeden Tag und wende dich an deine Hausarztpraxis oder eine Beratungsstelle.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'ich-fuehle-mich-verloren',
@@ -366,7 +360,6 @@ export const deFeelingPages: FeelingPage[] = [
         a: 'Such dir einen kleinen Schritt für heute aus und einen für morgen, und erzähl einem Menschen, dem du vertraust, wie es dir geht. Der nächste Schritt reicht für jetzt. Der größere Plan kann später kommen.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burnout-anzeichen',
@@ -422,6 +415,5 @@ export const deFeelingPages: FeelingPage[] = [
         a: 'So beschreiben viele ein Burnout: eine Müdigkeit, die auch Ausruhen nicht vertreibt, dazu das Gefühl, die Arbeit satt zu haben, und dass man immer weniger schafft.',
       },
     ],
-    firstStep: 'plan',
   },
 ];

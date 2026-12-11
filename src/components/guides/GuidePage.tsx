@@ -8,7 +8,7 @@ import { ReviewedBy } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
-import { feelingUi, getFeelingPage } from '@/lib/feelingPages';
+import { feelingUi } from '@/lib/feelingPages';
 import { isReviewed } from '@/lib/founders';
 import { getGuide, type Guide } from '@/lib/guidePages';
 import { pageMetadata } from '@/lib/pageMetadata';
@@ -17,7 +17,7 @@ import { jsonLdHtml, webPageJsonLd } from '@/lib/structuredData';
 import { pathIn } from '@/lib/taglishTwins';
 import type { FeelingLang } from '@/lib/feelingPages';
 import { isIntlLang, withLocale } from '@/lib/i18n';
-import { intlPageFor } from '@/lib/intl';
+import { sitePage } from '@/lib/intl';
 import { hreflang } from '@/lib/intlMetadata';
 
 const h2Class =
@@ -49,21 +49,6 @@ export function guideMetadata(slug: string): Metadata {
       ...(english && { languages: hreflang(`/${english.slug}`) }),
     },
   };
-}
-
-/**
- * Any feeling page or guide, as a link. French, German, Spanish and Korean
- * guides name them by their English slug.
- */
-function sitePage(slug: string, lang: FeelingLang) {
-  if (isIntlLang(lang)) {
-    const page = intlPageFor(lang, slug);
-    return (
-      page && { href: withLocale(lang, `/${page.slug}`), label: page.label }
-    );
-  }
-  const page = getFeelingPage(slug) ?? getGuide(slug);
-  return page && { href: `/${page.slug}`, label: page.label };
 }
 
 // Quotation marks as each language writes them.

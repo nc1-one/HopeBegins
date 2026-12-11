@@ -39,7 +39,6 @@ export const esFeelingPages: FeelingPage[] = [
         a: 'El cansancio puede venir del estrés, de las preocupaciones, de dormir mal o de un ánimo bajo que ya lleva tiempo, y también del cuerpo. Si te sientes así casi todos los días durante dos semanas o más, consulta a un médico, que puede revisar las dos cosas.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'no-tengo-con-quien-hablar',
@@ -79,7 +78,6 @@ export const esFeelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -124,7 +122,6 @@ export const esFeelingPages: FeelingPage[] = [
         a: 'Practica la respiración lenta cuando estés en calma, así te saldrá fácil cuando la necesites. Duerme lo suficiente, toma menos café y escribe tus preocupaciones a una hora fija cada día. Si la ansiedad interfiere con tu trabajo, tus estudios o tu sueño, busca atención médica o psicológica.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'no-puedo-dormir-por-pensar-mucho',
@@ -163,7 +160,6 @@ export const esFeelingPages: FeelingPage[] = [
         a: 'Durante el día, el trabajo y la gente mantienen tu mente ocupada. En la noche todo se queda en silencio, y vuelven las preocupaciones que dejaste a un lado. Además, el cansancio las hace parecer más grandes.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'creo-que-tengo-depresion',
@@ -240,7 +236,6 @@ export const esFeelingPages: FeelingPage[] = [
         a: 'Cuéntaselo hoy a una persona, aunque sea en un mensaje corto. Si no se te ocurre nadie, llama a una línea de ayuda gratuita de tu país. Si estás pensando en quitarte la vida, llama ahora a la línea de crisis de tu país.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -311,7 +306,6 @@ export const esFeelingPages: FeelingPage[] = [
         a: 'Respira más despacio, inhalando en 4 tiempos y exhalando en 6, apoya bien los pies en el piso y repítete que es un ataque de pánico y que va a pasar. Para tener menos ataques, practica la respiración todos los días y busca atención médica o psicológica.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'no-se-que-hacer-con-mi-vida',
@@ -371,7 +365,6 @@ export const esFeelingPages: FeelingPage[] = [
         a: 'Elige un paso pequeño para hoy y otro para mañana, y cuéntale a alguien de confianza cómo te sientes. Por ahora basta con el siguiente paso; el plan más grande puede llegar después.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burnout-laboral',
@@ -428,6 +421,5 @@ export const esFeelingPages: FeelingPage[] = [
         a: 'Se le llama síndrome de desgaste profesional o síndrome del trabajador quemado, aunque mucha gente dice burnout, sin traducir: un cansancio que no se quita con descanso, junto con hartazgo del trabajo y un rendimiento más bajo.',
       },
     ],
-    firstStep: 'plan',
   },
 ];

@@ -431,9 +431,9 @@ export const guides: Guide[] = [
     slug: 'bible-verse-para-sa-anxiety',
     lang: 'tl',
     pair: 'bible-verses-for-anxiety',
-    metaTitle: 'Bible verse para sa anxiety: 8 verse at maikling dasal',
+    metaTitle: 'Bible verse para sa anxiety: 8 verse sa Tagalog at dasal',
     metaDescription:
-      'Mga Bible verse para sa oras na balisa o natatakot ka, may maikling dasal, at libreng tulong kung hindi nawawala ang pag-aalala. Tagalog at English.',
+      'Bible verse para sa anxiety at takot, sa Tagalog: Filipos 4:6-7, 1 Pedro 5:7 at 6 pa, may maikling dasal at libreng tulong kung hindi nawawala ang kaba.',
     keywords: [
       'Bible verse para sa anxiety',
       'talata sa Biblia para sa anxiety',
