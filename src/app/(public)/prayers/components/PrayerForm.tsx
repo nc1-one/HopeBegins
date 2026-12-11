@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { CrisisSentence } from '@/components/help/Crisis';
 import { inputClass, primaryClass } from '@/components/tools/toolStyles';
 import { noTl, type PerLangNoTl } from '@/lib/i18n';
 import { usePageLanguage } from '@/lib/pageLanguage';
@@ -40,6 +41,11 @@ const TOPICS: Topic[] = [
 ];
 
 const copy: PerLangNoTl<{
+  /**
+   * Before the crisis line above the fields: a prayer request is read
+   * later, so someone in danger needs the number first.
+   */
+  crisisLead: string;
   firstName: string;
   firstNamePlaceholder: string;
   email: string;
@@ -61,6 +67,7 @@ const copy: PerLangNoTl<{
   errors?: { title: string; email: string; content: string };
 }> = {
   en: {
+    crisisLead: 'In crisis right now?',
     firstName: 'First name *',
     firstNamePlaceholder: 'Your first name',
     email: 'Email *',
@@ -84,6 +91,7 @@ const copy: PerLangNoTl<{
     send: 'Send my prayer request',
   },
   fr: {
+    crisisLead: 'Tu es en crise en ce moment ?',
     firstName: 'Prénom *',
     firstNamePlaceholder: 'Ton prénom',
     email: 'E-mail *',
@@ -113,6 +121,7 @@ const copy: PerLangNoTl<{
     },
   },
   de: {
+    crisisLead: 'Bist du gerade in einer Krise?',
     firstName: 'Vorname *',
     firstNamePlaceholder: 'Dein Vorname',
     email: 'E-Mail *',
@@ -142,6 +151,7 @@ const copy: PerLangNoTl<{
     },
   },
   es: {
+    crisisLead: '¿Estás en crisis ahora mismo?',
     firstName: 'Nombre *',
     firstNamePlaceholder: 'Tu nombre',
     email: 'Correo electrónico *',
@@ -170,6 +180,7 @@ const copy: PerLangNoTl<{
     },
   },
   ko: {
+    crisisLead: '지금 위기 상황인가요?',
     firstName: '이름 *',
     firstNamePlaceholder: '이름을 적어 주세요',
     email: '이메일 *',
@@ -219,11 +230,20 @@ function FieldError({ text }: { text?: string }) {
 
 export function PrayerForm() {
   const { form, onSubmit, isSubmitting, linkedOrganization } = usePrayerForm();
-  const t = noTl(copy, usePageLanguage());
+  const lang = usePageLanguage();
+  const t = noTl(copy, lang);
 
   return (
     <Form {...form}>
       <form onSubmit={onSubmit} className="space-y-6">
+        <p
+          role="note"
+          className="rounded-xl bg-[#EFF3E7] px-4 py-3 text-sm leading-relaxed text-[#6E5F47]"
+        >
+          <span className="font-bold">{t.crisisLead}</span>{' '}
+          {/* Taglish readers get this form in English, the line too. */}
+          <CrisisSentence lang={lang === 'tl' ? 'en' : lang} />
+        </p>
         <FormField
           control={form.control}
           name="title"

@@ -15,9 +15,10 @@ const heading: Record<FeelingLang, string> = {
 };
 
 /**
- * Up to three blog stories that point to this feeling page or guide, in its
- * language: someone who felt the same, and what helped. Nothing shows when
- * no story fits.
+ * Two or three blog stories for this feeling page or guide, in its
+ * language: someone who felt the same, and what helped. The stories that
+ * name the page come first; when fewer than three do, others on the same
+ * theme fill the list. Nothing shows when no story fits.
  */
 export function StoriesLikeThis({
   pageSlug,
@@ -27,9 +28,15 @@ export function StoriesLikeThis({
   lang: FeelingLang;
 }) {
   // French, German, Spanish and Korean stories name the English page.
-  const matches = (isIntlLang(lang) ? intlStories : stories)
-    .filter((story) => story.related === pageSlug && story.lang === lang)
-    .slice(0, 3);
+  const inLang = (isIntlLang(lang) ? intlStories : stories).filter(
+    (story) => story.lang === lang
+  );
+  const named = inLang.filter((story) => story.related === pageSlug);
+  const theme = named[0]?.theme;
+  const sameTheme = inLang.filter(
+    (story) => story.theme === theme && story.related !== pageSlug
+  );
+  const matches = [...named, ...sameTheme].slice(0, 3);
   if (matches.length === 0) return null;
 
   return (

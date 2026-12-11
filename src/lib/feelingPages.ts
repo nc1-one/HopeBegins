@@ -69,9 +69,9 @@ export const feelingPages: FeelingPage[] = [
     photo: 'tired',
     lang: 'tl',
     pair: 'tired-of-everything',
-    metaTitle: 'Pagod na ako: ano ang gagawin kapag pagod ka na sa lahat',
+    metaTitle: 'Pagod na ako: ano ang gagawin sa susunod na 2 minuto',
     metaDescription:
-      'Pagod na sa lahat? Subukan ang 2 minutong paghinga, mag-message sa e-coach sa Messenger, o gumawa ng libreng plano para sa linggong ito.',
+      'Pagod na sa lahat at walang gana? Huminga nang dahan-dahan nang 2 minuto o pumili ng isang maliit na bagay na kaya mo ngayon. May makakausap ka rin, libre.',
     keywords: [
       'pagod na ako',
       'pagod na sa lahat',
@@ -157,9 +157,9 @@ export const feelingPages: FeelingPage[] = [
     photo: 'anxious',
     lang: 'tl',
     pair: 'how-to-calm-anxiety',
-    metaTitle: 'Paano mawala ang anxiety at kaba: 2-minute na paraan',
+    metaTitle: 'Paano mawala ang anxiety: 3 paraang masusubukan ngayon',
     metaDescription:
-      'Paano maalis ang kaba at kontrolin ang anxiety? Subukan ang 2-minute na paghinga, ang 5-4-3-2-1 grounding o isang laro, tapos gumawa ng libreng plano.',
+      'Kumakabog ang dibdib? Subukan ngayon ang 2 minutong paghinga, ang 5-4-3-2-1 grounding o isang maikling laro para sa anxiety at kaba. Libre, walang sign-up.',
     keywords: [
       'paano mawala ang anxiety',
       'paano kumalma',
@@ -250,9 +250,9 @@ export const feelingPages: FeelingPage[] = [
     photo: 'tired',
     lang: 'en',
     pair: 'pagod-na-ako',
-    metaTitle: "Tired of everything? What to do when you're exhausted",
+    metaTitle: 'Tired of everything? What to do in the next 2 minutes',
     metaDescription:
-      'Tired of everything? Try a 2-minute breathing exercise, talk to an e-coach on Messenger, or make a free plan for this week.',
+      'Tired of everything and running on empty? Breathe slowly for 2 minutes, or pick one small thing you can do now. Someone can talk with you too, free.',
     keywords: [
       'tired of everything',
       'exhausted all the time',
@@ -757,9 +757,9 @@ export const feelingPages: FeelingPage[] = [
     photo: 'tired',
     lang: 'tl',
     pair: 'burnout',
-    metaTitle: 'Burnout sa trabaho: mga senyales at ano ang gagawin',
+    metaTitle: 'Burnout sa trabaho: 3 senyales at ano ang gagawin ngayon',
     metaDescription:
-      'Ubos na ang lakas at wala nang gana sa trabaho o pag-aaral? Puwedeng burnout ito. Alamin ang mga senyales, magpahinga nang totoo ngayon at gumawa ng plano.',
+      'Burnout ba ito o pagod lang? Alamin ang 3 senyales ayon sa WHO, huminga nang 2 minuto, at pumili ng isang limit para sa linggong ito. Libre.',
     keywords: [
       'burnout sa trabaho',
       'senyales ng burnout',
@@ -942,6 +942,9 @@ export const feelingUi = {
     prayerTitle: 'Gusto mo bang ipagdasal ka namin?',
     prayerText:
       'Magpadala ng prayer request. Ipagdadasal ka ng isang Hope Carrier.',
+    nextStepHeading: 'Ang susunod mong hakbang',
+    askPrayer: 'Magpadasal',
+    startPlan: 'Simulan ang libreng plano mo',
     seeAll: 'Tingnan lahat ng maitutulong namin',
     allTools: 'Tingnan lahat ng tool',
     alsoRead: 'Basahin din:',
@@ -960,6 +963,9 @@ export const feelingUi = {
     planText: "9 questions, free. You'll get small steps for this week.",
     prayerTitle: 'Would you like us to pray for you?',
     prayerText: 'Send a prayer request. A Hope Carrier will pray for you.',
+    nextStepHeading: 'Your next step',
+    askPrayer: 'Ask for prayer',
+    startPlan: 'Start your free plan',
     seeAll: 'See all the ways we can help',
     allTools: 'See all the tools',
     alsoRead: 'Also read:',
@@ -984,6 +990,9 @@ export const feelingUi = {
     prayerTitle: 'Veux-tu qu’on prie pour toi ?',
     prayerText:
       'Envoie une demande de prière. Un Hope Carrier priera pour toi.',
+    nextStepHeading: 'Ta prochaine étape',
+    askPrayer: 'Demander une prière',
+    startPlan: 'Commencer ton plan gratuit',
     seeAll: 'Voir toutes les façons dont on peut t’aider',
     allTools: 'Voir tous les outils',
     alsoRead: 'À lire aussi :',
@@ -1005,6 +1014,9 @@ export const feelingUi = {
     prayerTitle: 'Sollen wir für dich beten?',
     prayerText:
       'Schick uns dein Gebetsanliegen. Ein Hope Carrier betet für dich.',
+    nextStepHeading: 'Dein nächster Schritt',
+    askPrayer: 'Um Gebet bitten',
+    startPlan: 'Deinen kostenlosen Plan starten',
     seeAll: 'Alle Wege ansehen, wie wir helfen können',
     allTools: 'Alle Übungen ansehen',
     alsoRead: 'Lies auch:',
@@ -1024,6 +1036,9 @@ export const feelingUi = {
     planText: '9 preguntas, gratis. Recibirás pasos pequeños para esta semana.',
     prayerTitle: '¿Quieres que oremos por ti?',
     prayerText: 'Envía una petición de oración. Un Hope Carrier orará por ti.',
+    nextStepHeading: 'Tu siguiente paso',
+    askPrayer: 'Pedir oración',
+    startPlan: 'Empieza tu plan gratis',
     seeAll: 'Ver todas las formas en que podemos ayudarte',
     allTools: 'Ver todas las herramientas',
     alsoRead: 'Lee también:',
@@ -1042,6 +1057,9 @@ export const feelingUi = {
     planText: '질문 9개, 무료예요. 이번 주에 해 볼 작은 걸음을 알려 드려요.',
     prayerTitle: '저희가 기도해 드려도 될까요?',
     prayerText: '기도 제목을 보내 주세요. Hope Carrier가 기도해 줄 거예요.',
+    nextStepHeading: '다음 한 걸음',
+    askPrayer: '기도 부탁하기',
+    startPlan: '무료 계획 시작하기',
     seeAll: '저희가 도울 수 있는 모든 방법 보기',
     allTools: '모든 도구 보기',
     alsoRead: '함께 읽어 보세요:',

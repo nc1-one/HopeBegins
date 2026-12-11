@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from '@/components/ui/LocalLink';
 import { Languages } from 'lucide-react';
@@ -6,11 +7,12 @@ import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
 import { ReviewedBy } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
+import { TrackedLink } from '@/components/ui/TrackedLink';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
 import { ExerciseLauncher } from '@/components/tools/ExerciseLauncher';
 import { MessageSomeone } from '@/components/tools/MessageSomeone';
 import { WorryNote } from '@/components/tools/WorryNote';
-import { primaryClass } from '@/components/tools/toolStyles';
+import { optionClass, primaryClass } from '@/components/tools/toolStyles';
 import {
   feelingUi,
   getFeelingPage,
@@ -20,6 +22,7 @@ import { isReviewed } from '@/lib/founders';
 import { getGuide } from '@/lib/guidePages';
 import { isIntlLang, withLocale } from '@/lib/i18n';
 import { intlPageFor } from '@/lib/intl';
+import { englishPathOf } from '@/lib/intlRoutes';
 import { photo, photoTurn } from '@/lib/photos';
 import { jsonLdHtml, webPageJsonLd } from '@/lib/structuredData';
 import { pathIn } from '@/lib/taglishTwins';
@@ -27,6 +30,8 @@ import { pathIn } from '@/lib/taglishTwins';
 // Next steps read as plain links: no boxes, no icons.
 const nextLinkClass =
   'inline-flex min-h-12 items-center font-poppins text-lg font-medium text-[#6E5F47] underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none';
+// The choices after the first tool fill the row, like a tool's own choices.
+const choiceClass = `${optionClass} flex flex-col justify-center`;
 
 /**
  * A feeling page in any language. French, German, Spanish and Korean pages
@@ -72,6 +77,55 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
     </Link>
   );
   const reviewed = isReviewed(page.lang);
+  // Taps count under the English slug, so one page counts as one in every
+  // language: next_step_plan_tired-of-everything.
+  const english = englishPathOf(path).slice(1);
+  // A person, prayer or the plan, right after the first tool: the step
+  // after a moment of relief, before the reader leaves.
+  const nextStep = (
+    <aside
+      aria-labelledby="next-step-title"
+      className="rounded-2xl bg-[#EFF3E7] p-6 text-[#6E5F47]"
+    >
+      <h3
+        id="next-step-title"
+        className="font-poppins text-lg font-semibold text-[#6E5F47]"
+      >
+        {ui.nextStepHeading}
+      </h3>
+      <ul className="mt-3 space-y-2">
+        <li>
+          <EcoachLink
+            linkName={`next_step_person_${english}`}
+            className={choiceClass}
+          >
+            <span className="font-semibold">{ui.talkNow}</span>
+            <span className="text-sm font-normal">{ui.ecoachText}</span>
+          </EcoachLink>
+        </li>
+        <li>
+          <TrackedLink
+            href="/prayers"
+            linkName={`next_step_prayer_${english}`}
+            className={choiceClass}
+          >
+            <span className="font-semibold">{ui.askPrayer}</span>
+            <span className="text-sm font-normal">{ui.prayerText}</span>
+          </TrackedLink>
+        </li>
+        <li>
+          <TrackedLink
+            href={pathIn('/action-plan', page.lang)}
+            linkName={`next_step_plan_${english}`}
+            className={choiceClass}
+          >
+            <span className="font-semibold">{ui.startPlan}</span>
+            <span className="text-sm font-normal">{ui.planText}</span>
+          </TrackedLink>
+        </li>
+      </ul>
+    </aside>
+  );
   const nextSteps = (
     page.firstStep === 'ecoach'
       ? [ecoach, plan, prayer]
@@ -157,15 +211,18 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
               {page.toolsHeading}
             </h2>
             <div className="mt-5 space-y-4">
-              {page.tools.map((tool) =>
-                tool === 'message' ? (
-                  <MessageSomeone key={tool} lang={page.lang} />
-                ) : tool === 'worry-note' ? (
-                  <WorryNote key={tool} lang={page.lang} />
-                ) : (
-                  <ExerciseLauncher key={tool} kind={tool} lang={page.lang} />
-                )
-              )}
+              {page.tools.map((tool, index) => (
+                <Fragment key={tool}>
+                  {tool === 'message' ? (
+                    <MessageSomeone lang={page.lang} />
+                  ) : tool === 'worry-note' ? (
+                    <WorryNote lang={page.lang} />
+                  ) : (
+                    <ExerciseLauncher kind={tool} lang={page.lang} />
+                  )}
+                  {index === 0 && nextStep}
+                </Fragment>
+              ))}
             </div>
           </Reveal>
 
