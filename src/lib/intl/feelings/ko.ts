@@ -43,7 +43,6 @@ export const koFeelingPages: FeelingPage[] = [
         a: '피로는 몸에서도 오지만, 스트레스나 걱정, 잠을 잘 못 자는 것, 한동안 이어진 가라앉은 기분에서도 와요. 2주 이상 거의 매일 이렇다면 병원에 가 보세요. 의사가 몸과 마음을 함께 살펴볼 수 있어요.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'i-feel-alone',
@@ -84,7 +83,6 @@ export const koFeelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -129,7 +127,6 @@ export const koFeelingPages: FeelingPage[] = [
         a: '마음이 차분할 때 천천히 숨쉬기를 연습해 두면, 필요할 때 쉽게 할 수 있어요. 잠을 충분히 자고, 커피를 줄이고, 매일 정해진 시간에 걱정을 적어 보세요. 불안 때문에 일이나 학교생활, 잠에 지장이 있다면 의사나 상담사를 만나 보세요.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'cant-sleep-overthinking',
@@ -167,7 +164,6 @@ export const koFeelingPages: FeelingPage[] = [
         a: '낮에는 일과 사람들 때문에 머리가 바빠요. 밤이 되어 조용해지면 미뤄 두었던 걱정이 다시 떠올라요. 피곤하면 그 걱정이 더 크게 느껴지기도 해요.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'i-feel-depressed',
@@ -238,7 +234,6 @@ export const koFeelingPages: FeelingPage[] = [
         a: '오늘 한 사람에게만이라도 털어놓아 보세요. 짧은 메시지여도 괜찮아요. 떠오르는 사람이 없다면 정신건강 위기상담전화 1577-0199에서 이야기를 들어 줘요. 죽고 싶다는 생각이 든다면 자살예방상담전화 109에 전화하세요. 24시간, 무료예요.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -307,7 +302,6 @@ export const koFeelingPages: FeelingPage[] = [
         a: '4초 동안 들이마시고 6초 동안 내쉬면서 숨을 늦추고, 두 발을 바닥에 붙이고, ‘이건 공황발작이고 곧 지나갈 거야’ 하고 속으로 말해 보세요. 발작을 줄이려면 매일 호흡을 연습하고 의사나 상담사와 이야기해 보세요.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'i-feel-lost',
@@ -361,7 +355,6 @@ export const koFeelingPages: FeelingPage[] = [
         a: '오늘 할 작은 일 하나와 내일 할 작은 일 하나를 정하고, 믿을 수 있는 사람에게 지금 기분을 이야기해 보세요. 지금은 다음 한 걸음이면 충분해요. 큰 계획은 그다음에 세워도 돼요.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burnout',
@@ -418,6 +411,5 @@ export const koFeelingPages: FeelingPage[] = [
         a: '우리말로 ‘소진 증후군’이라고도 해요. 쉬어도 풀리지 않는 피로와 함께, 일이 지긋지긋하게 느껴지고 해내는 일도 줄어드는 상태예요.',
       },
     ],
-    firstStep: 'plan',
   },
 ];

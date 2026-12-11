@@ -57,8 +57,6 @@ export interface FeelingPage {
   sources?: { label: string; href: string }[];
   /** Short answers to what people ask Google about this feeling. */
   faq?: { q: string; a: string }[];
-  /** The next step to put first. */
-  firstStep: 'ecoach' | 'plan';
   /** Show a talk-to-an-e-coach button right under the intro. */
   talkNow?: boolean;
 }
@@ -104,7 +102,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Puwedeng galing ang pagod sa stress, sobrang pag-iisip, kulang na tulog, o lungkot na matagal mo nang dala. Puwede ring galing ito sa katawan mo mismo. Kung halos araw-araw ka nang ganito nang dalawang linggo o higit pa, magpatingin sa doktor para matingnan pareho.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'wala-akong-kausap',
@@ -149,7 +146,6 @@ export const feelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -202,7 +198,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Sanayin ang paghinga habang kalmado ka pa, para madali itong magamit kapag kinakabahan ka. Matulog nang sapat, bawasan ang kape, at isulat ang mga inaalala mo sa parehong oras araw-araw. Kung nakakaabala na ang anxiety sa trabaho, pag-aaral o tulog, magpatingin sa doktor o counselor.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'hindi-makatulog-sa-kakaisip',
@@ -243,7 +238,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Sa araw, abala ang isip sa trabaho at sa mga tao. Pagdating ng gabi, tahimik na, kaya bumabalik ang mga inaalala. Kapag kulang ka pa sa tulog, mas lumalaki ang mga ito sa isip mo.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'tired-of-everything',
@@ -280,7 +274,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Tiredness can come from stress, worry, poor sleep or a low mood that has gone on for a while, as well as from your body. If you feel this way most days for two weeks or more, see a doctor, who can check both.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'i-feel-alone',
@@ -321,7 +314,6 @@ export const feelingPages: FeelingPage[] = [
       },
     ],
     related: ['free-mental-health-help-philippines'],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -365,7 +357,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Practice slow breathing while you are calm, so it comes easily when you need it. Sleep enough, cut back on coffee, and write your worries down at a set time each day. If anxiety gets in the way of work, school or sleep, see a doctor or counselor.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'cant-sleep-overthinking',
@@ -402,7 +393,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'During the day, work and people keep your mind busy. At night it gets quiet, so the worries you pushed aside come back. Being tired also makes them feel bigger.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'depressed-ako',
@@ -479,7 +469,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Libre at bukas 24/7 ang NCMH Crisis Hotline sa 1553. Puwede ka ring mag-message nang libre sa isang e-coach sa Messenger. Nasa page namin na Free mental health help in the Philippines ang iba pang libreng hotline at counseling.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -547,7 +536,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Habang nangyayari: huminga nang dahan-dahan, 4 papasok at 6 palabas, ilapat ang paa sa sahig, at sabihin sa sarili na panic attack ito at lilipas din. Para hindi ito madalas bumalik, sanayin ang paghinga araw-araw at kausapin ang isang doktor o counselor.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'i-feel-depressed',
@@ -623,7 +611,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Tell one person today, even in a short message. If no one comes to mind, message an e-coach on Messenger, free. If you are thinking of ending your life, call the crisis line in your country now: in the Philippines, the NCMH Crisis Hotline on 1553, open 24/7.',
       },
     ],
-    firstStep: 'ecoach',
     talkNow: true,
   },
   {
@@ -691,7 +678,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Slow your breathing, in for 4 and out for 6, put your feet flat on the floor, and tell yourself it is a panic attack and it will pass. To have fewer of them, practice the breathing every day and talk to a doctor or counselor.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'hindi-ko-alam-gagawin-ko-sa-buhay',
@@ -750,7 +736,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Pumili ng isang maliit na hakbang para sa araw na ito, at isa pa para bukas. Sabihin sa isang taong pinagkakatiwalaan mo ang nararamdaman mo. Sapat na ang susunod na hakbang; saka na ang buong plano.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burnout-sa-trabaho',
@@ -805,7 +790,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Kadalasan itong tinatawag na sobrang pagod o pagkaubos dahil sa trabaho: pagod na hindi nawawala kahit magpahinga, kasama ang pagkainis o kawalang-gana sa trabaho at pagbaba ng nagagawa.',
       },
     ],
-    firstStep: 'plan',
   },
   {
     slug: 'i-feel-lost',
@@ -864,7 +848,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'Pick one small step for today and one for tomorrow, and tell someone you trust how you feel. The next step is enough for now; the bigger plan can come later.',
       },
     ],
-    firstStep: 'ecoach',
   },
   {
     slug: 'burnout',
@@ -920,7 +903,6 @@ export const feelingPages: FeelingPage[] = [
         a: 'People often call it sobrang pagod or pagkaubos sa trabaho: tiredness that rest does not fix, along with feeling fed up with work and getting less done.',
       },
     ],
-    firstStep: 'plan',
   },
 ];
 
