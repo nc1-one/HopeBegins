@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { CrisisSentence } from '@/components/help/Crisis';
 import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { Reveal } from '@/components/ui/Reveal';
+import { FOUNDERS_ANCHOR, GENESIS_NAME, HOPE_NAME } from '@/lib/founders';
 import { localizeHref } from '@/lib/intlRoutes';
 import { distinctPhotos, photo, photoTurn } from '@/lib/photos';
 import { ApproachOffers, type Offer } from './ApproachOffers';
@@ -26,6 +27,12 @@ const copy: PerLangNoTl<{
   intro: string;
   whyTitle: string;
   why: [string, string];
+  /** Who runs HopeBegins: the founders, their mission and the company. */
+  whoTitle: string;
+  whoIntro: string;
+  genesis: string;
+  hope: string;
+  legal: string;
   goalsTitle: string;
   stepsTitle: string;
   offersTitle: string;
@@ -44,6 +51,14 @@ const copy: PerLangNoTl<{
       'HopeBegins started as a small group that prayed for people. Today people come to ask for prayer, make a plan for the week and talk to an e-coach.',
       "When you're at your lowest, help should be one tap away. We want anyone who feels anxious or low to find it on their phone, in their own language.",
     ],
+    whoTitle: 'Who runs HopeBegins',
+    whoIntro:
+      'HopeBegins was founded by Genesis and Hope Alegata, a married couple. Together, our mission is simple: help in less than a minute.',
+    genesis:
+      'Co-founder. Together with Hope, Genesis has been helping people through hard days: listening, praying with them and counseling them.',
+    hope: 'Co-founder. Hope is a registered psychometrician and a certified CBT coach, and reviewed the feeling and guide pages on HopeBegins.',
+    legal:
+      'The organization behind HopeBegins is HopeBegins Today Inc., registered with the Securities and Exchange Commission (SEC) of the Philippines.',
     goalsTitle: 'What we aim for',
     stepsTitle: 'Step by step, from the first search to months later',
     offersTitle: 'What you can use, all free',
@@ -61,6 +76,14 @@ const copy: PerLangNoTl<{
       'HopeBegins a commencé aux Philippines, avec un petit groupe qui priait pour les gens. Aujourd’hui, on y vient pour demander qu’on prie pour soi, se faire un plan pour la semaine et trouver quelqu’un à qui parler.',
       'Quand tu es au plus bas, l’aide devrait être à portée de main. On veut que toute personne qui traverse l’anxiété ou un coup de déprime puisse la trouver sur son téléphone, maintenant aussi en français.',
     ],
+    whoTitle: 'Qui est derrière HopeBegins',
+    whoIntro:
+      'HopeBegins a été fondé par Genesis et Hope Alegata, un couple marié. Ensemble, notre mission est simple : de l’aide en moins d’une minute.',
+    genesis:
+      'A cofondé HopeBegins. Avec Hope, Genesis aide des personnes à traverser les jours difficiles : en les écoutant, en priant avec elles et en les conseillant.',
+    hope: 'A cofondé HopeBegins. Hope est titulaire d’une licence de psychométrie aux Philippines (RPm) et d’une certification de coach en TCC.',
+    legal:
+      'La structure derrière HopeBegins est HopeBegins Today Inc., enregistrée auprès de la Securities and Exchange Commission (SEC) des Philippines.',
     goalsTitle: 'Ce qu’on vise',
     stepsTitle: 'Pas à pas, de la première recherche aux mois qui suivent',
     offersTitle: 'Tout ce que tu peux utiliser, gratuitement',
@@ -78,6 +101,14 @@ const copy: PerLangNoTl<{
       'HopeBegins hat auf den Philippinen als kleine Gruppe angefangen, die für Menschen gebetet hat. Heute bitten Menschen hier um Gebet, machen einen Plan für ihre Woche und finden jemanden zum Reden.',
       'Wenn du ganz unten bist, sollte Hilfe nur einen Fingertipp entfernt sein. Wir wollen, dass alle, die Angst haben oder niedergeschlagen sind, sie auf dem Handy finden, jetzt auch auf Deutsch.',
     ],
+    whoTitle: 'Wer hinter HopeBegins steht',
+    whoIntro:
+      'HopeBegins wurde von Genesis und Hope Alegata gegründet, einem Ehepaar. Gemeinsam haben wir eine einfache Mission: Hilfe in weniger als einer Minute.',
+    genesis:
+      'Hat HopeBegins mitgegründet. Zusammen mit Hope hilft Genesis Menschen durch schwere Tage: zuhören, mit ihnen beten und sie beraten.',
+    hope: 'Hat HopeBegins mitgegründet. Hope hat auf den Philippinen eine staatliche Zulassung in Psychometrie (RPm) und ein Zertifikat als KVT-Coach.',
+    legal:
+      'Hinter HopeBegins steht die HopeBegins Today Inc., eingetragen bei der philippinischen Wertpapier- und Börsenaufsicht (SEC).',
     goalsTitle: 'Was wir erreichen wollen',
     stepsTitle: 'Schritt für Schritt, von der ersten Suche bis Monate später',
     offersTitle: 'Was du nutzen kannst, alles kostenlos',
@@ -95,6 +126,14 @@ const copy: PerLangNoTl<{
       'HopeBegins empezó en Filipinas como un grupo pequeño que oraba por las personas. Hoy la gente viene a pedir oración, a hacer un plan para la semana y a encontrar a alguien con quien hablar.',
       'Cuando estás en tu peor momento, la ayuda debería estar al alcance de tu mano. Queremos que cualquier persona con ansiedad o tristeza la encuentre en su celular, ahora también en español.',
     ],
+    whoTitle: 'Quién está detrás de HopeBegins',
+    whoIntro:
+      'HopeBegins lo fundaron Genesis y Hope Alegata, un matrimonio. Nuestra misión es sencilla: ayuda en menos de un minuto.',
+    genesis:
+      'Cofundó HopeBegins. Con Hope, Genesis ayuda a personas a atravesar días difíciles: escuchándolas, orando con ellas y aconsejándolas.',
+    hope: 'Cofundó HopeBegins. Hope tiene licencia de psicometría en Filipinas (RPm) y certificación como coach en TCC.',
+    legal:
+      'Detrás de HopeBegins está HopeBegins Today Inc., registrada ante la Comisión de Bolsa y Valores (SEC) de Filipinas.',
     goalsTitle: 'Lo que buscamos',
     stepsTitle: 'Paso a paso, desde la primera búsqueda hasta meses después',
     offersTitle: 'Lo que puedes usar, todo gratis',
@@ -112,6 +151,14 @@ const copy: PerLangNoTl<{
       'HopeBegins는 필리핀에서 사람들을 위해 기도하던 작은 모임으로 시작했어요. 지금은 많은 사람이 이곳에서 기도를 부탁하고, 한 주 계획을 세우고, 이야기할 사람을 찾아요.',
       '가장 힘들 때 도움은 손 닿는 곳에 있어야 해요. 불안하거나 마음이 가라앉은 사람 누구나 휴대폰에서, 이제는 한국어로도 도움을 찾을 수 있기를 바라요.',
     ],
+    whoTitle: 'HopeBegins를 만든 사람들',
+    whoIntro:
+      'HopeBegins는 부부인 Genesis와 Hope Alegata가 세웠어요. 저희의 사명은 단순해요. 1분 안에 도움이 닿게 하는 거예요.',
+    genesis:
+      'HopeBegins 공동 창립자. Hope와 함께 힘든 날을 보내는 사람들의 이야기를 들어 주고, 함께 기도하고, 상담하며 도와 왔어요.',
+    hope: 'HopeBegins 공동 창립자. 필리핀 국가 면허를 가진 심리측정사(RPm)이자 인증받은 CBT 코치예요.',
+    legal:
+      'HopeBegins는 필리핀 증권거래위원회(SEC)에 등록된 HopeBegins Today Inc.가 운영해요.',
     goalsTitle: '저희가 바라는 것',
     stepsTitle: '첫 검색부터 몇 달 뒤까지, 한 걸음씩',
     offersTitle: '모두 무료로 쓸 수 있어요',
@@ -834,6 +881,37 @@ export function OurApproach({ lang }: { lang: Lang }) {
             <div className="space-y-4 text-lg text-[#6E5F47] leading-relaxed">
               <p>{t.why[0]}</p>
               <p>{t.why[1]}</p>
+            </div>
+          </Reveal>
+
+          <Reveal
+            as="section"
+            id={FOUNDERS_ANCHOR}
+            aria-labelledby="who-title"
+            className="mt-20 grid scroll-mt-24 gap-6 md:mt-28 md:grid-cols-[1fr_1.3fr] md:gap-14"
+          >
+            <h2 id="who-title" className={h2Class}>
+              {t.whoTitle}
+            </h2>
+            <div className="text-[#6E5F47]">
+              <p className="text-lg leading-relaxed">{t.whoIntro}</p>
+              <dl className="mt-8 grid gap-8 sm:grid-cols-2">
+                <div className="border-t border-[#E2DFDA] pt-4">
+                  <dt className="font-poppins text-xl font-semibold">
+                    {GENESIS_NAME}
+                  </dt>
+                  <dd className="mt-1 leading-relaxed">{t.genesis}</dd>
+                </div>
+                <div className="border-t border-[#E2DFDA] pt-4">
+                  <dt className="font-poppins text-xl font-semibold">
+                    {HOPE_NAME}, RPm
+                  </dt>
+                  <dd className="mt-1 leading-relaxed">{t.hope}</dd>
+                </div>
+              </dl>
+              <p className="mt-8 text-sm text-[#6E5F47]/85 leading-relaxed">
+                {t.legal}
+              </p>
             </div>
           </Reveal>
 

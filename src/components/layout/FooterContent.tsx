@@ -5,6 +5,7 @@ import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import Link from '@/components/ui/LocalLink';
 import headerLogo from '@/assets/images/header-logo.png';
 import { feelingPages } from '@/lib/feelingPages';
+import { LEGAL_NAME } from '@/lib/founders';
 import {
   isIntlLang,
   noTl,
@@ -239,7 +240,9 @@ export function FooterContent({
         )}
 
         <div className="mt-4 flex flex-col gap-2 border-t border-white/15 pt-4 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 HopeBegins. {t.tagline}</p>
+          <p>
+            © 2026 {LEGAL_NAME} {t.tagline}
+          </p>
           <div className="flex flex-wrap items-center gap-x-4">
             {carrierLinks.map((link) => (
               <Link key={link.href} href={link.href} className={linkClass}>
