@@ -7,6 +7,7 @@ import {
   METRICS,
   bySlug,
   count,
+  feelingNextSteps,
   hasEcoach,
   share,
   slugLabel,
@@ -35,6 +36,7 @@ const FEELING_LABELS: Record<string, string> = Object.fromEntries(
     .filter((page) => page.lang === 'en')
     .map((page) => [page.slug, page.label])
 );
+const FEELING_SLUGS = Object.keys(FEELING_LABELS);
 
 const MENU_LABELS: Record<string, string> = {
   anxious: 'I feel anxious',
@@ -133,6 +135,17 @@ export function Journey({
       0
   );
   const feelingTopics = bySlug(t, 'visit_feeling_');
+  const nextSteps = feelingNextSteps(t, FEELING_SLUGS);
+  const allNextSteps = nextSteps.reduce(
+    (all, row) => ({
+      visits: all.visits + row.visits,
+      person: all.person + row.person,
+      prayer: all.prayer + row.prayer,
+      plan: all.plan + row.plan,
+      taps: all.taps + row.taps,
+    }),
+    { visits: 0, person: 0, prayer: 0, plan: 0, taps: 0 }
+  );
 
   const stages = [
     {
@@ -207,7 +220,7 @@ export function Journey({
           stage={1}
           title="The moment they realize"
           question="Searching how they feel"
-          summary={`${feelingVisits.toLocaleString()} feeling page visits`}
+          summary={`${feelingVisits.toLocaleString()} feeling page visits, ${allNextSteps.taps.toLocaleString()} taps on a next step`}
           open={open}
         >
           <div>
@@ -217,6 +230,49 @@ export function Journey({
                 label: FEELING_LABELS[slug] ?? slugLabel(slug),
                 value,
               }))}
+            />
+          </div>
+          <div>
+            <h4 className="text-sm font-bold">
+              Feeling pages, then a next step
+            </h4>
+            <p className="mb-3 mt-0.5 text-xs font-medium text-zinc-500">
+              Taps on the three next steps at the end of each page: a person to
+              talk to, prayer, and the plan. Tap rate is the three together, of
+              the page&apos;s visits.
+            </p>
+            <NumberTable
+              columns={[
+                'Feeling page',
+                'Visits',
+                'Person',
+                'Prayer',
+                'Plan',
+                'Tap rate',
+              ]}
+              minWidth={560}
+              rows={[
+                ...nextSteps.map((row) => ({
+                  label: FEELING_LABELS[row.slug] ?? slugLabel(row.slug),
+                  values: [
+                    row.visits,
+                    row.person,
+                    row.prayer,
+                    row.plan,
+                    share(row.taps, row.visits),
+                  ],
+                })),
+                {
+                  label: 'All feeling pages',
+                  values: [
+                    allNextSteps.visits,
+                    allNextSteps.person,
+                    allNextSteps.prayer,
+                    allNextSteps.plan,
+                    share(allNextSteps.taps, allNextSteps.visits),
+                  ],
+                },
+              ]}
             />
           </div>
           <NumberTable
@@ -235,7 +291,12 @@ export function Journey({
               },
               ecoach && {
                 label: 'Tapped an e-coach link',
-                values: [startingWith(t, 'ecoach_feeling_'), '–'],
+                // The next-step block's "Talk to an e-coach now" too.
+                values: [
+                  startingWith(t, 'ecoach_feeling_') +
+                    startingWith(t, 'next_step_person_'),
+                  '–',
+                ],
               },
             ]}
           />

@@ -59,10 +59,19 @@ export interface Prayer {
   organization_id: string | null;
   organization_name: string | null;
   /**
-   * Mentions suicide or self-harm, flagged by the backend when it arrived.
-   * Missing from older API versions.
+   * Mentions suicide or self-harm, flagged by the backend when it arrived,
+   * or its Hope Carrier tapped Tell a leader. Missing from older API
+   * versions.
    */
   is_urgent?: boolean;
+  /** When its Hope Carrier tapped Tell a leader; null if nobody has. */
+  flagged_at?: string | null;
+  /** Who tapped Tell a leader (the admin team only). */
+  flagged_by_email?: string;
+  /** When it was given to its carrier, started and prayed for (admin team only). */
+  assigned_at?: string | null;
+  started_at?: string | null;
+  completed_at?: string | null;
 }
 
 /** Payload for assigning a prayer to a carrier */
@@ -231,6 +240,20 @@ export type CountsByLanguage = Record<
  * Prayer requests, HopeCast plays and Daily Hope for a date range. With a
  * language, prayer requests and Daily Hope are that language's only.
  */
+/** How soon prayer requests are prayed for, against the promise in the email. */
+export interface PrayerFollowThrough {
+  /** The hours the email promises, PRAYER_PROMISE_HOURS on the server. */
+  promise_hours: number;
+  /** Request to marked prayed, for those prayed for in the last 30 days; null if none. */
+  median_hours_to_prayed: number | null;
+  /** How many the median is over. */
+  prayed_last_30_days: number;
+  /** Not prayed for yet and older than the promise, right now. */
+  waiting_past_promise: number;
+  /** Crisis words or Tell a leader, asked in the last 30 days. */
+  urgent_last_30_days: number;
+}
+
 export interface AnalyticsData {
   summary: {
     total_prayers: number;
@@ -256,6 +279,11 @@ export interface AnalyticsData {
   daily_hope_receiving?: CountsByLanguage;
   /** When prayer requests and Daily Hope started saving their language. */
   languages_recorded_from?: string;
+  /**
+   * How soon requests are prayed for, for the language picked but not tied
+   * to the dates. Missing from older API versions.
+   */
+  prayer_follow_through?: PrayerFollowThrough;
   date_range: {
     start_date: string;
     end_date: string;

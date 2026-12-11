@@ -41,6 +41,20 @@ export const carrierService = {
   },
 
   /**
+   * Carrier asks a leader to look at a request: it is marked urgent and the
+   * admin team is told at once. Once per request.
+   */
+  tellLeader: async (id: string): Promise<Prayer> => {
+    return fetchWithAuth(
+      `${config.API_URL}/prayers/requests/${id}/tell_leader/`,
+      {
+        method: 'POST',
+        headers: authHeader(),
+      }
+    );
+  },
+
+  /**
    * Carrier starts praying for a request.
    */
   startPraying: async (id: string): Promise<Prayer> => {
