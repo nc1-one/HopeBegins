@@ -516,18 +516,23 @@
  * Korean pages: Hangul in Noto Serif KR where the site uses Playfair, and
  * Noto Sans KR for everything else. Hangul needs looser line height than
  * Playfair's tight headings, and breaks lines between words (keep-all).
- * Outside any layer, so these win over the font utilities.
+ * Outside any layer, so these win over the font utilities. The fonts
+ * themselves load only on /ko pages (public/fonts/ko/korean.css, linked
+ * from the [slug] layout); Korean words elsewhere, such as 한국어 in the
+ * language picker, use the phone's own Hangul font.
  */
 :lang(ko) {
-  font-family: var(--font-noto-sans-kr), var(--font-dm-sans), sans-serif;
+  font-family:
+    var(--font-noto-sans-kr, var(--font-dm-sans)), var(--font-dm-sans),
+    sans-serif;
   word-break: keep-all;
 }
 :lang(ko) .font-poppins,
 :lang(ko) .font-dm-sans {
-  font-family: var(--font-noto-sans-kr), sans-serif;
+  font-family: var(--font-noto-sans-kr, var(--font-dm-sans)), sans-serif;
 }
 :lang(ko) .font-playfair {
-  font-family: var(--font-noto-serif-kr), serif;
+  font-family: var(--font-noto-serif-kr, var(--font-playfair)), serif;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }

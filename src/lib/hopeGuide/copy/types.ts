@@ -14,9 +14,6 @@ export type Said = string[] | { say: string[]; then: string[] };
 
 export interface GuideCopy {
   ui: {
-    /** On the round button. */
-    launcher: string;
-    launcherLabel: string;
     title: string;
     subtitle: string;
     /** Under the first hello: Hope is an AI, not a person, and not for emergencies. */

@@ -1,5 +1,6 @@
 'use client';
 
+import { MotionConfig } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -63,50 +64,53 @@ export default function CarrierLayout({
     );
   }
 
+  // Animations here follow the phone's reduce-motion setting.
   return (
-    <div className="min-h-screen bg-[#fcfdfa] dark:bg-zinc-950 font-dm-sans flex flex-col">
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-30 w-full bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            {/* Logo */}
-            <Link
-              href="/carrier/dashboard"
-              className="flex items-center gap-3 group"
-            >
-              <div className="w-10 h-10 rounded-2xl bg-[#b4c392] flex items-center justify-center shadow-lg shadow-[#b4c392]/20 transition-transform group-hover:scale-110">
-                <Heart className="h-5 w-5 text-white fill-white" />
-              </div>
-              <div className="flex flex-col">
-                <h2 className="text-xl font-black italic tracking-tighter text-zinc-900 dark:text-zinc-50 leading-none">
-                  Carrier Hub
-                </h2>
-                <span className="text-[8px] font-black uppercase tracking-[0.3em] text-[#b4c392]">
-                  Portal
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#fcfdfa] dark:bg-zinc-950 font-dm-sans flex flex-col">
+        {/* Top Navigation */}
+        <header className="sticky top-0 z-30 w-full bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-900">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-20">
+              {/* Logo */}
+              <Link
+                href="/carrier/dashboard"
+                className="flex items-center gap-3 group"
+              >
+                <div className="w-10 h-10 rounded-2xl bg-[#b4c392] flex items-center justify-center shadow-lg shadow-[#b4c392]/20 transition-transform group-hover:scale-110">
+                  <Heart className="h-5 w-5 text-white fill-white" />
+                </div>
+                <div className="flex flex-col">
+                  <h2 className="text-xl font-black italic tracking-tighter text-zinc-900 dark:text-zinc-50 leading-none">
+                    Carrier Hub
+                  </h2>
+                  <span className="text-[8px] font-black uppercase tracking-[0.3em] text-[#b4c392]">
+                    Portal
+                  </span>
+                </div>
+              </Link>
+
+              {/* Logout Button */}
+              <button
+                onClick={logout}
+                className="flex items-center gap-3 px-5 py-2.5 text-zinc-400 hover:text-rose-500 transition-all rounded-2xl hover:bg-rose-50/50 group"
+              >
+                <LogOut className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+                <span className="text-[10px] font-black uppercase tracking-widest hidden sm:inline">
+                  Exit Hub
                 </span>
-              </div>
-            </Link>
-
-            {/* Logout Button */}
-            <button
-              onClick={logout}
-              className="flex items-center gap-3 px-5 py-2.5 text-zinc-400 hover:text-rose-500 transition-all rounded-2xl hover:bg-rose-50/50 group"
-            >
-              <LogOut className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
-              <span className="text-[10px] font-black uppercase tracking-widest hidden sm:inline">
-                Exit Hub
-              </span>
-            </button>
+              </button>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Main Content */}
-      <main className="flex-1">
-        <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
-          {children}
-        </div>
-      </main>
-    </div>
+        {/* Main Content */}
+        <main className="flex-1">
+          <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+            {children}
+          </div>
+        </main>
+      </div>
+    </MotionConfig>
   );
 }

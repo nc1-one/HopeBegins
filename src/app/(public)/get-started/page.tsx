@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Link from '@/components/ui/LocalLink';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { CrisisList } from '@/components/help/Crisis';
@@ -242,56 +242,60 @@ export default function GetStartedPage() {
           </nav>
 
           <div className="min-h-[400px]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={
-                  currentStep + (currentStep === 'prayer' ? prayerSubStep : '')
-                }
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {currentStep === 'welcome' && (
-                  <WelcomeStep
-                    content={pageContent.welcome_section}
-                    onNext={handleNext}
-                  />
-                )}
-                {currentStep === 'word' && (
-                  <WordStep
-                    lang={lang}
-                    content={pageContent.word_section}
-                    onBack={handlePrevious}
-                    onNext={handleNext}
-                  />
-                )}
-                {currentStep === 'prayer' && (
-                  <PrayerStep
-                    lang={lang}
-                    content={pageContent.prayer_section}
-                    subStep={prayerSubStep}
-                    onBack={handlePrevious}
-                    onNext={handleNext}
-                  />
-                )}
-                {currentStep === 'devotional' && (
-                  <DevotionalStep
-                    lang={lang}
-                    content={pageContent.devotional_section}
-                    onBack={handlePrevious}
-                    onNext={handleNext}
-                  />
-                )}
-                {currentStep === 'next-steps' && (
-                  <NextStepsStep
-                    lang={lang}
-                    content={pageContent.next_steps_section}
-                    crisis={pageContent.crisis_section}
-                  />
-                )}
-              </motion.div>
-            </AnimatePresence>
+            {/* Follows the phone's reduce-motion setting. */}
+            <MotionConfig reducedMotion="user">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={
+                    currentStep +
+                    (currentStep === 'prayer' ? prayerSubStep : '')
+                  }
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {currentStep === 'welcome' && (
+                    <WelcomeStep
+                      content={pageContent.welcome_section}
+                      onNext={handleNext}
+                    />
+                  )}
+                  {currentStep === 'word' && (
+                    <WordStep
+                      lang={lang}
+                      content={pageContent.word_section}
+                      onBack={handlePrevious}
+                      onNext={handleNext}
+                    />
+                  )}
+                  {currentStep === 'prayer' && (
+                    <PrayerStep
+                      lang={lang}
+                      content={pageContent.prayer_section}
+                      subStep={prayerSubStep}
+                      onBack={handlePrevious}
+                      onNext={handleNext}
+                    />
+                  )}
+                  {currentStep === 'devotional' && (
+                    <DevotionalStep
+                      lang={lang}
+                      content={pageContent.devotional_section}
+                      onBack={handlePrevious}
+                      onNext={handleNext}
+                    />
+                  )}
+                  {currentStep === 'next-steps' && (
+                    <NextStepsStep
+                      lang={lang}
+                      content={pageContent.next_steps_section}
+                      crisis={pageContent.crisis_section}
+                    />
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </MotionConfig>
           </div>
         </div>
       </div>

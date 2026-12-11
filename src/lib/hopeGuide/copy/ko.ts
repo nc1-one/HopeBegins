@@ -2,8 +2,6 @@ import type { GuideCopy } from './types';
 
 export const ko: GuideCopy = {
   ui: {
-    launcher: 'Hope',
-    launcherLabel: 'AI 코치 Hope와 이야기하기',
     title: 'Hope',
     subtitle: 'HopeBegins의 AI 코치',
     disclosure:

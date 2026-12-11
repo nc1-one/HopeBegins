@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   siteSettingsService,
   PopoutItem,
@@ -82,43 +81,43 @@ const EngagementPopout = () => {
     };
   }, [settings, isHidden]);
 
-  if (isHidden || !settings || !settings.is_enabled || !currentItem)
+  if (
+    isHidden ||
+    !settings ||
+    !settings.is_enabled ||
+    !currentItem ||
+    !isVisible
+  )
     return null;
 
+  // Rises in with the site's own animation (none with reduced motion), so
+  // the animation library stays off the pages that don't need it.
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-          role="status"
-          className="fixed inset-x-4 bottom-4 z-[9999] md:inset-x-auto md:left-6 md:bottom-6 md:w-[420px]"
+    <div
+      role="status"
+      className="hb-step-in fixed inset-x-4 bottom-4 z-[9999] md:inset-x-auto md:left-6 md:bottom-6 md:w-[420px]"
+    >
+      <div className="relative flex items-center gap-4 rounded-2xl border border-[#DFE7CF] bg-white p-4 pr-12 shadow-sm">
+        <p className="flex-1 text-sm leading-snug text-[#6E5F47]">
+          {currentItem.message}
+        </p>
+        <Link
+          href={currentItem.link}
+          className="inline-flex min-h-11 shrink-0 items-center rounded-2xl bg-[#6E5F47] px-4 font-poppins text-sm font-bold text-white transition-colors hover:bg-[#5c4f3b]"
         >
-          <div className="relative flex items-center gap-4 rounded-2xl border border-[#DFE7CF] bg-white p-4 pr-12 shadow-sm">
-            <p className="flex-1 text-sm leading-snug text-[#6E5F47]">
-              {currentItem.message}
-            </p>
-            <Link
-              href={currentItem.link}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-2xl bg-[#6E5F47] px-4 font-poppins text-sm font-bold text-white transition-colors hover:bg-[#5c4f3b]"
-            >
-              {sentenceCase(currentItem.button_text)}
-            </Link>
+          {sentenceCase(currentItem.button_text)}
+        </Link>
 
-            <button
-              type="button"
-              aria-label={noTl(closeLabel, lang)}
-              onClick={() => setIsVisible(false)}
-              className="absolute top-1 right-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#6E5F47] transition-colors hover:bg-[#EFF3E7]"
-            >
-              <X size={16} />
-            </button>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        <button
+          type="button"
+          aria-label={noTl(closeLabel, lang)}
+          onClick={() => setIsVisible(false)}
+          className="absolute top-1 right-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#6E5F47] transition-colors hover:bg-[#EFF3E7]"
+        >
+          <X size={16} />
+        </button>
+      </div>
+    </div>
   );
 };
 

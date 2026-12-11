@@ -1,9 +1,5 @@
 import type { Metadata } from 'next';
 import { Poppins, DM_Sans, Playfair_Display } from 'next/font/google';
-// Hangul for the Korean pages: Noto Serif KR stands in for Playfair, Noto
-// Sans KR for Poppins and DM Sans (see globals.css). Served with the site,
-// since fetching their 620 files from Google on each build kept failing.
-import '@/assets/fonts/korean.css';
 import './globals.css';
 import Providers from '@/components/Providers';
 import { HopeGuide } from '@/components/hopeGuide/HopeGuide';

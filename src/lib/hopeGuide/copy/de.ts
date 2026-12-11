@@ -2,8 +2,6 @@ import type { GuideCopy } from './types';
 
 export const de: GuideCopy = {
   ui: {
-    launcher: 'Hope',
-    launcherLabel: 'Mit Hope schreiben, deinem KI-Coach',
     title: 'Hope',
     subtitle: 'Dein KI-Coach bei HopeBegins',
     disclosure:

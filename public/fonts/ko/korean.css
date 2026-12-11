@@ -1,6 +1,7 @@
 /*
- * Korean pages: Noto Sans KR and Noto Serif KR (SIL Open Font License, see
- * OFL.txt in each folder), served with the site. They were fetched from
+ * Korean pages only: Noto Sans KR and Noto Serif KR (SIL Open Font License,
+ * see OFL.txt in each folder), served with the site and linked from the
+ * [slug] layout on /ko pages, so other languages never download them. They were fetched from
  * Google Fonts on every build, 620 files, and a failed fetch stopped the
  * deploy. Same files, weights and slices as Google serves: each slice covers
  * a range of characters, so a page only downloads the slices its text uses,
