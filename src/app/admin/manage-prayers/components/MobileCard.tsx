@@ -1,5 +1,10 @@
 import { ChevronDown, ChevronRight, Trash2 } from 'lucide-react';
-import { StatusBadge, CategoryBadge, OrganizationBadge } from './PrayerBadges';
+import {
+  StatusBadge,
+  CategoryBadge,
+  OrganizationBadge,
+  UrgentBadge,
+} from './PrayerBadges';
 import { ExpandedDetail } from './ExpandedDetail';
 import { formatDate } from '../constants';
 import type { Prayer, PrayerCategory, PrayerStatus } from '@/types/admin';
@@ -45,6 +50,7 @@ export function MobileCard({
               <OrganizationBadge organizationName={prayer.organization_name} />
             </div>
             <div className="flex items-center gap-2 flex-wrap mt-1">
+              {prayer.is_urgent && <UrgentBadge />}
               <StatusBadge status={prayer.status} />
               <span className="text-xs text-zinc-400 font-medium">
                 {formatDate(prayer.created_at)}

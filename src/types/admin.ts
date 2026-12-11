@@ -58,6 +58,11 @@ export interface Prayer {
   responses: PrayerResponse[];
   organization_id: string | null;
   organization_name: string | null;
+  /**
+   * Mentions suicide or self-harm, flagged by the backend when it arrived.
+   * Missing from older API versions.
+   */
+  is_urgent?: boolean;
 }
 
 /** Payload for assigning a prayer to a carrier */

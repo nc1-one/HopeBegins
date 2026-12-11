@@ -72,7 +72,8 @@ export const adminService = {
     startDate?: string,
     endDate?: string
   ): Promise<PaginatedResponse<Prayer>> => {
-    let url = `${config.API_URL}/prayers/requests/?page=${page}`;
+    // Urgent requests (suicide or self-harm) first, then the newest.
+    let url = `${config.API_URL}/prayers/requests/?page=${page}&ordering=-is_urgent,-created_at`;
     if (search) url += `&search=${encodeURIComponent(search)}`;
     if (status !== 'ALL') url += `&status=${status}`;
     if (startDate) url += `&created_at__date__gte=${startDate}`;

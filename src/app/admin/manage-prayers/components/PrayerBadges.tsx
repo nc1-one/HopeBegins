@@ -17,6 +17,21 @@ export function StatusBadge({ status }: { status: PrayerStatus }) {
   );
 }
 
+/**
+ * A request that mentions suicide or self-harm. The team reads it first and
+ * follows the crisis steps in the guidelines.
+ */
+export function UrgentBadge() {
+  return (
+    <span
+      title="Mentions suicide or self-harm. Read it first and follow the crisis steps."
+      className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300"
+    >
+      Urgent
+    </span>
+  );
+}
+
 export function CategoryBadge({ category }: { category: PrayerCategory }) {
   const cfg = CATEGORY_CONFIG[category] ?? CATEGORY_CONFIG.OTHER;
   return (
