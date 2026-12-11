@@ -46,7 +46,9 @@ for (const file of filesIn('src/lib/intl/stories')) {
 for (const file of [
   'src/lib/feelingPages.ts',
   'src/lib/guidePages.ts',
-  ...filesIn('src/lib/blog').filter((name) => /\/(stories|translations)-/.test(name)),
+  ...filesIn('src/lib/blog').filter((name) =>
+    /\/(stories|translations)-/.test(name)
+  ),
 ]) {
   for (const { slug, lang, pair } of entries(read(file))) {
     if (lang === 'tl' && pair) taglish[slug] = pair;
@@ -71,7 +73,9 @@ console.log(
   'pages',
   LANGS.map((lang) => `${lang} ${Object.keys(pages[lang]).length}`).join(', '),
   '| stories',
-  LANGS.map((lang) => `${lang} ${Object.keys(stories[lang]).length}`).join(', '),
+  LANGS.map((lang) => `${lang} ${Object.keys(stories[lang]).length}`).join(
+    ', '
+  ),
   '| taglish',
   Object.keys(taglish).length
 );
