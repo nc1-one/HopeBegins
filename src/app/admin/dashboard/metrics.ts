@@ -149,8 +149,9 @@ export const METRICS = {
   },
   ecoach: {
     label: 'E-coach taps',
-    help: 'English and Taglish pages only.',
-    value: (t) => startingWith(t, 'ecoach_'),
+    help: 'English and Taglish pages only. Includes "Talk to an e-coach now" in the next-step block on feeling pages.',
+    value: (t) =>
+      startingWith(t, 'ecoach_') + startingWith(t, 'next_step_person_'),
     onlyIn: ['en', 'tl', 'before'],
   },
   warRoom: {

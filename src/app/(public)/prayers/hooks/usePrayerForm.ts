@@ -15,27 +15,27 @@ import { useCountry } from '@/lib/country';
 // Our own words in the page's language; the server's are in English.
 const messages: PerLang<{ sent: string; failed: string }> = {
   en: {
-    sent: 'Your prayer request was sent. A Hope Carrier will pray for you.',
+    sent: 'Your prayer request was sent. A Hope Carrier will pray for you within 24 hours. We emailed you to say it arrived.',
     failed: "Your request didn't go through. Please try again.",
   },
   tl: {
-    sent: 'Your prayer request was sent. A Hope Carrier will pray for you.',
+    sent: 'Your prayer request was sent. A Hope Carrier will pray for you within 24 hours. We emailed you to say it arrived.',
     failed: "Your request didn't go through. Please try again.",
   },
   fr: {
-    sent: 'Ta demande de prière est envoyée. Un Hope Carrier va prier pour toi.',
+    sent: 'Ta demande de prière est envoyée. Un Hope Carrier va prier pour toi dans les 24 heures. Nous t’avons envoyé un e-mail pour confirmer.',
     failed: 'Ta demande n’est pas partie. Réessaie.',
   },
   de: {
-    sent: 'Dein Gebetsanliegen ist angekommen. Ein Hope Carrier wird für dich beten.',
+    sent: 'Dein Gebetsanliegen ist angekommen. Ein Hope Carrier betet innerhalb von 24 Stunden für dich. Wir haben dir eine Bestätigung per E-Mail geschickt.',
     failed: 'Dein Anliegen wurde nicht gesendet. Bitte versuch es noch einmal.',
   },
   es: {
-    sent: 'Tu petición de oración se envió. Un Hope Carrier va a orar por ti.',
+    sent: 'Tu petición de oración se envió. Un Hope Carrier va a orar por ti en menos de 24 horas. Te enviamos un correo para confirmarlo.',
     failed: 'Tu petición no se envió. Inténtalo de nuevo.',
   },
   ko: {
-    sent: '기도 제목을 보냈어요. Hope Carrier가 기도해 줄 거예요.',
+    sent: '기도 제목을 보냈어요. 24시간 안에 Hope Carrier가 기도해 줄 거예요. 잘 도착했다는 이메일도 보내 드렸어요.',
     failed: '기도 제목을 보내지 못했어요. 다시 시도해 주세요.',
   },
 };

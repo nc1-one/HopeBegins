@@ -89,8 +89,11 @@ export function Pages({
               },
               hasEcoach(language) && {
                 label: 'Any e-coach link',
-                help: 'English and Taglish pages only.',
-                values: [startingWith(t, 'ecoach_')],
+                help: 'English and Taglish pages only, the next-step block on feeling pages included.',
+                values: [
+                  startingWith(t, 'ecoach_') +
+                    startingWith(t, 'next_step_person_'),
+                ],
               },
               { label: 'Opened Prayer War Room', values: [n('war_room')] },
               {

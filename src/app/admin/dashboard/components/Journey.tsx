@@ -291,7 +291,12 @@ export function Journey({
               },
               ecoach && {
                 label: 'Tapped an e-coach link',
-                values: [startingWith(t, 'ecoach_feeling_'), '–'],
+                // The next-step block's "Talk to an e-coach now" too.
+                values: [
+                  startingWith(t, 'ecoach_feeling_') +
+                    startingWith(t, 'next_step_person_'),
+                  '–',
+                ],
               },
             ]}
           />
