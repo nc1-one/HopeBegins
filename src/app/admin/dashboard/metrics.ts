@@ -313,6 +313,55 @@ export function bySlug(t: Totals, prefix: string) {
   return counts;
 }
 
+/**
+ * The three next steps at the end of a feeling page, by the name their taps
+ * count under: "next_step_person_burnout" and so on, with the page's
+ * English address.
+ */
+export const NEXT_STEPS = ['person', 'prayer', 'plan'] as const;
+
+export interface FeelingNextSteps {
+  /** The page's English address. */
+  slug: string;
+  visits: number;
+  person: number;
+  prayer: number;
+  plan: number;
+  /** The three together. */
+  taps: number;
+}
+
+/**
+ * Each feeling page's visits and taps on its next steps, most visited
+ * first. The pages given show even with no counts yet; any other page with
+ * counts shows too.
+ */
+export function feelingNextSteps(
+  t: Totals,
+  pages: readonly string[]
+): FeelingNextSteps[] {
+  const visits = bySlug(t, 'visit_feeling_');
+  const [person, prayer, plan] = NEXT_STEPS.map((step) =>
+    bySlug(t, `next_step_${step}_`)
+  );
+  const slugs = new Set([
+    ...pages,
+    ...[visits, person, prayer, plan].flatMap((counts) => Object.keys(counts)),
+  ]);
+  return [...slugs]
+    .map((slug) => {
+      const row = {
+        slug,
+        visits: visits[slug] ?? 0,
+        person: person[slug] ?? 0,
+        prayer: prayer[slug] ?? 0,
+        plan: plan[slug] ?? 0,
+      };
+      return { ...row, taps: row.person + row.prayer + row.plan };
+    })
+    .sort((a, b) => b.visits - a.visits);
+}
+
 /** "stop-overthinking-at-night" as "Stop overthinking at night". */
 export const slugLabel = (slug: string) =>
   slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ');
