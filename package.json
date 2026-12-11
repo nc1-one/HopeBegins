@@ -11,7 +11,8 @@
     "dev:all": "start npm run dev & start npm run dev:backend & start npm run dev:celery & start npm run dev:celery:beat & npm run dev:redis",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
