@@ -54,6 +54,11 @@ export function PrayerCard({
               <span className="px-3 py-1 bg-[#b4c392]/10 text-[#b4c392] text-[10px] font-black uppercase tracking-widest rounded-full">
                 {getCategoryLabel(prayer.category)}
               </span>
+              {prayer.is_urgent && (
+                <span className="px-3 py-1 bg-red-50 text-red-700 border border-red-200 text-[10px] font-black uppercase tracking-widest rounded-full">
+                  Urgent
+                </span>
+              )}
             </div>
             <span className="text-[10px] font-bold text-zinc-400 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-zinc-200" />
@@ -95,6 +100,22 @@ export function PrayerCard({
             className="border-t border-zinc-50 dark:border-zinc-800"
           >
             <div className="p-6 space-y-8 bg-zinc-50/30 dark:bg-zinc-900/30">
+              {prayer.is_urgent && (
+                <p className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-relaxed text-red-800">
+                  This request mentions thoughts of suicide or self-harm. The
+                  team has been told. Pray for this person, and follow the
+                  crisis steps in the{' '}
+                  <a
+                    href="/guidelines"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold underline underline-offset-4"
+                  >
+                    Hope Carrier guidelines
+                  </a>
+                  .
+                </p>
+              )}
               <div className="p-6 bg-[#b4c392]/5 rounded-[2rem] border border-[#b4c392]/10 text-zinc-700 dark:text-zinc-300 font-medium leading-loose italic relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-4 opacity-10">
                   <Heart className="h-20 w-20 text-[#b4c392]" />

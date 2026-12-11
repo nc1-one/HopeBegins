@@ -15,7 +15,12 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { StatusBadge, CategoryBadge, OrganizationBadge } from './PrayerBadges';
+import {
+  StatusBadge,
+  CategoryBadge,
+  OrganizationBadge,
+  UrgentBadge,
+} from './PrayerBadges';
 import { ExpandedDetail } from './ExpandedDetail';
 import { formatDate } from '../constants';
 import type { Prayer, PrayerCategory, PrayerStatus } from '@/types/admin';
@@ -101,7 +106,10 @@ function PrayerTableRow({
           {isUpdating ? (
             <Loader2 className="h-4 w-4 animate-spin text-zinc-400" />
           ) : (
-            <StatusBadge status={prayer.status} />
+            <div className="flex flex-wrap items-center gap-1.5">
+              {prayer.is_urgent && <UrgentBadge />}
+              <StatusBadge status={prayer.status} />
+            </div>
           )}
         </TableCell>
         <TableCell className="w-[120px] text-zinc-500 font-medium text-sm">
