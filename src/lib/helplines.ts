@@ -5,8 +5,9 @@
  * or for thoughts of suicide. Only official lines: each is run or named by
  * a government or health ministry, and `source` is the ministry's or the
  * service's own page, checked on the date below. Dial-test from a local
- * phone before relying on a number, and recheck yearly. The backend's
- * common/helplines.py copies the first lines for emails; change both.
+ * phone before relying on a number, and recheck yearly. This is the one
+ * copy: the backend reads it from /helplines.json for its emails
+ * (src/app/helplines.json/route.ts).
  *
  * Visitors anywhere else are sent to Find A Helpline (findahelpline.com),
  * the directory the International Association for Suicide Prevention points
