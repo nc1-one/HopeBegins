@@ -212,12 +212,17 @@ export const guides: Guide[] = [
   {
     slug: 'mental-health-sa-tagalog',
     lang: 'tl',
-    metaTitle: 'Anxiety, depression at burnout sa Tagalog: ibig sabihin',
+    // People search "anxiety in Tagalog" and "anxiety Tagalog kahulugan"
+    // (Search Console, October to December 2026).
+    metaTitle:
+      'Anxiety sa Tagalog: kahulugan ng anxiety, depression at burnout',
     metaDescription:
       'Ano ang anxiety, depression, overthinking, panic attack at burnout sa Tagalog? Simpleng paliwanag ng bawat isa, at kung ano ang puwede mong gawin ngayon.',
     keywords: [
       'mental health sa Tagalog',
       'anxiety sa Tagalog',
+      'anxiety in Tagalog',
+      'anxiety Tagalog kahulugan',
       'depression sa Tagalog',
       'overthinking sa Tagalog',
       'panic attack sa Tagalog',

@@ -153,7 +153,9 @@ export const feelingPages: FeelingPage[] = [
     photo: 'anxious',
     lang: 'tl',
     pair: 'how-to-calm-anxiety',
-    metaTitle: 'Paano mawala ang anxiety: 3 paraang masusubukan ngayon',
+    // Most people search for "kaba": "paano mawala ang kaba" (Search
+    // Console, October to December 2026).
+    metaTitle: 'Paano mawala ang kaba at anxiety: 3 paraang masusubukan ngayon',
     metaDescription:
       'Kumakabog ang dibdib? Subukan ngayon ang 2 minutong paghinga, ang 5-4-3-2-1 grounding o isang maikling laro para sa anxiety at kaba. Libre, walang sign-up.',
     keywords: [
@@ -163,6 +165,8 @@ export const feelingPages: FeelingPage[] = [
       'breathing exercise para sa anxiety',
       '5-4-3-2-1 grounding',
       'paano maalis ang kaba',
+      'paano mawala ang kaba',
+      'pampawala ng kaba',
       'paano kontrolin ang anxiety',
     ],
     label: 'Paano mawala ang anxiety',
