@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { CalendarPlus } from 'lucide-react';
 import { chipClass, secondaryClass } from '@/components/tools/toolStyles';
-import { TIME_LABELS, type TimeOfDay } from '@/lib/actionPlan';
+import { TIME_LABELS, type TimeOfDay } from '@/lib/planBasics';
 import type { FeelingLang } from '@/lib/feelingPages';
 import type { PerLang } from '@/lib/i18n';
 import {

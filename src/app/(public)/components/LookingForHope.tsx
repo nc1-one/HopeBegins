@@ -11,7 +11,7 @@ import { HeroMedia } from './HeroMedia';
 import { dayOfPlan, useSavedPlan } from '@/lib/actionPlanStore';
 import { useCheckIns } from '@/lib/checkIns';
 import { localDay } from '@/lib/toolNotes';
-import { PLAN_DAYS } from '@/lib/actionPlan';
+import { PLAN_DAYS } from '@/lib/planBasics';
 import type { FeelingLang } from '@/lib/feelingPages';
 import type { PerLang } from '@/lib/i18n';
 import { useLanguage } from '@/lib/languagePreference';

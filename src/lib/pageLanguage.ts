@@ -1,10 +1,10 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { getFeelingPage } from './feelingPages';
 import { STORY_META, storySlugAt } from './blog/meta';
 import { localeAt, type Lang } from './i18n';
 import { chosenLanguage, useLanguage } from './languagePreference';
+import { feelingPageLang } from './pagePaths';
 import { isTaglishTwin } from './taglishTwins';
 
 /**
@@ -18,7 +18,8 @@ function languageAt(pathname: string | null): Lang | undefined {
   if (isTaglishTwin(pathname)) return 'tl';
   const story = storySlugAt(pathname);
   return (
-    getFeelingPage(pathname?.slice(1) ?? '')?.lang ??
+    // By slug only, so the pages' text stays off the browser.
+    feelingPageLang(pathname?.slice(1) ?? '') ??
     (story ? STORY_META[story].lang : undefined)
   );
 }

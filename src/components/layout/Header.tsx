@@ -6,7 +6,9 @@ import Link from '@/components/ui/LocalLink';
 import { usePathname } from 'next/navigation';
 import headerLogo from '@/assets/images/header-logo.png';
 import { Menu, Phone, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
+// clsx alone: these classes never clash, so tailwind-merge (8 KB) stays
+// off every page.
+import { clsx as cn } from 'clsx';
 import { usePageLanguage } from '@/lib/pageLanguage';
 import { pathIn } from '@/lib/taglishTwins';
 import { englishPathOf, localizeHref } from '@/lib/intlRoutes';

@@ -4,13 +4,13 @@ import Image from 'next/image';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import Link from '@/components/ui/LocalLink';
 import headerLogo from '@/assets/images/header-logo.png';
-import { feelingPages } from '@/lib/feelingPages';
 import { LEGAL_NAME } from '@/lib/founders';
 import {
   isIntlLang,
   noTl,
   withLocale,
   type IntlLang,
+  type Lang,
   type PerLangNoTl,
 } from '@/lib/i18n';
 import { usePageLanguage } from '@/lib/pageLanguage';
@@ -18,6 +18,13 @@ import { usePageLanguage } from '@/lib/pageLanguage';
 /** A French, German, Spanish or Korean feeling page, for the quiet row. */
 export interface FooterFeeling {
   lang: IntlLang;
+  slug: string;
+  label: string;
+}
+
+/** An English or Taglish feeling page, for the quiet row. */
+export interface HomeFeeling {
+  lang: Lang;
   slug: string;
   label: string;
 }
@@ -145,8 +152,10 @@ const linkClass =
 /** The footer in the page's language. */
 export function FooterContent({
   intlFeelings,
+  homeFeelings,
 }: {
   intlFeelings: FooterFeeling[];
+  homeFeelings: HomeFeeling[];
 }) {
   const lang = usePageLanguage();
   const t = noTl(copy, lang);
@@ -185,10 +194,8 @@ export function FooterContent({
           ...page,
           href: withLocale(page.lang, `/${page.slug}`),
         }))
-    : feelingPages.map((page) => ({
-        lang: page.lang,
-        slug: page.slug,
-        label: page.label,
+    : homeFeelings.map((page) => ({
+        ...page,
         href: `/${page.slug}`,
       }));
 

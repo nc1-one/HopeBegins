@@ -1,12 +1,18 @@
 import {
+  feelingPages,
   getFeelingPage,
   type FeelingLang,
   type FeelingPage,
 } from '../feelingPages';
-import { getGuide, type Guide } from '../guidePages';
+import { getGuide, guides, type Guide } from '../guidePages';
 import type { Story } from '../blog/types';
 import { isIntlLang, withLocale, type IntlLang } from '../i18n';
-import { INTL_PAGE_SLUGS, INTL_STORY_SLUGS } from '../intlRoutes.generated';
+import {
+  FEELING_PAGE_LANGS,
+  GUIDE_SLUGS,
+  INTL_PAGE_SLUGS,
+  INTL_STORY_SLUGS,
+} from '../intlRoutes.generated';
 import { frFeelingPages } from './feelings/fr';
 import { deFeelingPages } from './feelings/de';
 import { esFeelingPages } from './feelings/es';
@@ -102,7 +108,15 @@ if (
     listed(INTL_PAGE_SLUGS),
     actual([...intlFeelingPages, ...intlGuides])
   ) ||
-  !same(listed(INTL_STORY_SLUGS), actual(intlStories))
+  !same(listed(INTL_STORY_SLUGS), actual(intlStories)) ||
+  !same(
+    Object.entries(FEELING_PAGE_LANGS).map(([slug, lang]) => `${lang} ${slug}`),
+    feelingPages.map((page) => `${page.lang} ${page.slug}`)
+  ) ||
+  !same(
+    GUIDE_SLUGS,
+    guides.map((guide) => guide.slug)
+  )
 ) {
   const message =
     'lib/intlRoutes.generated.ts is out of date: run node scripts/gen-intl-routes.mjs';

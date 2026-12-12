@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
 };
 
-import EngagementPopout from '@/components/layout/EngagementPopout';
+import { PopoutWhenNeeded } from '@/components/layout/PopoutWhenNeeded';
 import { jsonLdHtml, siteJsonLd } from '@/lib/structuredData';
 
 export default function RootLayout({
@@ -93,7 +93,7 @@ export default function RootLayout({
         />
         <Providers>
           {children}
-          <EngagementPopout />
+          <PopoutWhenNeeded />
           <HopeGuide />
         </Providers>
       </body>

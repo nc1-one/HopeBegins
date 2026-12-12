@@ -23,16 +23,16 @@ import type { PerLang } from './i18n';
 
 export type PlanLang = FeelingLang;
 
-// May Himala Everyday's Facebook page. Phones open the Messenger app through
-// m.me; computers open the page's chat on facebook.com, where most people are
-// already signed in (m.me on a computer lands on a separate messenger.com login).
-export const ECOACH_PAGE_ID = '352008124672499';
-export const ECOACH_APP_URL = `https://m.me/${ECOACH_PAGE_ID}`;
-export const ECOACH_WEB_URL = `https://www.facebook.com/messages/t/${ECOACH_PAGE_ID}`;
-export const WAR_ROOM_URL = 'https://warroom.hopebegins.today';
-
-/** How long the habit tracker runs. */
-export const PLAN_DAYS = 28;
+export {
+  ECOACH_APP_URL,
+  ECOACH_PAGE_ID,
+  ECOACH_WEB_URL,
+  PLAN_DAYS,
+  TIME_LABELS,
+  WAR_ROOM_URL,
+  type TimeOfDay,
+} from './planBasics';
+import { TIME_LABELS, WAR_ROOM_URL, type TimeOfDay } from './planBasics';
 
 export type QuestionKey =
   | 'down'
@@ -54,47 +54,6 @@ export interface Question {
 }
 
 export type Answers = Partial<Record<QuestionKey, string>>;
-
-export type TimeOfDay = 'morning' | 'midday' | 'evening' | 'bedtime';
-
-export const TIME_LABELS: Record<PlanLang, Record<TimeOfDay, string>> = {
-  en: {
-    morning: 'Every morning',
-    midday: 'Every afternoon',
-    evening: 'Every evening',
-    bedtime: 'Before bed',
-  },
-  tl: {
-    morning: 'Tuwing umaga',
-    midday: 'Tuwing hapon',
-    evening: 'Tuwing gabi',
-    bedtime: 'Bago matulog',
-  },
-  fr: {
-    morning: 'Chaque matin',
-    midday: 'Chaque après-midi',
-    evening: 'Chaque soir',
-    bedtime: 'Avant de dormir',
-  },
-  de: {
-    morning: 'Jeden Morgen',
-    midday: 'Jeden Nachmittag',
-    evening: 'Jeden Abend',
-    bedtime: 'Vor dem Schlafengehen',
-  },
-  es: {
-    morning: 'Cada mañana',
-    midday: 'Cada tarde',
-    evening: 'Cada noche',
-    bedtime: 'Antes de dormir',
-  },
-  ko: {
-    morning: '매일 아침',
-    midday: '매일 오후',
-    evening: '매일 저녁',
-    bedtime: '자기 전에',
-  },
-};
 
 /** The guided tools that can run right on the page. */
 export type PlanExercise =

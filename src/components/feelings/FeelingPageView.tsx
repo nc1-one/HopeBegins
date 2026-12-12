@@ -10,6 +10,11 @@ import { Reveal } from '@/components/ui/Reveal';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
 import { ExerciseLauncher } from '@/components/tools/ExerciseLauncher';
+import {
+  exerciseWords,
+  messageWords,
+  worryNoteWords,
+} from '@/components/tools/toolWords';
 import { MessageSomeone } from '@/components/tools/MessageSomeone';
 import { WorryNote } from '@/components/tools/WorryNote';
 import { optionClass, primaryClass } from '@/components/tools/toolStyles';
@@ -184,11 +189,18 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
               {page.tools.map((tool, index) => (
                 <Fragment key={tool}>
                   {tool === 'message' ? (
-                    <MessageSomeone lang={page.lang} />
+                    <MessageSomeone words={messageWords[page.lang]} />
                   ) : tool === 'worry-note' ? (
-                    <WorryNote lang={page.lang} />
+                    <WorryNote
+                      lang={page.lang}
+                      words={worryNoteWords[page.lang]}
+                    />
                   ) : (
-                    <ExerciseLauncher kind={tool} lang={page.lang} />
+                    <ExerciseLauncher
+                      kind={tool}
+                      lang={page.lang}
+                      words={exerciseWords[page.lang][tool]}
+                    />
                   )}
                   {index === 0 && nextStep}
                 </Fragment>
