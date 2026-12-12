@@ -4,7 +4,7 @@ import Link from '@/components/ui/LocalLink';
 import { Languages } from 'lucide-react';
 import { CrisisSentence } from '@/components/help/Crisis';
 import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
-import { ReviewedBy } from '@/components/people/ReviewedBy';
+import { ReviewedBy, showsReviewer } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { TrackedLink } from '@/components/ui/TrackedLink';
@@ -51,6 +51,7 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
     intl ? withLocale(intl, `/${other.slug}`) : `/${other.slug}`;
 
   const reviewed = isReviewed(page.lang);
+  const credited = showsReviewer(page.lang);
   // Taps count under the English slug, so one page counts as one in every
   // language: next_step_plan_tired-of-everything.
   const english = englishPathOf(path).slice(1);
@@ -273,7 +274,7 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
         {/* A person, prayer and the plan are offered after the first tool;
             the end of the page keeps what that block doesn't: other pages
             to read, who reviewed this one and where it comes from. */}
-        {(related.length > 0 || reviewed || page.sources) && (
+        {(related.length > 0 || credited || page.sources) && (
           <div className="mt-12 max-w-2xl space-y-6 border-t border-[#E2DFDA] pt-10">
             {related.length > 0 && (
               <p className="leading-loose text-[#6E5F47]">
@@ -294,7 +295,7 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
                 ))}
               </p>
             )}
-            {(reviewed || page.sources) && (
+            {(credited || page.sources) && (
               <div className="space-y-2 text-sm text-[#6E5F47]/85 leading-relaxed">
                 <ReviewedBy lang={page.lang} />
                 {page.sources && (

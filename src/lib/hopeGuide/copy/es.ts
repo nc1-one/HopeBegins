@@ -6,6 +6,8 @@ export const es: GuideCopy = {
     subtitle: 'Tu coach de IA en HopeBegins',
     disclosure:
       'Hope es un coach de IA, no una persona ni un terapeuta. Si estás en peligro, llama a la línea de crisis de tu país.',
+    reviewed:
+      'Sus respuestas parten de la versión en inglés revisada por Hope Alegata, RPm, psicometrista con licencia en Filipinas y cofundadora de HopeBegins.',
     close: 'Cerrar',
     restart: 'Empezar de nuevo',
     inputLabel: 'Escríbele unas palabras a Hope',

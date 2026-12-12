@@ -6,6 +6,8 @@ export const en: GuideCopy = {
     subtitle: 'Your AI Coach on HopeBegins',
     disclosure:
       "Hope is an AI coach, not a person or a counselor. If you're in danger, call your crisis line.",
+    reviewed:
+      'Its answers were reviewed by Hope Alegata, RPm, a registered psychometrician and co-founder of HopeBegins.',
     close: 'Close',
     restart: 'Start over',
     inputLabel: 'Type a few words to Hope',

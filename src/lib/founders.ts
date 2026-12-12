@@ -17,11 +17,22 @@ export const HOPE_NAME = 'Hope Alegata';
 export const FOUNDERS_ANCHOR = 'who-runs-hopebegins';
 export const FOUNDERS_PATH = `/our-approach#${FOUNDERS_ANCHOR}`;
 
+/** "How we write and check our pages", the next section of /our-approach. */
+export const EDITORIAL_ANCHOR = 'how-we-write';
+
 /**
- * Languages whose feeling and guide pages Hope has reviewed. The French,
- * German, Spanish and Korean pages say "reviewed by" only once Hope has
- * reviewed them too.
+ * Languages whose feeling and guide pages Hope has reviewed herself. The
+ * French, German, Spanish and Korean pages are each written from a reviewed
+ * English page (their `pair`) and say exactly that, until Hope reviews them
+ * in their own language too.
  */
 const REVIEWED: ReadonlySet<Lang> = new Set<Lang>(['en', 'tl']);
 
 export const isReviewed = (lang: Lang) => REVIEWED.has(lang);
+
+/**
+ * Whether Hope has read and approved the AI Coach's answers. The founders
+ * said on 12 December 2026 that she has not yet. Set it to true once she
+ * has, and the coach names her under its first hello.
+ */
+export const COACH_REVIEWED = false;
