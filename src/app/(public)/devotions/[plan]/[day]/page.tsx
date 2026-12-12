@@ -61,12 +61,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await load(params);
   if (!found) return {};
   const { devotional, entry } = found;
-  return pageMetadata(
-    dayPath(devotional.slug, entry.day),
-    headlineOf(devotional, entry),
-    describe(devotional, entry),
-    { image: devotional.image }
-  );
+  // One dated reading for someone already following the series: open to
+  // readers and to Google's crawler, but out of search results, so the
+  // devotional's own page is the one that ranks. Out of the sitemap too.
+  return {
+    ...pageMetadata(
+      dayPath(devotional.slug, entry.day),
+      headlineOf(devotional, entry),
+      describe(devotional, entry),
+      { image: devotional.image }
+    ),
+    robots: { index: false, follow: true },
+  };
 }
 
 const h2Class =

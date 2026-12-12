@@ -3,9 +3,9 @@ import { config } from '@/config';
 import { feelingPages } from '@/lib/feelingPages';
 import { guides } from '@/lib/guidePages';
 import { BLOG_PATH, stories, storyPath } from '@/lib/blog';
-import { DEVOTIONALS, dayPath, devotionalPath } from '@/lib/devotions';
+import { DEVOTIONALS, devotionalPath } from '@/lib/devotions';
 import { hreflang } from '@/lib/hreflang';
-import { INTL_LANGS, isIntlPage, withLocale } from '@/lib/i18n';
+import { INTL_LANGS, isIntlPage, withLocale, type Lang } from '@/lib/i18n';
 import { intlFeelingPages, intlGuides, intlStories } from '@/lib/intl';
 import { englishPathOf } from '@/lib/intlRoutes';
 import { isTwinReady, TAGLISH_TWINS } from '@/lib/taglishTwins';
@@ -37,45 +37,62 @@ const UPDATED: Record<string, string> = {
 };
 const FEELING_PAGES_UPDATED = '2026-10-30';
 const GUIDES_UPDATED = '2026-10-30';
-// The devotionals and each of their days, in English only.
+// The devotionals, in English only. Their single days stay out: each is
+// one dated reading for someone already following the series, so they are
+// noindex too (devotions/[plan]/[day]/page.tsx).
 const DEVOTIONS_UPDATED = '2026-11-30';
 // The French, German, Spanish and Korean pages went up together.
 const INTL_UPDATED = '2026-10-30';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/** A sitemap entry and the language of its page, for the sitemap per language. */
+export type SitemapEntry = MetadataRoute.Sitemap[number] & { lang: Lang };
+
+/**
+ * Every page that answers a search, in every language, each naming its
+ * other languages (hreflang). /sitemap.xml lists one sitemap per language
+ * (src/app/sitemap.xml and src/app/sitemap/[file]).
+ */
+export function sitemapEntries(): SitemapEntry[] {
   const url = (path: string) => `${config.BASE_URL}${path}`;
   // Each page names itself in every language it exists in (hreflang).
-  const entry = (path: string, lastModified: string, english = path) => ({
+  const entry = (
+    lang: Lang,
+    path: string,
+    lastModified: string,
+    english = path
+  ): SitemapEntry => ({
+    lang,
     url: url(path),
     lastModified,
     alternates: {
       languages: Object.fromEntries(
-        Object.entries(hreflang(english)).map(([lang, other]) => [
-          lang,
-          url(other),
+        Object.entries(hreflang(english)).map(([other, otherPath]) => [
+          other,
+          url(otherPath),
         ])
       ),
     },
   });
 
   const pages = Object.entries(UPDATED).map(([path, date]) =>
-    entry(path || '/', date)
+    entry('en', path || '/', date)
   );
   // The Taglish addresses, each listed once the team has written its
   // search lines (see taglishTwins.ts).
   const twinPages = Object.values(TAGLISH_TWINS)
     .filter(isTwinReady)
-    .map((twin) => entry(twin.tl, UPDATED[twin.en], twin.en));
+    .map((twin) => entry('tl', twin.tl, UPDATED[twin.en], twin.en));
   const intlCore = Object.entries(UPDATED)
     .map(([path]) => path || '/')
     .filter((path) => path === '/' || isIntlPage(path))
     .flatMap((path) =>
       INTL_LANGS.map((lang) =>
-        entry(withLocale(lang, path), INTL_UPDATED, path)
+        entry(lang, withLocale(lang, path), INTL_UPDATED, path)
       )
     );
   const feelings = feelingPages.map((page) =>
     entry(
+      page.lang,
       `/${page.slug}`,
       FEELING_PAGES_UPDATED,
       englishPathOf(`/${page.slug}`)
@@ -84,23 +101,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // A guide written only in Taglish has no other versions to name.
   const guidePages = guides.map((guide) =>
     guide.lang === 'tl' && !guide.pair
-      ? { url: url(`/${guide.slug}`), lastModified: GUIDES_UPDATED }
-      : entry(`/${guide.slug}`, GUIDES_UPDATED, englishPathOf(`/${guide.slug}`))
+      ? {
+          lang: guide.lang,
+          url: url(`/${guide.slug}`),
+          lastModified: GUIDES_UPDATED,
+        }
+      : entry(
+          guide.lang,
+          `/${guide.slug}`,
+          GUIDES_UPDATED,
+          englishPathOf(`/${guide.slug}`)
+        )
   );
   const intlPages = [...intlFeelingPages, ...intlGuides].map((page) =>
     entry(
+      page.lang,
       withLocale(page.lang as (typeof INTL_LANGS)[number], `/${page.slug}`),
       INTL_UPDATED,
       `/${page.pair}`
     )
   );
   const storyPages = [...stories, ...intlStories].map((story) =>
-    entry(storyPath(story), story.published, englishPathOf(storyPath(story)))
+    entry(
+      story.lang,
+      storyPath(story),
+      story.published,
+      englishPathOf(storyPath(story))
+    )
   );
-  const devotionPages = DEVOTIONALS.flatMap((devotional) => [
-    devotionalPath(devotional.slug),
-    ...devotional.days.map((day) => dayPath(devotional.slug, day.day)),
-  ]).map((path) => ({ url: url(path), lastModified: DEVOTIONS_UPDATED }));
+  const devotionPages = [
+    ...DEVOTIONALS.map((devotional) => devotionalPath(devotional.slug)),
+  ].map(
+    (path): SitemapEntry => ({
+      lang: 'en',
+      url: url(path),
+      lastModified: DEVOTIONS_UPDATED,
+    })
+  );
   return [
     ...pages,
     ...twinPages,

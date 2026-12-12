@@ -21,6 +21,14 @@ interface AboutCopy {
   aside?: { text: string; lang: string };
   feelingsTitle: string;
   feelings: Feeling[];
+  /** The guides people search for most: Bible verses, and helping a friend. */
+  guidesTitle: string;
+  guides: Feeling[];
+  /**
+   * On the English home, which is also the Philippines' home: the pages
+   * people there search for most, most of them in Taglish.
+   */
+  philippines?: { title: string; pages: Feeling[] };
   numberAsk: string;
   numberLink: { href: string; label: string };
   storiesAsk: string;
@@ -58,6 +66,62 @@ const COPY: PerLangNoTl<AboutCopy> = {
       { href: '/i-feel-lost', label: 'I feel lost' },
       { href: '/burnout', label: 'Burnout' },
     ],
+    guidesTitle: 'Bible verses, and how to help a friend',
+    guides: [
+      {
+        href: '/bible-verses-when-you-feel-down',
+        label: 'Bible verses for when you feel down',
+      },
+      { href: '/bible-verses-for-anxiety', label: 'Bible verses for anxiety' },
+      {
+        href: '/what-to-say-to-a-depressed-friend',
+        label: 'What to say to a depressed friend',
+      },
+    ],
+    philippines: {
+      title: 'In Taglish, for the Philippines',
+      // The ten pages with the most Google searches from the Philippines,
+      // October to December 2026 (Search Console). Look again each quarter.
+      pages: [
+        {
+          href: '/paano-mawala-ang-anxiety',
+          label: 'Paano mawala ang kaba at anxiety',
+          lang: 'tl',
+        },
+        { href: '/depressed-ako', label: 'Depressed ako', lang: 'tl' },
+        {
+          href: '/mental-health-sa-tagalog',
+          label: 'Mental health sa Tagalog',
+          lang: 'tl',
+        },
+        {
+          href: '/burnout-sa-trabaho',
+          label: 'Burnout sa trabaho',
+          lang: 'tl',
+        },
+        { href: '/pagod-na-ako', label: 'Pagod na ako', lang: 'tl' },
+        {
+          href: '/bible-verse-para-sa-anxiety',
+          label: 'Bible verse para sa anxiety',
+          lang: 'tl',
+        },
+        { href: '/wala-akong-kausap', label: 'Wala akong kausap', lang: 'tl' },
+        {
+          href: '/hindi-ko-alam-gagawin-ko-sa-buhay',
+          label: 'Hindi ko alam gagawin ko sa buhay',
+          lang: 'tl',
+        },
+        {
+          href: '/bible-verse-para-sa-malungkot',
+          label: 'Bible verse para sa malungkot',
+          lang: 'tl',
+        },
+        {
+          href: '/free-mental-health-help-philippines',
+          label: 'Free mental health help in the Philippines',
+        },
+      ],
+    },
     numberAsk: 'Need a number?',
     numberLink: {
       href: '/help',
@@ -88,6 +152,21 @@ const COPY: PerLangNoTl<AboutCopy> = {
       { href: '/i-feel-lost', label: 'Je ne sais plus quoi faire de ma vie' },
       { href: '/burnout', label: 'Burn-out' },
     ],
+    guidesTitle: 'Des versets bibliques, et comment aider un ami',
+    guides: [
+      {
+        href: '/bible-verses-when-you-feel-down',
+        label: 'Versets bibliques quand on est triste',
+      },
+      {
+        href: '/bible-verses-for-anxiety',
+        label: 'Versets bibliques contre l’anxiété',
+      },
+      {
+        href: '/what-to-say-to-a-depressed-friend',
+        label: 'Que dire à un ami en dépression',
+      },
+    ],
     numberAsk: 'Besoin d’un numéro ?',
     numberLink: {
       href: '/help',
@@ -112,6 +191,18 @@ const COPY: PerLangNoTl<AboutCopy> = {
       { href: '/panic-attack-what-to-do', label: 'Panikattacke: was tun?' },
       { href: '/i-feel-lost', label: 'Ich fühle mich verloren' },
       { href: '/burnout', label: 'Burnout' },
+    ],
+    guidesTitle: 'Bibelverse und wie du anderen beistehst',
+    guides: [
+      {
+        href: '/bible-verses-when-you-feel-down',
+        label: 'Bibelverse für Trost und Hoffnung',
+      },
+      { href: '/bible-verses-for-anxiety', label: 'Bibelverse gegen Angst' },
+      {
+        href: '/what-to-say-to-a-depressed-friend',
+        label: 'Was man einem depressiven Menschen sagen kann',
+      },
     ],
     numberAsk: 'Brauchst du eine Nummer?',
     numberLink: {
@@ -144,6 +235,21 @@ const COPY: PerLangNoTl<AboutCopy> = {
       { href: '/i-feel-lost', label: 'No sé qué hacer con mi vida' },
       { href: '/burnout', label: 'Burnout' },
     ],
+    guidesTitle: 'Versículos y cómo ayudar a alguien',
+    guides: [
+      {
+        href: '/bible-verses-when-you-feel-down',
+        label: 'Versículos para cuando estás triste',
+      },
+      {
+        href: '/bible-verses-for-anxiety',
+        label: 'Versículos para la ansiedad',
+      },
+      {
+        href: '/what-to-say-to-a-depressed-friend',
+        label: 'Qué decirle a alguien con depresión',
+      },
+    ],
     numberAsk: '¿Necesitas un número?',
     numberLink: {
       href: '/help',
@@ -168,6 +274,18 @@ const COPY: PerLangNoTl<AboutCopy> = {
       { href: '/panic-attack-what-to-do', label: '공황발작이 왔을 때' },
       { href: '/i-feel-lost', label: '인생이 막막해요' },
       { href: '/burnout', label: '번아웃' },
+    ],
+    guidesTitle: '성경 말씀과 친구를 돕는 법',
+    guides: [
+      {
+        href: '/bible-verses-when-you-feel-down',
+        label: '힘들 때 성경 말씀',
+      },
+      { href: '/bible-verses-for-anxiety', label: '불안할 때 성경 말씀' },
+      {
+        href: '/what-to-say-to-a-depressed-friend',
+        label: '우울한 친구에게 해줄 말',
+      },
     ],
     numberAsk: '상담 전화번호가 필요한가요?',
     numberLink: { href: '/help', label: '내가 있는 나라의 무료 상담 전화' },
@@ -203,11 +321,43 @@ const TAGLISH: AboutCopy = {
       lang: 'tl',
     },
   ],
+  guides: [
+    {
+      href: '/bible-verse-para-sa-malungkot',
+      label: 'Bible verse para sa malungkot',
+      lang: 'tl',
+    },
+    {
+      href: '/bible-verse-para-sa-anxiety',
+      label: 'Bible verse para sa anxiety',
+      lang: 'tl',
+    },
+    {
+      href: '/ano-ang-sasabihin-sa-kaibigang-depressed',
+      label: 'Ano ang sasabihin sa kaibigang depressed',
+      lang: 'tl',
+    },
+  ],
+  philippines: undefined,
   numberLink: {
     href: '/free-mental-health-help-philippines',
     label: 'Free hotlines and counseling in the Philippines',
   },
 };
+
+function LinkList({ links }: { links: Feeling[] }) {
+  return (
+    <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+      {links.map((link) => (
+        <li key={link.href} lang={link.lang}>
+          <Link href={link.href} className={linkClass}>
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /**
  * Below the "Not okay today?" screen: what HopeBegins is, in plain words,
@@ -240,15 +390,21 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
         <h3 className="mt-10 font-poppins text-lg font-semibold">
           {t.feelingsTitle}
         </h3>
-        <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
-          {t.feelings.map((feeling) => (
-            <li key={feeling.href} lang={feeling.lang}>
-              <Link href={feeling.href} className={linkClass}>
-                {feeling.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <LinkList links={t.feelings} />
+
+        <h3 className="mt-8 font-poppins text-lg font-semibold">
+          {t.guidesTitle}
+        </h3>
+        <LinkList links={t.guides} />
+
+        {t.philippines && (
+          <>
+            <h3 className="mt-8 font-poppins text-lg font-semibold">
+              {t.philippines.title}
+            </h3>
+            <LinkList links={t.philippines.pages} />
+          </>
+        )}
 
         <p className="mt-8 max-w-2xl leading-relaxed">
           {t.numberAsk}{' '}
