@@ -6,6 +6,8 @@ export const ko: GuideCopy = {
     subtitle: 'HopeBegins의 AI 코치',
     disclosure:
       'Hope는 AI 코치예요. 실제 사람이나 상담사가 아니에요. 위험한 상황이라면 위기 상담 전화로 연락하세요.',
+    reviewed:
+      '답변은 필리핀 공인 심리측정사이자 HopeBegins 공동 창립자인 Hope Alegata, RPm이 검토한 영어판을 바탕으로 썼어요.',
     close: '닫기',
     restart: '처음부터 다시',
     inputLabel: 'Hope에게 몇 마디 적기',

@@ -5,11 +5,19 @@ import { ArrowRight } from 'lucide-react';
 import { CrisisSentence } from '@/components/help/Crisis';
 import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { Reveal } from '@/components/ui/Reveal';
-import { FOUNDERS_ANCHOR, GENESIS_NAME, HOPE_NAME } from '@/lib/founders';
+import {
+  EDITORIAL_ANCHOR,
+  FOUNDERS_ANCHOR,
+  GENESIS_NAME,
+  HOPE_NAME,
+} from '@/lib/founders';
+import { HELPLINES_CHECKED } from '@/lib/helplines';
 import { localizeHref } from '@/lib/intlRoutes';
 import { distinctPhotos, photo, photoTurn } from '@/lib/photos';
 import { ApproachOffers, type Offer } from './ApproachOffers';
 import { ApproachSteps, type ApproachStep } from './ApproachSteps';
+
+const CONTACT_EMAIL = 'connect@hopebegins.today';
 
 /*
  * The whole HopeBegins approach on one page, read top to bottom: why it
@@ -807,6 +815,205 @@ const HOW: PerLangNoTl<{ title: string; text: string; line?: boolean }>[] = [
 ];
 
 /**
+ * How the pages are written, checked and sourced, under "Who runs
+ * HopeBegins". Only facts the founders gave, or that the code itself
+ * records: the founders write the pages; Hope reviewed the English and
+ * Taglish feeling and guide pages (founders.ts); the other languages are
+ * written from those (their `pair`); the helplines and their check date
+ * (helplines.ts); the Bibles (verses.ts); stories are composites
+ * (blog/index.ts). `{date}` is the helpline check date, `{email}` the
+ * contact address.
+ */
+const EDITORIAL: PerLangNoTl<{
+  title: string;
+  intro: string;
+  items: { term: string; text: string }[];
+}> = {
+  en: {
+    title: 'How we write and check our pages',
+    intro:
+      'HopeBegins helps in the moment and points you to people. It does not diagnose, and it does not replace a doctor, counselor or therapist. Here is who writes what you read, who checks it, and where it comes from.',
+    items: [
+      {
+        term: 'Who writes',
+        text: 'Genesis and Hope Alegata write the feeling pages, guides and tools.',
+      },
+      {
+        term: 'Who checks',
+        text: 'Hope Alegata, RPm, a registered psychometrician and certified CBT coach, reviewed the English and Taglish feeling and guide pages, and each of them names her. The French, German, Spanish and Korean pages are written from those reviewed English pages, and say so.',
+      },
+      {
+        term: 'Crisis lines',
+        text: 'We list only official lines, run or named by a government or health ministry. Each number was checked against its official page on {date}.',
+      },
+      {
+        term: 'Bible verses',
+        text: 'Verses come from public domain Bibles: the World English Bible in English, and Ang Dating Biblia (1905) in Taglish.',
+      },
+      {
+        term: 'Stories',
+        text: "Each story is a composite of several people's experiences, shared without names.",
+      },
+      {
+        term: 'Found a mistake?',
+        text: 'If something is wrong or out of date, such as a helpline number, write to {email}.',
+      },
+    ],
+  },
+  fr: {
+    title: 'Comment on écrit et vérifie nos pages',
+    intro:
+      'HopeBegins t’aide sur le moment et te montre vers qui te tourner. Il ne pose pas de diagnostic et ne remplace pas un médecin, un psychologue ou un thérapeute. Voici qui écrit ce que tu lis, qui le vérifie et d’où ça vient.',
+    items: [
+      {
+        term: 'Qui écrit',
+        text: 'Genesis et Hope Alegata écrivent les pages sur ce que tu ressens, les guides et les outils.',
+      },
+      {
+        term: 'Qui vérifie',
+        text: 'Hope Alegata, RPm, psychométricienne agréée aux Philippines et coach certifiée en TCC, a relu les pages en anglais. Les pages en français sont rédigées à partir de ces pages relues, et chacune le précise.',
+      },
+      {
+        term: 'Lignes d’écoute',
+        text: 'On ne donne que des lignes officielles, gérées ou désignées par un gouvernement ou un ministère de la Santé. Chaque numéro a été vérifié sur sa page officielle le {date}.',
+      },
+      {
+        term: 'Versets bibliques',
+        text: 'Les versets viennent de la Bible Louis Segond (1910), dans le domaine public.',
+      },
+      {
+        term: 'Histoires',
+        text: 'Chaque histoire réunit les vécus de plusieurs personnes, sans aucun nom.',
+      },
+      {
+        term: 'Une erreur ?',
+        text: 'Si tu trouves une erreur, par exemple un numéro qui ne marche plus, écris à {email}.',
+      },
+    ],
+  },
+  de: {
+    title: 'Wie wir unsere Seiten schreiben und prüfen',
+    intro:
+      'HopeBegins hilft dir im Moment und zeigt dir, an wen du dich wenden kannst. Es stellt keine Diagnosen und ersetzt keinen Arzt, keine Beratung und keine Therapie. Hier steht, wer schreibt, was du liest, wer es prüft und woher es kommt.',
+    items: [
+      {
+        term: 'Wer schreibt',
+        text: 'Genesis und Hope Alegata schreiben die Seiten zu deinen Gefühlen, die Ratgeber und die Übungen.',
+      },
+      {
+        term: 'Wer prüft',
+        text: 'Hope Alegata, RPm, mit Zulassung als Psychometrikerin auf den Philippinen und Zertifikat als KVT-Coach, hat die englischen Seiten geprüft. Die deutschen Seiten sind auf Grundlage dieser geprüften Seiten geschrieben, und jede Seite sagt das.',
+      },
+      {
+        term: 'Krisentelefone',
+        text: 'Wir nennen nur offizielle Krisentelefone, die eine Regierung oder ein Gesundheitsministerium betreibt oder empfiehlt. Jede Nummer wurde am {date} auf ihrer offiziellen Seite geprüft.',
+      },
+      {
+        term: 'Bibelverse',
+        text: 'Die Verse stammen aus der Lutherbibel (1912), die gemeinfrei ist.',
+      },
+      {
+        term: 'Geschichten',
+        text: 'Jede Geschichte verbindet Erfahrungen mehrerer Menschen, ohne Namen.',
+      },
+      {
+        term: 'Einen Fehler gefunden?',
+        text: 'Wenn etwas falsch oder veraltet ist, zum Beispiel eine Nummer, schreib an {email}.',
+      },
+    ],
+  },
+  es: {
+    title: 'Cómo escribimos y revisamos nuestras páginas',
+    intro:
+      'HopeBegins te ayuda en el momento y te muestra a quién acudir. No hace diagnósticos ni reemplaza a un médico, psicólogo o terapeuta. Aquí te contamos quién escribe lo que lees, quién lo revisa y de dónde viene.',
+    items: [
+      {
+        term: 'Quién escribe',
+        text: 'Genesis y Hope Alegata escriben las páginas sobre lo que sientes, las guías y las herramientas.',
+      },
+      {
+        term: 'Quién revisa',
+        text: 'Hope Alegata, RPm, psicometrista con licencia en Filipinas y coach certificada en TCC, revisó las páginas en inglés. Las páginas en español están escritas a partir de esas páginas revisadas, y cada una lo indica.',
+      },
+      {
+        term: 'Líneas de ayuda',
+        text: 'Solo damos líneas oficiales, que opera o recomienda un gobierno o un ministerio de salud. Cada número se revisó en su página oficial el {date}.',
+      },
+      {
+        term: 'Versículos',
+        text: 'Los versículos vienen de la Reina-Valera (1909), de dominio público.',
+      },
+      {
+        term: 'Historias',
+        text: 'Cada historia reúne vivencias de varias personas, sin nombres.',
+      },
+      {
+        term: '¿Encontraste un error?',
+        text: 'Si algo está mal o desactualizado, como un número de ayuda, escríbenos a {email}.',
+      },
+    ],
+  },
+  ko: {
+    title: '페이지를 쓰고 검토하는 방법',
+    intro:
+      'HopeBegins는 힘든 순간에 도움을 주고, 기댈 수 있는 사람에게 이어 줘요. 진단을 내리지 않으며 의사나 상담사, 치료사를 대신하지 않아요. 누가 글을 쓰고, 누가 검토하고, 내용이 어디에서 왔는지 알려 드릴게요.',
+    items: [
+      {
+        term: '누가 쓰나요',
+        text: 'Genesis와 Hope Alegata가 감정별 페이지와 가이드, 도구를 써요.',
+      },
+      {
+        term: '누가 검토하나요',
+        text: '필리핀 공인 심리측정사이자 인증받은 CBT 코치인 Hope Alegata, RPm이 영어 페이지를 검토했어요. 한국어 페이지는 검토를 거친 영어 페이지를 바탕으로 썼고, 페이지마다 그렇게 적어 두었어요.',
+      },
+      {
+        term: '위기 상담 전화',
+        text: '정부나 보건 당국이 운영하거나 지정한 공식 상담 전화만 소개해요. 모든 번호는 {date}에 공식 페이지에서 확인했어요.',
+      },
+      {
+        term: '성경 구절',
+        text: '성경 구절은 저작권 보호 기간이 끝난 개역한글판(1961)에서 인용했어요.',
+      },
+      {
+        term: '이야기',
+        text: '이야기마다 여러 사람의 경험을 엮었고, 이름은 밝히지 않아요.',
+      },
+      {
+        term: '잘못된 내용을 발견했나요?',
+        text: '더 이상 연결되지 않는 번호처럼 틀리거나 오래된 내용이 있다면 {email}로 알려 주세요.',
+      },
+    ],
+  },
+};
+
+/** The helpline check date, written the way each language writes dates. */
+const checkedOn = (lang: Lang) =>
+  new Intl.DateTimeFormat(lang === 'tl' ? 'en' : lang, {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(`${HELPLINES_CHECKED}T00:00:00Z`));
+
+/** An editorial line, with the date filled in and the address as a link. */
+function EditorialText({ text, lang }: { text: string; lang: Lang }) {
+  const [before, after] = text
+    .replace('{date}', checkedOn(lang))
+    .split('{email}');
+  if (after === undefined) return <>{before}</>;
+  return (
+    <>
+      {before}
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        className="underline underline-offset-4 hover:text-[#5c4f3b]"
+      >
+        {CONTACT_EMAIL}
+      </a>
+      {after}
+    </>
+  );
+}
+
+/**
  * On a French, German, Spanish or Korean page, a step links to its page
  * only once that page is written in the reader's language.
  */
@@ -844,6 +1051,7 @@ export function OurApproach({ lang }: { lang: Lang }) {
     })),
   }));
   const how = HOW.map((item) => noTl(item, lang));
+  const editorial = noTl(EDITORIAL, lang);
 
   return (
     <div className="overflow-x-clip pt-10 md:pt-16">
@@ -912,6 +1120,35 @@ export function OurApproach({ lang }: { lang: Lang }) {
               <p className="mt-8 text-sm text-[#6E5F47]/85 leading-relaxed">
                 {t.legal}
               </p>
+            </div>
+          </Reveal>
+
+          <Reveal
+            as="section"
+            id={EDITORIAL_ANCHOR}
+            aria-labelledby="editorial-title"
+            className="mt-20 grid scroll-mt-24 gap-6 md:mt-28 md:grid-cols-[1fr_1.3fr] md:gap-14"
+          >
+            <h2 id="editorial-title" className={h2Class}>
+              {editorial.title}
+            </h2>
+            <div className="text-[#6E5F47]">
+              <p className="text-lg leading-relaxed">{editorial.intro}</p>
+              <dl className="mt-8 grid gap-6">
+                {editorial.items.map((item) => (
+                  <div
+                    key={item.term}
+                    className="border-t border-[#E2DFDA] pt-4"
+                  >
+                    <dt className="font-poppins text-lg font-semibold">
+                      {item.term}
+                    </dt>
+                    <dd className="mt-1 leading-relaxed">
+                      <EditorialText text={item.text} lang={lang} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </Reveal>
 

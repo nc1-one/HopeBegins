@@ -6,6 +6,8 @@ export const de: GuideCopy = {
     subtitle: 'Dein KI-Coach bei HopeBegins',
     disclosure:
       'Hope ist ein KI-Coach, kein Mensch, und ersetzt keine Beratung. Wenn du in Gefahr bist, ruf ein Krisentelefon an.',
+    reviewed:
+      'Die Antworten beruhen auf der englischen Fassung, geprüft von Hope Alegata, RPm, Psychometrikerin mit Zulassung auf den Philippinen und Mitgründerin von HopeBegins.',
     close: 'Schließen',
     restart: 'Neu anfangen',
     inputLabel: 'Schreib Hope ein paar Worte',

@@ -116,6 +116,22 @@ const nextConfig: NextConfig = {
         destination: '/:lang/fliptalk',
         permanent: true,
       },
+      // Addresses Search Console reported as 404 (last crawled 25 to 29
+      // November 2026): three linked from the HopeBegins Instagram profile
+      // and one from the first site. They go to Stories.
+      ...[
+        '/finding-light',
+        '/the-silence-after-goodbye',
+        '/when-one-verse',
+        '/hope-unfolded',
+      ].map((source) => ({ source, destination: '/blog', permanent: true })),
+      // "Stories like this" once added the language twice
+      // (/ko/ko/blog/...), and Google found those links.
+      {
+        source: '/:lang(fr|de|es|ko)/(fr|de|es|ko)/:path*',
+        destination: '/:lang/:path*',
+        permanent: true,
+      },
       // fliptalk.hopebegins.today is the short address for the FlipTalk
       // cards. It opens the cards on the main site, so search engines and
       // saved settings keep one address, in the language asked for

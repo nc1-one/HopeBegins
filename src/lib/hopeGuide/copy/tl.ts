@@ -6,6 +6,8 @@ export const tl: GuideCopy = {
     subtitle: 'Ang AI Coach mo sa HopeBegins',
     disclosure:
       'Si Hope ay AI coach, hindi tao o counselor. Kung nasa panganib ka, tumawag sa crisis hotline.',
+    reviewed:
+      'Sinuri ni Hope Alegata, RPm, registered psychometrician at co-founder ng HopeBegins, ang mga sagot nito.',
     close: 'Isara',
     restart: 'Magsimula ulit',
     inputLabel: 'Mag-type ng ilang salita para kay Hope',

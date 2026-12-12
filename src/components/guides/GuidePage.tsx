@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Languages } from 'lucide-react';
 import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
-import { ReviewedBy } from '@/components/people/ReviewedBy';
+import { ReviewedBy, showsReviewer } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
@@ -347,7 +347,7 @@ export function GuidePage({
               ))}
             </p>
           )}
-          {(reviewed ||
+          {(showsReviewer(guide.lang) ||
             guide.sources ||
             guide.attribution ||
             guide.checkedOn) && (
