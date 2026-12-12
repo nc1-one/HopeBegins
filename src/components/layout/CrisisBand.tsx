@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Link from '@/components/ui/LocalLink';
-import { feelingSlugs } from '@/lib/feelingPages';
+import { feelingPaths } from '@/lib/pagePaths';
 import { storySlugAt } from '@/lib/blog/meta';
 import { usePageLanguage } from '@/lib/pageLanguage';
 import { englishPathOf } from '@/lib/intlRoutes';
@@ -35,7 +35,7 @@ const HELP_PAGES = [
   '/hope-ai',
   '/hopecasts',
   '/daily-hope',
-  ...feelingSlugs,
+  ...feelingPaths,
 ];
 
 export function CrisisBand() {

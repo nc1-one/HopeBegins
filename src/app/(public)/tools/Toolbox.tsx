@@ -10,7 +10,7 @@ import { EcoachLink } from '@/components/ui/EcoachLink';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { groupClass, rowClass } from '@/components/ui/listStyles';
 import { LanguageSwitch } from '@/components/ui/LanguageSwitch';
-import { WAR_ROOM_URL } from '@/lib/actionPlan';
+import { WAR_ROOM_URL } from '@/lib/planBasics';
 import type { FeelingLang } from '@/lib/feelingPages';
 import { setLanguage, useLanguage } from '@/lib/languagePreference';
 import { pathIn, TAGLISH_TWINS, twinLinks } from '@/lib/taglishTwins';

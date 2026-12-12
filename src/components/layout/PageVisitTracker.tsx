@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { feelingSlugs } from '@/lib/feelingPages';
+import { feelingPaths } from '@/lib/pagePaths';
 import { BLOG_PATH, storySlugAt } from '@/lib/blog/meta';
 import { englishPathOf } from '@/lib/intlRoutes';
 import { analyticsService } from '@/services/analyticsService';
@@ -29,7 +29,7 @@ const TRACKED: Record<string, string> = {
   '/safety-plan': 'safety_plan',
   [BLOG_PATH]: 'blog',
   ...Object.fromEntries(
-    feelingSlugs.map((path) => [path, `feeling_${path.slice(1)}`])
+    feelingPaths.map((path) => [path, `feeling_${path.slice(1)}`])
   ),
 };
 

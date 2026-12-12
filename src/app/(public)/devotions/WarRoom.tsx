@@ -2,7 +2,7 @@
 
 import { ExternalLink, HandHeart } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
-import { WAR_ROOM_URL } from '@/lib/actionPlan';
+import { WAR_ROOM_URL } from '@/lib/planBasics';
 import { analyticsService } from '@/services/analyticsService';
 
 const ink = 'text-[#6E5F47]';
