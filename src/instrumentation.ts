@@ -16,8 +16,8 @@ export async function register() {
 
   setTimeout(async () => {
     try {
-      const { default: sitemap } = await import('./app/sitemap');
-      const urlList = sitemap()
+      const { sitemapEntries } = await import('./lib/sitemap');
+      const urlList = sitemapEntries()
         .map((entry) => entry.url)
         .filter((url) => new URL(url).hostname === HOST);
       if (urlList.length === 0) return;
