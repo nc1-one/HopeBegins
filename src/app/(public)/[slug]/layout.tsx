@@ -1,8 +1,8 @@
 /**
  * Korean pages (/ko and every page under it) link the Korean fonts. Their
- * stylesheet describes 620 font slices in about 370 KB, so it loads only
- * here: other languages never download it. React places the link in the
- * page head, so Korean text has its font from the first paint.
+ * stylesheet describes 620 font slices in about 28 KB compressed, so it
+ * loads only here: other languages never download it. React places the link
+ * in the page head, so Korean text has its font from the first paint.
  */
 export default async function LanguageLayout({
   children,
