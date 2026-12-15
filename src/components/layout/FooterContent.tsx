@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Facebook, Instagram, Linkedin } from 'lucide-react';
+import { ChevronDown, Facebook, Instagram, Linkedin } from 'lucide-react';
 import Link from '@/components/ui/LocalLink';
 import headerLogo from '@/assets/images/header-logo.png';
 import { LEGAL_NAME } from '@/lib/founders';
@@ -229,21 +229,32 @@ export function FooterContent({
           </nav>
         </div>
 
+        {/*
+         * Every feeling page, folded under one label so the footer stays
+         * short. The links are in the page either way, so search engines
+         * still find them all.
+         */}
         {feelings.length > 0 && (
-          <nav
-            aria-label={t.feelingsNav}
-            className="mt-6 border-t border-white/15 pt-4"
-          >
-            <ul className="flex flex-wrap gap-x-5 text-sm text-white/80">
-              {feelings.map((page) => (
-                <li key={page.href} lang={page.lang}>
-                  <Link href={page.href} className={linkClass}>
-                    {page.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <details className="group mt-6 border-t border-white/15 pt-2">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-poppins text-sm font-semibold text-white/90 hover:text-white focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+              {t.feelingsNav}
+              <ChevronDown
+                aria-hidden
+                className="h-4 w-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              />
+            </summary>
+            <nav aria-label={t.feelingsNav} className="pb-2">
+              <ul className="flex flex-wrap gap-x-5 text-sm text-white/80">
+                {feelings.map((page) => (
+                  <li key={page.href} lang={page.lang}>
+                    <Link href={page.href} className={linkClass}>
+                      {page.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
         )}
 
         <div className="mt-4 flex flex-col gap-2 border-t border-white/15 pt-4 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">

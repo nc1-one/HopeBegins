@@ -293,8 +293,8 @@ export const stories2: Story[] = [
     dek: 'Her heart raced, her hands went numb, and she was sure she was dying. The ER doctor gave her a word for it, and that was where things started to get better.',
     who: 'Rina, 26, accountant in Quezon City',
     photo: {
-      src: `${photos}/anxious-jeepney-rain.jpg`,
-      alt: 'A jeepney with its lights on in heavy rain',
+      src: `${photos}/jeepney-street-day.jpg`,
+      alt: 'A jeepney on a sunny street',
     },
     published: '2026-10-23',
     parts: [
@@ -475,8 +475,8 @@ export const stories2: Story[] = [
     dek: 'Hindi niya mabura ang playlist nila, at gabi-gabi niyang tinitingnan ang profile ng ex niya. Ganito unti-unting natutong huminga ulit si Bea.',
     who: 'Bea, 24, graphic artist sa Makati',
     photo: {
-      src: `${photos}/alone-balcony.jpg`,
-      alt: 'A woman alone on a balcony over the street',
+      src: `${photos}/alone-window-street.jpg`,
+      alt: 'A woman looking out of a window over a city street',
     },
     published: '2026-10-23',
     parts: [

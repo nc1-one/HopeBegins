@@ -15,8 +15,8 @@ export const translations1: Story[] = [
     dek: 'Halos isang taon, pagpatay pa lang ng ilaw, nire-replay na ng isip niya ang bawat usapan. Paisa-isang maliit na habit ang nakatulong sa kanya.',
     who: 'Mika, 27, IT support sa Cebu',
     photo: {
-      src: `${photos}/sleep-dim.jpg`,
-      alt: 'A woman awake in bed with her phone by lamplight',
+      src: `${photos}/sleep-morning-cat.jpg`,
+      alt: 'A woman writing in a bright room, her cat beside her',
     },
     published: '2026-10-23',
     parts: [
@@ -386,8 +386,8 @@ export const translations1: Story[] = [
     dek: 'Kumakabog ang dibdib niya, namamanhid ang mga kamay, at sigurado siyang may masamang nangyayari. Sinabi ng ER doctor kung ano iyon, at doon nagsimulang gumaan.',
     who: 'Rina, 26, accountant sa Quezon City',
     photo: {
-      src: `${photos}/anxious-jeepney-rain.jpg`,
-      alt: 'A jeepney with its lights on in heavy rain',
+      src: `${photos}/jeepney-street-day.jpg`,
+      alt: 'A jeepney on a sunny street',
     },
     published: '2026-10-23',
     parts: [
@@ -569,8 +569,8 @@ export const translations1: Story[] = [
     dek: "She couldn't delete their playlist, and every night she checked his profile. This is how Bea slowly learned to breathe again.",
     who: 'Bea, 24, graphic artist in Makati',
     photo: {
-      src: `${photos}/alone-balcony.jpg`,
-      alt: 'A woman alone on a balcony over the street',
+      src: `${photos}/alone-window-street.jpg`,
+      alt: 'A woman looking out of a window over a city street',
     },
     published: '2026-10-23',
     parts: [

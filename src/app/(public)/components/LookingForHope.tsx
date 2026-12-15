@@ -7,7 +7,7 @@ import { EcoachLink } from '@/components/ui/EcoachLink';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { CalmDownNow } from '@/components/tools/CalmDownNow';
 import { CheckInTeaser } from '@/components/checkin/CheckInTeaser';
-import { HeroMedia } from './HeroMedia';
+import Image from 'next/image';
 import { dayOfPlan, useSavedPlan } from '@/lib/actionPlanStore';
 import { useCheckIns } from '@/lib/checkIns';
 import { localDay } from '@/lib/toolNotes';
@@ -32,9 +32,11 @@ import { CrisisSentence } from '@/components/help/Crisis';
 // Each answer opens the page written for that feeling, in the chosen language.
 // French, German, Spanish and Korean link to the English page's address,
 // and the link takes the reader to the page in their language when it has one.
+// `next` says what opens and how long it takes, so nobody taps into the unknown.
 const feelings: ({ id: string; photo: PhotoId } & PerLang<{
   label: string;
   href: string;
+  next: string;
 }>)[] = [
   {
     id: 'anxious',
@@ -42,26 +44,32 @@ const feelings: ({ id: string; photo: PhotoId } & PerLang<{
     en: {
       label: 'I feel anxious',
       href: '/how-to-calm-anxiety',
+      next: 'Slow breathing, 2 minutes',
     },
     tl: {
       label: 'Kinakabahan ako',
       href: '/paano-mawala-ang-anxiety',
+      next: 'Mabagal na paghinga, 2 minuto',
     },
     fr: {
       label: 'J’angoisse',
       href: '/how-to-calm-anxiety',
+      next: 'Respiration lente, 2 minutes',
     },
     de: {
       label: 'Ich habe Angst',
       href: '/how-to-calm-anxiety',
+      next: 'Langsam atmen, 2 Minuten',
     },
     es: {
       label: 'Tengo ansiedad',
       href: '/how-to-calm-anxiety',
+      next: 'Respiración lenta, 2 minutos',
     },
     ko: {
       label: '불안해요',
       href: '/how-to-calm-anxiety',
+      next: '천천히 숨쉬기, 2분',
     },
   },
   {
@@ -70,26 +78,32 @@ const feelings: ({ id: string; photo: PhotoId } & PerLang<{
     en: {
       label: "I'm tired of everything",
       href: '/tired-of-everything',
+      next: 'One small thing, 2 minutes',
     },
     tl: {
       label: 'Pagod na ako',
       href: '/pagod-na-ako',
+      next: 'Isang maliit na bagay, 2 minuto',
     },
     fr: {
       label: 'Tout me fatigue',
       href: '/tired-of-everything',
+      next: 'Une petite chose, 2 minutes',
     },
     de: {
       label: 'Mir ist alles zu viel',
       href: '/tired-of-everything',
+      next: 'Eine kleine Sache, 2 Minuten',
     },
     es: {
       label: 'Ya me cansé de todo',
       href: '/tired-of-everything',
+      next: 'Una cosa pequeña, 2 minutos',
     },
     ko: {
       label: '모든 게 지쳐요',
       href: '/tired-of-everything',
+      next: '작은 일 하나, 2분',
     },
   },
   {
@@ -98,26 +112,32 @@ const feelings: ({ id: string; photo: PhotoId } & PerLang<{
     en: {
       label: 'I feel alone',
       href: '/i-feel-alone',
+      next: 'Someone to talk with today',
     },
     tl: {
       label: 'Wala akong kausap',
       href: '/wala-akong-kausap',
+      next: 'May makakausap ka ngayon',
     },
     fr: {
       label: 'La solitude me pèse',
       href: '/i-feel-alone',
+      next: 'Quelqu’un à qui parler aujourd’hui',
     },
     de: {
       label: 'Ich fühle mich allein',
       href: '/i-feel-alone',
+      next: 'Jemand, der dir heute zuhört',
     },
     es: {
       label: 'Siento que no tengo a nadie',
       href: '/i-feel-alone',
+      next: 'Alguien con quien hablar hoy',
     },
     ko: {
       label: '외로워요',
       href: '/i-feel-alone',
+      next: '오늘 이야기 나눌 사람',
     },
   },
   {
@@ -126,26 +146,32 @@ const feelings: ({ id: string; photo: PhotoId } & PerLang<{
     en: {
       label: "I can't sleep from overthinking",
       href: '/cant-sleep-overthinking',
+      next: 'Set your worries down for tonight',
     },
     tl: {
       label: 'Hindi ako makatulog sa kakaisip',
       href: '/hindi-makatulog-sa-kakaisip',
+      next: 'Ibaba muna ang mga alalahanin ngayong gabi',
     },
     fr: {
       label: 'Mes pensées m’empêchent de dormir',
       href: '/cant-sleep-overthinking',
+      next: 'Poser tes soucis pour la nuit',
     },
     de: {
       label: 'Ich kann vor lauter Grübeln nicht schlafen',
       href: '/cant-sleep-overthinking',
+      next: 'Sorgen für heute Nacht ablegen',
     },
     es: {
       label: 'No puedo dormir de tanto pensar',
       href: '/cant-sleep-overthinking',
+      next: 'Suelta tus preocupaciones por esta noche',
     },
     ko: {
       label: '생각이 많아서 잠이 안 와요',
       href: '/cant-sleep-overthinking',
+      next: '오늘 밤, 걱정 내려놓기',
     },
   },
   {
@@ -154,43 +180,69 @@ const feelings: ({ id: string; photo: PhotoId } & PerLang<{
     en: {
       label: "I don't have hope",
       href: '/get-started',
+      next: 'Five short steps, with a prayer',
     },
     tl: {
       label: 'Wala na akong pag-asa',
       href: '/get-started',
+      next: 'Limang maikling hakbang, may dasal',
     },
     fr: {
       label: 'Je n’ai plus d’espoir',
       href: '/get-started',
+      next: 'Cinq petites étapes, avec une prière',
     },
     de: {
       label: 'Ich habe keine Hoffnung mehr',
       href: '/get-started',
+      next: 'Fünf kurze Schritte, mit einem Gebet',
     },
     es: {
       label: 'Ya no tengo esperanza',
       href: '/get-started',
+      next: 'Cinco pasos cortos, con una oración',
     },
     ko: {
       label: '희망이 없어요',
       href: '/get-started',
+      next: '기도와 함께하는 다섯 걸음',
     },
   },
 ];
 
-const notSure: PerLang<string> = {
-  en: "I'm not sure what I feel",
-  tl: 'Hindi ko alam kung ano ang nararamdaman ko',
-  fr: 'Je ne sais pas trop ce que je ressens',
-  de: 'Ich weiß nicht genau, was ich fühle',
-  es: 'No sé bien qué siento',
-  ko: '제 마음이 어떤지 잘 모르겠어요',
+const notSure: PerLang<{ label: string; next: string }> = {
+  en: {
+    label: "I'm not sure what I feel",
+    next: '9 quick questions, then your plan',
+  },
+  tl: {
+    label: 'Hindi ko alam kung ano ang nararamdaman ko',
+    next: '9 mabilis na tanong, tapos ang plano mo',
+  },
+  fr: {
+    label: 'Je ne sais pas trop ce que je ressens',
+    next: '9 questions rapides, puis ton plan',
+  },
+  de: {
+    label: 'Ich weiß nicht genau, was ich fühle',
+    next: '9 kurze Fragen, dann dein Plan',
+  },
+  es: {
+    label: 'No sé bien qué siento',
+    next: '9 preguntas rápidas y luego tu plan',
+  },
+  ko: {
+    label: '제 마음이 어떤지 잘 모르겠어요',
+    next: '짧은 질문 9개, 그다음 내 계획',
+  },
 };
 
 interface MenuCopy {
   /** "Not okay today?", with "today" set apart. */
   notOkay: { before: string; today: string; after: string };
-  thatsMe: string;
+  /** Under "Not okay today?": what to do, and how soon it helps. */
+  lead: string;
+  free: string;
   heading: string;
   back: string;
   welcomeBack: string;
@@ -211,7 +263,8 @@ interface MenuCopy {
 const menuCopy: PerLang<MenuCopy> = {
   en: {
     notOkay: { before: 'Not okay ', today: 'today', after: '?' },
-    thatsMe: "That's me",
+    lead: "Tap what's closest. You'll have something to try in less than a minute.",
+    free: 'Free, no sign-up.',
     heading: 'How are you feeling right now?',
     back: 'Back',
     welcomeBack: 'Welcome back',
@@ -232,7 +285,8 @@ const menuCopy: PerLang<MenuCopy> = {
   tl: {
     // The first screen stays in English on the Taglish home, as before.
     notOkay: { before: 'Not okay ', today: 'today', after: '?' },
-    thatsMe: "That's me",
+    lead: 'I-tap ang pinakamalapit sa nararamdaman mo. May masusubukan ka na sa loob ng isang minuto.',
+    free: 'Libre, walang sign-up.',
     heading: 'Ano ang nararamdaman mo ngayon?',
     back: 'Bumalik',
     welcomeBack: 'Welcome back',
@@ -260,7 +314,8 @@ const menuCopy: PerLang<MenuCopy> = {
       today: 'aujourd’hui',
       after: ' ?',
     },
-    thatsMe: 'C’est moi',
+    lead: 'Touche ce qui ressemble le plus à ce que tu ressens. En moins d’une minute, tu as quelque chose à essayer.',
+    free: 'Gratuit, sans inscription.',
     heading: 'Comment te sens-tu en ce moment ?',
     back: 'Retour',
     welcomeBack: 'Te revoilà',
@@ -283,7 +338,8 @@ const menuCopy: PerLang<MenuCopy> = {
   },
   de: {
     notOkay: { before: '', today: 'Heute', after: ' nicht okay?' },
-    thatsMe: 'Das bin ich',
+    lead: 'Tipp an, was am ehesten passt. In weniger als einer Minute hast du etwas, das du ausprobieren kannst.',
+    free: 'Kostenlos, ohne Anmeldung.',
     heading: 'Wie fühlst du dich gerade?',
     back: 'Zurück',
     welcomeBack: 'Schön, dass du wieder da bist',
@@ -307,7 +363,8 @@ const menuCopy: PerLang<MenuCopy> = {
   },
   es: {
     notOkay: { before: '¿No estás bien ', today: 'hoy', after: '?' },
-    thatsMe: 'Así me siento',
+    lead: 'Toca lo que más se parece a lo que sientes. En menos de un minuto tendrás algo para probar.',
+    free: 'Gratis, sin registrarte.',
     heading: '¿Cómo te sientes en este momento?',
     back: 'Volver',
     welcomeBack: 'Qué bueno verte de nuevo',
@@ -330,7 +387,8 @@ const menuCopy: PerLang<MenuCopy> = {
   },
   ko: {
     notOkay: { before: '', today: '오늘', after: ' 괜찮지 않나요?' },
-    thatsMe: '제 얘기예요',
+    lead: '지금 마음과 가장 가까운 걸 눌러 보세요. 1분 안에 해 볼 수 있는 게 나와요.',
+    free: '가입 없이 무료로 쓸 수 있어요.',
     heading: '지금 마음이 어때요?',
     back: '뒤로',
     welcomeBack: '다시 만나서 반가워요',
@@ -412,7 +470,7 @@ const morePaths: { title: PerLang<string>; href: string }[] = [
 ];
 
 const heroSecondaryClass =
-  'inline-flex min-h-11 items-center justify-center rounded-2xl border border-white/70 px-5 font-poppins font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50';
+  'inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-4 font-poppins text-sm font-semibold text-[#6E5F47] transition-colors hover:bg-[#FCFDFA] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50';
 
 function CrisisLine({
   className,
@@ -464,12 +522,6 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
     pathsHeadingRef.current?.focus({ preventScroll: true });
   }, [showPaths]);
 
-  const handleStart = () => {
-    analyticsService.recordClick('looking_for_hope');
-    setAutoOpen(undefined);
-    openStartMenu();
-  };
-
   // Straight to their tool, opened at the top of the menu.
   const startMyTool = () => {
     if (!myTool) return;
@@ -478,85 +530,138 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
     openStartMenu();
   };
 
+  // The six ways in, with the photo and the words for this language.
+  const choices = [
+    ...feelings.map((feeling) => ({
+      id: feeling.id,
+      photo: feeling.photo,
+      ...feeling[lang],
+    })),
+    {
+      id: 'unsure',
+      photo: 'unsure' as PhotoId,
+      href: '/action-plan',
+      ...notSure[lang],
+    },
+  ];
+
   if (!showPaths) {
     return (
       <>
+        {/*
+         * The first screen is the help itself: the question, and every
+         * answer to it on screen at once, each saying what opens and how
+         * long it takes. On a phone they are a list, so all six fit above
+         * the fold; from tablets up, photos you can tap.
+         */}
         <section
           aria-labelledby="looking-for-hope-title"
-          className="relative isolate flex min-h-[calc(100svh-6rem)] flex-col overflow-hidden bg-black"
+          lang={lang}
+          className="px-6 pt-7 pb-14 text-[#6E5F47] md:pt-14 md:pb-20"
         >
-          <HeroMedia />
+          <div className="mx-auto grid max-w-[64rem] gap-y-7 md:gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14">
+            <div>
+              <h1
+                id="looking-for-hope-title"
+                className="text-balance font-playfair text-[2.75rem] leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl"
+              >
+                {t.notOkay.before}
+                <em>{t.notOkay.today}</em>
+                {t.notOkay.after}
+              </h1>
+              <p className="mt-4 max-w-md text-lg leading-relaxed md:mt-5 md:text-xl">
+                {t.lead}
+              </p>
+              <p className="mt-2 font-poppins text-sm font-semibold tracking-wide text-[#8A7D68]">
+                {t.free}
+              </p>
 
-          <div className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-            <h1
-              id="looking-for-hope-title"
-              className="text-balance font-playfair text-5xl md:text-8xl text-white leading-[0.95] tracking-[-0.04em] drop-shadow-lg"
-            >
-              {t.notOkay.before}
-              <em className="text-[#EFF3E7]">{t.notOkay.today}</em>
-              {t.notOkay.after}
-            </h1>
-
-            <button
-              type="button"
-              onClick={handleStart}
-              className="mt-10 inline-flex items-center justify-center rounded-2xl bg-white px-10 py-4 font-poppins text-lg font-bold text-[#6E5F47] transition-colors hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
-            >
-              {t.thatsMe}
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </button>
-
-            {(myTool || savedPlan || hasCheckedIn) && (
-              <div className="mt-8 flex flex-col items-center gap-3">
-                <p lang={lang} className="font-poppins text-white">
-                  {t.welcomeBack}
-                  {savedPlan?.name ? `, ${savedPlan.name}` : ''}.
-                </p>
-                <div className="flex flex-wrap justify-center gap-3">
-                  {myTool && (
-                    <button
-                      type="button"
-                      onClick={startMyTool}
-                      className={heroSecondaryClass}
-                    >
-                      <span lang={lang}>{t.startMy[myTool]}</span>
-                    </button>
-                  )}
-                  {hasCheckedIn && (
-                    <TrackedLink
-                      href="/check-in"
-                      linkName="home_checkin"
-                      className={heroSecondaryClass}
-                    >
-                      <span lang={lang}>
+              {(myTool || savedPlan || hasCheckedIn) && (
+                <div className="mt-6 rounded-2xl bg-[#EFF3E7] p-4 md:mt-8">
+                  <p className="font-poppins font-semibold">
+                    {t.welcomeBack}
+                    {savedPlan?.name ? `, ${savedPlan.name}` : ''}.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {myTool && (
+                      <button
+                        type="button"
+                        onClick={startMyTool}
+                        className={heroSecondaryClass}
+                      >
+                        {t.startMy[myTool]}
+                      </button>
+                    )}
+                    {hasCheckedIn && (
+                      <TrackedLink
+                        href="/check-in"
+                        linkName="home_checkin"
+                        className={heroSecondaryClass}
+                      >
                         {isCheckedInToday ? t.myCheckIns : t.checkIn}
-                      </span>
-                    </TrackedLink>
-                  )}
-                  {savedPlan && (
-                    <TrackedLink
-                      href="/action-plan"
-                      linkName="home_open_plan"
-                      className={heroSecondaryClass}
-                    >
-                      <span lang={lang}>{t.openPlan}</span>
-                    </TrackedLink>
-                  )}
+                      </TrackedLink>
+                    )}
+                    {savedPlan && (
+                      <TrackedLink
+                        href="/action-plan"
+                        linkName="home_open_plan"
+                        className={heroSecondaryClass}
+                      >
+                        {t.openPlan}
+                      </TrackedLink>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
-            <Link
-              href="/give-hope"
-              lang={lang}
-              className="mt-4 inline-flex min-h-11 items-center text-sm text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:text-white focus-visible:underline focus-visible:outline-none"
-            >
-              {t.donate}
-            </Link>
-          </div>
+            <ul className="divide-y divide-[#ECE8E1] overflow-hidden rounded-2xl border border-[#E2DFDA] bg-white md:grid md:grid-cols-3 md:gap-x-5 md:gap-y-8 md:divide-y-0 md:overflow-visible md:rounded-none md:border-0 md:bg-transparent lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2">
+              {choices.map((choice, index) => (
+                <li key={choice.id}>
+                  <TrackedLink
+                    href={choice.href}
+                    // Named as in the menu, so the dashboard counts both.
+                    linkName={`menu_feeling_${choice.id}`}
+                    className="group flex min-h-[4.75rem] items-center gap-4 p-2.5 pr-4 transition-colors hover:bg-[#F7F9F3] focus-visible:bg-[#F7F9F3] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#91AFAA]/50 md:block md:rounded-xl md:p-0 md:hover:bg-transparent md:focus-visible:bg-transparent md:focus-visible:ring-0 md:focus-visible:outline-solid md:focus-visible:outline-2 md:focus-visible:outline-offset-4 md:focus-visible:outline-[#91AFAA]"
+                  >
+                    <span className="relative block size-16 shrink-0 overflow-hidden rounded-xl bg-[#EFF3E7] md:aspect-[4/5] md:size-auto md:w-full">
+                      <Image
+                        src={pickPhoto(choice.photo).src}
+                        alt=""
+                        fill
+                        // On the first screen, so never lazy.
+                        loading="eager"
+                        fetchPriority={index < 3 ? 'high' : 'auto'}
+                        sizes="(min-width: 1024px) 190px, (min-width: 768px) 30vw, 64px"
+                        className="object-cover transition-transform duration-[var(--hb-slow)] ease-[var(--hb-ease-out)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                    </span>
+                    <span className="min-w-0 flex-1 md:mt-3 md:block">
+                      <span className="block font-poppins text-[15px] font-semibold leading-snug md:text-base">
+                        {choice.label}
+                      </span>
+                      <span className="mt-0.5 block text-sm leading-snug text-[#8A7D68]">
+                        {choice.next}
+                      </span>
+                    </span>
+                    <ArrowRight
+                      aria-hidden
+                      className="h-4 w-4 shrink-0 text-[#B5AC9E] transition-transform group-hover:translate-x-0.5 group-hover:text-[#6E5F47] motion-reduce:transition-none md:hidden"
+                    />
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
 
-          <div className="mx-auto max-w-2xl px-6 pb-28 text-center md:pb-8">
-            <CrisisLine lang={lang} className="text-white/80" />
+            <div className="max-w-md lg:col-start-1 lg:row-start-2">
+              <CrisisLine lang={lang} />
+              <Link
+                href="/give-hope"
+                className="mt-3 inline-flex min-h-11 items-center text-sm underline-offset-4 transition-colors hover:underline focus-visible:underline focus-visible:outline-none"
+              >
+                {t.donate}
+              </Link>
+            </div>
           </div>
         </section>
         {about}
@@ -627,20 +732,7 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
 
           {/* Each feeling is a real photo with its words under it. */}
           <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8">
-            {[
-              ...feelings.map((feeling) => ({
-                id: feeling.id,
-                photo: feeling.photo,
-                label: feeling[lang].label,
-                href: feeling[lang].href,
-              })),
-              {
-                id: 'unsure',
-                photo: 'unsure' as PhotoId,
-                label: notSure[lang],
-                href: '/action-plan',
-              },
-            ].map((item) => (
+            {choices.map((item) => (
               <li key={item.id}>
                 <TrackedLink
                   href={item.href}
@@ -658,6 +750,9 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
                   </span>
                   <span className="mt-2 block font-poppins text-[15px] font-semibold leading-snug text-[#6E5F47] md:text-[17px]">
                     {item.label}
+                  </span>
+                  <span className="mt-0.5 block text-sm leading-snug text-[#8A7D68]">
+                    {item.next}
                   </span>
                 </TrackedLink>
               </li>

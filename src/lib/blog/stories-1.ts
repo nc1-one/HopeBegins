@@ -15,8 +15,8 @@ export const stories1: Story[] = [
     dek: 'For almost a year, her mind replayed every conversation the moment the lights went off. What changed came one small habit at a time.',
     who: 'Mika, 27, IT support in Cebu',
     photo: {
-      src: `${photos}/sleep-dim.jpg`,
-      alt: 'A woman awake in bed with her phone by lamplight',
+      src: `${photos}/sleep-morning-cat.jpg`,
+      alt: 'A woman writing in a bright room, her cat beside her',
     },
     published: '2026-10-23',
     parts: [
