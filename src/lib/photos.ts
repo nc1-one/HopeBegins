@@ -24,6 +24,12 @@ export type PhotoId =
 export interface Photo {
   src: string;
   alt: string;
+  /**
+   * Where the person sits in the picture, as a CSS object-position, for
+   * when it is cut to a thin band (the top of a feeling page on a phone).
+   * Most are fine at the default; a few sit low in the frame.
+   */
+  focus?: string;
 }
 
 const dir = '/assets/images/photos';
@@ -199,6 +205,7 @@ const LOCAL_SETS: Partial<Record<Lang, Partial<Record<PhotoId, Photo[]>>>> = {
       {
         src: `${dir}/ko/tired-eyes-closed.jpg`,
         alt: '눈을 감고 벽에 기대어 쉬는 여성',
+        focus: '50% 90%',
       },
     ],
     alone: [
@@ -259,6 +266,7 @@ const LOCAL_SETS: Partial<Record<Lang, Partial<Record<PhotoId, Photo[]>>>> = {
       {
         src: `${dir}/fr/anxious-tea-window.jpg`,
         alt: 'Une femme boit une tasse de thé près d’une fenêtre, un livre à la main',
+        focus: '50% 90%',
       },
     ],
     tired: [
@@ -281,6 +289,7 @@ const LOCAL_SETS: Partial<Record<Lang, Partial<Record<PhotoId, Photo[]>>>> = {
       {
         src: `${dir}/fr/sleep-morning-rest.jpg`,
         alt: 'Une femme se repose dans un lit, dans la lumière du matin',
+        focus: '50% 70%',
       },
     ],
     hope: [
