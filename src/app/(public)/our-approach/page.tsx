@@ -7,10 +7,13 @@ const PATH = '/our-approach';
 
 const TITLE = 'Our approach';
 
-const DESCRIPTION =
-  'How HopeBegins helps, from the moment something feels wrong to months later: why we exist, what we aim for, the six steps and every free tool.';
+// What people search for when they check who is behind a site like this.
+const SEARCH_TITLE = 'Who runs HopeBegins and how it helps';
 
-export const metadata = pageMetadata(PATH, TITLE, DESCRIPTION, {
+const DESCRIPTION =
+  'Run by Genesis and Hope Alegata, RPm, HopeBegins helps from the moment something feels wrong to months later: why we exist, the six steps and every free tool.';
+
+export const metadata = pageMetadata(PATH, SEARCH_TITLE, DESCRIPTION, {
   keywords: [
     'how HopeBegins helps',
     'faith-driven mental health support',
@@ -31,6 +34,7 @@ export default function Page() {
         description={DESCRIPTION}
         lang="en"
         crumb={TITLE}
+        about
       />
       <OurApproach lang="en" />
     </>

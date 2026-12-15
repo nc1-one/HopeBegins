@@ -28,6 +28,31 @@ const DEFAULT_IMAGES: Record<FeelingLang, { url: string; alt: string }> = {
 };
 
 /**
+ * Google shows about 600 pixels of a title, some 60 letters, or 30 Korean
+ * syllables, which are twice as wide.
+ */
+const TITLE_ROOM = 60;
+const titleWidth = (text: string) =>
+  [...text].reduce(
+    (width, char) =>
+      width + (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(char) ? 2 : 1),
+    0
+  );
+
+/**
+ * A page's title as search results and link previews show it: with
+ * " | HopeBegins" at the end when there is room for it, and without when
+ * the title already names HopeBegins or the ending would only be cut off
+ * (the site's name shows above each result anyway).
+ */
+export function siteTitle(title: string) {
+  const withName = `${title} | HopeBegins`;
+  return title.includes('HopeBegins') || titleWidth(withName) > TITLE_ROOM
+    ? title
+    : withName;
+}
+
+/**
  * Title, description, keywords, canonical address and link preview for a
  * page. A page's openGraph and twitter settings replace the root ones
  * entirely, so every page sets its image here instead of relying on the
@@ -53,10 +78,11 @@ export function pageMetadata(
     languages?: Record<string, string>;
   } = {}
 ): Metadata {
-  const shareTitle = `${title} | HopeBegins`;
+  const shareTitle = siteTitle(title);
   const shareImage = image ?? DEFAULT_IMAGES[lang];
   return {
-    title,
+    // The root layout adds " | HopeBegins"; absolute leaves it off.
+    title: shareTitle === title ? { absolute: title } : title,
     description,
     ...(keywords && { keywords }),
     alternates: { canonical: path, ...(languages && { languages }) },

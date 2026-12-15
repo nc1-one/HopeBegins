@@ -112,7 +112,12 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
     name: page.metaTitle,
     description: page.metaDescription,
     lang: page.lang,
-    image: `/og/feelings/${intl ? page.pair : page.slug}.jpg`,
+    // A French, German, Spanish or Korean page shares its language's card,
+    // as its link preview does; the English cards carry English words.
+    image: intl
+      ? `/og/hopebegins-${page.lang}.jpg`
+      : `/og/feelings/${page.slug}.jpg`,
+    translationOf: intl ? `/${page.pair}` : undefined,
     crumb: page.heading.replace(/^¿/, '').replace(/[\s\u00a0]*[.?]$/, ''),
     faq: page.faq,
     reviewed,

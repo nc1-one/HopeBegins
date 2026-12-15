@@ -405,7 +405,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
   },
   '/our-approach': {
     fr: {
-      title: 'Notre approche',
+      title: 'Qui est derrière HopeBegins et comment on t’aide',
       description:
         'Comment HopeBegins t’aide, du moment où ça ne va pas jusqu’aux mois suivants : pourquoi nous existons, nos buts, les six étapes et tous les outils gratuits.',
       keywords: [
@@ -418,7 +418,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: 'Notre approche',
     },
     de: {
-      title: 'Unser Ansatz',
+      title: 'Wer hinter HopeBegins steht und wie wir helfen',
       description:
         'So hilft HopeBegins, vom Moment, in dem etwas nicht stimmt, bis Monate später: warum es uns gibt, unsere Ziele, die sechs Schritte und alle kostenlosen Angebote.',
       keywords: [
@@ -431,7 +431,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: 'Unser Ansatz',
     },
     es: {
-      title: 'Nuestro enfoque',
+      title: 'Quién está detrás de HopeBegins y cómo ayudamos',
       description:
         'Cómo ayuda HopeBegins, desde que algo no anda bien hasta meses después: por qué existimos, qué buscamos, los seis pasos y todas las herramientas gratis.',
       keywords: [
@@ -444,7 +444,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: 'Nuestro enfoque',
     },
     ko: {
-      title: '저희가 돕는 방식',
+      title: 'HopeBegins를 만든 사람들과 돕는 방식',
       description:
         '마음이 힘들다고 느낀 순간부터 몇 달 뒤까지 HopeBegins가 어떻게 돕는지 소개해요. 시작한 이유와 목표, 여섯 단계, 무료로 쓸 수 있는 모든 것을 담았어요.',
       keywords: [
