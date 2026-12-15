@@ -6,7 +6,7 @@ import { EcoachLink } from '@/components/ui/EcoachLink';
 import { photo, photoTurn } from '@/lib/photos';
 import { VERSES, VERSE_ATTRIBUTION } from '@/lib/blog/verses';
 import { storiesIn } from '@/lib/hopeStories';
-import { FOUNDERS_PATH } from '@/lib/founders';
+import { FOUNDERS_PATH, FOUNDERS_PHOTO, foundersAlt } from '@/lib/founders';
 
 interface Feeling {
   href: string;
@@ -942,6 +942,13 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
             </figcaption>
           </figure>
           <div>
+            <Image
+              src={FOUNDERS_PHOTO}
+              alt={foundersAlt(lang)}
+              placeholder="blur"
+              sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 100vw"
+              className="mb-8 aspect-[4/3] w-full rounded-2xl object-cover object-[50%_10%]"
+            />
             <h2 id="who-title" className={sectionTitleClass}>
               {home.who.title}
             </h2>

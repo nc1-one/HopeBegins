@@ -8,6 +8,8 @@ import { Reveal } from '@/components/ui/Reveal';
 import {
   EDITORIAL_ANCHOR,
   FOUNDERS_ANCHOR,
+  FOUNDERS_PHOTO,
+  foundersAlt,
   GENESIS_NAME,
   HOPE_NAME,
 } from '@/lib/founders';
@@ -1098,9 +1100,18 @@ export function OurApproach({ lang }: { lang: Lang }) {
             aria-labelledby="who-title"
             className="mt-20 grid scroll-mt-24 gap-6 md:mt-28 md:grid-cols-[1fr_1.3fr] md:gap-14"
           >
-            <h2 id="who-title" className={h2Class}>
-              {t.whoTitle}
-            </h2>
+            <div>
+              <h2 id="who-title" className={h2Class}>
+                {t.whoTitle}
+              </h2>
+              <Image
+                src={FOUNDERS_PHOTO}
+                alt={foundersAlt(lang)}
+                placeholder="blur"
+                sizes="(min-width: 768px) 400px, 100vw"
+                className="mt-6 aspect-square w-full max-w-sm rounded-2xl object-cover"
+              />
+            </div>
             <div className="text-[#6E5F47]">
               <p className="text-lg leading-relaxed">{t.whoIntro}</p>
               <dl className="mt-8 grid gap-8 sm:grid-cols-2">

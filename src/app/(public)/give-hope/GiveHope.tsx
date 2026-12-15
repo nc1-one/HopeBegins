@@ -48,7 +48,8 @@ const copy: PerLangNoTl<{ title: string; intro: string; words: string }> = {
 export function GiveHope({ lang }: { lang: Lang }) {
   const t = noTl(copy, lang);
   const turn = photoTurn();
-  const hero = photo('hope', turn, 0, lang);
+  // One step on from /our-approach's hero, so the two pages differ.
+  const hero = photo('hope', turn, 1, lang);
   // One participant's words, taking turns with the photos.
   const stories = storiesIn(lang);
   const story = stories[turn % stories.length];

@@ -1,4 +1,5 @@
 import type { Lang } from './i18n';
+import foundersPhoto from '@/assets/images/founders/genesis-and-hope.jpg';
 
 /**
  * Who runs HopeBegins, as the site and Google name them. Only true facts,
@@ -12,6 +13,23 @@ export const LEGAL_NAME = 'HopeBegins Today Inc.';
 
 export const GENESIS_NAME = 'Genesis Alegata';
 export const HOPE_NAME = 'Hope Alegata';
+
+/**
+ * Genesis and Hope together, the photo they sent on 15 December 2026 for
+ * the founders sections of the home page and /our-approach.
+ */
+export const FOUNDERS_PHOTO = foundersPhoto;
+
+const FOUNDERS_ALT: Record<Lang, string> = {
+  en: 'Genesis and Hope Alegata',
+  tl: 'Genesis at Hope Alegata',
+  fr: 'Genesis et Hope Alegata',
+  de: 'Genesis und Hope Alegata',
+  es: 'Genesis y Hope Alegata',
+  ko: 'Genesis Alegata와 Hope Alegata',
+};
+
+export const foundersAlt = (lang: Lang) => FOUNDERS_ALT[lang];
 
 /** The "Who runs HopeBegins" section of /our-approach. */
 export const FOUNDERS_ANCHOR = 'who-runs-hopebegins';
