@@ -115,7 +115,7 @@ export const METRICS = {
   },
   thatsMe: {
     label: 'Tapped "That\'s me"',
-    help: '"Not okay today?" on the home page.',
+    help: 'The old "Not okay today?" button. The home page now shows the feelings straight away, so taps count under each feeling.',
     value: (t) => count(t, 'looking_for_hope'),
   },
   toolsStarted: {
