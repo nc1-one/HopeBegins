@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { noTl, type Lang, type PerLangNoTl } from '@/lib/i18n';
@@ -16,6 +16,8 @@ const copy: PerLangNoTl<{
   list: string;
   previous: string;
   next: string;
+  /** "Story 2 of 3", for screen readers. */
+  slide: (index: number, count: number) => string;
 }> = {
   en: {
     quote: ['“', '”'],
@@ -24,6 +26,7 @@ const copy: PerLangNoTl<{
     list: 'Stories of hope',
     previous: 'Previous story',
     next: 'Next story',
+    slide: (index, count) => `Story ${index} of ${count}`,
   },
   fr: {
     quote: ['« ', ' »'],
@@ -32,6 +35,7 @@ const copy: PerLangNoTl<{
     list: 'Histoires d’espoir',
     previous: 'Histoire précédente',
     next: 'Histoire suivante',
+    slide: (index, count) => `Histoire ${index} sur ${count}`,
   },
   de: {
     quote: ['„', '“'],
@@ -40,6 +44,7 @@ const copy: PerLangNoTl<{
     list: 'Geschichten der Hoffnung',
     previous: 'Vorherige Geschichte',
     next: 'Nächste Geschichte',
+    slide: (index, count) => `Geschichte ${index} von ${count}`,
   },
   es: {
     quote: ['“', '”'],
@@ -48,6 +53,7 @@ const copy: PerLangNoTl<{
     list: 'Historias de esperanza',
     previous: 'Historia anterior',
     next: 'Historia siguiente',
+    slide: (index, count) => `Historia ${index} de ${count}`,
   },
   ko: {
     quote: ['“', '”'],
@@ -56,6 +62,7 @@ const copy: PerLangNoTl<{
     list: '희망 이야기',
     previous: '이전 이야기',
     next: '다음 이야기',
+    slide: (index, count) => `이야기 ${count}개 중 ${index}번째`,
   },
 };
 
@@ -75,10 +82,13 @@ export function StoryQuote({
   testimonial,
   lang,
   className = '',
+  large = false,
 }: {
   testimonial: Testimonial;
   lang: Lang;
   className?: string;
+  /** One story at a time, as in the carousel: the quote set bigger. */
+  large?: boolean;
 }) {
   const t = noTl(copy, lang);
   const [isOpen, setIsOpen] = useState(false);
@@ -88,7 +98,13 @@ export function StoryQuote({
   return (
     <figure className={`flex flex-col text-[#6E5F47] ${className}`}>
       <blockquote>
-        <p className="text-pretty font-playfair text-2xl leading-[1.2] tracking-[-0.02em] md:text-[1.7rem]">
+        <p
+          className={`text-pretty font-playfair tracking-[-0.02em] ${
+            large
+              ? 'text-[1.6rem] leading-[1.25] md:text-[2.25rem] md:leading-[1.2]'
+              : 'text-2xl leading-[1.2] md:text-[1.7rem]'
+          }`}
+        >
           {t.quote[0]}
           {excerpt}
           {t.quote[1]}
@@ -111,12 +127,16 @@ export function StoryQuote({
       )}
       <figcaption className="mt-4 flex items-center gap-3">
         {testimonial.avatar ? (
-          <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#EFF3E7]">
+          <span
+            className={`relative shrink-0 overflow-hidden rounded-full bg-[#EFF3E7] ${
+              large ? 'h-14 w-14' : 'h-12 w-12'
+            }`}
+          >
             <Image
               src={testimonial.avatar}
               alt=""
               fill
-              sizes="48px"
+              sizes={large ? '56px' : '48px'}
               className="object-cover"
             />
           </span>
@@ -136,6 +156,10 @@ export function StoryQuote({
   );
 }
 
+/**
+ * The stories, one at a time: swipe on a phone, or use the buttons. It
+ * never moves on its own, so nobody loses their place while reading.
+ */
 export function TestimonialCarousel({
   testimonials: sentIn,
   lang,
@@ -146,72 +170,104 @@ export function TestimonialCarousel({
 }) {
   const t = noTl(copy, lang);
   const testimonials = sentIn ?? storiesIn(lang);
+  const count = testimonials.length;
   const rowRef = useRef<HTMLUListElement>(null);
-  // Up to three sit side by side on a computer; more keep scrolling.
-  const asGrid = testimonials.length <= 3;
+  const [active, setActive] = useState(0);
+  // Where a button just sent the row, so a second quick tap counts on
+  // from there and not from wherever the scroll has got to.
+  const heading = useRef<{ index: number; at: number } | null>(null);
+  const isHeading = () =>
+    heading.current !== null && Date.now() - heading.current.at < 700;
 
-  // One story along, at the speed people asked for.
-  const move = (direction: 1 | -1) => {
+  // Which story is in view, however the row moved: a swipe, the arrow
+  // keys or the buttons.
+  useEffect(() => {
     const row = rowRef.current;
-    const card = row?.querySelector('li');
-    if (!row || !card) return;
+    if (!row) return;
+    const onScroll = () => {
+      if (isHeading()) return;
+      const index = Math.round(row.scrollLeft / row.clientWidth);
+      setActive(Math.min(count - 1, Math.max(0, index)));
+    };
+    row.addEventListener('scroll', onScroll, { passive: true });
+    return () => row.removeEventListener('scroll', onScroll);
+  }, [count]);
+
+  // One story on or back, round from the last to the first.
+  const go = (step: 1 | -1) => {
+    const row = rowRef.current;
+    if (!row) return;
+    const from = isHeading()
+      ? heading.current!.index
+      : Math.round(row.scrollLeft / row.clientWidth);
+    const target = (from + step + count) % count;
+    heading.current = { index: target, at: Date.now() };
+    setActive(target);
     const reduce = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
-    row.scrollBy({
-      left: direction * (card.getBoundingClientRect().width + 32),
+    row.scrollTo({
+      left: target * row.clientWidth,
       behavior: reduce ? 'auto' : 'smooth',
     });
   };
 
   return (
-    <div className="relative">
-      {/* Swipe on a phone; side by side on a computer. */}
+    <div role="region" aria-roledescription="carousel" aria-label={t.list}>
       <ul
         ref={rowRef}
         tabIndex={0}
-        aria-label={t.list}
-        className={`-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-8 overflow-x-auto px-6 pb-2 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40 [&::-webkit-scrollbar]:hidden ${
-          asGrid
-            ? 'lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-10 lg:overflow-visible lg:px-0'
-            : ''
-        }`}
+        className="-mx-1 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40 [&::-webkit-scrollbar]:hidden"
       >
         {testimonials.map((testimonial, index) => (
           <li
             key={testimonial.id}
-            className={`w-[85%] shrink-0 snap-start border-t border-[#E2DFDA] pt-6 hb-step-in sm:w-[24rem] ${asGrid ? 'lg:w-auto' : ''}`}
-            style={{ animationDelay: `${index * 90}ms` }}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={t.slide(index + 1, count)}
+            className="w-full shrink-0 snap-start px-1"
           >
-            <StoryQuote testimonial={testimonial} lang={lang} />
+            <StoryQuote
+              testimonial={testimonial}
+              lang={lang}
+              large
+              className="max-w-3xl"
+            />
           </li>
         ))}
       </ul>
 
-      {testimonials.length > 1 && (
-        <div
-          className={`mt-4 hidden justify-end gap-2 sm:flex ${
-            asGrid ? 'lg:hidden' : ''
-          }`}
-        >
-          <button
-            type="button"
-            onClick={() => move(-1)}
-            aria-label={t.previous}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DFE7CF] bg-white text-[#6E5F47] transition-colors hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40"
+      {count > 1 && (
+        <div className="mt-6 flex items-center gap-4 border-t border-[#E2DFDA] pt-4">
+          <p
+            aria-hidden
+            className="font-poppins text-sm font-semibold tabular-nums text-[#8A7D68]"
           >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => move(1)}
-            aria-label={t.next}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DFE7CF] bg-white text-[#6E5F47] transition-colors hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+            {active + 1} / {count}
+          </p>
+          <div className="ml-auto flex gap-2">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label={t.previous}
+              className={arrowClass}
+            >
+              <ChevronLeft aria-hidden className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label={t.next}
+              className={arrowClass}
+            >
+              <ChevronRight aria-hidden className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       )}
     </div>
   );
 }
+
+const arrowClass =
+  'inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DFE7CF] bg-white text-[#6E5F47] transition-colors hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40';

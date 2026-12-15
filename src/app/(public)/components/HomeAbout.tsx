@@ -5,7 +5,7 @@ import Link from '@/components/ui/LocalLink';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { photo, photoTurn } from '@/lib/photos';
 import { VERSES, VERSE_ATTRIBUTION } from '@/lib/blog/verses';
-import { storiesIn } from '@/lib/hopeStories';
+import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { FOUNDERS_PATH, FOUNDERS_PHOTO, foundersAlt } from '@/lib/founders';
 
 interface Feeling {
@@ -689,7 +689,6 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
   const home = noTl(HOME, lang);
   const talkPhoto = photo('talk', photoTurn(), 0, lang);
   const verse = VERSES['psa-34-18'][lang];
-  const story = storiesIn(lang)[0];
 
   return (
     <div className="text-[#6E5F47]">
@@ -801,41 +800,23 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
         </div>
       </section>
 
-      {/* A real story, and the people who run HopeBegins. */}
-      <section aria-labelledby="who-title" className="px-6 py-14 md:py-20">
-        <div className="mx-auto grid max-w-[64rem] gap-12 md:grid-cols-2 md:gap-16">
-          <figure>
-            <blockquote className="text-xl leading-relaxed md:text-2xl">
-              {story.excerpt}
-            </blockquote>
-            <figcaption className="mt-6 flex items-center gap-4">
-              <Image
-                src={story.avatar}
-                alt=""
-                width={56}
-                height={56}
-                className="h-14 w-14 shrink-0 rounded-full object-cover"
-              />
-              <span>
-                <span className="block font-poppins font-semibold">
-                  {story.name}
-                </span>
-                {story.role && (
-                  <span className="block text-sm text-[#8A7D68]">
-                    {story.role}
-                  </span>
-                )}
-              </span>
-            </figcaption>
-          </figure>
+      {/* Real people's stories, one at a time, and a way to add one. */}
+      <HopeStoriesSection lang={lang} className="px-6 py-14 md:py-20" />
+
+      {/* The people who run HopeBegins. */}
+      <section
+        aria-labelledby="who-title"
+        className="border-t border-[#E2DFDA] px-6 py-14 md:py-20"
+      >
+        <div className="mx-auto grid max-w-[64rem] gap-8 md:grid-cols-2 md:items-center md:gap-16">
+          <Image
+            src={FOUNDERS_PHOTO}
+            alt={foundersAlt(lang)}
+            placeholder="blur"
+            sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 100vw"
+            className="aspect-[4/3] w-full rounded-2xl object-cover object-[50%_10%]"
+          />
           <div>
-            <Image
-              src={FOUNDERS_PHOTO}
-              alt={foundersAlt(lang)}
-              placeholder="blur"
-              sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 100vw"
-              className="mb-8 aspect-[4/3] w-full rounded-2xl object-cover object-[50%_10%]"
-            />
             <h2 id="who-title" className={sectionTitleClass}>
               {home.who.title}
             </h2>
