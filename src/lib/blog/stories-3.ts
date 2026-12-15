@@ -205,8 +205,8 @@ export const stories3: Story[] = [
     dek: 'He was the first in his family to take engineering. When the thesis started falling apart, so did he, until he said the hard thing out loud.',
     who: 'Josh, 21, engineering student in Manila',
     photo: {
-      src: `${photos}/sleep-night.jpg`,
-      alt: 'A student still awake at night',
+      src: `${photos}/study-daylight.jpg`,
+      alt: 'A student writing in his notebook in daylight',
     },
     published: '2026-10-23',
     parts: [

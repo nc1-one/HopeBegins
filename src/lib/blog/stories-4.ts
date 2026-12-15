@@ -386,8 +386,8 @@ export const stories4: Story[] = [
     dek: 'Kat stopped replying, then stopped showing up. Jen had no perfect words, so she brought milk tea and stayed.',
     who: 'Jen, 25, best friend to Kat in Cebu',
     photo: {
-      src: `${photos}/talk-phone.jpg`,
-      alt: 'A woman on her phone at night',
+      src: `${photos}/talk-friends-lake.jpg`,
+      alt: 'A woman with her hand on her friend’s shoulder as they talk by a lake',
     },
     published: '2026-10-23',
     parts: [

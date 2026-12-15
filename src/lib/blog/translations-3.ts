@@ -389,8 +389,8 @@ export const translations3: Story[] = [
     dek: 'Tumigil sumagot si Kat, tapos tumigil na ring sumipot. Walang perpektong salita si Jen, kaya nagdala na lang siya ng milk tea at sinamahan si Kat.',
     who: 'Jen, 25, best friend ni Kat sa Cebu',
     photo: {
-      src: `${photos}/talk-phone.jpg`,
-      alt: 'A woman on her phone at night',
+      src: `${photos}/talk-friends-lake.jpg`,
+      alt: 'A woman with her hand on her friend’s shoulder as they talk by a lake',
     },
     published: '2026-10-23',
     parts: [

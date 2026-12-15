@@ -206,8 +206,8 @@ export const translations2: Story[] = [
     dek: 'Siya ang unang nag-engineering sa pamilya nila. Nang magkagulo ang thesis, bumigay rin siya, hanggang inamin niya sa iba ang pinakamahirap sabihin.',
     who: 'Josh, 21, engineering student sa Manila',
     photo: {
-      src: `${photos}/sleep-night.jpg`,
-      alt: 'A student still awake at night',
+      src: `${photos}/study-daylight.jpg`,
+      alt: 'A student writing in his notebook in daylight',
     },
     published: '2026-10-23',
     parts: [

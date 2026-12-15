@@ -81,10 +81,10 @@ const SETS: Record<PhotoId, Photo[]> = {
       src: `${dir}/sleep-morning-rest.jpg`,
       alt: 'A woman asleep in a sunlit bedroom',
     },
-    // Pexels 8070508
+    // Pexels 8715969
     {
-      src: `${dir}/sleep-phone.jpg`,
-      alt: 'A woman in bed on her phone by lamplight',
+      src: `${dir}/sleep-journal.jpg`,
+      alt: 'A woman writing in a notebook on her bed',
     },
   ],
   hope: [
@@ -127,10 +127,10 @@ const SETS: Record<PhotoId, Photo[]> = {
       src: `${dir}/talk-friends-coffee.jpg`,
       alt: 'Two friends talking over coffee',
     },
-    // Pexels 37374770
+    // Pexels 5159948
     {
-      src: `${dir}/talk-jeepney.jpg`,
-      alt: 'A man on his phone inside a jeepney',
+      src: `${dir}/talk-cafe-friends.jpg`,
+      alt: 'Two friends talking at an outdoor café',
     },
   ],
   morning: [
