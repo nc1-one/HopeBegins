@@ -22,8 +22,6 @@ interface AboutCopy {
   story: string;
   /** A second paragraph in another language: Taglish on the English page. */
   aside?: { text: string; lang: string };
-  feelingsTitle: string;
-  feelings: Feeling[];
   /** The guides people search for most: Bible verses, and helping a friend. */
   guidesTitle: string;
   guides: Feeling[];
@@ -54,21 +52,6 @@ const COPY: PerLangNoTl<AboutCopy> = {
     body: 'HopeBegins is free, faith-driven support for anyone who feels anxious, low, tired or alone.',
     story:
       'HopeBegins started in the Philippines. Today it also reaches people in France, Germany, Austria, Switzerland, Latin America and Korea, each in their own language.',
-    feelingsTitle: 'Start with how you feel',
-    // The feelings people search for most, in their own words.
-    feelings: [
-      { href: '/tired-of-everything', label: 'Tired of everything' },
-      { href: '/i-feel-alone', label: 'I feel alone' },
-      { href: '/i-feel-depressed', label: 'I feel depressed' },
-      { href: '/how-to-calm-anxiety', label: 'How to calm anxiety' },
-      {
-        href: '/cant-sleep-overthinking',
-        label: "Can't sleep from overthinking",
-      },
-      { href: '/panic-attack-what-to-do', label: 'Panic attack: what to do' },
-      { href: '/i-feel-lost', label: 'I feel lost' },
-      { href: '/burnout', label: 'Burnout' },
-    ],
     guidesTitle: 'Bible verses, and how to help a friend',
     guides: [
       {
@@ -83,45 +66,25 @@ const COPY: PerLangNoTl<AboutCopy> = {
     ],
     philippines: {
       title: 'In Taglish, for the Philippines',
-      // The ten pages with the most Google searches from the Philippines,
-      // October to December 2026 (Search Console). Look again each quarter.
+      // From the ten pages with the most Google searches from the
+      // Philippines, October to December 2026 (Search Console), the ones
+      // the footer doesn't already link: its feeling row has the rest, and
+      // its "Free help" opens the Philippine guide. Look again each quarter.
       pages: [
-        {
-          href: '/paano-mawala-ang-anxiety',
-          label: 'Paano mawala ang kaba at anxiety',
-          lang: 'tl',
-        },
-        { href: '/depressed-ako', label: 'Depressed ako', lang: 'tl' },
         {
           href: '/mental-health-sa-tagalog',
           label: 'Mental health sa Tagalog',
           lang: 'tl',
         },
         {
-          href: '/burnout-sa-trabaho',
-          label: 'Burnout sa trabaho',
-          lang: 'tl',
-        },
-        { href: '/pagod-na-ako', label: 'Pagod na ako', lang: 'tl' },
-        {
           href: '/bible-verse-para-sa-anxiety',
           label: 'Bible verse para sa anxiety',
-          lang: 'tl',
-        },
-        { href: '/wala-akong-kausap', label: 'Wala akong kausap', lang: 'tl' },
-        {
-          href: '/hindi-ko-alam-gagawin-ko-sa-buhay',
-          label: 'Hindi ko alam gagawin ko sa buhay',
           lang: 'tl',
         },
         {
           href: '/bible-verse-para-sa-malungkot',
           label: 'Bible verse para sa malungkot',
           lang: 'tl',
-        },
-        {
-          href: '/free-mental-health-help-philippines',
-          label: 'Free mental health help in the Philippines',
         },
       ],
     },
@@ -138,23 +101,6 @@ const COPY: PerLangNoTl<AboutCopy> = {
     body: 'HopeBegins est un soutien gratuit, porté par la foi chrétienne, pour toute personne en France, en Belgique, en Suisse ou au Québec qui se sent anxieuse, à plat, épuisée ou seule.',
     story:
       'Tout a commencé aux Philippines. Aujourd’hui, HopeBegins parle aussi français pour rejoindre la France et toute la francophonie.',
-    feelingsTitle: 'Commence par ce que tu ressens',
-    feelings: [
-      { href: '/tired-of-everything', label: 'Je suis à bout' },
-      { href: '/i-feel-alone', label: 'La solitude me pèse' },
-      { href: '/i-feel-depressed', label: 'Je déprime' },
-      { href: '/how-to-calm-anxiety', label: 'Comment calmer l’anxiété' },
-      {
-        href: '/cant-sleep-overthinking',
-        label: 'Je pense trop, je ne dors plus',
-      },
-      {
-        href: '/panic-attack-what-to-do',
-        label: 'Crise de panique : que faire ?',
-      },
-      { href: '/i-feel-lost', label: 'Je ne sais plus quoi faire de ma vie' },
-      { href: '/burnout', label: 'Burn-out' },
-    ],
     guidesTitle: 'Des versets bibliques, et comment aider un ami',
     guides: [
       {
@@ -184,17 +130,6 @@ const COPY: PerLangNoTl<AboutCopy> = {
     body: 'HopeBegins ist kostenlose, christlich geprägte Unterstützung für alle in Deutschland, Österreich und der Schweiz, die sich ängstlich, niedergeschlagen, erschöpft oder allein fühlen.',
     story:
       'Angefangen hat HopeBegins auf den Philippinen. Jetzt spricht es auch Deutsch, damit es Menschen in Deutschland, Österreich und der Schweiz erreicht.',
-    feelingsTitle: 'Fang bei dem an, was du fühlst',
-    feelings: [
-      { href: '/tired-of-everything', label: 'Mir ist alles zu viel' },
-      { href: '/i-feel-alone', label: 'Ich fühle mich allein' },
-      { href: '/i-feel-depressed', label: 'Ich fühle mich depressiv' },
-      { href: '/how-to-calm-anxiety', label: 'Was gegen Angst hilft' },
-      { href: '/cant-sleep-overthinking', label: 'Grübeln statt Schlafen' },
-      { href: '/panic-attack-what-to-do', label: 'Panikattacke: was tun?' },
-      { href: '/i-feel-lost', label: 'Ich fühle mich verloren' },
-      { href: '/burnout', label: 'Burnout' },
-    ],
     guidesTitle: 'Bibelverse und wie du anderen beistehst',
     guides: [
       {
@@ -221,23 +156,6 @@ const COPY: PerLangNoTl<AboutCopy> = {
     body: 'HopeBegins es un apoyo gratuito y basado en la fe cristiana para cualquier persona en México y en toda Latinoamérica que sienta ansiedad, tristeza, cansancio o soledad.',
     story:
       'HopeBegins empezó en Filipinas. Hoy también habla español para llegar a México y a toda Latinoamérica.',
-    feelingsTitle: 'Empieza por cómo te sientes',
-    feelings: [
-      { href: '/tired-of-everything', label: 'Me cansé de todo' },
-      { href: '/i-feel-alone', label: 'Siento que no tengo a nadie' },
-      { href: '/i-feel-depressed', label: 'Creo que tengo depresión' },
-      { href: '/how-to-calm-anxiety', label: 'Cómo calmar la ansiedad' },
-      {
-        href: '/cant-sleep-overthinking',
-        label: 'No puedo dormir de tanto pensar',
-      },
-      {
-        href: '/panic-attack-what-to-do',
-        label: 'Ataque de pánico: qué hacer',
-      },
-      { href: '/i-feel-lost', label: 'No sé qué hacer con mi vida' },
-      { href: '/burnout', label: 'Burnout' },
-    ],
     guidesTitle: 'Versículos y cómo ayudar a alguien',
     guides: [
       {
@@ -267,17 +185,6 @@ const COPY: PerLangNoTl<AboutCopy> = {
     body: 'HopeBegins는 기독교 신앙에 뿌리를 둔 무료 마음 돌봄이에요. 한국에서 불안하거나, 우울하거나, 지치거나, 외로운 사람 누구에게나 열려 있어요.',
     story:
       'HopeBegins는 필리핀에서 시작했어요. 지금은 프랑스, 독일, 오스트리아, 스위스, 중남미, 한국에서도 각 나라의 말로 사람들을 만나고 있어요.',
-    feelingsTitle: '지금 마음에서 시작해 보세요',
-    feelings: [
-      { href: '/tired-of-everything', label: '모든 게 지쳐요' },
-      { href: '/i-feel-alone', label: '외로워요' },
-      { href: '/i-feel-depressed', label: '우울해요' },
-      { href: '/how-to-calm-anxiety', label: '불안을 가라앉히는 법' },
-      { href: '/cant-sleep-overthinking', label: '생각이 많아 잠이 안 와요' },
-      { href: '/panic-attack-what-to-do', label: '공황발작이 왔을 때' },
-      { href: '/i-feel-lost', label: '인생이 막막해요' },
-      { href: '/burnout', label: '번아웃' },
-    ],
     guidesTitle: '성경 말씀과 친구를 돕는 법',
     guides: [
       {
@@ -304,26 +211,6 @@ const TAGLISH: AboutCopy = {
     lang: 'tl',
     text: 'Libre ang HopeBegins para sa sinumang kinakabahan, malungkot, pagod, o parang mag-isa. Piliin kung ano ang nararamdaman mo, at may isang maliit na bagay kang masusubukan ngayon.',
   },
-  feelings: [
-    { href: '/pagod-na-ako', label: 'Pagod na ako', lang: 'tl' },
-    { href: '/wala-akong-kausap', label: 'Wala akong kausap', lang: 'tl' },
-    { href: '/depressed-ako', label: 'Depressed ako', lang: 'tl' },
-    {
-      href: '/paano-mawala-ang-anxiety',
-      label: 'Paano mawala ang anxiety',
-      lang: 'tl',
-    },
-    {
-      href: '/hindi-makatulog-sa-kakaisip',
-      label: 'Hindi makatulog sa kakaisip',
-      lang: 'tl',
-    },
-    {
-      href: '/panic-attack-ano-gagawin',
-      label: 'Panic attack: ano ang gagawin',
-      lang: 'tl',
-    },
-  ],
   guides: [
     {
       href: '/bible-verse-para-sa-malungkot',
@@ -979,13 +866,17 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
         </div>
       </section>
 
-      {/* The pages people search for most, and the way to the rest. */}
+      {/*
+       * What HopeBegins is, and the guides people search for most. The
+       * feeling pages aren't listed here: the six choices at the top open
+       * them, and the footer links every one of them on every page.
+       */}
       <section
         aria-labelledby="about-title"
         className="border-t border-[#E2DFDA] px-6 py-14 md:py-20"
       >
-        <div className="mx-auto max-w-[64rem]">
-          <div className="max-w-2xl">
+        <div className="mx-auto grid max-w-[64rem] gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16">
+          <div>
             <h2 id="about-title" className={sectionTitleClass}>
               {t.title}
             </h2>
@@ -997,13 +888,20 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
                 {t.aside.text}
               </p>
             )}
+            <p className="mt-6 leading-relaxed">
+              {t.numberAsk}{' '}
+              <Link href={t.numberLink.href} className={inlineLinkClass}>
+                {t.numberLink.label}
+              </Link>
+              . {t.storiesAsk}{' '}
+              <Link href="/blog" className={inlineLinkClass}>
+                {t.storiesLink}
+              </Link>
+              .
+            </p>
           </div>
 
-          <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-            <div>
-              <h3 className={listTitleClass}>{t.feelingsTitle}</h3>
-              <LinkList links={t.feelings} />
-            </div>
+          <div className="grid content-start gap-8 md:pt-3">
             <div>
               <h3 className={listTitleClass}>{t.guidesTitle}</h3>
               <LinkList links={t.guides} />
@@ -1015,18 +913,6 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
               </div>
             )}
           </div>
-
-          <p className="mt-10 max-w-2xl leading-relaxed">
-            {t.numberAsk}{' '}
-            <Link href={t.numberLink.href} className={inlineLinkClass}>
-              {t.numberLink.label}
-            </Link>
-            . {t.storiesAsk}{' '}
-            <Link href="/blog" className={inlineLinkClass}>
-              {t.storiesLink}
-            </Link>
-            .
-          </p>
         </div>
       </section>
     </div>
