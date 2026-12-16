@@ -236,6 +236,11 @@ const TAGLISH: AboutCopy = {
 };
 
 interface HomeCopy {
+  /** What happens after the first tap, in three steps. */
+  steps: {
+    title: string;
+    items: [Item, Item, Item];
+  };
   talk: {
     title: string;
     /** An e-coach in English and Taglish; a free local line elsewhere. */
@@ -283,6 +288,23 @@ interface Item {
  */
 const HOME: PerLangNoTl<HomeCopy> = {
   en: {
+    steps: {
+      title: 'How HopeBegins helps',
+      items: [
+        {
+          title: 'Tell us how you feel',
+          text: 'Tap the feeling closest to yours. No account, nothing to type.',
+        },
+        {
+          title: 'Try one small thing',
+          text: 'A short exercise made for that feeling, like slow breathing or a prayer. About two minutes.',
+        },
+        {
+          title: 'Keep going at your own pace',
+          text: 'Come back for a daily check-in, get a free plan, ask for prayer or talk to someone.',
+        },
+      ],
+    },
     talk: {
       title: 'Rather talk to someone?',
       person: {
@@ -357,6 +379,23 @@ const HOME: PerLangNoTl<HomeCopy> = {
     },
   },
   fr: {
+    steps: {
+      title: 'Comment HopeBegins t’aide',
+      items: [
+        {
+          title: 'Dis-nous ce que tu ressens',
+          text: 'Touche ce qui te ressemble le plus. Sans compte, rien à écrire.',
+        },
+        {
+          title: 'Essaie une petite chose',
+          text: 'Un court exercice pensé pour ce que tu ressens, comme une respiration lente ou une prière. Environ deux minutes.',
+        },
+        {
+          title: 'Continue à ton rythme',
+          text: 'Reviens pour ton bilan du jour, fais ton plan gratuit, demande une prière ou parle à quelqu’un.',
+        },
+      ],
+    },
     talk: {
       title: 'Tu préfères parler à quelqu’un ?',
       person: {
@@ -431,6 +470,23 @@ const HOME: PerLangNoTl<HomeCopy> = {
     },
   },
   de: {
+    steps: {
+      title: 'So hilft dir HopeBegins',
+      items: [
+        {
+          title: 'Sag uns, wie es dir geht',
+          text: 'Tippe an, was am ehesten passt. Ohne Konto, ohne etwas zu schreiben.',
+        },
+        {
+          title: 'Probier eine kleine Sache aus',
+          text: 'Eine kurze Übung für genau dieses Gefühl, etwa langsames Atmen oder ein Gebet. Ungefähr zwei Minuten.',
+        },
+        {
+          title: 'Mach in deinem Tempo weiter',
+          text: 'Komm zum täglichen Check-in wieder, hol dir deinen kostenlosen Plan, bitte um Gebet oder sprich mit jemandem.',
+        },
+      ],
+    },
     talk: {
       title: 'Lieber mit jemandem reden?',
       person: {
@@ -505,6 +561,23 @@ const HOME: PerLangNoTl<HomeCopy> = {
     },
   },
   es: {
+    steps: {
+      title: 'Cómo te ayuda HopeBegins',
+      items: [
+        {
+          title: 'Cuéntanos cómo te sientes',
+          text: 'Toca lo que más se parezca a lo que sientes. Sin cuenta y sin escribir nada.',
+        },
+        {
+          title: 'Prueba algo pequeño',
+          text: 'Un ejercicio corto pensado para lo que sientes, como respirar despacio o una oración. Unos dos minutos.',
+        },
+        {
+          title: 'Sigue a tu ritmo',
+          text: 'Vuelve para tu chequeo diario, arma tu plan gratis, pide oración o habla con alguien.',
+        },
+      ],
+    },
     talk: {
       title: '¿Prefieres hablar con alguien?',
       person: {
@@ -579,6 +652,23 @@ const HOME: PerLangNoTl<HomeCopy> = {
     },
   },
   ko: {
+    steps: {
+      title: 'HopeBegins가 돕는 방법',
+      items: [
+        {
+          title: '지금 마음을 골라요',
+          text: '가장 가까운 걸 눌러 주세요. 가입도, 글쓰기도 필요 없어요.',
+        },
+        {
+          title: '작은 것 하나를 해 봐요',
+          text: '그 마음에 맞춘 짧은 연습이에요. 천천히 숨쉬기나 기도처럼요. 2분쯤 걸려요.',
+        },
+        {
+          title: '내 속도로 이어 가요',
+          text: '오늘의 체크인을 하고, 무료 계획을 받고, 기도를 부탁하거나 누군가와 이야기해요.',
+        },
+      ],
+    },
     talk: {
       title: '누군가와 이야기하고 싶나요?',
       person: {
@@ -692,10 +782,39 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
 
   return (
     <div className="text-[#6E5F47]">
+      {/* What happens after the first tap, so nobody taps into the unknown. */}
+      <section
+        aria-labelledby="steps-title"
+        className="border-t border-[#E2DFDA] bg-white px-6 py-14 md:py-16"
+      >
+        <div className="mx-auto max-w-[64rem]">
+          <h2 id="steps-title" className={sectionTitleClass}>
+            {home.steps.title}
+          </h2>
+          <ol className="mt-8 grid gap-8 md:mt-10 md:grid-cols-3 md:gap-10">
+            {home.steps.items.map((step, index) => (
+              <li key={step.title} className="border-t-2 border-[#6E5F47] pt-4">
+                <span
+                  aria-hidden
+                  className="font-playfair text-4xl leading-none text-[#AEC488]"
+                >
+                  {index + 1}
+                </span>
+                <h3 className="mt-3 font-poppins text-lg font-semibold">
+                  {step.title}
+                </h3>
+                <p className="mt-2 leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* Someone to talk to: a person, prayer, or Hope AI. */}
       <section
+        id="talk"
         aria-labelledby="talk-title"
-        className="border-t border-[#E2DFDA] px-6 py-14 md:py-20"
+        className="scroll-mt-24 border-t border-[#E2DFDA] px-6 py-14 md:py-20"
       >
         <div className="mx-auto grid max-w-[64rem] gap-8 md:grid-cols-2 md:items-center md:gap-14">
           <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[#EFF3E7]">
