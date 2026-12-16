@@ -31,6 +31,12 @@ import {
 import { faithFor } from '@/lib/freedom/faith';
 import { FREEDOM_PHOTOS } from '@/lib/freedom/photos';
 import { freedomKey } from '@/lib/freedom/meta';
+import { KeepItFree } from '@/components/ui/KeepItFree';
+import {
+  KEEP_IT_FREE,
+  KEEP_IT_FREE_FREEDOM,
+  giveGiftHref,
+} from '@/lib/keepItFree';
 import {
   nextDay,
   openToday,
@@ -588,6 +594,17 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
             })}
           </ul>
         </section>
+
+        {/* Once a day is done, a quiet line about keeping this free. */}
+        {doneCount > 0 && (
+          <KeepItFree
+            className="mt-12"
+            lead={KEEP_IT_FREE_FREEDOM[fl]}
+            cta={KEEP_IT_FREE[fl].cta}
+            href={giveGiftHref(fl)}
+            linkName={`keep_free_${freedomKey(slug)}`}
+          />
+        )}
 
         {started && (
           <div className="mt-10 text-sm">

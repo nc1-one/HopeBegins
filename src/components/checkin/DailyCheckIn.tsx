@@ -36,6 +36,8 @@ import { MoodOverTime } from './MoodOverTime';
 import { Sampaguita } from './Sampaguita';
 import { WEATHER, WeatherIcon } from './weather';
 import { CrisisSentence } from '@/components/help/Crisis';
+import { KeepItFree } from '@/components/ui/KeepItFree';
+import { KEEP_IT_FREE, giveGiftHref } from '@/lib/keepItFree';
 
 /**
  * The daily check-in, in taps: the weather inside you today and what is on
@@ -816,6 +818,9 @@ export function DailyCheckIn({ lang }: { lang: FeelingLang }) {
   const recent = checkIns.slice(-7);
   const isHeavyRun =
     recent.length >= 3 && recent.slice(-3).every((item) => item.weather <= 2);
+  // Today and the two check-ins before it were all okay or better.
+  const isCalm =
+    entry !== undefined && recent.slice(-3).every((item) => item.weather >= 3);
   const shown = outcome ?? 'again';
   const title = {
     first: t.firstTitle,
@@ -1047,6 +1052,17 @@ export function DailyCheckIn({ lang }: { lang: FeelingLang }) {
           </ul>
           <p className="mt-4 text-xs">{VERSE_ATTRIBUTION[lang]}</p>
         </details>
+      )}
+
+      {/* Only on calm days: never on or right after a heavy one. */}
+      {isCalm && (
+        <KeepItFree
+          className="mt-10"
+          lead={KEEP_IT_FREE[lang].checkIn}
+          cta={KEEP_IT_FREE[lang].cta}
+          href={giveGiftHref(lang)}
+          linkName="keep_free_checkin"
+        />
       )}
 
       <CheckInBackup lang={lang} checkIns={checkIns} />
