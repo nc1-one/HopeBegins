@@ -15,14 +15,9 @@ export const ANXIETY_TL: FreedomPathContent = {
     'ano ang gagawin kapag may panic attack',
   ],
   intro: [
-    'Para sa iyo ang path na ito kung madalas sumasagabal sa araw mo ang worry, ang mabilis na tibok ng puso o ang paninikip ng dibdib. Sa loob ng 21 araw, matututunan mo kung paano gumagana ang anxiety at magpa-practice ka ng mga skill na nagpapahina rito: dahan-dahang paghinga, pag-check sa mga iniisip na nagpapakaba sa iyo, at paisa-isang pagharap sa mga iniiwasan mo.',
-    'Ilang minuto lang bawat araw: isang eksena mula sa kuwento ni Carla, isang maikling idea, isang practice na gagawin mo sa pag-tap, at isang mission para sa araw mo. May daily check-in na nagtatanong kung may nagawa kang brave, gaya ng isang hakbang papunta sa iniiwasan mo dahil sa anxiety, o paggamit ng tool sa halip na tumakas. Na-miss mo ang isang araw? Ituloy lang kung saan ka huminto. Walang nare-reset.',
+    'Para sa iyo ang path na ito kung lagi nang sumasagabal ang anxiety sa araw mo, mula sa paninikip ng dibdib bago pumasok hanggang sa mga imbitasyong lagi mong tinatanggihan. Sa loob ng 21 araw, matututunan mo kung paano gumagana ang anxiety sa katawan at isip mo, at magpa-practice ka ng mga skill na nagpapahina rito, simula sa dahan-dahang paghinga hanggang sa pagharap sa mga iniiwasan mo, pinakamadali muna.',
+    'Ilang minuto lang bawat araw. Nagsisimula ito sa isang linya tungkol sa sarili mong araw, tapos isang idea, isang practice na gagawin mo sa pag-tap, at isang mission para mamaya, malayo sa phone. May daily check-in na nagtatanong kung may nagawa kang brave, gaya ng isang hakbang papunta sa iniiwasan mo dahil sa anxiety, o paggamit ng tool sa halip na tumakas. Nadadagdag ang bawat oo sa total na hindi bumababa. Kapag na-miss mo ang isang araw o nanalo ang anxiety, walang nare-reset, at sa phone mo lang naka-save ang mga sagot mo.',
   ],
-  hero: {
-    name: 'Carla',
-    intro:
-      '27 na si Carla, bank teller sa Pasig na nag-e-MRT papasok sa trabaho. Sumisikip ang dibdib niya bago ang morning huddle, at hinahayaan lang niyang mag-ring ang mga tawag galing sa unknown number. Matagal na rin siyang hindi sumasama sa lakad ng barkada, at nami-miss na niya sila.',
-  },
   marker: {
     ask: 'May nagawa ka bang brave ngayon?',
     yes: 'May nagawa akong brave ngayon',
@@ -60,8 +55,8 @@ export const ANXIETY_TL: FreedomPathContent = {
   days: [
     {
       title: 'Ang alarm system mo',
-      story:
-        'Lunes ng umaga sa bank branch sa Pasig. Habang tinatawag ng manager ang lahat sa huddle, sumisikip ang dibdib ni Carla at nanginginig ang mga kamay niya. Na-check na ng doktor ang puso niya last month at wala namang problema, so ano ito? Sa CR, nababasa niya na parang alarm ang anxiety, at tina-tap niya ang mga sign na meron siya. Tapos inaayos niya ang ID lace niya at bumabalik sa labas. Nagsimula na pala ang huddle nang wala siya.',
+      opener:
+        'Kapag kumakabog ang puso mo bago ang meeting, o sumisikip ang dibdib mo sa jeep na naipit sa traffic, parang may mali sa iyo. Ngayong araw, aalamin mo kung ano talaga ang ginagawa ng katawan mo, at ita-tap mo kung saan mo ito nararamdaman.',
       idea: [
         'Alarm ng katawan mo ang anxiety. Kapag may naramdamang panganib ang utak mo, pinabibilis nito ang tibok ng puso at paghinga mo para makatakbo ka o makalaban. Useful iyan kapag may totoong panganib.',
         'Ang problema, tumutunog din ang alarm mo nang alas-dos ng madaling-araw, o kapag tinawag ng manager mo ang pangalan mo. Walang sira sa iyo. Masyado lang sensitive ang alarm, at iyan ang gagawin natin sa susunod na 20 araw: hinaan ito.',
@@ -89,8 +84,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Mas mahabang hinga palabas',
-      story:
-        'Huminto ang MRT galing Cubao sa pagitan ng dalawang station, siksikan at mainit. Umiikli at bumibilis ang hinga ni Carla. Kumakapit siya sa strap at nagbibilang: hinga papasok nang apat, palabas nang anim. Eleven minutes na hindi umaandar ang tren. Dalawang beses siyang nawawala sa bilang at umuulit. Bumabagal nang kaunti ang tibok ng puso niya, hindi gaano. Sa Ortigas, bumababa siya kasabay ng dagsa ng tao, nagbibilang pa rin nang pabulong. Kinagabihan, tina-tap niya ang una niyang brave na araw.',
+      opener:
+        'Sa siksikang MRT na huminto sa pagitan ng mga station, o sa waiting room bago tawagin ang pangalan mo, puwedeng umikli at bumilis ang hinga mo nang hindi mo namamalayan. Matututo ka ngayon ng paraan para pabagalin ito, na hindi mapapansin ng mga katabi mo.',
       idea: [
         'Kapag tumunog ang alarm, bumibilis at bumababaw ang paghinga mo. Ang mabagal at mahabang hinga palabas ay nagsasabi sa katawan mo na ligtas ka, at nagsisimulang bumagal ang tibok ng puso mo.',
         'Ang paghinga ang isang bahagi ng alarm na kaya mong kontrolin nang sadya. Huminga papasok nang mga apat na bilang, tapos palabas nang anim. Kadalasan, sa dalawang minuto nito, humihina nang kaunti ang alarm, sa MRT man o sa desk mo.',
@@ -108,8 +103,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Kailan ito lumalabas',
-      story:
-        'Pagkatapos ng mahabang Sunday lunch sa bahay ng Lola niya sa Marikina, nasa kama na si Carla pagsapit ng alas-nuwebe, nag-i-scroll. Tapos dumarating ang kaba tungkol sa huddle sa Lunes. Dumating din ito noong isang Linggo, halos parehong oras. Tina-tap niya ang mga pattern niya: trabaho, gabi, social media at ang iniisip ng iba tungkol sa kanya. Itinatago niya ang phone sa drawer ng side table. Makalipas ang twenty minutes, kinukuha niya ulit ito at nag-i-scroll hanggang alas-onse.',
+      opener:
+        'Linggo ng gabi ba dumarating ang kaba, pagkatapos ng mahabang lunch kina Lola, habang nasa kama ka at palapit na ang Lunes? I-tap ang mga oras na madalas itong dumating sa iyo, at mapupunta ang mga ito sa planong bubuuin mo sa Day 21.',
       idea: [
         'Madalas may schedule ang anxiety. Sa maraming tao, tumataas ito tuwing Linggo ng gabi o sa araw na dumating ang bill, at mas lumalala kapag pagod o gutom sila.',
         'Kapag alam mo na ang oras mo, makakapagplano ka: huminga muna bago ang meeting, i-charge ang phone sa labas ng kuwarto. Kung parang bigla na lang itong sumusulpot, i-tap mo rin iyon, at balikan mo pagkalipas ng isang linggo.',
@@ -137,8 +132,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Balik sa ngayon',
-      story:
-        'Sa teller window, nagtataas ng boses ang isang client dahil sa tagal ng pila. Umaalis siya, at tumatakbo na ang isip ni Carla papunta sa complaint at sa memo na may pangalan niya. Nanginginig ang kamay niya habang binibilang ang susunod na deposit, at nawawala siya sa bilang sa kalagitnaan. Inilalapat niya ang dalawang palad sa malamig na counter nang ilang segundo, tapos inuulit ang bilang mula sa umpisa. Nasa window na ang susunod na client.',
+      opener:
+        'Isang matalim na comment lang mula sa customer o sa boss, puwede nang tumakbo ang isip mo papunta sa complaint at sa memo na may pangalan mo, kahit nasa desk ka pa rin. Ngayong araw, ipa-practice mo ang pagbabalik ng atensyon mo kung nasaan ka talaga.',
       idea: [
         'Halos puro tungkol sa future ang anxiety. Paulit-ulit itong nagtatanong ng what if: what if pumalpak ako, what if magalit sila? Kumikilos ang katawan mo na parang nandito na ang sandaling iyon.',
         'Sa present lang gumagana ang senses mo. Kapag pinangalanan mo ang nakikita mo at ang nasa ilalim ng mga kamay mo, bumabalik ang atensyon mo sa kuwarto, at nababawasan ang gatong ng alarm.',
@@ -156,8 +151,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Tumataas at bumababa ito',
-      story:
-        'Break ni Carla nang mag-buzz ang phone niya: unknown number. Parang nahulog ang sikmura niya. Hinahayaan niya itong mag-ring, gaya ng dati, tapos tatlong beses niyang sine-search online ang number. Walang lumalabas. Chine-check niya ulit ang missed calls sa MRT at isa pa bago mag-dinner, at nandoon pa rin ang worry tuwing titingin siya. Kinagabihan, tina-tap niya ang dalawang habit na kilalang-kilala niya: pagtingin sa phone at paulit-ulit na pag-iisip dito.',
+      opener:
+        'Kapag pinakaba ka ng unknown number sa screen mo, ano ang karaniwan mong ginagawa? Hinahayaan mo bang mag-ring hanggang tumigil, tapos sine-search mo ang number online? Makikita mo sa practice sa ibaba kung ano ang epekto ng mga quick fix na iyan pagkatapos.',
       idea: [
         'Parang alon ang anxiety. Tumataas ito, umaabot sa peak, tapos bumababa, kadalasan sa loob ng ilang minuto, kapag hinayaan mo itong dumaan. Kapag nilabanan mo ito o tinakbuhan, madalas mas tumatagal ang alon.',
         'Nakakatulong sandali ang mga quick-relief habit gaya ng pag-check o pag-alis. Pero sinasabi rin nila sa alarm mo na delikado ang pakiramdam, kaya sa susunod, mas maaga itong tumutunog. I-tap ang karaniwan mong ginagawa.',
@@ -192,8 +187,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Hulihin ang mga what if',
-      story:
-        'Mid-morning, may message kay Carla ang supervisor niyang si Ma\'am Joy: "Usap tayo after closing?" Tumatalon agad ang isip niya: may mali ako, lagot ako. Binubuksan niya ang thought check. Gaano ba talaga ito kalamang? Balanse ang cash niya araw-araw ngayong buwan. Medyo nakakatulong iyon, pero masikip pa rin ang sikmura niya buong hapon. Pagsapit ng closing, hinihiling ni Ma\'am Joy na tulungan niyang i-train ang bagong teller. Umoo si Carla at bumalik sa pag-balance ng drawer niya.',
+      opener:
+        'Isang message lang mula sa boss mo na "Usap tayo after work?" at puwede nang mapuno ng what if ang buong hapon mo. Ngayon, pipiliin mo ang pinakamalakas sa mga iyon at iche-check mo ito.',
       idea: [
         'Nagpapalakas sa isa\'t isa ang mga iniisip mo at ang alarm mo. Kapag naisip mong "What if pumalpak ako rito?", bumibilis ang tibok ng puso mo, at dahil dito, parang mas totoo ang naisip mo.',
         'Hula lang ang isang iniisip na nagpapakaba sa iyo, at puwedeng i-check ang hula. Gaano ba talaga ito kalamang? Ano ang sasabihin mo sa kaibigang ganito rin ang iniisip? Itanong mo pareho bago ka maniwala.',
@@ -211,8 +206,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Mga thinking trap',
-      story:
-        'Biyernes ng gabi, napupuno ang barkada group chat ng photos mula sa videoke night na hindi pinuntahan ni Carla. Nagse-send siya ng heart. Makalipas ang isang oras, wala pa ring nagre-reply. "Sawa na sila sa akin," naiisip niya, at sumisikip ang dibdib niya. Binubuksan niya ang listahan ng thinking traps at humihinto sa mind reading. Hindi naman niya talaga alam ang iniisip nila. Itinataob niya ang phone at nagtitimpla ng salabat. Hatinggabi, nag-reply si Bea ng sleeping emoji.',
+      opener:
+        'Kung ang isang oras na walang reply sa barkada chat ay nagiging "Sawa na sila sa akin," nahulog ka na sa isa sa mga thinking trap. Dito, makikilala mo ang mga trap na lagi mong napapasukan, at kung paano sila hulihin.',
       idea: [
         'Kapag anxious, paulit-ulit na nahuhulog ang isip sa parehong mga trap, gaya ng pag-expect ng pinakamasama o panghuhula sa iniisip ng iba. Mas madalas ito kapag pagod ka.',
         'Kapag nasabi mong "mind reading iyan," mas tunog lumang habit mo na lang ang iniisip. May tanong para mahuli ang bawat trap. I-tap ang isa sa ibaba para makita ito.',
@@ -245,8 +240,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Bigyan ng oras ang worry',
-      story:
-        'Buong araw sumisingit ang mga worry ni Carla, mula sa bill sa kuryente hanggang sa blood pressure ng nanay niya. Tina-type niya ang bawat isa sa notes at sinasabihan, "Mamaya na." Hindi laging gumagana; dalawang beses pa rin siyang nagse-search ng blood pressure numbers sa desk niya. Alas-sais y medya, sa dining table, binabasa niya ang listahan. May magagawa siya sa dalawa: bayaran ang bill at i-book ang checkup ng nanay niya. Ginagawa niya pareho bago mag-dinner. Naiiwan sa listahan ang iba.',
+      opener:
+        'Hindi naghihintay ng tamang oras ang worry tungkol sa bill sa kuryente o sa blood pressure ng nanay mo. Sumusulpot sila sa desk mo at sinusundan ka pa hanggang sa shower. Bibigyan mo sila ngayon ng sarili nilang oras.',
       idea: [
         'Bihirang gumana ang pagpilit na tumigil sa pag-aalala. Ibang paraan ang worry time: itinatabi mo ang mga worry mo para sa mga 15 minuto bawat araw, sa parehong oras.',
         'Kapag may worry na sumulpot, isulat ito at sabihin, "Mamaya na." Sa worry time, tanungin ang bawat isa: may magagawa ba ako tungkol dito? Kung oo, piliin ang unang gagawin. Kung wala, i-cross out muna ito para sa araw na iyon.',
@@ -264,8 +259,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Ang basics ng katawan mo',
-      story:
-        'Araw ng sweldo. Hindi na naman nag-almusal si Carla, at isang malaking iced coffee ang iniinom niya bago ang huddle. Pagsapit ng alas-diyes, bumibilis ang tibok ng puso niya at nanginginig ang mga kamay niya habang nagbibilang ng pera. Anxiety ba ito o caffeine? Malamang pareho. Pagdating ng merienda, nag-order siya ng milk tea dahil nakasanayan na, at kalahati na ang naiinom niya bago niya naisip. Pauwi, dumadaan siya sa sari-sari store para bumili ng pandesal at itlog para bukas.',
+      opener:
+        'Iced coffee ba ang almusal mo papasok sa trabaho, tapos milk tea pagdating ng merienda? Baka bahagi ng kabog ng dibdib mo pagsapit ng alas-diyes ay galing sa caffeine. Pumili ng isang maliit na pagbabago na susubukan mo ngayong linggo.',
       idea: [
         'Pinabibilis ng kape at energy drinks ang tibok ng puso mo, at parang anxiety ang pakiramdam ng mabilis na tibok. Ganoon din ang panginginig kapag nag-skip ka ng meal. Kapag kulang sa tulog, mas madaling tumunog ang alarm.',
         'Napapakalma ng alak ang ibang tao nang isang gabi, tapos mas mabigat ang kinabukasan. Kadalasan, hindi ito ang sanhi ng anxiety. Pero nilalakasan nila ang volume, at mas madali silang baguhin kaysa sa karamihan ng bagay.',
@@ -292,8 +287,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Igalaw ang katawan',
-      story:
-        'Audit week sa branch. Buong araw, tumatapik ang paa ni Carla sa ilalim ng counter. Pag-uwi, humihiga siya para mag-scroll, pero ayaw kumalma ng katawan niya. Bumabangon siya at naglalakad sa barangay nang sampung minuto, dalawang beses dumadaan sa parehong basketball court. Busy pa rin ang isip niya, pero pagod na rin sa wakas ang mga binti niya. Pagbalik sa bahay, may message ang pinsan niyang si Mae: sa Sabado ang birthday party.',
+      opener:
+        'Sa mga araw na tumatapik ang paa mo sa ilalim ng desk mula umaga hanggang alas-singko, madalas ayaw pa ring kumalma ng katawan mo kahit nakahiga ka na para mag-scroll. Pumili ng isang paraan para gumalaw ngayon, at gawin ito bago matapos ang araw.',
       idea: [
         'Pinupuno ng anxiety ang katawan mo ng enerhiya para tumakbo o lumaban. Kapag hindi ka gumagalaw, walang mapuntahan ang enerhiya, kaya umiikot ito bilang tensyon at hindi mapakaling isip.',
         'Kapag gumalaw ka, nagagamit ang ilan dito, at mas madali kang kumalma pagkatapos. Hindi kailangang exercise ito. Bilang ang mabilis na lakad, pati ang pagsayaw sa isang kanta sa kuwarto mo.',
@@ -318,8 +313,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Ang mga iniiwasan mo',
-      story:
-        'Sabado. Paggising pa lang ni Carla, kinakabahan na siya sa party ni Mae, lalo na sa mga titang magtatanong tungkol sa boyfriend. Pagsapit ng tanghali, masikip na ang dibdib niya. Nagme-message siya kay Mae na masama ang pakiramdam niya, at hindi na siya umaalis ng bahay. Mabilis ang ginhawa. Pagsapit ng gabi, mabigat na ang pakiramdam niya at paulit-ulit niyang tinitingnan ang stories ni Mae. Tina-tap niya ang "Nanalo ang anxiety ngayon," at anim pa rin ang brave na araw niya. Inililista niya ang mga iniiwasan niya, at tumitigil siya pagdating sa eleven.',
+      opener:
+        'Mabilis dumarating ang ginhawa kapag nag-text ka ng "Sorry, masama pakiramdam ko" isang oras bago ang party. Pagsapit ng gabi, habang tinitingnan mo ang stories ng lahat, madalas bumibigat ito. Ngayon, titingnan mo nang tapat ang mga iniiwasan mo nitong mga nakaraang araw.',
       idea: [
         'Gumagana agad ang pag-iwas. Hindi mo sinasagot ang tawag o pinapaliban mo ang pagpapatingin sa doktor, at parang patunay ang ginhawa na tama ang pag-iwas.',
         'Pero dahil hindi ka pumupunta, hindi mo nalalaman na kaya mo pala. Ganoon pa rin kalaki ang takot, at humahaba ang listahan ng mga iniiwasan mo. Para lang sa pagtingin sa listahan ang araw na ito.',
@@ -346,8 +341,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Buuin ang hagdan mo',
-      story:
-        'Linggo. Tinitingnan ni Carla ang listahan niya kahapon at napapagod siya sa pagbasa pa lang. Kinokopya niya ito sa likod ng isang resibo, pinakamadali sa ibaba. Una ang pagsagot sa isang tawag mula sa unknown number. Sunod ang pag-reply sa barkada chat, tapos merienda kasama ang mga officemate. Malapit sa taas ang pagsasabi ng isang bagay sa morning huddle, at ang barkada reunion ang pinakamataas na baitang. Binibilugan niya ang pinakababa at isinisilid ang resibo sa wallet niya.',
+      opener:
+        'Nakakapagod basahin pa lang ang mahabang listahan ng mga iniiwasan mo, kahit wala ka pang nagagawa sa kahit isa. Aayusin mo sila ngayon, pinakamadali sa ibaba, at hahanapin mo ang unang hakbang na kaya mo talagang gawin.',
       idea: [
         'Para makalabas sa pag-iwas, harapin ang mga bagay nang paisa-isa, simula sa pinakamadali. Dapat medyo nakakakaba ang unang baitang pero kayang-kaya pa rin. Kung sobra kang natatakot dito, hatiin mo pa.',
         'Manatili sa bawat hakbang hanggang humupa ang anxiety, at ulitin ito nang ilang beses bago umakyat. Kadalasan, mas madali na ang pangalawang beses kaysa sa una, at senyales iyon na puwede ka nang umakyat.',
@@ -376,8 +371,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Gumawa ng isang hakbang',
-      story:
-        'Lunch break, umiilaw ang phone ni Carla: unknown number. Kumakabog ang puso niya. Hinahayaan niya itong mag-ring nang dalawang beses, humihinga nang mahaba palabas at sinasagot ito. Ang clinic pala, kino-confirm ang checkup ng nanay niya sa Huwebes. Isang minuto lang ang tawag. Umaakyat sa seven out of ten ang anxiety niya habang nagsasalita siya, at three na lang bago pa niya maubos ang kanin niya. Kinagabihan, tina-tap niya ang "May nagawa akong brave ngayon."',
+      opener:
+        'Ano ang nasa pinakababang baitang ng hagdan mo? Puwedeng ito ang pagsagot sa tawag mula sa unknown number, o ang pag-send ng message na isang linggo mo nang hindi sine-send. Ngayon mo ito gagawin, o mas maliit na hakbang kung mabigat pa rin.',
       idea: [
         'Ngayon, gagawin mo ang pinakababang hakbang sa hagdan mo. Asahan mong tataas ang anxiety pagsimula mo. Ibig sabihin noon, gumagana ang practice.',
         'Manatili hanggang magsimula itong bumaba, na kadalasan ay mas maaga kaysa inaasahan mo. I-rate ito out of ten sa simula at sa dulo. Kung sobra na, huminto, huminga nang dahan-dahan, at pumili ng mas maliit na hakbang sa susunod.',
@@ -400,8 +395,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Bitawan ang isang safety habit',
-      story:
-        'Gusto ni Carla na mag-sorry kay Mae dahil hindi siya nakapunta sa party. Nagta-type siya ng message, binubura, at nagsisimula ulit. Pang-anim na beses na niyang binabasa ito nang tumigil siya at i-send na lang nang ganoon. Tapos isinisilid niya ang phone sa bag nang isang oras, at iyon ang mahirap. Buong oras, parang hinahalukay ang sikmura niya. Pagtingin niya, seen na ni Mae pero wala pang reply.',
+      opener:
+        'Ilang beses mo binabasa ulit ang isang message bago mo i-send, at gaano kadalas mo chine-check kung na-seen na? Subukan mong bitawan nang kaunti ang isa sa mga habit na iyan ngayon, at pansinin kung ano ang mangyayari.',
       idea: [
         'Safety habits ang tawag sa mga ginagawa mo para mabawasan ang kaba, gaya ng paghingi ng reassurance o pagbasa ulit ng message bago i-send. Sandali lang ang ginhawang dala nila.',
         'Habang tumatagal, iniisip ng alarm mo na ang habit ang nagligtas sa iyo, kaya naka-high pa rin ito. Bitawan ang isa, kahit kaunti, at makikita mong okay ka kahit wala ito. Kung inuubos ng pagche-check o pagtatanong ang ilang oras sa araw mo, puwede kang gabayan ng isang counselor dito.',
@@ -425,8 +420,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Kausapin ang sarili na parang kaibigan',
-      story:
-        'Sa morning huddle, biglang tinawag ng manager si Carla para i-explain ang bagong savings promo. Uminit ang mukha niya at nanginig ang boses niya, pero natapos niya. Pagkatapos, sa pantry, nagsisimula ang lumang boses: "Ano bang problema mo? Nakita ng lahat." Sinasagot ito ni Carla gaya ng sasabihin ng kapatid niyang si Ella: "Anxiety iyon, at sumagot ka pa rin." Medyo peke ang dating sa kanya. Inuulit niya ito habang nire-refill ang water bottle niya.',
+      opener:
+        'Pagkatapos manginig ng boses mo sa meeting, madalas may isa pang boses na naghihintay sa pantry, iyong nagsasabing napansin ng lahat. Ngayon, pipiliin mo kung ano ang isasagot mo rito.',
       idea: [
         'Madalas may kasamang malupit na boses sa loob ang mga anxious na sandali: "Ano bang problema mo? Umayos ka nga." Nagdadagdag ang boses na iyan ng takot sa ibabaw ng takot, at pinalalakas nito ang alarm.',
         'Subukang sagutin ito gaya ng gagawin ng isang mabuting kaibigan. Piliin na ang mga salita nang maaga, kasi mahirap silang hanapin sa mismong sandali. Pumili ng mga linyang pinaniniwalaan mo, kahit parang weird pa silang sabihin sa unang ilang beses.',
@@ -453,8 +448,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Mabuhay kahit hindi sigurado',
-      story:
-        'Pinost sa barkada chat ang reunion: sa susunod na Sabado, sa isang restaurant sa Kapitolyo. Napupuno ng tanong ang isip ni Carla, lalo na kung nagtatampo sila kasi ang dami niyang na-miss. Nagsisimula siyang mag-message kay Bea para itanong kung sino ang pupunta, tapos binubura niya. Nagta-type siya ng "Pupunta ako" sa group chat at sinesend bago pa niya mabasa ulit. Tapos apat na beses niyang chine-check ang chat bago matulog. Dalawa ang nag-react ng thumbs up.',
+      opener:
+        'Puwede kang maghapong magtanong at mag-check para lang makasiguro kung sino ang pupunta sa reunion, o ano ang lalabas sa lab result. Ang practice mo ngayon ay sadyang iwanang walang sagot ang isang maliit na bagay.',
       idea: [
         'Malaking bahagi ng anxiety ang pangangailangang makasiguro. Naghahanap at nagtatanong tayo hanggang maging sigurado, pero hindi tumatagal ang pakiramdam na iyon, kasi walang makakasiguro tungkol sa ibang tao o sa future.',
         'Habang pina-practice mo, mas nasasanay kang hindi alam ang sagot. Magsimula kung saan maliit ang taya, gaya ng paghihintay nang isang oras bago mag-check ng reply. Mas kaya mo na pagkatapos ang mas malalaking hindi mo pa alam.',
@@ -478,8 +473,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Isang minuto ng ngayon',
-      story:
-        'Buong umaga, tumatakbo ang isip ni Carla papunta sa Sabado. Sa MRT, sinusubukan niyang ibigay ang isang minuto sa kape sa kamay niya, kung gaano kainit ang cup at kung gaano kapait ang unang higop. Anim na beses lumilipad ang isip niya sa reunion sa loob ng minutong iyon, at bawat beses, ibinabalik niya ito sa cup. Pagdating ng Ortigas, Sabado na ulit ang iniisip niya. Inuubos niya ang kape habang naglalakad papunta sa branch.',
+      opener:
+        'Puwedeng nasa Sabado na ang isip mo buong biyahe papasok, habang lumalamig ang kape sa kamay mo. Ipa-practice mo ngayon ang pagbabalik nito sa cup, gaano man kadalas itong lumipad.',
       idea: [
         'Sa mindfulness, ibinabalik mo ang atensyon mo sa ginagawa mo ngayon tuwing hinihila ito ng anxiety papunta sa future. Mawawala ulit ito agad. Ang pagbabalik mismo ang exercise.',
         'Pinakamaganda itong gawin sa mga ordinaryong sandali, gaya ng unang higop ng kape o ng lakad papunta sa sakayan ng jeep. Maikling pahinga na ng isip mo mula sa mga what if ang isang minutong buong atensyon.',
@@ -503,8 +498,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Magbukas sa isang tao',
-      story:
-        'Gabi, kumakatok ang nakababatang kapatid ni Carla na si Ella, may dalang dalawang mug ng hot choco. "Ilang linggo ka nang tahimik, Ate." Muntik nang sabihin ni Carla na ayos lang siya. Sa halip, sinabi niya, "Anxious ako lately. Sobra." Awkward ang pagkakasabi. Umupo si Ella sa kama, halos nakikinig lang, tapos tinanong kung ano ang nakakatulong. Ipinakita ni Carla ang dahan-dahang paghinga, at mali ang pagkakagawa ni Ella, kaya tinatawanan niya ang sarili. Bago lumabas, pinag-promise niya si Carla na magte-text bago ang reunion.',
+      opener:
+        '"Ayos lang ako" ang pinakamadaling isagot kapag tinanong ka ng kapatid o kaibigan mo kung bakit ang tahimik mo. Ngayon, pipili ka ng isang taong puwedeng makarinig ng totoo, kahit isang maikling pangungusap lang.',
       idea: [
         'Gusto ng anxiety na tahimik ka lang. Nag-aalala kang maging pabigat, o baka hindi ka maintindihan, at kapag kinikimkim, madalas mas lumalaki ito kaysa sa totoo.',
         'Kadalasan, may ginhawang dala ang pagsasabi sa isang taong pinagkakatiwalaan mo, at may puwedeng kumumusta sa iyo sa mahihirap na araw. Puwedeng maikli ang unang sasabihin mo: "Medyo anxious ako lately."',
@@ -530,8 +525,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Ang kinuha sa iyo ng anxiety',
-      story:
-        'Wala pa ring reply si Mae, kaya pagkatapos ng trabaho, nagdadala si Carla ng isang box ng ensaymada sa bahay nito at personal na nagso-sorry. Niyakap siya ni Mae: "Next time, kahit late ka, pumunta ka lang." Sa jeep pauwi, binibilang ni Carla ang mga kinuha ng anxiety ngayong taon. Kasama ang birthday ni Mae, at karamihan ng barkada nights mula March. Tina-tap niya ang gusto niyang mabawi at inilalagay sa pinakataas ang oras kasama ang mga mahal niya.',
+      opener:
+        'Ngayong taon, ilang birthday at barkada night na ang na-skip mo dahil sa anxiety? Bibilangin mo ngayon ang nawala sa iyo, at pipiliin kung ano ang gusto mong unang mabawi.',
       idea: [
         'Sobrang dahan-dahan kumuha ang anxiety kaya tumitigil ka nang magbilang: isang party na nilaktawan dito, isang gabing walang tulog dahil sa what if doon.',
         'Kapag alam mo ang gusto mong mabawi, may dahilan kang gawin ang mahihirap na hakbang sa path na ito. Kapag nakakatakot ang isang hakbang, nakakatulong na alalahanin kung bakit mo ito ginagawa para matuloy mo.',
@@ -558,8 +553,8 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Ang gumagana para sa iyo',
-      story:
-        'Friday huddle. May isang pangungusap na inihanda si Carla: may client na pumuri sa teammate niyang si Paolo ngayong linggo. Kumakabog ang puso niya habang naghihintay ng tiyempo. Dalawang beses siyang humihinga nang mahaba palabas at sinasabi sa sarili, "Isa-isa lang." Tapos sinasabi na niya, medyo mabilis. Tumatango ang manager at lumilipat sa cash count. Sa lunch, nagpapasalamat si Paolo, medyo nahihiya. Bukas na ang reunion.',
+      opener:
+        'Aling tool ang talagang inabot mo nang lumala na, sa desk man o sa biyahe pauwi, sa lahat ng nasubukan mo rito? Mapupunta sa plano mo bukas ang mga pipiliin mo ngayon.',
       idea: [
         'Marami ka nang nasubukang tool sa loob ng tatlong linggo, at malamang iilan lang talaga ang tumulong nang husto. Iba-iba iyon sa bawat tao.',
         'Piliin na ang sa iyo ngayon habang kalmado ka, para hindi mo na sila hinahanap habang kumakabog ang dibdib mo. Isama ang tool na nakatulong kahit kaunti. Mapupunta sila sa plano mo bukas.',
@@ -588,10 +583,10 @@ export const ANXIETY_TL: FreedomPathContent = {
     },
     {
       title: 'Ang plano mo',
-      story:
-        'Sabado ng gabi, sa labas ng restaurant sa Kapitolyo, masikip ang dibdib ni Carla. Humihinga siya papasok nang apat, palabas nang anim, at nagte-text kay Ella: "Nandito na ako." Sa loob, kinakawayan siya ni Bea. Sa unang oras, halos nakikinig at kumakain lang si Carla. May nagtanong tungkol sa bangko, at sumagot siya nang hindi nire-rehearse. Umuuwi siya bago magsimula ang videoke. Sa jeep pauwi, inilalabas niya ang resibo at ine-ekisan ang pinakamataas na baitang.',
+      opener:
+        'Lahat ng tina-tap mo nitong mga araw, magsasama-sama na sa iisang page, ang planong puwede mong buksan nang alas-dos ng madaling-araw o papunta sa isang mahirap na usapan. Basahin mo ito ngayon nang buo habang kalmado ka.',
       idea: [
-        'Three weeks ago, mabilis na tibok lang ng puso ang anxiety na hindi mo maipaliwanag. Ngayon, alam mo nang alarm ito na masyadong madaling tumunog, at may mga paraan ka nang hinaan ito.',
+        'Minsan, parang biglang kabog lang ng puso ang anxiety, na walang paliwanag. Ngayon, alam mo nang alarm ito na masyadong madaling tumunog, at may mga paraan ka nang hinaan ito.',
         'Tutunog ulit ito, baka sa isang Linggo ng gabi o bago ang isang bagong bagay. Kapag nangyari iyon, buksan ang plano sa ibaba. Gawa ito mula sa sarili mong mga pinili, at nandiyan ang susunod na baitang ng hagdan mo.',
       ],
       practice: {

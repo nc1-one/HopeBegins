@@ -1,8 +1,9 @@
 /**
  * Freedom: 21-day paths away from something that has been running the
- * show, a few minutes a day. Each day is a scene from one person's story,
- * a short idea, one practice done by tapping, one mission for the day, and
- * a line to take into it. A daily check-in ("I'm porn-free today") marks
+ * show, a few minutes a day. Each day speaks straight to the person doing
+ * it: an opening line about their own day, a short idea, one practice done
+ * by tapping, one mission for the day, and a line to take into it. There
+ * are no made-up characters or stories. A daily check-in ("I'm porn-free today") marks
  * the calendar. Progress stays on the phone and counts what was done,
  * never days in a row, so a missed day or a slip never takes anything away.
  */
@@ -61,10 +62,11 @@ export type Practice =
 export interface FreedomDay {
   title: string;
   /**
-   * Today's scene in the hero's story, 40 to 80 words, present tense: what
-   * happens to them, and how they use today's idea or mission.
+   * Opens the day, straight to the reader, 20 to 45 words, second person:
+   * the moment in their own life this day is about, and what today gets
+   * them. No characters and no made-up events.
    */
-  story: string;
+  opener: string;
   /** The one idea for today, plain and practical: 1 or 2 short paragraphs. */
   idea: string[];
   practice: Practice;
@@ -87,11 +89,6 @@ export interface FreedomPath {
   keywords: string[];
   /** Two short paragraphs at the top of the path page. */
   intro: string[];
-  /**
-   * The person whose 21 days the story follows. Made up from what many
-   * people go through; the page says so.
-   */
-  hero: { name: string; intro: string };
   /**
    * The daily check-in, any day: "Porn-free today?". Each yes marks the
    * calendar and adds to a total that never goes down; a hard day is
