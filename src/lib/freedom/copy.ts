@@ -62,6 +62,7 @@ export interface FreedomCopy {
   missionTick: string;
   missionDone: string;
   missionAhead: string;
+  photoBy: (name: string) => string;
   /** The word of hope that closes days 7, 14 and 21 (see faith.ts). */
   faith: {
     title: string;
@@ -95,56 +96,47 @@ export interface FreedomCopy {
   };
 }
 
+// A finished day that is also a milestone gets its own heading and line.
+// Day 1 is left out: the plain "Day 2 opens tomorrow" says it already.
 const MILESTONES_EN = {
-  1: { name: 'First step', line: 'You started. Come back tomorrow for day 2.' },
-  3: { name: 'Three days', line: 'Three days of practice. It is adding up.' },
-  7: { name: 'One week', line: 'A whole week of small steps.' },
-  14: { name: 'Two weeks', line: 'Two weeks in. Your plan is taking shape.' },
-  21: { name: '21 days', line: 'All 21 days. Your plan is ready below.' },
+  3: { name: 'Three days', line: 'Day 4 opens tomorrow.' },
+  7: { name: 'One week', line: 'Two weeks to go. Day 8 opens tomorrow.' },
+  14: { name: 'Two weeks', line: 'One week to go. Day 15 opens tomorrow.' },
+  21: { name: 'All 21 days', line: 'Your plan is ready below.' },
 };
 
 const MILESTONES_TL = {
-  1: {
-    name: 'Unang hakbang',
-    line: 'Nagsimula ka na. Balik bukas para sa day 2.',
-  },
-  3: {
-    name: 'Tatlong araw',
-    line: 'Tatlong araw ng practice. Nadadagdagan na.',
-  },
+  3: { name: 'Tatlong araw', line: 'Bukas magbubukas ang day 4.' },
   7: {
     name: 'Isang linggo',
-    line: 'Isang buong linggo ng maliliit na hakbang.',
+    line: 'Dalawang linggo pa. Bukas magbubukas ang day 8.',
   },
   14: {
     name: 'Dalawang linggo',
-    line: 'Dalawang linggo na. Nabubuo na ang plano mo.',
+    line: 'Isang linggo na lang. Bukas magbubukas ang day 15.',
   },
-  21: {
-    name: '21 araw',
-    line: 'Natapos mo ang 21 araw. Nasa ibaba ang plano mo.',
-  },
+  21: { name: 'Lahat ng 21 araw', line: 'Nasa ibaba ang plano mo.' },
 };
 
 export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
   en: {
     hub: {
       title: 'Freedom',
-      lead: "21 days, a few minutes a day. Pick what you want freedom from, follow one person's story, and take one small step each day.",
+      lead: 'Pick what you want freedom from. Each path takes 21 days, a few minutes a day, and follows one person through the same struggle.',
       pick: 'Pick a path',
       howTitle: 'How the 21 days work',
       how: [
         {
           title: 'A story and a step',
-          text: "Each day: a scene from one person's 21 days, one idea, something to tap, and a mission for later. About five minutes.",
+          text: "Each day has a short scene from one person's 21 days, an idea, something to tap and a task for later. About five minutes.",
         },
         {
           title: 'Check in every day',
-          text: 'One tap says how today went. Good days add to a total that never goes down.',
+          text: 'One tap to say how today went. Good days add to your total, and it never goes down.',
         },
         {
           title: 'Miss a day, nothing resets',
-          text: 'We count what you do, never days in a row. A missed day or a slip waits for you, and your total stays.',
+          text: 'There are no streaks to break. Miss a day or slip, and you pick up where you stopped with your total as it was.',
         },
         {
           title: 'It stays on your phone',
@@ -168,7 +160,7 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
     doneMark: 'Done',
     nextTomorrow: (day) =>
       `Day ${day} opens tomorrow. If you miss a day, it waits for you.`,
-    readAhead: (day) => `You can read ahead. Day ${day} is yours to do first.`,
+    readAhead: (day) => `You can read ahead. Day ${day} comes first.`,
     waits: 'Come back tomorrow for the next step.',
     allDays: 'All 21 days',
     milestones: MILESTONES_EN,
@@ -198,15 +190,16 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
     story: (name) => `${name}'s story`,
     meet: (name) => `Meet ${name}`,
     madeUp: (name) =>
-      `${name} is made up, from what many people go through. You follow along one day at a time.`,
+      `${name} is made up, drawn from what many people go through.`,
     mission: "Today's mission",
     missionHint: 'Do it later today, then come back and tick it.',
     missionTick: 'I did it',
     missionDone: 'Mission done',
     missionAhead: 'This mission opens on its day.',
+    photoBy: (name) => `Photo: ${name}, Pexels`,
     faith: {
       title: 'A word of hope',
-      prayer: 'A prayer you can borrow',
+      prayer: 'A short prayer',
       ask: 'Would you like someone to pray for you?',
       askLink: 'Send a prayer request',
     },
@@ -240,13 +233,13 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
   tl: {
     hub: {
       title: 'Freedom',
-      lead: '21 araw, ilang minuto lang kada araw. Piliin kung saan mo gustong lumaya, sabayan ang kuwento ng isang tao, at gumawa ng isang maliit na hakbang bawat araw.',
+      lead: 'Piliin kung saan mo gustong lumaya. 21 araw ang bawat path, ilang minuto lang kada araw, at sinusundan nito ang isang taong dumadaan sa parehong laban.',
       pick: 'Pumili ng path',
       howTitle: 'Paano gumagana ang 21 araw',
       how: [
         {
           title: 'Kuwento at hakbang',
-          text: 'Bawat araw: isang eksena sa 21 araw ng isang tao, isang idea, isang ita-tap mo, at isang mission para mamaya. Mga limang minuto.',
+          text: 'Bawat araw may maikling eksena sa 21 araw ng isang tao, isang idea, isang ita-tap mo at isang mission para mamaya. Mga limang minuto.',
         },
         {
           title: 'Mag-check in araw-araw',
@@ -254,7 +247,7 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
         },
         {
           title: 'Na-miss ang isang araw? Walang nawawala',
-          text: 'Binibilang namin ang nagawa mo, hindi kung sunod-sunod. Naghihintay lang ang araw na na-miss mo, at nandiyan pa rin ang total mo.',
+          text: 'Walang streak na mapuputol. Kapag may na-miss kang araw o nag-slip ka, ituloy mo lang kung saan ka huminto. Hindi nababawasan ang total mo.',
         },
         {
           title: 'Sa phone mo lang',
@@ -310,15 +303,16 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
     story: (name) => `Kuwento ni ${name}`,
     meet: (name) => `Kilalanin si ${name}`,
     madeUp: (name) =>
-      `Gawa-gawa lang si ${name}, mula sa pinagdadaanan ng maraming tao. Sasabayan mo siya araw-araw.`,
+      `Gawa-gawa lang si ${name}, hango sa pinagdadaanan ng maraming tao.`,
     mission: 'Mission ngayong araw',
     missionHint: 'Gawin mo mamaya, tapos bumalik dito at i-tick.',
     missionTick: 'Nagawa ko',
     missionDone: 'Tapos ang mission',
     missionAhead: 'Magbubukas ang mission na ito sa araw nito.',
+    photoBy: (name) => `Larawan: ${name}, Pexels`,
     faith: {
       title: 'Salitang may pag-asa',
-      prayer: 'Dasal na puwede mong hiramin',
+      prayer: 'Maikling dasal',
       ask: 'Gusto mo bang may magdasal para sa iyo?',
       askLink: 'Magpadala ng prayer request',
     },

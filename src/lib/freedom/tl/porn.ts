@@ -21,16 +21,15 @@ export const PORN_TL: FreedomPathContent = {
   hero: {
     name: 'Migo',
     intro:
-      '24 years old si Migo at naka-night shift sa isang call center sa Cebu. Nakatira siya sa boarding house. Pag-uwi galing shift, gising na gising pa at mag-isa, nanonood siya ng porn sa phone. Gusto na niyang tumigil: nauubos nito ang tulog niya, at gusto niya ng totoong relationship.',
+      '24 years old si Migo at naka-night shift sa isang call center sa Cebu. Nakatira siya sa boarding house. Pag-uwi galing shift, gising na gising at mag-isa, nanonood siya ng porn sa phone. Gusto na niyang tumigil. Kinakain nito ang tulog niya, at gusto niya ng totoong relationship balang araw.',
   },
   marker: {
     ask: 'Porn-free ka ba ngayon?',
     yes: 'Porn-free ako ngayon',
     hard: 'Mabigat ang araw ko',
-    yesReply:
-      'Naka-mark na ang araw na ito, at bilang na ito habambuhay. Walang makakakuha nito sa iyo.',
+    yesReply: 'Naka-mark na ang araw na ito, at mananatili ito sa total mo.',
     hardReply:
-      'Salamat sa pag-check in. Impormasyon ang mabigat na araw: ano ang trigger, ang feeling, ang oras? Buksan ngayon ang plano mo o ang swap list mo. Nandiyan pa rin ang total mo, at bagong mark ang bukas.',
+      'Salamat sa pag-check in. Ano ang nauna rito: anong oras, nasaan ka, ano ang feeling mo? Buksan na ang plano mo o ang swap list mo. Hindi gagalaw ang total mo, at may sariling mark ang bukas.',
     count: { one: '{n} porn-free na araw', many: '{n} porn-free na araw' },
   },
   sos: {
@@ -62,10 +61,10 @@ export const PORN_TL: FreedomPathContent = {
     {
       title: 'Bakit ka nandito',
       story:
-        'Alas-sais ng umaga natatapos ang shift ni Migo sa call center. Sa jeep pauwi, nakikita niya ang mukha niya sa bintana: pagod na naman. Tatlong oras lang ang tulog niya kahapon, at kinain ng phone ang natitira. Sa kwarto, binubuksan niya ang path na ito at tina-tap ang mga dahilan niya: mas maayos na tulog, totoong relationship balang araw, maramdaman ulit na siya ang may kontrol. Isinusulat niya ang una sa isang sticky note. Ang susunod niyang tanong: bakit laging panalo ang phone?',
+        'Alas-sais ng umaga natatapos ang shift ni Migo sa call center. Tatlong oras lang ang tulog niya kahapon, at kinain ng phone ang natitira. Pagdating sa kwarto, binubuksan niya ang path na ito at dalawang dahilan ang tina-tap niya: tulog, at totoong relationship balang araw. Isinusulat niya ang "tulog" sa sticky note at idinidikit sa pader sa taas ng unan, tapos, out of habit, chinacharge pa rin niya ang phone sa tabi mismo nito.',
       idea: [
-        'Natutunan ng utak mo ang habit na ito dahil paulit-ulit mo itong ginawa. Ang natutunan ng utak, kaya rin nitong bitawan, sa practice at pasensya. Nagsisimula ito sa pag-alam kung bakit mo gustong magbago.',
-        'Isipin kung ano ang gusto mong madagdagan: mas maayos na tulog, mas malinaw na focus, mas malapit na mga tao, mas maraming oras. Kapag dumating ang urge, mas matibay ang dahilang ikaw mismo ang pumili kaysa sa rule na ibinigay lang ng iba.',
+        'Lumakas ang habit na ito sa bawat ulit, at hihina rin ito sa parehong paraan, tuwing dumarating ang trigger at iba ang ginagawa mo. Ilang linggo ang inaabot niyan.',
+        'Ngayong araw, ang tanong lang ay kung bakit mo gustong magbago. Mas matibay laban sa urge ang dahilang ikaw mismo ang pumili kaysa sa rule na ibinigay lang ng iba. Kung isa lang sa mga option sa baba ang totoo para sa iyo, iyon lang ang i-tap mo.',
       ],
       practice: {
         kind: 'pick',
@@ -83,17 +82,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Isulat sa papel ang pinakamahalagang dahilan mo ngayong araw, at itago ito sa wallet mo o sa tabi ng kama.',
+        'Kopyahin sa maliit na papel ang pinakamahalagang dahilan mo, at isingit ito sa loob ng phone case mo.',
       carry:
-        'Isaisip ang isang dahilan ngayong araw. Sa iyo ito, at sulit itong balikan.',
+        'Alalahanin ang dahilan mo kahit isang beses ngayong araw, lalo na kapag hawak mo na ang phone.',
     },
     {
       title: 'Ang habit loop',
       story:
-        'Ngayon, binabantayan ni Migo ang pattern. Tapos na ang shift pero naririnig pa niya sa ulo ang mga galit na caller, at gising na gising siya pauwi. Sa boarding house, tulog o nasa trabaho ang mga boardmate niya. Humihiga siya hawak ang phone, "mag-scroll lang." Ayan na: pagkatapos ng shift, mag-isa, nasa kama, phone sa kamay. Isa-isa niyang tina-tap ang mga trigger na iyon. Kapag nakasulat, mas maliit tingnan ang loop. Napapaisip siya: ano kaya ang nasa ilalim nito?',
+        'Ngayong araw, binabantayan ni Migo kung paano ito karaniwang nagsisimula. Tapos na ang shift pero nasa ulo pa niya ang isang galit na caller, at gising na gising siya pauwi. Tulog o wala ang mga boardmate niya. Humihiga siya hawak ang phone, "mag-scroll lang," at twenty minutes na ang lumipas bago niya mahuli ang sarili. Umuupo siya at tina-tap ang mga trigger na nandoon, pagkatapos ng shift at mag-isa sa kama. Tapos itinataob niya ang phone sa sahig, abot-kamay pa rin.',
       idea: [
-        'Umiikot ang habit sa isang loop: trigger, tapos urge, tapos routine, tapos saglit na ginhawa. Ang ginhawang iyon ang nagtuturo sa utak na ulitin ang loop.',
-        'Puwedeng oras, lugar o feeling ang trigger, gaya ng paghiga sa kama hawak ang phone pagkatapos ng mahabang araw. Ang trigger ang pinakamadaling makita sa loop, kaya doon ka magsimula.',
+        'Umiikot ang habit sa isang loop: trigger, urge, routine, tapos saglit na ginhawa. Ang ginhawang iyon ang nagpapatuloy sa loop, kasi pinapalabas nitong sulit ulitin ang routine.',
+        'Magsimula sa mga trigger, kasi paulit-ulit sila at sila ang pinakamadaling mahuli. Sa karamihan, oras at lugar ang trigger, gaya ng paghiga sa kama hawak ang phone pagkatapos ng mahabang shift.',
       ],
       practice: {
         kind: 'pick',
@@ -112,17 +111,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Sa susunod na may urge ngayong araw, tandaan ang oras, ang lugar at ang feeling mo.',
+        'Isulat ang oras at kung nasaan ka kapag may dumating na urge ngayong araw.',
       carry:
-        'Pansinin ang isang trigger ngayong araw. Ang makita ang loop ang unang hakbang para mabago ito.',
+        'Huliin ang isang trigger ngayong araw, kahit late mo na ito ma-realize.',
     },
     {
       title: 'Ano ang nasa likod ng urge',
       story:
-        'Alas-siyete y medya, dumarating ang urge, sakto sa oras. Ngayon, humihinto si Migo at ginagamit ang HALT. Hungry: oo, hindi siya kumain noong meal break. Angry: medyo, sa isang caller. Lonely: tahimik ang kwarto. Tired: sobra. Bumibili siya ng pandesal sa sari-sari store sa baba, dahan-dahan itong kinakain, at nagse-send ng meme sa group chat ng barkada. Nandiyan pa rin ang urge, at mas tahimik na ngayon.',
+        'Alas-siyete y medya, dumarating ang urge, sakto sa oras. Sa isip, dinadaanan ni Migo ang HALT, at dalawa ang malinaw na oo: hindi siya kumain noong meal break, at pagod na pagod siya. Bumababa siya sa sari-sari store, kumakain ng apat na pandesal nang nakatayo sa tindahan, at nagse-send ng meme sa group chat ng barkada. Wala pang nagre-reply. Pagbalik sa taas, nandiyan pa rin ang urge, pero mas mahina na.',
       idea: [
-        'Bihirang dumating ang urge nang walang pinanggalingan. Kadalasan, may feeling na nauuna, at naging mabilis na paraan na ang habit para takasan ito. Isang madaling check ang HALT, mula sa Hungry, Angry, Lonely, Tired: gutom ba ako, galit, lonely o pagod?',
-        'Kapag napangalanan mo ang feeling, may pagpipilian ka na. Kung lonely ka, ang pag-message sa isang kaibigan ang sagot sa totoong kailangan mo. Kung pagod ka, tulog ang sagot. Saglit lang tinatakpan ng habit ang feeling.',
+        'Bihirang dumating ang urge nang walang pinanggalingan. Kadalasan may feeling o pangangailangan na nauuna, at ang habit na ang naging pinakamabilis na pantakip dito. Mabilis na check ang HALT, mula sa Hungry, Angry, Lonely, Tired: gutom ba ako, galit, lonely o pagod?',
+        'Kung gutom, kumain. Kung pagod, matulog. Saglit lang tinatakpan ng habit ang feeling, at nandoon pa rin ang kailangan mo pagkatapos.',
       ],
       practice: {
         kind: 'pick',
@@ -142,17 +141,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Sa pinaka-risky mong oras ngayong araw, gamitin ang HALT at unahin ang kailangan mo: kumain, tumawag sa isang tao, magpalamig ng ulo o matulog.',
+        'Sa pinaka-risky mong oras ngayong araw, gamitin ang HALT at asikasuhin muna ang sagot, kahit merienda lang.',
       carry:
-        'Kapag may urge ngayong araw, huminto saglit at itanong: ano ang nararamdaman ko ngayon?',
+        'Kapag may urge ngayong araw, tanungin muna ang sarili: kumain na ba ako, nakatulog na ba ako?',
     },
     {
       title: 'Pabagalin ang daan',
       story:
-        'Bago matulog, inililipat ni Migo ang charger sa shelf sa tabi ng pinto, apat na hakbang mula sa kama. Dine-delete niya ang browser na pinakamadalas niyang gamitin at nagse-set ng screen limit para sa oras ng tulog niya. Kakaiba ang pakiramdam na humiga nang walang phone. Nakatitig siya sa kisame, hindi mapakali, at naiisip niyang bumangon para kunin ito. Sapat na ang apat na hakbang para mapaisip siya ulit. Nakakatulog siya bago pa makapagdesisyon.',
+        'Bago matulog, inililipat ni Migo ang charger sa shelf sa tabi ng pinto, apat na hakbang mula sa kama. Dine-delete niya ang browser na pinakamadalas niyang gamitin at nagse-set ng screen limit para sa oras ng tulog niya. Kakaiba ang humiga nang walang phone. Maya-maya, bumabangon siya, tinitingnan ang oras, at dinadala ulit ang phone sa kama. Kalahating oras siyang nanonood ng basketball highlights, tapos ibinabalik niya ito sa shelf.',
       idea: [
-        'Gusto ng habit ang madaling daan. Kapag isang tap lang ang layo, nananalo ang urge bago ka pa makapag-isip. Ang friction ay pagdagdag ng mga hakbang sa pagitan mo at ng habit.',
-        'Ang phone na naka-charge sa ibang kwarto, o filter na kailangan mo pang i-off, ay nagbibigay ng oras sa nag-iisip na bahagi ng utak mo para makahabol. Ayusin mo ito ngayon, para matulungan ang sarili mo mamaya, kapag pagod ka na.',
+        'Kapag isang tap lang ang layo, nauunahan ka ng urge bago ka pa makapag-isip. Ang friction ay pagdagdag ng mga hakbang sa pagitan mo at ng habit.',
+        'Ang charger sa kabilang dulo ng kwarto, o filter na kailangan mo pang i-off, ay nagdadagdag ng mga kalahating minuto. Kadalasan, sapat na iyon para humina ang urge. I-set up na ito ngayon, habang hindi ka pa pagod.',
       ],
       practice: {
         kind: 'pick',
@@ -168,17 +167,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Mamayang gabi, o pagkatapos ng shift mo, i-charge ang phone sa tabi ng pinto bago ka humiga.',
+        'Maghanap ng saksakang hindi abot mula sa kama, at doon i-charge ang phone pag hihiga ka na.',
       carry:
-        'Pabagalin nang kaunti ang isang bagay ngayong araw. Naiipon din ang maliliit na friction.',
+        'Magdagdag ng isa pang hakbang sa pagitan mo at ng phone ngayong araw.',
     },
     {
       title: 'Parang alon ang urge',
       story:
-        'Break ni Migo, alas-tres ng madaling-araw. Nakaupo siya sa pantry ng office at sinusubukan ang pagsakay sa alon kahit walang urge, para lang matutunan ito. Medyo corny sa pakiramdam. Makalipas ang ilang oras, sa kama, dumarating ang totoong urge. Nararamdaman niya ito sa dibdib at sa mga kamay, humihinga nang dahan-dahan, at nanonood lang. Tumataas ito, umaabot sa pinakamataas, tapos humuhupa sa loob ng ilang minuto. Sa ikalimang beses, tina-tap niya ang "Porn-free ako ngayon."',
+        'Break ni Migo, alas-tres ng madaling-araw. Nasa pantry siya ng office at sinusubukan ang pagsakay sa alon kahit walang urge, para lang matutunan ang steps. Tinatanong siya ng katrabahong nag-iinit ng pancit kung ano\'ng ginagawa niya. "Humihinga," sagot niya. Makalipas ang ilang oras, sa kama, dumarating ang totoong urge. Humihinga siya at naghihintay. Inaabot ito ng halos sampung minuto imbes na tatlo, at bored na siya sa dulo. Sa ikalimang beses, tina-tap niya ang "Porn-free ako ngayon."',
       idea: [
-        "Parang lalaki nang lalaki ang urge hangga't hindi mo sinusunod. Pero mas kahawig ito ng alon: tumataas, umaabot sa pinakamataas, tapos bumababa, kadalasan sa loob ng ilang minuto, basta hayaan mo lang.",
-        'Sa urge surfing, pinapanood mo lang ang alon, imbes na labanan o sundin ito. Pansinin kung saan mo ito nararamdaman sa katawan, huminga nang dahan-dahan, at hayaan itong lumipas. Dumadali ito habang nagpa-practice ka.',
+        "Pakiramdam mo, lalaki nang lalaki ang urge hangga't hindi mo sinusunod. Pero kapag hinayaan mo lang, kadalasan tumataas ito, umaabot sa tuktok, tapos bumababa sa loob ng ilang minuto.",
+        'Sa urge surfing, hindi mo ito nilalabanan at hindi mo rin sinusunod. Hanapin kung saan mo ito nararamdaman sa katawan, madalas sa dibdib o sa kamay, at huminga nang dahan-dahan habang tumatakbo ito. Awkward at matagal ang unang ilang beses.',
       ],
       practice: {
         kind: 'tool',
@@ -187,17 +186,17 @@ export const PORN_TL: FreedomPathContent = {
           'Subukan ngayon ang pagsakay sa alon, kahit walang urge, para pamilyar ka na rito kapag may dumating.',
       },
       mission:
-        'Sakyan ang alon sa susunod na may urge ngayong araw, at panoorin itong bumaba.',
+        'Sa susunod na may urge, buksan ang pagsakay sa alon at tuloy lang sa paghinga hanggang bumaba ito.',
       carry:
-        'Kung may urge ngayong araw, alon lang iyan. Huminga, panoorin ito, at hayaang lumipas.',
+        'Kung may urge ngayong araw, orasan mo. Kadalasan, mas maikli ito kaysa sa pakiramdam.',
     },
     {
       title: 'Hindi restart ang slip',
       story:
-        'Sinisigawan si Migo ng isang customer nang twenty minutes, at fina-flag pa ng team lead niya ang call. Pag-uwi ng madaling-araw, gising na gising siya at mag-isa, at dinadala niya ang phone sa kama, "saglit lang." Nag-slip siya. Sabi ng lumang boses sa isip niya, "Sinira mo na ang lahat." Binubuksan ni Migo ang path at tinitingnan ang slip bilang impormasyon: pangit na call, walang almusal, phone sa kama. Tina-tap niya ang "Mabigat ang araw ko." Nasa 5 pa rin ang total niya. Balik ang charger sa tabi ng pinto.',
+        'Sinisigawan si Migo ng isang customer nang twenty minutes, at fina-flag pa ng team lead niya ang call. Pag-uwi ng madaling-araw, gising na gising siya at mag-isa, at dinadala niya ang phone sa kama, "saglit lang." Nag-slip siya. May boses sa isip niya na nagsasabing sinira na niya ang lahat. Binubuksan pa rin niya ang path at tina-tap ang "Mabigat ang araw ko." Lima pa rin ang total. Isinusulat niya sa isang resibo ang "pangit na call, walang almusal," at ibinabalik ang phone sa charger sa tabi ng pinto.',
       idea: [
-        'Nangyayari ang slip sa maraming taong nagbabago ng habit. Pinakamahalaga ang gagawin mo pagkatapos. Ang bitag ay ang isiping "Sinira ko na ang lahat" at sumuko, na kadalasang nauuwi sa mas maraming slip.',
-        'Tingnan ang slip bilang impormasyon: ano ang trigger, ang feeling, ang oras? Pinapalakas ng hiya ang cycle. Ang pagbalik sa plano mo ang pumuputol dito. Bilang pa rin ang mga porn-free na araw mo.',
+        'Pinaka-delikado ang unang oras pagkatapos ng slip, kapag pumasok ang isip na "Sinira ko na ang lahat, kaya bakit pa ako titigil." Kadalasan, ang paniniwala roon ang dahilan kung bakit nasusundan pa ang isang slip.',
+        'Kaya huwag munang husgahan ang sarili. Tingnan lang kung ano ang nangyari: ano ang trigger, at ano ang nararamdaman mo noon? Tapos gawin ang isang bagay sa plano mo, gaya ng pagbalik ng phone sa tabi ng pinto. Bilang pa rin ang mga porn-free na araw mo.',
       ],
       practice: {
         kind: 'pick',
@@ -214,17 +213,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Isulat sa papel ang mga salitang pinili mo, at ilagay ito sa tabi ng phone charger mo mamayang gabi.',
+        'Idikit sa tabi ng charger ang mga salitang pinili mo, para makita mo pag aabutin mo na ang phone.',
       carry:
-        'Isang sandali lang ang slip. Nandito pa rin ang plano mo, at nandito ka pa rin.',
+        'Pagkatapos ng slip, hanapin ang trigger, tapos gawin ang susunod na nasa plano mo.',
     },
     {
       title: 'Ang swap list mo',
       story:
-        'Bago ang shift, habang malinaw pa ang isip niya, isinusulat ni Migo ang swap list niya. Malamig na tubig sa mukha. Twenty push-ups. Lakad papunta sa sari-sari store. Message sa barkada. Sine-save niya ito sa notes ng phone. Alas-otso ng umaga, pagkatapos ng mahabang shift, dumarating ulit ang urge. Hindi na siya nakikipagtalo sa sarili. Sinusunod niya ang listahan: push-ups, malamig na tubig, tulog. Mas mabilis itong gumana kaysa inaasahan niya.',
+        'Bago ang shift, habang malinaw pa ang isip niya, isinusulat ni Migo ang swap list sa notes ng phone. Nasa taas ang malamig na tubig at push-ups, kasi pareho niyang magagawa sa boarding house nang walang nagigising. Dumarating ang urge pagkatapos ng shift, gaya ng dati. Nagpu-push-up siya pero hanggang twelve lang imbes na twenty, naghihilamos sa shared na lababo, at humihiga. Medyo matagal, pero nakakatulog din siya.',
       idea: [
-        'Tinutulak ka ng urge na may gawin, kaya maghanda ng ibang gagawin. Ang swap ay ang gagawin mo imbes na sundin ang urge. Pinakamaganda ang mga swap na nagbabago sa katawan o lugar mo: gumalaw, malamig na tubig, lumabas saglit, kumausap ng tao.',
-        'Piliin na ngayon ang mga swap mo. Mahirap mag-isip sa gitna ng urge, at mas madaling sundin ang listahang ginawa mo na.',
+        'Tinutulak ka ng urge na may gawin, kaya bigyan mo ito ng ibang gagawin. Pinaka-epektibo ang mga swap na nagbabago sa katawan o paligid mo, gaya ng malamig na tubig sa mukha o paglabas ng kwarto.',
+        'Piliin na sila ngayon, habang nakakapag-isip ka pa. Mahirap magdesisyon sa gitna ng urge, at mas madaling basahin na lang ang listahang ginawa mo na.',
       ],
       practice: {
         kind: 'pick',
@@ -243,17 +242,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Subukan minsan ngayong araw ang una mong swap, bago pa dumating ang urge, para kilala na ito ng katawan mo.',
+        'Gawin minsan ngayong araw ang una mong swap habang walang urge, para malaman mo kung gaano ito katagal talaga.',
       carry:
-        'Tandaan ang una mong swap, para handa ito sa oras na kailanganin mo.',
+        'Pagdating ng urge, basahin ang listahan. Nakapagdesisyon ka na kanina.',
     },
     {
       title: 'Planuhin ang mga gabi mo',
       story:
-        'Rest day ni Migo, at dati, pare-pareho ang dulo ng mga rest day na walang ginagawa. Ngayon, may plano muna siya para sa gabi. Nagpo-post siya sa group chat ng barkada: basketball sa barangay court, alas-singko? Tatlo ang nag-oo. Naglalaro siya hanggang bumukas ang ilaw ng court, tapos kumakain sila ng barbecue. Pauwi na sila nang itanong ni Jomar, ang best friend niya, kung bakit ang tahimik niya lately.',
+        'Rest day ni Migo. Dati, iisa lang ang dulo ng mga rest day na walang laman, kaya ngayon, nagpo-post muna siya sa group chat ng barkada: basketball sa barangay court, alas-singko? Tatlo ang nag-oo. Naglalaro siya hanggang bumukas ang ilaw ng court, tapos kumakain sila ng barbecue. Pauwi, tinatanong siya ni Jomar, ang best friend niya, kung bakit ang tahimik niya lately. Sabi ni Migo, dahil sa night shift, na half true naman.',
       idea: [
-        'High-risk ang mga gabing walang ginagawa. Madaling trigger ang pagka-bored, tahimik na kwarto at phone. Kapag may plano ka, may laman na ang mga oras na iyon bago pa ito punuin ng urge.',
-        'Puwedeng maliit lang: magluto ng hapunan, tumawag sa pamilya, maglaro ng basketball, isang oras sa hobby mo. Ang mahalaga, may magandang naghihintay. Kung night shift ka, ganito rin ang gawin sa mga oras mong off.',
+        'Sa free time na walang plano madalas nangyayari ang slip. Napupuno ang mga bakanteng oras ng kung ano ang pinakamalapit, at sa bahay, kadalasan phone iyon.',
+        'Puwedeng ordinaryo lang ang plano. Magluto, o makipagkita sa isang tao nang alas-singko, para may oras kang kailangang nasa ibang lugar. Kung night shift ka, ang gabi mo ay kung kailan natatapos ang shift mo.',
       ],
       practice: {
         kind: 'try',
@@ -269,16 +268,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Ngayong gabi, lumabas ng kwarto mo nang 30 minuto: maglakad, maglaro o bumisita sa isang tao.',
-      carry: 'Bigyan ng plano ang gabi mo bago pa ito punuin ng urge.',
+        'Lumabas ng kwarto nang kalahating oras sa free time mo ngayong araw, sa lugar na may ibang tao.',
+      carry:
+        'Pagdesisyunan na kung para saan ang free time mo bago pa ito magsimula.',
     },
     {
       title: 'Mga naiisip na nagbubukas ng pinto',
       story:
-        'Naglalakad si Migo pauwi mula sa babaan ng jeep pagkatapos ng mabigat na shift nang may maisip siya: "Deserve ko ito pagkatapos ng araw na ito." Parang tama naman. Tapos nakikilala niya ito: naiisip na nagbibigay ng permiso, ang habit na nagsasalita. Sinasagot niya ito gaya ng pagsagot niya sa isang kaibigan: deserve mo nga ng maganda, kaya pumili ng makakatulong din bukas. Dumadaan siya sa carinderia para sa mainit na champorado, dahan-dahan itong kinakain, at umuuwi para matulog.',
+        'Naglalakad si Migo pauwi mula sa babaan ng jeep pagkatapos ng mabigat na shift nang maisip niya, "Deserve ko ito pagkatapos ng araw na ito." Parang tama, at iyon nga ang problema. Ganitong klase ng naiisip ang ginagamit ng habit para makakuha ng permiso. May deserve naman talaga siya pagkatapos ng shift na iyon, kaya dumadaan siya sa carinderia at umoorder ng champorado na may extra tuyo. Nandoon pa rin ang naisip pagdating niya sa bahay. Iniiwan niya ang phone sa tabi ng pinto at naliligo.',
       idea: [
-        'Bago ang slip, madalas may naiisip kang nagbibigay sa iyo ng permiso. Parang makatwiran ito sa sandaling iyon, gaya ng "Isang beses lang" o "Deserve ko ito." Bahagi ng loop ang mga naiisip na ito, at kadalasan lumalabas sila kapag pagod ka o down.',
-        'Kadalasan, sapat na ang mapansin ito para makapag-preno ka. Maghanda ng kalmado at tapat na sagot, gaya ng isasagot mo sa kaibigang nagsabi nito.',
+        '"Isang beses lang." "Deserve ko ito." Kadalasang lumalabas ang ganitong mga naiisip bago mag-slip, lalo na kapag pagod ka o down, at parang makatwiran sila sa sandaling iyon.',
+        'Kapag tinawag mo itong permission thought, kahit sa isip lang, nagkakaroon ng kaunting distansya sa pagitan mo at nito. Tapos sagutin ito gaya ng pagsagot mo sa kaibigang nagsabi nito sa iyo, tapat at walang sermon.',
       ],
       practice: {
         kind: 'pick',
@@ -293,26 +293,26 @@ export const PORN_TL: FreedomPathContent = {
           'Hindi rin naman ako makatulog',
         ],
         replies: [
-          'Sa "isang beses lang" nabubuhay ang habit, at hihina ang urge na ito sa loob ng ilang minuto kung palilipasin mo.',
-          'Deserve mo talaga ang isang magandang bagay pagkatapos ng araw na ito, kaya pumili ng treat na magpapagaan ng pakiramdam mo bukas.',
-          'Para sa sarili mo ito, kaya ang mahalaga ay kung ano ang mararamdaman mo pagkatapos.',
-          'Mananatiling isang slip lang ito kung titigil ka na rito, at nandiyan pa rin ang plano mo kung saan mo ito iniwan.',
-          'Kadalasan, ang pagtingin ang unang hakbang ng loop, at ngayon ang pinakamadaling sandali para lumayo.',
-          'Bumangon ka, lumipat sa ibang kwarto at magbasa muna, kasi kadalasan mas mabilis bumabalik ang antok kapag ganoon.',
+          'Bigyan mo muna ito ng sampung minuto. Ilipat ang phone sa ibang kwarto, tapos tingnan kung nasaan na ang urge pagkatapos.',
+          'May deserve ka naman talaga pagkatapos ng araw na ito. Pumili ng treat na ikatutuwa mo pa rin bukas, gaya ng masarap na pagkain o mahabang ligo.',
+          'Baka nga walang makakaalam. Sinimulan mo ito para sa sarili mong tulog at kapayapaan, at mahalaga iyon kahit walang nakakakita.',
+          'Kung titigil ka na rito, isang slip lang ito, at mas madaling bumangon mula sa isa kaysa sa tatlo.',
+          'Kadalasan, sa pagtingin nagsisimula ang loop. Isang tap lang para isara ang app ngayon.',
+          'Mas tumatagal ang puyat kapag nakahiga ka hawak ang phone. Bumangon, lumipat sa ibang kwarto at magbasa hanggang antukin ka.',
         ],
       },
       mission:
-        'Kapag may naisip kang nagbibigay ng permiso ngayong araw, isulat ito at ang kalmadong isasagot mo.',
+        'I-save sa notes ng phone ang permission thought na pinakamadalas mong marinig, kasama ang sagot mo rito.',
       carry:
-        'Kapag may naiisip na nagbibigay ng permiso, pangalanan ito: habit iyan na nagsasalita.',
+        'Pangalanan ang permission thought kapag narinig mo ito, at sagutin ito gaya ng isang kaibigan.',
     },
     {
       title: 'Lumapit sa mga tao',
       story:
-        'Sa rest day niya, napapansin ni Migo kung gaano na katahimik ang buhay niya. Iba ang shift ng mga boardmate niya, at nasa Bohol ang pamilya niya. Inililista niya ang mga puwede niyang lapitan: si Jomar, ang kuya Jun niya, isang e-coach. Tapos tinatawagan niya ang kuya niya para magkuwentuhan lang, tungkol sa basketball at sa bagong aso ng nanay nila. Kalahating oras silang nagtatawanan. Nasa isip pa rin niya ang tanong ni Jomar sa court.',
+        'Sa rest day niya, binibilang ni Migo kung ilang tao ang talagang nakausap niya ngayong linggo, bukod sa mga caller. Dalawa. Iba ang shift ng mga boardmate niya, at nasa Bohol ang pamilya niya. Tinatawagan niya ang kuya Jun niya, na nagda-drive kaya sampung minuto lang sila nakapag-usap, karamihan tungkol sa bagong aso ng nanay nila. Pagkatapos, tina-tap niya sina Jomar at Jun sa listahan niya. Hindi pa niya alam kung ano ang sasabihin niya sa kanila.',
       idea: [
-        'Madalas, pinupunan ng porn ang isang puwang: pagiging lonely, pagka-bored, o stress na walang malabasan. Mas napupunan ito ng mga tao. Kapag ramdam mong kilala ka at may nagmamalasakit sa iyo, natutugunan ang kailangang saglit lang tinatakpan ng habit.',
-        'Lumalakas ang habit sa paglilihim, at humihina ito kapag may koneksyon ka sa iba. Magsimula sa pagpangalan sa mga puwede mong lapitan. Kahit kwentuhan lang tungkol sa kahit ano, bilang na iyon.',
+        'Kadalasan, porn ang pumapalit sa mga tao. Kapag madalas kang mag-isa, puwedeng lumipas ang ilang araw nang walang totoong kwentuhan, at laging nandiyan ang phone.',
+        'Ilista muna kung sino ang puwede mong lapitan, tapos kausapin ang isa sa kanila tungkol sa kahit ano, laro man o kung ano ang kinain mo. Sa umpisa, mas nakakatulong ang madalas na kwentuhan kaysa sa malalim.',
       ],
       practice: {
         kind: 'pick',
@@ -330,17 +330,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Mag-message ngayong araw sa isang tao sa listahan mo, kahit tungkol sa kahit ano.',
+        'I-text ngayong araw ang isang tao sa listahan mo, tungkol sa kahit anong hindi trabaho.',
       carry:
-        'Mas napupunan ng mga tao ang kailangang saglit lang tinatakpan ng habit.',
+        'Matagal nang pinapalitan ng porn ang mga tao. Ibigay ngayong araw ang kaunting oras na iyon sa totoong tao.',
     },
     {
       title: 'Magsabi sa isang tao',
       story:
-        'Pagkatapos ng basketball, nakaupo sina Migo at Jomar sa labas ng sari-sari store, may tig-isang malamig na softdrinks. Kumakabog ang dibdib ni Migo. "Bai, may sinusubukan akong itigil. Porn. Sinisira nito ang tulog ko." Dahan-dahang tumatango si Jomar. "Respect, bai. Pinagdaanan ko rin \'yan. Gusto mo, kumustahin kita linggo-linggo?" Natatawa si Migo, halatang nakahinga nang maluwag. Pauwi sa ilalim ng mga streetlight, parang lumiit nang kaunti ang habit.',
+        'Pagkatapos ng basketball, nakaupo sina Migo at Jomar sa labas ng sari-sari store, may tig-isang malamig na softdrinks. Kumakabog ang dibdib ni Migo. "Bai, may sinusubukan akong itigil. Porn. Sinisira nito ang tulog ko." Tumatango si Jomar. "Same, bai, ilang taon na ang nakaraan. Gusto mo, kumustahin kita linggo-linggo?" Umoo agad si Migo bago pa niya maatrasan. Tapos nagtatalo sila tungkol sa laro ng Ginebra hanggang magsara ang tindahan.',
       idea: [
-        'Lumalaki ang hiya kapag itinatago. Kapag nagsabi ka sa isang taong pinagkakatiwalaan mo, kahit kaunti lang, kadalasan gumagaan ang dala mo, at parang lumiliit ang habit.',
-        'Ikaw ang pipili kung gaano karami ang ikukuwento mo. Sapat na ang "May habit akong sinusubukang itigil." Nakakatulong ang lingguhang check-in, kahit isang text lang, sa mga araw na gusto mo nang huminto.',
+        'Kapag sikreto, mag-isa mo itong dala, at kadalasan iyon ang nagpapatuloy sa habit. Mas madaling manatili sa pagbabago kapag may isang taong pinagkakatiwalaan mo na nakakaalam.',
+        'Ikaw ang bahala kung gaano karami ang sasabihin. Sapat na ang "May habit akong sinusubukang itigil, puwede mo ba akong kumustahin?" Pinakamalaki ang tulong ng lingguhang text mula sa taong nakakaalam sa mga araw na gusto mo nang sumuko.',
       ],
       practice: {
         kind: 'try',
@@ -355,16 +355,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Sabihan ngayong araw ang isang taong pinagkakatiwalaan mo, sa sarili mong salita, na may habit kang inaayos.',
-      carry: 'Lumiliit ang hiya kapag may pinagkakatiwalaan kang nakakaalam.',
+        'Pumili ng isang taong pinagkakatiwalaan mo at sabihin sa kanya na may habit kang inaayos. Ikaw ang bahala kung gaano karami.',
+      carry:
+        'Mas mahirap ituloy ang habit kapag may isang taong pinagkakatiwalaan mo na nakakaalam nito.',
     },
     {
       title: 'Pinakamahirap ang gabi',
       story:
-        'Alas-otso ng umaga nagsisimula ang gabi ni Migo, mataas na ang araw. Ngayon, gumagawa siya ng totoong sleep routine para rito: maitim na telang naka-pin sa bintana, murang alarm clock galing mall, ang phone sa shelf sa tabi ng pinto, at sampung minuto sa librong papel. Unang beses ito sa loob ng ilang linggo na anim na oras siyang tuloy-tuloy na nakatulog, at gumising siyang gutom at malinaw ang isip.',
+        'Alas-otso ng umaga nagsisimula ang gabi ni Migo, mataas na ang araw. Nagpi-pin siya ng lumang madilim na kumot sa bintana at bumibili ng murang alarm clock sa mall para manatili sa shelf ang phone. Sa kama, binabasa niya ang lumang mystery novel ng isang boardmate at umaabot sa apat na pahina. Dalawang beses siyang nagigising sa ingay ng tricycle, pero mga limang oras pa rin ang tulog niya.',
       idea: [
-        'Para sa maraming tao, ang pinaka-risky na oras ay bago matulog, hatinggabi man o alas-otso ng umaga pagkatapos ng night shift. Pagod ka, tahimik ang kwarto, at nandiyan lang ang phone. Mas hirap tumanggi ang pagod na utak.',
-        'Doble ang tulong ng kalmadong routine bago matulog: mas maayos ang tulog mo, at mas kaunti ang pagkakataon ng urge. Hayaang para sa tulog lang ang kama mo, at malayo sa abot ang phone.',
+        'Para sa maraming tao, pinaka-risky ang kalahating oras bago matulog, hatinggabi man iyon o alas-otso ng umaga. Pagod ka, at nandiyan lang ang phone. Mas mahirap tumanggi sa kahit ano kapag pagod.',
+        'Kaya doble ang trabaho ng routine bago matulog. Tinutulungan ka nitong makatulog, at inilalayo nito ang phone sa kama. I-charge ito nang malayo sa abot mo, at gumamit ng ibang alarm.',
       ],
       practice: {
         kind: 'pick',
@@ -381,17 +382,16 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Mamayang gabi, bitawan ang phone 30 minuto bago patayin ang ilaw, at gumawa muna ng isang kalmadong bagay.',
-      carry:
-        'Para sa tulog lang ang kama mo. Bigyan ng sariling puwesto ang phone mo.',
+        'Kalahating oras bago ka matulog, ilagay ang phone sa charger at gumawa ng kahit anong walang screen.',
+      carry: 'May sariling puwesto ang phone mo para matulog, malayo sa kama.',
     },
     {
       title: 'Ipawis ang stress',
       story:
-        'May bagong account sa trabaho, at mas mahirap na ang targets. Pagkatapos ng shift, halos nasa tenga na ang mga balikat ni Migo sa tensyon. Kilala na niya ang feeling na ito: stress na naghahanap ng labasan. Imbes na dumiretso sa kama, bumababa siya ng jeep nang dalawang stop na mas maaga at naglalakad pauwi. Sa kwarto, twenty squats ang ginagawa niya. Pagkahiga niya, nailabas na niya ang stress sa ibang paraan.',
+        'May bagong account sa trabaho, at tumaas ang targets. Pagkatapos ng shift, halos nasa tenga na ang mga balikat ni Migo, at gustong-gusto niyang hawakan ang phone. Bumababa siya ng jeep nang dalawang stop na mas maaga at naglalakad pauwi sa init. Mas kaunti ang naitulong nito kaysa inaasahan niya. Sa kwarto, twenty squats ang ginagawa niya, tapos humihiga siya nang naninigas pa rin ang balikat, nasa shelf ang phone.',
       idea: [
-        'Naiipon ang stress sa katawan, at parang paraan ang habit para mailabas ito. Mas epektibo rito ang paggalaw ng katawan. Kahit maikling lakad, kaya nitong pababain ang stress at pahinain ang urge.',
-        'Puwede kahit walang gym. Squats sa kwarto, lakad-lakad sa labas, o pag-akyat sa hagdan sa trabaho, bilang lahat iyan.',
+        'Naiipon ang stress sa katawan bilang tensyon, at isa ang habit sa mga paraan mo para mailabas ito. Nagagawa rin iyon ng paggalaw, at hindi bumibigat ang loob mo pagkatapos. Kayang pahinain ng sampung minutong lakad ang urge, kahit hindi nito laging napapawala.',
+        'Gamitin kung ano ang nandiyan, gaya ng squats sa tabi ng kama o ng hagdan sa trabaho.',
       ],
       practice: {
         kind: 'try',
@@ -410,15 +410,15 @@ export const PORN_TL: FreedomPathContent = {
       mission:
         'Pagkatapos ng trabaho o klase ngayong araw, gumalaw nang 15 minuto bago ka umupo sa bahay.',
       carry:
-        'Kapag naiipon ang stress ngayong araw, gumalaw muna bago magdesisyon.',
+        'Kapag umaakyat na ang balikat mo ngayong araw, gumalaw muna bago magdesisyon.',
     },
     {
       title: 'Sakyan ulit ang alon',
       story:
-        'Rest day, alas-dos ng madaling-araw. Akala pa rin ng body clock ni Migo ay may pasok, kaya hindi siya makatulog. Habang nag-i-scroll, nakikita niya ang picture ng ex niya na may bago nang kasama. Malakas at mabilis dumating ang urge. Sinisimulan niya ang pagsakay sa alon, umuupo sa sahig, at humihinga. Umaabot ito sa pinakamataas bandang ikatlong minuto, at tuloy lang siya sa paghinga. Naghihilamos siya ng malamig na tubig at nagte-text kay Jomar: "Rough night. Nakaraos." Pagsapit ng alas-tres, lumipas na ito.',
+        'Rest day, alas-dos ng madaling-araw, at akala pa rin ng body clock ni Migo ay nasa trabaho siya. Habang nag-i-scroll, nakikita niya ang picture ng ex niya na may bago nang kasama, at malakas na dumarating ang urge. Binubuksan niya ang pagsakay sa alon at umuupo sa sahig. Umaabot ito sa tuktok bandang ikatlong minuto, tapos nananatili roon nang mas matagal kaysa gusto niya. Naghihilamos siya, nagte-text kay Jomar ng "rough night," at gising pa rin siya pagsapit ng alas-kuwatro.',
       idea: [
-        'Bawat urge na nalalampasan mo, may natututunan ang utak mo: tumataas ang feeling na ito, umaabot sa pinakamataas, tapos lumilipas, at walang masamang nangyayari kapag hinayaan mo lang.',
-        'Tumitibay ang aral na iyan habang nagpa-practice ka. Napapansin ng maraming tao na habang tumatagal, mas madalang dumating ang urge at mas mabilis itong lumipas. Sakyan ulit ang alon ngayong araw, ngayon na o sa susunod na may urge.',
+        'Mas malakas ang ibang urge, kadalasan kapag may tumama, gaya ng picture ng ex o pangit na call. Ganoon din gumagana ang alon sa mga iyon, pero puwedeng mas matagal itong manatili sa tuktok.',
+        'Bawat urge na nalalampasan mo, humihina nang kaunti ang kapit ng habit. Sa paglipas ng mga linggo, maraming nakakaranas na mas madalang dumating ang urge at mas mabilis lumipas, pero may mabibigat na araw pa rin.',
       ],
       practice: {
         kind: 'tool',
@@ -427,17 +427,17 @@ export const PORN_TL: FreedomPathContent = {
           'Sakyan ulit ang alon, ngayon na o sa susunod na may dumating na urge.',
       },
       mission:
-        'Sakyan ang alon sa susunod na may urge, at pansinin ang sandaling umabot ito sa pinakamataas.',
+        'Sa susunod na urge, tingnan ang orasan kapag pinakamalakas ito, at ulit kapag bumaba na.',
       carry:
-        'Bawat urge na nalalampasan mo ay isang hakbang, at bilang ang bawat hakbang.',
+        'Puwedeng magtagal sa tuktok ang malakas na urge, at bababa pa rin ito.',
     },
     {
       title: 'Ang kailangan para maging totoong close',
       story:
-        'Break ni Migo, alas-tres ng madaling-araw, at kasabay niyang kumain si Lea mula sa kabilang team. Nagkukuwentuhan sila tungkol sa probinsya, sa mga nakababatang kapatid ni Lea, sa plano ni Migo na mag-ipon para sa maliit na negosyo. Nakikinig siya at nagtatanong pa, at tumatawa si Lea sa mga corny niyang joke. Walang nagmamadali. Pabalik sa desk, alam na niya ang gusto niyang madagdagan: totoong kwentuhan, at pagiging close na pareho silang nagbibigay.',
+        'Break ni Migo, alas-tres ng madaling-araw, at kasabay niyang kumain si Lea mula sa kabilang team. Kinukuwento ni Lea ang mga nakababata niyang kapatid sa Dumaguete, at tanong nang tanong si Migo hanggang lumampas nang apat na minuto ang break. Tinitingnan siya nang masama ng team lead niya. Wala pang ideya si Migo kung gusto siya ni Lea o mahilig lang talaga itong magkuwento, at hindi siya nagmamadaling alamin.',
       idea: [
-        'Puwedeng tahimik na hubugin ng porn ang inaasahan natin sa mga tao: na instant ang pagiging close, one-sided, at laging nandiyan kapag gusto mo. Mas mabagal ang takbo ng totoong relationships.',
-        'Lumalago ang totoong pagiging close mula sa tiwala, respeto, pag-uusap, pakikinig, at pagmamalasakit sa nararamdaman ng iba. Kapag alam mo ang gusto mo sa mga tao, may gusto kang abutin, bukod sa may gusto kang iwan.',
+        'Puwedeng hubugin ng porn ang inaasahan mo sa mga tao nang hindi mo namamalayan. Sa screen, instant ang pagiging close at one-way lang. Sa totoong tao, buwan ang inaabot, at may sarili silang mood at opinyon.',
+        'Makakatulong na alam mo kung ano ang gusto mo sa mga tao, para may naghihintay sa kabilang side ng pagtigil mo.',
       ],
       practice: {
         kind: 'pick',
@@ -455,17 +455,16 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Magkaroon ng isang totoong kwentuhan ngayong araw: magtanong sa isang tao at pakinggan ang buong sagot niya.',
-      carry:
-        'Dahan-dahang lumalago ang totoong pagiging close, at sulit itong hintayin.',
+        'Magtanong ng totoong tanong sa isang tao ngayong araw, at hayaan siyang matapos bago ka magsalita.',
+      carry: 'Matagal makilala ang totoong tao, at normal iyon.',
     },
     {
       title: 'Guilt at hiya',
       story:
-        'Araw ng sweldo. Pagkatapos ng shift, nag-iinuman ang team, at alas-diyes na ng umaga nakakauwi si Migo, pagod at medyo lasing. Dinadala niya ang phone sa kama. Nag-slip siya. Paggising niya, sumisigaw ang hiya: "Hindi ka na magbabago, kaya bakit pa?" Napapansin niya ito. Iba ang tunog ng guilt: "Hindi ko gusto ang pinili ko, at kita ko kung saan ito nanggaling." Tina-tap niya ang "Mabigat ang araw ko." Nasa 14 pa rin ang total niya.',
+        'Araw ng sweldo. Nag-iinuman ang team pagkatapos ng shift, at alas-diyes na ng umaga nakakauwi si Migo, pagod at medyo lasing. Dinadala niya ang phone sa kama, at nag-slip siya. Alas-tres na siya nagigising, masakit ang ulo, at may boses na nagsasabing "Hindi ka na magbabago." Umiinom muna siya ng isang basong tubig, tapos sinasagot ito: "Hindi ko gusto ang ginawa ko, at kita ko na ang inuman ang nagdala roon." Tina-tap niya ang "Mabigat ang araw ko." Nasa 14 pa rin ang total niya.',
       idea: [
-        'Sabi ng guilt, "May nagawa akong mali." Sabi ng hiya, "May mali sa akin." Puwede kang gabayan ng guilt papunta sa mas mabuting desisyon. Ang hiya naman, nagtutulak sa tao na magtago, at ang pagtatago ang nagpapalakas sa habit.',
-        'Kapag mabait ka sa sarili mo pagkatapos madapa, mas malaki ang tsansang magbago ka. Kausapin ang sarili mo gaya ng pagkausap mo sa isang mabuting kaibigang talagang nagsisikap.',
+        'Sabi ng guilt, "May nagawa akong mali," at puwede ka nitong ituro sa dapat mong gawin sa susunod. Sabi ng hiya, "May mali sa akin," at kadalasan pinagtatago lang nito ang tao, na lalong nagpapatuloy sa habit.',
+        'Mas mabilis bumalik sa track ang mga taong hindi masyadong mabagsik sa sarili pagkatapos madapa. Kausapin ang sarili mo gaya ng pagkausap mo sa kaibigang nagkuwento sa iyo ng parehong bagay.',
       ],
       practice: {
         kind: 'pick',
@@ -481,17 +480,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Bago matulog mamayang gabi, sabihin nang malakas sa sarili mo ang isang mabait na linya, gaya ng sasabihin mo sa kaibigan.',
+        'Bago matulog, basahin nang malakas ang isa sa mga linyang pinili mo, kahit awkward.',
       carry:
-        'Kausapin ang sarili mo ngayong araw gaya ng pagkausap mo sa kaibigang nagsisikap.',
+        'Gamitin sa sarili ang boses na gagamitin mo sa kaibigang nag-slip.',
     },
     {
       title: 'Mga high-risk na oras',
       story:
-        'Binabalikan ni Migo kung ano ang nagdala sa mabigat niyang araw: inuman, walang plano, phone sa kama. Gumagawa siya ng if-then plans para mismo sa mga sandaling iyon: "Kung nakainom ako, sa tabi ng pinto matutulog ang phone ko." "Kung may pangit na call, maglalakad muna ako bago umuwi." Sinasabi niya nang malakas ang una sa tahimik niyang kwarto. Parang ang weird, kaya inuulit niya ito.',
+        'Binabalikan ni Migo kung ano ang nagdala sa mabigat na araw, at karamihan ay ang inuman at ang phone sa kama. Gumagawa siya ng dalawang if-then plan para mismo sa mga sandaling iyon. "Kung nakainom ako, sa tabi ng pinto matutulog ang phone ko." "Kung may pangit na call, maglalakad muna ako bago umuwi." Sinasabi niya nang malakas ang una sa tahimik niyang kwarto, at ang weird ng pakiramdam. Dalawang linggo pa bago ang susunod na sweldo, at nagse-set siya ng reminder na nandoon ang plano.',
       idea: [
-        'Pinagdudugtong ng if-then plan ang isang risky na sandali at ang gagawin na pinili mo na nang maaga: "Kung mag-isa ako ngayong gabi, may tatawagan ako." Desidido ka na, kaya mas madaling gawin ang tama.',
-        'Gumawa ng plano para sa mga sandaling na-tap mo noong day 2. Pagdating ng sandaling iyon, susundin mo na lang ang plano imbes na makipagtalo sa urge.',
+        'Pinagdudugtong ng if-then plan ang isang risky na sandali at isang gagawin na pinili mo na nang maaga: "Kung mag-isa ako ngayong gabi, may tatawagan ako." Parang sobrang simple, pero gumagana ito sa maraming tao, kasi nakapagdesisyon ka na kanina, habang kalmado ka.',
+        'Magsimula sa mga sandaling na-tap mo noong day 2, at gumawa ng isang plano para sa bawat isa.',
       ],
       practice: {
         kind: 'pick',
@@ -508,17 +507,17 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Sabihin nang malakas ang pinakamahalagang if-then plan mo minsan ngayong araw, sa lugar kung saan mo ito kakailanganin.',
+        'Tumayo sa lugar kung saan kadalasang nangyayari ang pinaka-risky mong sandali, at sabihin doon ang pinakamahalagang if-then plan mo.',
       carry:
         'Pagdating ng sandali, sundin ang plano imbes na makipagtalo sa urge.',
     },
     {
       title: 'Punuin ang puwang',
       story:
-        'Dahil mas maayos na ang tulog, may mga oras na si Migo na dati ay nasasayang. Sumasali siya sa barangay basketball league kasama si Jomar, at nagsisimula ng libreng online course sa spreadsheets, isang oras bago ang bawat shift, umaasang maging team lead balang araw. Sa rest day, nagluluto siya ng adobo para sa mga boardmate niya. Napupuno ang mga bakanteng oras ng mga bagay na pinili niya, at lumiliit ang puwang para bumalik ang lumang habit.',
+        'Dahil mas maayos na ang tulog, may mga oras na si Migo na dati ay nasasayang. Sumasali siya sa barangay basketball league kasama si Jomar at nagsisimula ng libreng online course sa spreadsheets bago ang bawat shift, kasi may team lead spot na magbubukas sa March. Mas boring ang course kaysa inaasahan niya. Natatapos niya ang unang module sa ikatlong subok, salamat sa kape.',
       idea: [
-        'Habang lumiliit ang oras na kinukuha ng habit, may naiiwang puwang. Kapag walang pumuno rito, kadalasang hinihila pabalik ng pagka-bored ang lumang habit.',
-        'Isipin ang mga gusto mong subukan pero hindi mo nagawa dahil walang oras: isang skill, sport, project, mas maraming oras kasama ang mga kaibigan. Isa sa pinakamagandang paraan para manatiling maliit ang habit ay ang buhay na nae-enjoy mo.',
+        'Kapag nabawasan ang porn, lumuluwag ang oras mo, madalas higit pa sa inaasahan. Kapag nanatiling bakante ang oras na iyon, kadalasang hinihila pabalik ng pagka-bored ang lumang habit.',
+        'Punuin ito nang sadya ng bagay na may kaunting effort, gaya ng sport o course, at ilagay ito sa calendar para talagang mangyari.',
       ],
       practice: {
         kind: 'pick',
@@ -535,21 +534,21 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Maglaan ng 20 minuto ngayong araw para sa isang bagay na gusto mong madagdagan sa buhay mo, at gawin ito.',
+        'Maglagay ng twenty minutes sa calendar mo ngayong araw para sa isang bagay na pinili mo, at sundin ang schedule na iyon.',
       carry:
         'Ibigay ang ilan sa oras na nabawi mo sa isang bagay na mahalaga sa iyo.',
     },
     {
       title: 'Ano ang nagbabago',
       story:
-        'Nangungumusta si Jomar gaya ng pangako niya: "Kumusta na, bai?" Nag-iisip muna si Migo bago sumagot. Anim na oras na ang tulog niya sa karamihan ng araw. Dumarating pa rin ang urge, at mas mabilis na itong lumilipas. Sabi ng boardmate niya, hindi na siya masyadong mukhang zombie. Pumayag si Lea na mag-coffee sila ngayong weekend. "Mas okay na," reply niya. "Natututo pa." Nagse-send si Jomar ng basketball at thumbs up, at nakangiting pumapasok si Migo sa trabaho.',
+        'Nangungumusta si Jomar gaya ng pangako niya: "Kumusta na, bai?" Kailangan pang pag-isipan ni Migo. Anim na oras na ang tulog niya sa karamihan ng araw, at dumarating pa rin ang urge pero mas mabilis nang lumilipas. Pumayag si Lea na mag-coffee sila ngayong weekend, na sinusubukan niyang huwag masyadong isipin. "Mas okay na," type niya, tapos binubura at pinapalitan ng "Okay naman, mostly." Nagre-reply si Jomar ng thumbs up at basketball meme.',
       idea: [
-        'Madaling hindi mapansin ang pagbabago kapag nasa gitna ka nito. Mas naaalala ng isip ang mahihirap na araw at nalalaktawan ang magagandang araw.',
-        'Kaya hanapin kung ano ang naiba, kahit kaunti: isang gabing naging maayos, isang umagang mas may energy ka, isang urge na nalampasan mo. Kapag napapansin mo ang progress, may dahilan kang magpatuloy.',
+        'Mahirap makita ang pagbabago kapag nasa gitna ka nito. Tumatatak sa isip ang mabibigat na araw, at naghahalo-halo na lang ang mga ordinaryong magandang araw.',
+        'Kaya sadyang tingnan. Ikumpara ang isang normal na umaga ngayon sa isang umaga noong unang linggo, o bilangin ang mga urge na nalampasan mo. May mga gumanda na, at may mga hindi pa gumagalaw.',
       ],
       practice: {
         kind: 'pick',
-        prompt: 'Ano ang napansin mo? I-tap kahit ano, kahit maliit.',
+        prompt: 'Ano na ang naiba? I-tap kahit ano, kahit maliit.',
         options: [
           'Mas maayos ang tulog',
           'Mas naka-focus',
@@ -563,22 +562,22 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Bago matulog mamayang gabi, isulat ang tatlong maliit na pagbabagong napansin mo mula day 1.',
+        'Sa papel, ilista ang kahit anong naiba mula day 1, kahit isang linya lang.',
       carry:
-        'Pansinin ang isang magandang bagay ngayong araw, gaano man kaliit, at bilangin ito.',
+        'Maghanap ng isang bagay ngayong araw na mas madali na kaysa tatlong linggo ang nakaraan.',
     },
     {
       title: 'Mga maagang warning sign',
       story:
-        'Inaatras nang dalawang oras ang shift ni Migo, at nagugulo ang tulog niya. Sa loob ng tatlong araw, napapansin niya ang mga lumang sign: puyat sa kaka-phone, dalawang beses nang hindi sumipot sa basketball, sinasabi sa sarili na okay lang. Walang slip, mga sign lang. Maaga siyang kumikilos: balik ang phone sa tabi ng pinto, message kay Jomar, laro sa court nang alas-singko. Pagsapit ng weekend, ayos na ulit. Sampung minuto lang ang kinailangan para mahuli ito nang maaga.',
+        'Inaatras nang dalawang oras ang shift ni Migo, at nagugulo ang tulog niya. Sa loob ng tatlong araw, nasa kama na ulit ang phone, at dalawang beses na siyang hindi sumipot sa basketball, sinasabi kay Jomar na busy siya. Hindi pa siya nagsi-slip. Ibinabalik niya ang phone sa shelf at sinasabi kay Jomar ang totoong dahilan. Magulo pa rin ang tulog niya sa halos buong linggo dahil sa bagong schedule.',
       idea: [
-        'Bihirang magsimula ang slip sa mismong sandaling nangyari ito. Kadalasan, nagsisimula ito ilang oras o araw bago pa, sa maliliit na pagbabago: mas napupuyat, naglilihim, lumalayo sa mga tao. Ito ang mga maagang warning sign.',
-        'Kapag kilala mo ang sa iyo, makakakilos ka nang maaga, habang madali pa. Kapag may napansin kang sign, buksan ang plano mo: isang swap, isang tawag, mas maagang tulog.',
+        'Karamihan ng slip, nagsisimula ilang araw bago pa mangyari, sa mga pagbabagong mukhang harmless, gaya ng mas napupuyat o naghahanap ng dahilan para hindi sumipot. Ito ang mga maagang warning sign, at may sarili kang bersyon nito.',
+        'Mas madali silang harapin kaysa sa urge na nasa full strength na. Kapag may nakita kang sign, buksan ang plano mo at gawin ang unang nakalista.',
       ],
       practice: {
         kind: 'pick',
         kit: 'signs',
-        prompt: 'I-tap ang mga sign na gusto mong mapansin nang maaga.',
+        prompt: 'I-tap ang mga sign na gusto mong mahuli nang maaga.',
         options: [
           'Napupuyat sa kaka-phone',
           'Itinatago ang ginagawa ko',
@@ -591,27 +590,27 @@ export const PORN_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Ikuwento ngayong araw sa isang taong pinagkakatiwalaan mo ang isa sa mga warning sign mo, para matanong ka niya tungkol dito.',
+        'Sabihin sa isang taong pinagkakatiwalaan mo ang isa sa mga warning sign mo, para alam niya kung ano ang itatanong.',
       carry:
-        'Kapag maaga mong napansin ang warning sign, senyales iyon na buksan ang plano mo.',
+        'Kapag maaga mong nakita ang warning sign, senyales iyon na buksan ang plano mo.',
     },
     {
       title: 'Ang plano mo',
       story:
-        'Day 21. Sa break niya, binabasa ni Migo ang planong binuo niya: mga dahilan niya, mga trigger, mga swap, at pangalan ni Jomar. Sini-screenshot niya ito at kinokopya ang mga swap sa isang card para sa wallet niya. Nakalagay sa total niya: 19 porn-free na araw. Dalawang araw ang naging mabigat, at may natutunan siya sa pareho. Dumarating pa rin ang urge. Mas maayos na ang tulog niya, mas madalas siyang tumawa, at may coffee sila ni Lea ngayong weekend. Natututo pa rin siya, at alam niya ang susunod na gagawin.',
+        'Day 21. Sa break niya, binabasa ni Migo ang planong binuo niya at kinokopya ang mga swap sa likod ng lumang payslip para sa wallet niya. Nakalagay sa total niya: 19 porn-free na araw. Ang dalawang mabigat na araw ay isang pangit na call at isang sweldo, at pareho nang nasa plano. Dumarating pa rin ang urge pagkatapos ng mabibigat na shift. Sa Sabado ang coffee nila ni Lea, at dalawang beses na siyang nagpalit ng desisyon kung anong shirt ang isusuot.',
       idea: [
-        'Balikan ang 21 araw na ito. Nakita mo ang mga dahilan mo, ang mga trigger mo, ang mga swap mo, at ang mga taong puwede mong lapitan. Totoong pagsisikap iyan, anuman ang naging itsura ng mga araw.',
-        'Puwede pa ring dumating ang urge, at may plano ka na para rito. Itabi ito malapit sa iyo. Kung mag-slip ka, bumalik sa plano. Bilang pa rin ang mga porn-free na araw mo, at walang nare-reset.',
+        'Ang plano sa baba ay lahat ng tina-tap mo sa loob ng tatlong linggo, mula sa mga dahilan mo hanggang sa mga taong puwede mong i-text. Pinakamabisa ito kapag binabasa mo rin sa mga ordinaryong araw, bago mo pa ito kailanganin.',
+        'Darating pa rin ang urge nang ilang panahon, lalo na pagkatapos ng mabibigat na araw at puyat. Kung mag-slip ka, buksan ang plano at hanapin ang sandaling hindi nito nasakop. Bilang pa rin ang mga porn-free na araw mo, at walang nare-reset.',
       ],
       practice: {
         kind: 'plan',
         prompt:
-          'Ito ang planong binuo mo. Basahin ito nang buo, at balikan kahit kailan mo ito kailanganin.',
+          'Ito ang planong binuo mo. Basahin ito nang isang beses ngayon, mula umpisa hanggang dulo.',
       },
       mission:
-        'I-save ang plano mo ngayong araw: i-screenshot ito o kopyahin sa isang card na ilalagay mo sa wallet.',
+        'I-screenshot ang plano mo, o kopyahin ang mga swap sa isang card na kasya sa wallet mo.',
       carry:
-        'Handa na ang plano mo. Bawat pagbalik mo rito ay isang hakbang pasulong.',
+        'Sa isang mabigat na gabi, buksan muna ang plano bago ang kahit ano.',
     },
   ],
 };

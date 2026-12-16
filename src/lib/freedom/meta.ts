@@ -46,31 +46,31 @@ export const FREEDOM_META: Record<
       name: 'Freedom from anxiety',
       short: 'Anxiety',
       promise:
-        'Calm your body, check your worries and face what you avoid, a few minutes a day.',
+        'What to do when your chest goes tight, and how to get back to what anxiety made you skip.',
     },
     overthinking: {
       name: 'Freedom from overthinking',
       short: 'Overthinking',
       promise:
-        'Step out of the loops in your head, a few minutes a day for 21 days.',
+        'Catch the loops that replay at 2 a.m., and get out of them faster.',
     },
     'guilt-and-shame': {
       name: 'Freedom from guilt and shame',
       short: 'Guilt and shame',
       promise:
-        "Own what's yours, make right what you can, and stop treating yourself as a verdict.",
+        'Make right what you can, and stop treating yourself as a verdict.',
     },
     unforgiveness: {
       name: 'Freedom from unforgiveness',
       short: 'Unforgiveness',
       promise:
-        'Set down an old hurt for your own peace, at your pace, with boundaries that keep you safe.',
+        'Put down an old hurt for your own peace, at your own pace, and keep your boundaries.',
     },
     porn: {
       name: 'Freedom from porn',
       short: 'Porn',
       promise:
-        'Ease the grip of a habit you want to leave, with small daily steps and no resets.',
+        'Loosen a habit you want to leave. A slip never sends you back to day 1.',
     },
   },
   tl: {
@@ -78,31 +78,31 @@ export const FREEDOM_META: Record<
       name: 'Lumaya sa anxiety',
       short: 'Anxiety',
       promise:
-        'Pakalmahin ang katawan, suriin ang worries, harapin ang iniiwasan. Ilang minuto kada araw.',
+        'Ang gagawin kapag sumisikip ang dibdib mo, at paano bumalik sa mga iniwasan mo dahil sa anxiety.',
     },
     overthinking: {
       name: 'Lumaya sa overthinking',
       short: 'Overthinking',
       promise:
-        'Lumabas sa mga loop sa isip mo, ilang minuto lang kada araw sa loob ng 21 araw.',
+        'Mahuli ang mga loop na umuulit nang alas-dos ng madaling-araw, at makalabas dito nang mas mabilis.',
     },
     'guilt-and-shame': {
       name: 'Lumaya sa guilt at hiya',
       short: 'Guilt at hiya',
       promise:
-        'Panindigan ang sa iyo, ayusin ang kaya mo, at tigilan ang paghatol sa sarili.',
+        'Ayusin ang kaya mong ayusin, at tigilan ang paghatol sa sarili.',
     },
     unforgiveness: {
       name: 'Lumaya sa sama ng loob',
       short: 'Sama ng loob',
       promise:
-        'Bitawan ang lumang sakit para sa sarili mong kapayapaan, sa sarili mong bilis.',
+        'Bitawan ang lumang sakit para sa kapayapaan mo, sa sarili mong bilis, nang buo ang boundaries mo.',
     },
     porn: {
       name: 'Lumaya sa porn',
       short: 'Porn',
       promise:
-        'Luwagan ang kapit ng habit na gusto mo nang iwan. Maliliit na hakbang, walang reset.',
+        'Luwagan ang kapit ng habit na gusto mo nang iwan. Hindi ka ibabalik ng isang slip sa day 1.',
     },
   },
 };

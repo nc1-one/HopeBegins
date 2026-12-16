@@ -766,11 +766,11 @@ const rowArrowClass =
 const FREEDOM_HOME: Record<'en' | 'tl', { title: string; lead: string }> = {
   en: {
     title: 'Freedom, a few minutes a day',
-    lead: 'Five 21-day paths: anxiety, overthinking, guilt and shame, unforgiveness, and porn. A story, one small step and a check-in each day, saved on your phone. A missed day or a slip never sends you back to the start.',
+    lead: 'Five 21-day paths: anxiety, overthinking, guilt and shame, unforgiveness, and porn. Each follows one person through the same thing, and it all stays on your phone. Miss a day or slip, and you carry on from where you stopped.',
   },
   tl: {
     title: 'Freedom, ilang minuto bawat araw',
-    lead: 'Limang 21-araw na path: anxiety, overthinking, guilt at hiya, sama ng loob, at porn. Isang kuwento, isang maliit na hakbang at check-in bawat araw, naka-save sa phone mo. Walang balik sa simula kapag may na-miss na araw o nadulas ka.',
+    lead: 'Limang 21-araw na path: anxiety, overthinking, guilt at hiya, sama ng loob, at porn. Sinusundan ng bawat isa ang isang taong dumadaan sa parehong laban, at nasa phone mo lang ang lahat. Kapag may na-miss kang araw o nag-slip ka, ituloy mo lang kung saan ka huminto.',
   },
 };
 

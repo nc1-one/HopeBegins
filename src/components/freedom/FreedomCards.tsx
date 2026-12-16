@@ -17,7 +17,7 @@ import {
 } from '@/lib/freedom/types';
 import { nextDay, useFreedomProgress } from '@/lib/freedom/progress';
 import { analyticsService } from '@/services/analyticsService';
-import { FreedomScene } from './FreedomScene';
+import { FreedomPicture } from './FreedomPicture';
 import { freedomCellClass } from './grid';
 
 /** One path as a card: its picture as it stands, its name, where they are. */
@@ -50,7 +50,7 @@ export function FreedomCard({
       }
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#E2DFDA] bg-white text-[#6E5F47] transition-colors hover:border-[#AEC488] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
     >
-      <FreedomScene slug={slug} done={done} compact />
+      <FreedomPicture slug={slug} done={done} compact />
       <span className="flex flex-1 flex-col p-5">
         <Heading className="font-playfair text-2xl leading-tight tracking-[-0.02em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
           {path.name}
@@ -193,7 +193,7 @@ function FreedomInviteCard({
       className={`group grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-[#DFE7CF] bg-white p-3 text-[#6E5F47] transition-colors hover:border-[#AEC488] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50 sm:grid-cols-[9rem_minmax(0,1fr)] ${className}`}
     >
       <span className="overflow-hidden rounded-xl">
-        <FreedomScene slug={slug} done={done} compact />
+        <FreedomPicture slug={slug} done={done} compact />
       </span>
       <span>
         {!inList && (

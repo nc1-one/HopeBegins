@@ -21,16 +21,15 @@ export const PORN_EN: FreedomPathContent = {
   hero: {
     name: 'Migo',
     intro:
-      'Migo is 24 and works the night shift at a call center in Cebu. He lives in a boarding house. After shifts, wired and alone, he watches porn on his phone. He wants to stop: it is eating his sleep, and he wants a real relationship.',
+      'Migo is 24 and works the night shift at a call center in Cebu. He lives in a boarding house. After shifts, wired and alone, he watches porn on his phone. He wants to stop. It eats into his sleep, and he wants a real relationship someday.',
   },
   marker: {
     ask: 'Porn-free today?',
     yes: "I'm porn-free today",
     hard: 'Today was hard',
-    yesReply:
-      'Today is marked, and it counts forever. Nothing can take it away.',
+    yesReply: 'Today is marked, and it stays in your total for good.',
     hardReply:
-      'Thank you for checking in. A hard day is information: what was the cue, the feeling, the time? Open your plan or your swap list now. Your total stays, and tomorrow is a fresh mark.',
+      'Thank you for checking in. What came right before it: the time, the place, the feeling? Open your plan or your swap list now. Your total stays where it is, and tomorrow gets its own mark.',
     count: { one: '{n} porn-free day', many: '{n} porn-free days' },
   },
   sos: {
@@ -62,10 +61,10 @@ export const PORN_EN: FreedomPathContent = {
     {
       title: "Why you're here",
       story:
-        "Migo's shift at the call center ends at six in the morning. On the jeepney home, he sees his face in the window: tired again. Yesterday he slept three hours, and the phone took the rest. In his room, he opens this path and taps his reasons: sleep better, a real relationship someday, feel in control again. He writes the first on a sticky note. Next, he wants to know why the phone keeps winning.",
+        'Migo\'s shift at the call center ends at six in the morning. Yesterday he slept three hours, and the phone took the rest. Back in his room he opens this path and taps two reasons: sleep, and a real relationship someday. He writes "sleep" on a sticky note, sticks it to the wall above his pillow, and plugs in his phone right next to it out of habit.',
       idea: [
-        'Your brain learned this habit by repeating it. What the brain learned, it can unlearn, with practice and patience. It starts with knowing why you want to change.',
-        'Think about what you want more of: better sleep, clear focus, closer people, more time. When an urge shows up, a reason you chose yourself holds up better than a rule someone handed you.',
+        'This habit got stronger each time you repeated it, and it weakens the same way, each time the cue comes and you do something else. That takes a few weeks.',
+        'Today is about why you want to change. A reason you picked yourself holds up better against an urge than a rule someone handed you. If only one option below is true for you, tap only that one.',
       ],
       practice: {
         kind: 'pick',
@@ -83,17 +82,17 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Write your top reason on paper today and keep it in your wallet or by your bed.',
+        'Copy your top reason onto a scrap of paper and slip it inside your phone case.',
       carry:
-        'Keep one reason in mind today. It belongs to you, and it is worth coming back to.',
+        'Bring your reason to mind once today, ideally when the phone is already in your hand.',
     },
     {
       title: 'The habit loop',
       story:
-        'Today Migo watches for the pattern. The shift ends with angry callers still ringing in his head, and he rides home wired. At the boarding house, his boardmates are asleep or at work. He lies down with his phone, "just to scroll." There it is: after shift, alone, in bed, phone in hand. He taps those cues one by one. Written down, the loop looks smaller. He wonders what sits underneath it.',
+        'Today Migo watches how it usually starts. The shift ends with one angry caller still in his head, and he rides home wired. His boardmates are asleep or out. He lies down with his phone "just to scroll," and twenty minutes go by before he catches himself. He sits up and taps the cues that were there, after shift and alone in bed. Then he puts the phone face down on the floor, still in reach.',
       idea: [
-        'Habits run in a loop: a cue, then the urge, then the routine, then a short burst of relief. That relief teaches the brain to run the loop again.',
-        'A cue can be a time, a place or a feeling, like lying in bed with your phone after a long day. Cues are the easiest part of the loop to spot, so start there.',
+        'A habit runs as a loop: cue, urge, routine, then a short stretch of relief. The relief is what keeps the loop going, because it makes the routine feel worth repeating.',
+        'Start with the cues, since they repeat and are the easiest part to catch. For most people they are a time and a place, like lying in bed with the phone after a long shift.',
       ],
       practice: {
         kind: 'pick',
@@ -112,17 +111,16 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Note the time, the place and your feeling the next time an urge shows up today.',
-      carry:
-        'Notice one cue today. Seeing the loop is the first step to changing it.',
+        'Jot down the time and where you are when an urge shows up today.',
+      carry: 'Catch one cue today, even if you catch it late.',
     },
     {
       title: "What's underneath",
       story:
-        'At half past seven, the urge shows up right on time. This time Migo stops and runs HALT. Hungry: yes, he skipped his meal break. Angry: a little, at one caller. Lonely: the room is silent. Tired: very. He buys pandesal at the sari-sari store downstairs, eats it slowly, and sends a meme to his barkada group chat. The urge is still there, and quieter now.',
+        'At half past seven the urge shows up, right on schedule. Migo runs through HALT in his head and gets two clear answers: he skipped his meal break, and he is very tired. He goes down to the sari-sari store, eats four pandesal standing at the counter, and sends a meme to the barkada group chat. Nobody replies yet. Back upstairs the urge is still there, though weaker.',
       idea: [
-        'Urges rarely come out of nowhere. Often a feeling comes first, and the habit has become a quick escape from it. A handy check is HALT: am I hungry, angry, lonely or tired?',
-        "Naming the feeling gives you a choice. If you're lonely, a message to a friend meets the real need. If you're tired, sleep does. The habit only covers the feeling for a while.",
+        'Urges rarely come out of nowhere. Usually a feeling or a need comes first, and the habit has become the fastest way to cover it. HALT is a quick check: am I hungry, angry, lonely or tired?',
+        "If the answer is hungry, eat. If it's tired, sleep. The habit covers the feeling for a while and leaves the need where it was.",
       ],
       practice: {
         kind: 'pick',
@@ -141,17 +139,17 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'At your riskiest hour today, run HALT and meet that need first: eat, call someone, cool down or sleep.',
+        "At your riskiest hour today, run HALT and deal with the answer first, even if it's only a snack.",
       carry:
-        'When an urge comes today, pause and ask: what am I feeling right now?',
+        "When an urge comes today, ask whether you've eaten and slept first.",
     },
     {
       title: 'Make it slower',
       story:
-        'Before sleep, Migo moves his charger to the shelf by the door, four steps from his bed. He deletes the browser he used most and sets a screen limit for his sleeping hours. Lying down without the phone feels strange. He stares at the ceiling, restless, and thinks about getting up for it. Four steps are just enough to make him think twice. He falls asleep before he decides.',
+        'Before sleep, Migo moves his charger to the shelf by the door, four steps from his bed. He deletes the browser he used most and sets a screen limit for his sleeping hours. Lying down without the phone feels strange. After a while he gets up, checks the time, and takes the phone back to bed. He watches basketball highlights for half an hour, then carries it back to the shelf.',
       idea: [
-        'Habits love an easy path. When something is one tap away, the urge wins before you have time to think. Friction means adding steps between you and the habit.',
-        "A phone charging in another room or a filter you'd have to switch off gives the thinking part of your brain time to catch up. Set it up now, for the tired you later.",
+        "When something is one tap away, the urge gets there before you've had a chance to think. Friction means putting steps between you and the habit.",
+        "A charger across the room or a filter you'd have to switch off adds maybe half a minute. That is often long enough for the urge to drop. Set it up now, before you're tired.",
       ],
       practice: {
         kind: 'pick',
@@ -167,17 +165,16 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Tonight, or after your shift, leave your phone charging by the door before you lie down.',
-      carry:
-        'Make one thing a little slower today. Small bits of friction add up.',
+        "Find an outlet you can't reach from bed and charge your phone there when you lie down.",
+      carry: 'Put one more step between you and the phone today.',
     },
     {
       title: 'Urges are waves',
       story:
-        'On his break at three in the morning, Migo sits in the office pantry and tries the urge wave with no urge at all, just to learn it. It feels a little silly. Hours later, in bed, a real urge comes. He finds it in his chest and his hands, breathes slowly, and watches. It climbs, peaks and fades within a few minutes. He taps "I\'m porn-free today" for the fifth time.',
+        'On his three a.m. break, Migo sits in the office pantry and tries the urge wave with no urge at all, just to learn the steps. A coworker heating pancit asks what he\'s doing. "Breathing," he says. Hours later, in bed, a real urge comes. He breathes and waits. It takes closer to ten minutes than three, and he is bored by the end. He taps "I\'m porn-free today" for the fifth time.',
       idea: [
-        'An urge can feel like it will keep growing until you act on it. It works more like a wave: it rises, peaks and falls, usually within minutes, if you leave it alone.',
-        'Urge surfing means watching the wave instead of fighting it or obeying it. Notice where you feel it in your body, breathe slowly, and let it pass. It gets easier with practice.',
+        'An urge feels like it will keep climbing until you act on it. Left alone, it usually rises, tops out and drops within minutes.',
+        'Urge surfing means you neither fight it nor obey it. You find where it sits in your body, often the chest or hands, and breathe slowly while it runs its course. The first few times feel awkward and long.',
       ],
       practice: {
         kind: 'tool',
@@ -186,17 +183,17 @@ export const PORN_EN: FreedomPathContent = {
           'Try the urge wave now, even with no urge, so it feels familiar later.',
       },
       mission:
-        'Use the urge wave the next time an urge comes today, and watch it fall.',
+        'Next time an urge comes, open the urge wave and keep breathing until it drops.',
       carry:
-        "If an urge comes today, it's a wave. Breathe, watch it, and let it pass.",
+        'If an urge comes today, time it. Most are shorter than they feel.',
     },
     {
       title: 'A slip is not a restart',
       story:
-        'A customer shouts at Migo for twenty minutes, and his team lead flags the call. At dawn he is wired and alone, and he takes the phone to bed "just for a minute." He slips. The old voice says, "You\'ve ruined everything." Migo opens the path and treats the slip as information: bad call, no breakfast, phone in bed. He taps "Today was hard." His total stays at five. The charger goes back by the door.',
+        'A customer shouts at Migo for twenty minutes, and his team lead flags the call. At dawn he is wired and alone, and he takes the phone to bed "just for a minute." He slips. A voice in his head says he\'s ruined everything. He opens the path anyway and taps "Today was hard." The total still says five. He writes "bad call, no breakfast" on a receipt and puts the phone back on its charger by the door.',
       idea: [
-        'Slips happen to many people who are changing a habit. What you do next matters most. The trap is thinking "I\'ve ruined everything" and giving up, which often leads to more slips.',
-        'Treat a slip as information: what was the cue, the feeling, the time? Shame feeds the cycle. Getting back to your plan breaks it. Your porn-free days stay counted.',
+        'The riskiest part of a slip is the hour after, when the thought "I\'ve ruined everything, so why stop now" shows up. Believing it is what usually turns one slip into several.',
+        'So skip the verdict and look at what happened. What was the cue, and what were you feeling? Then do one thing from your plan, like putting the phone back by the door. Your porn-free days stay counted.',
       ],
       practice: {
         kind: 'pick',
@@ -212,16 +209,16 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Write the words you picked on paper and put them by your phone charger tonight.',
-      carry: 'A slip is one moment. Your plan is still here, and so are you.',
+        "Stick the words you picked beside your phone charger, where you'll see them when you reach for it.",
+      carry: 'After a slip, find the cue, then do the next thing on your plan.',
     },
     {
       title: 'Your swap list',
       story:
-        "Before his shift, while his head is clear, Migo writes his swap list. Cold water on his face. Twenty push-ups. A walk to the sari-sari store. A message to his barkada. He keeps it in his phone's notes. At eight in the morning, after a long shift, the urge comes again. He skips the debate and follows the list: push-ups, cold water, sleep. It works faster than he expected.",
+        "Before his shift, while his head is clear, Migo writes a swap list in his phone's notes. Cold water and push-ups go at the top, because he can do both at the boarding house without waking anyone. The urge comes after the shift, as usual. He does the push-ups, gets to twelve instead of twenty, splashes his face at the shared sink and lies down. It takes a while, but he sleeps.",
       idea: [
-        'An urge pushes you to act, so have a different action ready. A swap is what you do instead. The best ones change your body or your place: moving, cold water, stepping outside, talking to someone.',
-        'Choose your swaps now. In the middle of an urge, thinking is hard, and following a list you already made is much easier.',
+        'An urge pushes you to do something, so give it something else to do. The swaps that work best change your body or your surroundings, like cold water on your face or getting out of the room.',
+        'Pick them now, while you can think. In the middle of an urge, deciding is hard, and reading off a list you already made is much easier.',
       ],
       practice: {
         kind: 'pick',
@@ -240,17 +237,17 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Try your first swap once today, before any urge comes, so your body knows it.',
+        "Do your first swap once today, while there's no urge, to see how long it really takes.",
       carry:
-        'Keep your first swap in mind, so it is ready the moment you need it.',
+        'When the urge comes, read the list. You already did the deciding.',
     },
     {
       title: 'Plan your evenings',
       story:
-        "It's Migo's rest day, and empty rest days used to end the same way. Today he gives the evening a shape first. He posts in the barkada group chat: basketball at the barangay court at five? Three say yes. He plays until the court lights come on and eats barbecue with them after. As they leave, Jomar, his best friend, asks why he's been so quiet lately.",
+        "It's Migo's rest day. Empty rest days used to end one way, so this time he posts in the barkada group chat first: basketball at the barangay court at five? Three say yes. He plays until the court lights come on and eats barbecue with them after. Walking home, Jomar, his best friend, asks why he's been so quiet lately. Migo says it's the night shift, which is partly true.",
       idea: [
-        'Empty evenings are a high-risk time. Boredom, a quiet room and a phone make an easy cue. A plan gives those hours a shape before the urge does.',
-        'Keep it small: cooking dinner, a call with family, a game of basketball, an hour on a hobby. What matters is that something good is waiting. If you work nights, plan your hours off the same way.',
+        "Unplanned free time is where a lot of slips happen. Hours with nothing in them get filled by whatever is closest, and at home that's usually the phone.",
+        "The plan can be ordinary. Cook something, or tell someone you'll meet them at five, so there's a time you have to be somewhere. If you work nights, your evening is whenever your shift ends.",
       ],
       practice: {
         kind: 'try',
@@ -266,16 +263,16 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'This evening, spend 30 minutes out of your room: a walk, a game or a visit.',
-      carry: 'Give tonight a shape before the urge tries to.',
+        'Get out of your room for half an hour of your free time today, somewhere with other people.',
+      carry: 'Decide what your free hours are for before they start.',
     },
     {
       title: 'The thoughts that open the door',
       story:
-        'Walking home from the jeepney stop after a rough shift, Migo hears a thought: "I deserve it after today." It sounds fair. Then he recognizes it as a permission thought, the habit talking. He answers it the way he would answer a friend: you do deserve something good, so pick something that helps tomorrow too. He stops at the carinderia for hot champorado, eats it slowly, and goes home to sleep.',
+        'Walking home from the jeepney stop after a rough shift, Migo catches himself thinking, "I deserve it after today." It sounds fair, which is the problem. It\'s the kind of thought the habit uses to get permission. He does deserve something after that shift, so he stops at the carinderia and orders champorado with extra tuyo. The thought is still there when he gets home. He leaves the phone by the door and showers.',
       idea: [
-        'Before a slip, the mind often hands you a permission thought. It sounds reasonable in the moment: "Just this once" or "I deserve it." These thoughts are part of the loop, and they show up most when you\'re tired or low.',
-        "Spotting one is often enough to slow things down. Have a calm, honest answer ready, the way you'd answer a friend who said it.",
+        '"Just this once." "I deserve it." Thoughts like these tend to show up right before a slip, mostly when you\'re tired or low, and they sound reasonable at the time.',
+        "Calling it a permission thought, even silently, puts a little distance between you and it. Then answer it the way you'd answer a friend who said it to you, honestly and without a lecture.",
       ],
       practice: {
         kind: 'pick',
@@ -289,26 +286,26 @@ export const PORN_EN: FreedomPathContent = {
           "I can't sleep anyway",
         ],
         replies: [
-          'Once is how the habit keeps itself going, and this urge will fade in a few minutes if you ride it out.',
-          'You do deserve something good after today, so pick a treat that leaves you feeling better tomorrow.',
-          "You're doing this for yourself, so what counts is how you'll feel afterwards.",
-          'One slip stays one slip if you stop here, and your plan is right where you left it.',
-          'Looking is often the first step of the loop, and right now is the easiest moment to step away.',
-          'Get up, go to another room and read for a bit, since sleep usually comes back sooner that way.',
+          'Give this one ten minutes first. Put the phone in another room and see where the urge is after that.',
+          "You do deserve something after today. Pick a treat you'll still be glad about tomorrow, like real food or a long shower.",
+          'Maybe nobody will. You started this for your own sleep and peace of mind, and those count even when no one sees them.',
+          'Stopping here keeps it to one slip, and one is a lot easier to come back from than three.',
+          'Looking is usually where the loop starts. Closing the app right now takes one tap.',
+          'Lying there with the phone usually keeps you awake longer. Get up, go to another room and read until you feel heavy.',
         ],
       },
       mission:
-        "Write down one permission thought you hear today and the calm answer you'll give it.",
+        "Save the permission thought you hear most, plus your answer to it, in your phone's notes.",
       carry:
-        "When a thought gives you permission, name it: that's the habit talking.",
+        'Give a permission thought a name when you hear it, and answer it like a friend would.',
     },
     {
       title: 'Connection over isolation',
       story:
-        "On his rest day, Migo notices how quiet his life has become. His boardmates work other shifts, and his family is back home in Bohol. He lists the people he could reach: Jomar, his kuya Jun, an e-coach. Then he calls his kuya about nothing much, basketball and their mother's new dog. They laugh for half an hour. Jomar's question from the court is still on his mind.",
+        "On his rest day Migo counts how many people he has actually talked to this week, outside of callers. It's two. His boardmates work other shifts, and his family is back in Bohol. He calls his kuya Jun, who is driving and can only talk for ten minutes, mostly about their mother's new dog. Afterwards he taps Jomar and Jun into his list. He isn't sure yet what he would say to either of them.",
       idea: [
-        'Porn often fills a gap: loneliness, boredom, or stress with nowhere to go. People fill that gap better. Feeling known and cared for meets the need the habit only covers for a while.',
-        'Secrecy makes a habit stronger, and connection makes it weaker. Start by naming the people you could reach. A chat about anything at all counts.',
+        "A lot of the time, porn is filling in for people. When you're on your own a lot, whole days pass without a real conversation, and the phone is always there.",
+        'Start by listing who you could reach, then talk to one of them about anything, a game or what you had for lunch. Talking often helps more than talking deep, at least at first.',
       ],
       practice: {
         kind: 'pick',
@@ -325,17 +322,17 @@ export const PORN_EN: FreedomPathContent = {
           'A HopeBegins e-coach',
         ],
       },
-      mission:
-        'Send one message today to someone on your list, about anything at all.',
-      carry: 'People meet the need that the habit only covers for a while.',
+      mission: 'Text one person on your list today about anything except work.',
+      carry:
+        'Porn has been filling in for people. Give a real person some of that time today.',
     },
     {
       title: 'Tell one person',
       story:
-        'After basketball, Migo and Jomar sit outside the sari-sari store with two cold drinks. Migo\'s heart is pounding. "Bai, I\'m trying to quit something. Porn. It\'s wrecking my sleep." Jomar nods slowly. "Respect, bai. I\'ve had that fight too. Want me to check on you every week?" Migo laughs, mostly from relief. Walking home under the streetlights, the habit feels a size smaller.',
+        'After basketball, Migo and Jomar sit outside the sari-sari store with two cold drinks. Migo\'s heart is pounding. "Bai, I\'m trying to quit something. Porn. It\'s wrecking my sleep." Jomar nods. "Same, bai, a couple of years back. Want me to check on you every week?" Migo says yes before he can talk himself out of it. Then they argue about the Ginebra game until the store closes.',
       idea: [
-        'Shame grows in secret. Telling one person you trust, even a little, often takes some of the weight off, and the habit starts to feel smaller.',
-        'You choose how much to share. "I\'m working on a habit I want to break" is enough. A weekly check-in, even one text, helps on the days you feel like stopping.',
+        'Keeping it secret means carrying it alone, and that tends to keep the habit going. Telling one person you trust makes it easier to stick with the change.',
+        'You decide how much to say. "I\'m trying to break a habit, can you check on me?" is plenty. A weekly text from someone who knows helps most on the days you feel like giving up on it.',
       ],
       practice: {
         kind: 'try',
@@ -350,16 +347,17 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        "Tell one person you trust today, in your own words, that you're working on a habit.",
-      carry: 'Shame gets smaller when someone you trust knows.',
+        "Pick one person you trust and tell them you're working on a habit. How much you say is up to you.",
+      carry:
+        'A habit is harder to keep going when one person you trust knows about it.',
     },
     {
       title: 'Nights are the hardest',
       story:
-        "Migo's night starts at eight in the morning, with the sun already up. Today he builds a real sleep routine for it: a dark cloth pinned over the window, a cheap alarm clock from the mall, the phone on the shelf by the door, and ten minutes with a paper book. He sleeps six hours straight for the first time in weeks, and wakes up hungry and clear-headed.",
+        "Migo's night starts at eight in the morning, with the sun already up. He pins an old dark blanket over the window and buys a cheap alarm clock at the mall so the phone can stay on the shelf. In bed he reads a boardmate's old mystery novel and gets four pages in. He wakes twice to tricycle noise and still sleeps about five hours.",
       idea: [
-        "For many people, the riskiest time is just before sleep, whether that's midnight or eight in the morning after a night shift. You're tired, the room is quiet, and the phone is right there. A tired brain finds it harder to say no.",
-        'A calm routine before sleep helps twice: you sleep better, and the urge gets fewer chances. Let your bed be for sleep, with the phone out of reach.',
+        "For many people the riskiest stretch is the half hour before sleep, whether that's midnight or eight in the morning. You're tired, and the phone is right there. Tired people are worse at saying no to anything.",
+        'So the routine before bed does double duty. It helps you sleep, and it keeps the phone out of the bed. Charge it out of reach, and use something else for the alarm.',
       ],
       practice: {
         kind: 'pick',
@@ -376,17 +374,16 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Put your phone down 30 minutes before lights out tonight and do one calm thing instead.',
-      carry:
-        'Let your bed be for sleep, and give your phone a place of its own.',
+        "Half an hour before you sleep, put the phone on its charger and do anything that isn't a screen.",
+      carry: 'Your phone gets its own spot to sleep, away from the bed.',
     },
     {
       title: 'Burn off the stress',
       story:
-        "A new account starts at work, and the targets get tougher. By the end of his shift, Migo's shoulders are up near his ears. He knows this feeling now: stress looking for a way out. Instead of heading straight to bed, he gets off the jeepney two stops early and walks the rest. In his room he does twenty squats. When he lies down, the stress has somewhere else to go.",
+        "A new account starts at work, and the targets go up. By the end of his shift Migo's shoulders are up near his ears, and he wants the phone badly. He gets off the jeepney two stops early and walks the rest in the heat. It helps less than he hoped. In his room he does twenty squats, then lies down with his shoulders still tight and the phone on the shelf.",
       idea: [
-        'Stress builds up in the body, and the habit can feel like a way to let it out. Moving your body does that job better. Even a short walk can lower stress and take the edge off an urge.',
-        'No gym needed. Squats in your room, a walk around the block or the stairs at work all count.',
+        "Stress sits in the body as tension, and the habit has been one way of letting it out. Moving does that job too, and you don't feel worse afterwards. A ten-minute walk can take the edge off an urge, though it won't always make it go away.",
+        'Use whatever is around, like squats beside your bed or the stairs at work.',
       ],
       practice: {
         kind: 'try',
@@ -403,15 +400,15 @@ export const PORN_EN: FreedomPathContent = {
       },
       mission:
         'After work or class today, move for 15 minutes before you sit down at home.',
-      carry: 'When stress builds today, move your body first and decide after.',
+      carry: 'When your shoulders creep up today, move first and decide after.',
     },
     {
       title: 'Ride the wave again',
       story:
-        "Rest day, two in the morning. Migo's body clock still thinks it's work, and he can't sleep. Scrolling, he sees a photo of his ex with someone new. The urge comes hard and fast. He opens the urge wave, sits on the floor, and breathes. It peaks around the third minute, and he keeps breathing. He splashes cold water on his face and texts Jomar: \"Rough night. Made it.\" By three, it has passed.",
+        'Rest day, two in the morning, and Migo\'s body clock still thinks he\'s at work. Scrolling, he sees a photo of his ex with someone new, and the urge comes hard. He opens the urge wave and sits on the floor. It peaks around the third minute and then hangs there longer than he wants. He splashes his face, texts Jomar "rough night," and is still awake at four.',
       idea: [
-        'Every urge you ride out teaches your brain something: this feeling rises, peaks and passes, and nothing bad happens when you leave it alone.',
-        'That lesson grows with practice. Many people find their urges come less often and pass faster over time. Use the urge wave again today, now or when the next urge shows up.',
+        'Some urges hit harder than others, usually when something stings, like a photo of an ex or a bad call. The wave works the same way on those, though it can stay at the top longer.',
+        'Each time you ride one out, the habit loses a bit of its hold. Over weeks, many people find urges come less often and pass sooner, with bad days mixed in.',
       ],
       practice: {
         kind: 'tool',
@@ -419,16 +416,17 @@ export const PORN_EN: FreedomPathContent = {
         prompt: 'Ride the wave once more, now or the next time an urge comes.',
       },
       mission:
-        'Use the urge wave the next time an urge comes, and notice the moment it peaks.',
-      carry: 'Each urge you ride out is a step, and every step counts.',
+        'During the next urge, check the clock when it feels strongest and again when it drops.',
+      carry:
+        'A strong urge can sit at the top for a while and still come down.',
     },
     {
       title: 'What real closeness needs',
       story:
-        'On his break at three in the morning, Migo eats with Lea from the next team. They talk about home, her younger sisters, his plan to save for a small business. He listens and asks more, and she laughs at his bad jokes. Nothing about it is fast. Walking back to his desk, he knows what he wants more of: real conversations, and closeness that goes both ways.',
+        'On his break at three in the morning, Migo eats with Lea from the next team. She tells him about her younger sisters in Dumaguete, and he keeps asking questions until the break runs four minutes over. His team lead gives him a look. Migo has no idea yet whether Lea likes him or just likes to talk, and he is in no hurry to find out.',
       idea: [
-        'Porn can quietly shape what we expect from people: that closeness is instant, one-sided and always on demand. Real relationships move at a slower pace.',
-        'Real closeness grows from trust, respect, talking, listening and caring how the other person feels. Knowing what you want with people gives you something to move toward, as well as something to move away from.',
+        'Porn can shape what you expect from people without you realizing. On a screen, closeness is instant and only goes one way. With a real person it takes months, and they have moods and opinions of their own.',
+        'It helps to know what you want with people, so quitting has something on the other side of it.',
       ],
       practice: {
         kind: 'pick',
@@ -445,16 +443,16 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Have one real conversation today: ask someone a question and listen to the whole answer.',
-      carry: 'Real closeness grows slowly, and it is worth the wait.',
+        'Ask someone a real question today and let them finish before you say anything.',
+      carry: "Real people take time to get to know, and that's normal.",
     },
     {
       title: 'Guilt and shame',
       story:
-        'Payday. After shift, the team goes out for drinks, and Migo gets home at ten in the morning, tired and a little drunk. The phone comes to bed. He slips. When he wakes, shame starts shouting: "You\'ll never change, so why try?" He catches it. Guilt sounds different: "I don\'t like that choice, and I can see what led to it." He taps "Today was hard." His total stays at fourteen.',
+        'Payday. The team goes drinking after the shift, and Migo gets home at ten in the morning, tired and a little drunk. The phone comes to bed, and he slips. He wakes at three with a headache and the thought "You\'ll never change." He drinks a glass of water, then answers it: "I don\'t like what I did, and I can see the drinks led there." He taps "Today was hard." His total stays at fourteen.',
       idea: [
-        'Guilt says, "I did something wrong." Shame says, "I am wrong." Guilt can point you toward a better choice. Shame makes people hide, and hiding feeds the habit.',
-        "Being kind to yourself after a setback makes change more likely. Talk to yourself the way you'd talk to a good friend who is trying hard.",
+        'Guilt says "I did something wrong," and it can point you to what to do differently. Shame says "I am wrong," and it mostly makes people hide, which keeps the habit going.',
+        "People who go easy on themselves after a setback tend to get back on track sooner. Talk to yourself the way you'd talk to a friend who told you the same thing.",
       ],
       practice: {
         kind: 'pick',
@@ -470,17 +468,17 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        "Tonight before sleep, say one kind sentence to yourself out loud, the way you'd say it to a friend.",
+        'Before you sleep, read one of the lines you picked out loud, even if it feels awkward.',
       carry:
-        "Speak to yourself today the way you'd speak to a friend who is trying.",
+        "Use the voice on yourself that you'd use with a friend who slipped.",
     },
     {
       title: 'High-risk times',
       story:
-        'Migo looks at what led to his hard day: drinks, no plan, the phone in bed. He writes if-then plans for those exact moments: "If I\'ve been drinking, my phone sleeps by the door." "If a call goes bad, I walk before I go home." He says the first one out loud in his empty room. It feels silly, so he says it twice.',
+        'Migo looks at what led to the hard day, and it\'s mostly the drinks and the phone in bed. He writes two if-then plans for those exact moments. "If I\'ve been drinking, my phone sleeps by the door." "If a call goes bad, I walk before I go home." He says the first one out loud in his empty room and feels ridiculous. Next payday is in two weeks, and he sets a reminder with the plan in it.',
       idea: [
-        'An if-then plan links a risky moment to an action you chose ahead of time: "If I\'m alone tonight, I\'ll call someone." The decision is already made, so the right move comes more easily.',
-        'Make plans for the moments you tapped on day 2. When the moment comes, you follow the plan instead of arguing with the urge.',
+        'An if-then plan ties a risky moment to an action you picked in advance: "If I\'m alone tonight, I\'ll call someone." It sounds too simple, and it still works for a lot of people, because the deciding happened earlier, when you were calm.',
+        'Start with the moments you tapped on day 2, and write one plan for each.',
       ],
       practice: {
         kind: 'pick',
@@ -497,17 +495,17 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        "Say your top if-then plan out loud once today, in the place where you'll need it.",
+        'Stand where your riskiest moment usually happens and say your top if-then plan there once.',
       carry:
         'When the moment comes, follow the plan instead of arguing with the urge.',
     },
     {
       title: 'Fill the space',
       story:
-        'With more sleep, Migo has hours he used to lose. He joins the barangay basketball league with Jomar and starts a free online spreadsheet course, an hour before each shift, hoping for a team lead spot someday. On his rest day he cooks adobo for his boardmates. The empty hours are filling up with things he chose, and the old habit has less room to come back.',
+        'With more sleep, Migo has hours he used to lose. He signs up for the barangay basketball league with Jomar and starts a free online spreadsheet course before each shift, because a team lead spot opens in March. The course is duller than he expected. He gets through the first module on his third try, mostly on coffee.',
       idea: [
-        'As the habit takes up less of your time, it leaves a gap. If nothing fills it, boredom tends to pull the old habit back in.',
-        "Think of what you've wanted to try and never had time for: a skill, a sport, a project, more time with friends. A life you enjoy is one of the best ways to keep a habit small.",
+        'Cutting back on porn frees up time, often more than people expect. If that time stays empty, boredom tends to drag the old habit back into it.',
+        'Fill it on purpose with something that takes a bit of effort, like a sport or a course, and put it on your calendar so it actually happens.',
       ],
       practice: {
         kind: 'pick',
@@ -524,20 +522,20 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Block 20 minutes today for one thing you want more of in your life, and do it.',
+        "Put twenty minutes on today's calendar for one thing you picked, and keep the appointment.",
       carry: 'Give some of the time you get back to something you care about.',
     },
     {
       title: "What's changing",
       story:
-        'Jomar checks in like he promised: "How\'s it going, bai?" Migo thinks before he answers. He sleeps six hours most days now. Urges still come, and they pass faster. His boardmate says he looks less like a zombie. Lea said yes to coffee this weekend. "Better," he types. "Still learning." Jomar sends back a basketball and a thumbs up, and Migo goes to work smiling.',
+        'Jomar checks in like he promised: "How\'s it going, bai?" Migo has to think about it. He sleeps six hours most days now, and urges still come but pass faster. Lea said yes to coffee this weekend, which he is trying not to overthink. "Better," he types, then deletes it and writes "Okay, mostly." Jomar replies with a thumbs up and a basketball meme.',
       idea: [
-        "Change is easy to miss when you're in the middle of it. The mind remembers the hard days and skips over the good ones.",
-        "So look for what's different, even a little: an evening that went well, a morning with more energy, an urge you rode out. Noticing progress gives you a reason to keep going.",
+        "When you're in the middle of changing something, it's hard to see. The hard days stick in memory, and the ordinary good ones blur together.",
+        "So check on purpose. Compare a normal morning now with one from the first week, or count the urges you've ridden out. Some things will be better and some won't have moved yet.",
       ],
       practice: {
         kind: 'pick',
-        prompt: "What have you noticed? Tap anything, even if it's small.",
+        prompt: "What's different so far? Tap anything, even if it's small.",
         options: [
           'Sleeping better',
           'More focus',
@@ -551,16 +549,17 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        "Before bed tonight, write down three small changes you've noticed since day 1.",
-      carry: 'Notice one good thing today, however small, and let it count.',
+        "On paper, list anything that's different since day 1, even if it's one line.",
+      carry:
+        "Look for one thing today that's easier than it was three weeks ago.",
     },
     {
       title: 'Early warning signs',
       story:
-        "Migo's shift moves two hours later, and his sleep gets messy. Within three days he notices old signs: staying up late with his phone, skipping basketball twice, telling himself it's fine. No slip, only signs. He acts early: phone back by the door, a message to Jomar, the court at five. By the end of the week, things have settled. Catching it early took ten minutes.",
+        "Migo's shift moves two hours later, and his sleep gets messy. Within three days the phone is back in bed with him, and he has skipped basketball twice, telling Jomar he's busy. He hasn't slipped. He moves the phone back to the shelf and tells Jomar the real reason. The new schedule still messes up his sleep for most of the week.",
       idea: [
-        'A slip rarely starts at the moment it happens. It usually begins hours or days earlier, with small changes: staying up later, keeping secrets, pulling back from people. These are early warning signs.',
-        "Knowing yours means you can act early, while it's still easy. When you spot one, open your plan: a swap, a call, an earlier night.",
+        'Most slips start days before they happen, with changes that look harmless, like staying up later or making excuses to skip things. These are early warning signs, and yours will be your own.',
+        "They're much easier to handle than an urge at full strength. When you spot one, open your plan and do the first thing on it.",
       ],
       practice: {
         kind: 'pick',
@@ -578,26 +577,25 @@ export const PORN_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Tell someone you trust one of your early warning signs today, so they can ask about it.',
+        'Tell someone you trust one of your warning signs, so they know what to ask about.',
       carry: 'A warning sign you spot early is a cue to open your plan.',
     },
     {
       title: 'Your plan',
       story:
-        "Day 21. On his break, Migo reads the plan he built: his reasons, his cues, his swaps, Jomar's name. He screenshots it and copies the swaps onto a card for his wallet. His total says 19 porn-free days. Two days were hard, and both taught him something. Urges still come. He sleeps better, laughs more, and has coffee with Lea this weekend. He is still learning, and he knows what to do next.",
+        'Day 21. On his break, Migo reads through the plan he built and copies the swaps onto the back of an old payslip for his wallet. His total says 19 porn-free days. The two hard days were a bad call and a payday, and both are in the plan now. He still gets urges after rough shifts. Coffee with Lea is on Saturday, and he has already changed his mind twice about which shirt to wear.',
       idea: [
-        'Look back at these 21 days. You found your reasons, your cues, your swaps and the people you can reach. That is real work, whatever the days looked like.',
-        'Urges may still come, and now you have a plan for them. Keep it close. If you slip, come back to the plan. Your porn-free days stay counted, and nothing resets.',
+        'The plan below is everything you tapped over three weeks, from your reasons to the people you can text. It works best if you read it on ordinary days too, before you need it.',
+        "Urges will keep coming for a while, especially after bad days and late nights. If you slip, open the plan and find the moment it didn't cover. Your porn-free days stay counted, and nothing resets.",
       ],
       practice: {
         kind: 'plan',
         prompt:
-          'Here is the plan you built. Read it through, and come back to it whenever you need it.',
+          'Here is the plan you built. Read it once now, start to finish.',
       },
       mission:
-        'Save your plan today: screenshot it or copy it onto a card for your wallet.',
-      carry:
-        'Your plan is ready. Every time you come back to it is a step forward.',
+        'Screenshot your plan, or copy the swaps onto a card that fits in your wallet.',
+      carry: 'On a bad night, open the plan before you open anything else.',
     },
   ],
 };

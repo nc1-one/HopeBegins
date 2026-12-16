@@ -15,13 +15,13 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     "can't stop thinking",
   ],
   intro: [
-    "This path is for when your mind won't let go: replaying a conversation, rereading a chat, or running through what could go wrong tomorrow. Overthinking feels like solving the problem. Most of the time it only keeps you awake and tired.",
+    "This path is for when your mind won't let go: replaying a conversation, or running through what could go wrong tomorrow. Overthinking feels like solving the problem. Most of the time it only keeps you awake and tired.",
     "Each day takes about five minutes: a scene from Paolo's story, one short idea from CBT, a practice you do by tapping, and a small mission for your day. A daily check-in counts the days you step out of a loop. On day 21, your picks become your own plan. Missed a day? Pick up where you left off. Nothing resets.",
   ],
   hero: {
     name: 'Paolo',
     intro:
-      'Paolo is 23, a fresh graduate in Davao waiting to hear back from job interviews. He rereads his chats to check his tone, replays every interview answer at 2 a.m., and takes an hour to choose what to order. He wants to sleep and stop living in his head.',
+      "Paolo is 23, a fresh graduate in Davao waiting to hear back from job interviews. He rereads his chats to check his tone and replays his interview answers at 2 a.m. Mostly, he wants a full night's sleep.",
   },
   marker: {
     ask: 'Stepped out of a loop today?',
@@ -30,7 +30,7 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     yesReply:
       'Nicely done. Each time you step out, the next loop gets a little easier to spot.',
     hardReply:
-      'Some days the loop wins. A hard day is information: it shows you when loops hit hardest. Right now, put "I\'m having the thought that" in front of the thought and step back. Your total stays as it was.',
+      'Some days the loop wins. Note the time it got you. That\'s when to be ready tomorrow. For now, put "I\'m having the thought that" in front of it and step back. Your total stays as it was.',
     count: { one: '{n} day out of the loop', many: '{n} days out of the loop' },
   },
   sos: {
@@ -61,10 +61,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'The loop',
       story:
-        'It\'s 2 a.m. in Davao, and Paolo is still awake. He is replaying one answer from yesterday\'s bank interview: "Why did I say I work best under pressure?" He goes over it again, sure one more pass will settle it. The electric fan hums. An hour later, nothing is settled, and his eyes sting. For the first time, he gives it a name. This is a loop, and he wants out.',
+        'It\'s 2 a.m. in Davao, and Paolo is still awake, replaying one answer from yesterday\'s bank interview: "Why did I say I work best under pressure?" He goes over it again, sure one more pass will settle it. An hour later nothing is settled, and his eyes sting. Around three he searches "how to stop replaying things," reads half an article, and falls asleep with the phone on his chest.',
       idea: [
-        "Overthinking feels like working something out. You go over it again, sure the answer is one more thought away. An hour later, you're right where you started.",
-        'It comes in two kinds. Rumination replays the past: what you said, what you should have done. Worry rehearses the future: what if it goes wrong. Both go round without getting anywhere. Spotting the loop is the first step out.',
+        "Overthinking feels like working something out, as if the answer is one more pass away. Usually the hour ends where it started, and you're more tired.",
+        'It comes in two kinds. Rumination replays the past, like what you said or should have done. Worry rehearses the future and what could go wrong. Both go round without arriving anywhere. To step out, it helps to know which topics your mind keeps going back to.',
       ],
       practice: {
         kind: 'pick',
@@ -83,17 +83,17 @@ export const OVERTHINKING_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Tonight before bed, write on paper the one thing your mind replayed most today.',
+        'On any scrap of paper, write the one thing your mind replayed most today. A few words will do.',
       carry:
-        'Today, notice when your mind starts going round. Noticing is enough for now.',
+        "Catch your mind going round today. That's the whole job for day one.",
     },
     {
       title: 'When it starts',
       story:
-        'Paolo starts watching for when his loops begin. The first comes on the jeepney home, right after he sends a thank-you text to a recruiter. Did that sound too eager? Another starts at ten, the moment he turns off the light. He sees the pattern: after messages, and in bed. Knowing when they come makes them a little less of a surprise.',
+        'Paolo starts watching for when his loops begin. The first comes on the jeepney home, right after he texts a recruiter to say thanks. Did that sound too eager? Another starts at ten, the moment he turns off the light. He misses some and only remembers them later. By the end of the day he has six entries in his notes, and four of them come after a message or in bed.',
       idea: [
-        "Loops tend to show up at the same times. For many people it's in bed with the lights off. For others it's after a conversation, on the commute, or alone with a phone.",
-        "Knowing your times gives you a head start. You can expect the loop and have something ready. Over the next days, you'll build that plan.",
+        "Loops tend to keep a schedule. For a lot of people it's lying in bed with the lights off. For others it's right after a conversation, or on the ride home.",
+        'If you know your times, you can have something ready before the loop shows up. The next few days give you things to have ready.',
       ],
       practice: {
         kind: 'pick',
@@ -114,15 +114,15 @@ export const OVERTHINKING_EN: FreedomPathContent = {
       mission:
         'Each time a loop starts today, jot down the time and where you are.',
       carry:
-        "Watch for your loop times today. When one comes, you'll know it for what it is.",
+        'When a loop starts today, check the clock. Your loops probably keep a schedule.',
     },
     {
       title: 'Name it',
       story:
-        'On the jeepney to Bankerohan market, Paolo catches his thumb scrolling up to reread yesterday\'s chat with the recruiter. His chest tightens. In his head he says, "There\'s the loop." It sounds almost silly. The pull is still there, and now he is the one watching it. He pockets the phone and watches the traffic instead. By evening, he has named four loops.',
+        "On the jeepney to Bankerohan market, Paolo catches his thumb scrolling up to reread yesterday's chat with the recruiter. In his head he says, \"There's the loop.\" It sounds a bit silly. He pockets the phone. Two stops later it's out again, and he rereads the chat anyway. By evening his tally says four loops named. The chat got reread twice.",
       idea: [
-        'Inside a loop, the thought feels like the whole world. Naming it changes that a little. A quiet "There\'s the loop again" makes you the one noticing the thought, instead of the one caught in it.',
-        'The thought may stay for a while. Naming it gives you a small gap, and in that gap you can choose what to do next.',
+        'Naming a loop sounds too simple to work. Saying "There\'s the loop again" in your head puts you a step outside the thought. You\'re the one talking about it, instead of the one inside it.',
+        "The thought usually doesn't leave right away. What you get is a second or two to choose what to do next, and some days that's enough to put the phone down.",
       ],
       practice: {
         kind: 'try',
@@ -142,10 +142,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'Can I do something now?',
       story:
-        'Paolo writes his worries on the back of an old receipt. "Will the bank call back?" "Did my email sound rude?" "What if no one hires me?" He asks each one: can I do something now? Only one gets a yes. A logistics company said they would reply in a week, and it has been ten days. He sends one short, polite email, then helps his mama with lunch.',
+        "Paolo writes his worries on the back of an old receipt. Will the bank call back? Did the logistics company forget him? They promised a reply in a week, and it has been ten days. He asks each worry whether there's anything he can do about it today. The bank, no. The logistics company, yes. He sends a short, polite email and goes to help his mama with lunch.",
       idea: [
         'Some worry is useful. If you have an exam on Friday, worry can push you to study tonight. Other worries give you nothing to do, like what a friend meant by a short reply.',
-        "Sort them. A worry you can act on becomes a step, so take it. A worry you can't act on gets parked, and you come back to your day.",
+        "So sort them. If there's something to do, the worry becomes a task, and you do the task. If there isn't, park it and get on with your day.",
       ],
       practice: {
         kind: 'pick',
@@ -157,24 +157,24 @@ export const OVERTHINKING_EN: FreedomPathContent = {
           "I don't know yet",
         ],
         replies: [
-          'Then pick the smallest step you can take, and do it today.',
-          'Write it down with a day and time, and let it wait until then.',
-          'Practice letting it be, and put your energy where you can make a difference.',
-          "Decide when you'll know more, and park the worry until then.",
+          'Then it can become a task. Find the part you could do in ten minutes, and do that part today.',
+          'Put it in your calendar with a day and time. Until then, it can wait.',
+          'This kind is the hardest to drop. Park it, and spend the energy on something you can change today.',
+          "Work out when you'll know more, like a reply date, and park the worry until that day.",
         ],
       },
       mission:
-        'Take the one worry you can act on, and do its smallest step before dinner.',
+        'Pick the one worry you can act on, and do the first bit of it before dinner.',
       carry:
         'Ask once: can I do something about this now? If yes, do it. If not, set it down.',
     },
     {
       title: 'Step back from a thought',
       story:
-        '"I blew the interview." The thought follows Paolo all morning, while he sweeps the yard and feeds the dog. Arguing with it only makes it louder. So he tries something new: "I\'m having the thought that I blew the interview." The words feel strange, then lighter. The thought stays, but now it sounds like a neighbor\'s radio, there in the background. He finishes sweeping.',
+        '"I blew the interview." The thought follows Paolo all morning while he sweeps the yard. Arguing with it only makes it louder. So he tries a different sentence: "I\'m having the thought that I blew the interview." It feels strange to say. The thought goes quiet for a few minutes, then comes back, and he says the sentence again. He finishes the yard. By lunch he has said it five times.',
       idea: [
         'Some thoughts grab you like a hook: "I embarrassed myself." "They\'re angry with me." The more you argue with them, the tighter they hold.',
-        'Try noticing a thought as a thought, the way you\'d notice a jeepney passing. Put "I\'m having the thought that" in front of it. That adds a little space. The thought can stay while you get on with your day.',
+        "Instead of arguing, put \"I'm having the thought that\" in front of it. Same words, and now it's something you watch go by, like a jeepney you're not getting on. It may keep coming back. You get on with your day anyway.",
       ],
       practice: {
         kind: 'tool',
@@ -185,15 +185,15 @@ export const OVERTHINKING_EN: FreedomPathContent = {
       mission:
         'Write today\'s stickiest thought on paper, starting with "I\'m having the thought that", then fold it away.',
       carry:
-        'Today, when a thought grabs you, notice it as a thought and carry on.',
+        'When a thought grabs you today, put "I\'m having the thought that" in front of it.',
     },
     {
       title: 'Worry has an appointment',
       story:
-        'All day, when a worry comes, Paolo tells it, "Later," and jots one word in a notebook. After dinner, he sits at the dining table and sets a timer for 15 minutes. He reads his list: bank, email, money, what Tito Ben will ask on Sunday. Half of them already feel smaller. When the timer rings, he closes the notebook and joins his papa for the game on TV.',
+        'All day, when a worry comes, Paolo tells it, "Later," and jots one word in a notebook. After dinner he sets a 15-minute timer at the dining table and reads the list: bank, email, money, Tito Ben on Sunday. He can\'t remember why "email" felt urgent. Money still does. When the timer rings he isn\'t done with money, but he closes the notebook and joins his papa for the game.',
       idea: [
-        'Telling yourself to stop worrying rarely works. Giving worry a set time works better. Choose 15 minutes at the same time each day, maybe after dinner, well before bed, and save your worries for then.',
-        'When a worry pops up, note it and tell it, "Later." Many feel smaller by the time their slot comes. Some have already sorted themselves out.',
+        'Telling yourself to stop worrying rarely works. Giving worry an appointment works better: 15 minutes at the same time each day, after dinner and well before bed.',
+        'During the day, when a worry pops up, write a word for it and tell it, "Later." At worry time, go through the list. When the timer ends, stop, even if you aren\'t finished.',
       ],
       practice: {
         kind: 'tool',
@@ -202,16 +202,16 @@ export const OVERTHINKING_EN: FreedomPathContent = {
           "Save what's on your mind for worry time, or start your worry time now.",
       },
       mission:
-        'After dinner tonight, set a 15-minute timer and give your worries that time only.',
+        'Set a 15-minute timer for worry time today, and stop when it rings, even mid-worry.',
       carry: 'When a worry comes today, tell it: later, at worry time.',
     },
     {
       title: 'Out of your head',
       story:
-        "Paolo sits in a cold lobby in Lanang, waiting for a second interview with the logistics company that answered his email. His mind races: what if they ask about my grades? He comes back to the room. He sees a potted plant, a clock, the guard's shiny shoes. He hears the aircon hum. He feels the folder under his thumb. His breathing slows. Then someone calls his name.",
+        'Paolo waits in a cold lobby in Lanang for a second interview with the logistics company that answered his email. What if they ask about his grades? He makes himself name what he can see and gets as far as the clock, which says eleven minutes to go. Then he is back on his grades. He starts again from the clock. He is on his third try when the receptionist calls him in.',
       idea: [
-        'Overthinking lives in the past or the future. Your senses only work in the present. When you notice what you can see, hear and feel right now, the loop loses some of its grip.',
-        "Try it anywhere: the hum of the electric fan, your feet on the floor, the smell of rice cooking. It's hard to replay yesterday while you're busy noticing today.",
+        "Overthinking happens in the past or the future. Your eyes and ears can only report on right now. If you make yourself name what's in front of you, there's less room left for the replay.",
+        "You'll probably drift back to the loop halfway through. When you do, start again from the last thing you named.",
       ],
       practice: {
         kind: 'tool',
@@ -226,10 +226,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'Is it true?',
       story:
-        'Still no word from the bank. By night, one thought is shouting: "Nobody will ever hire me." Paolo looks at the evidence the way a fair friend would. Three interviews in one month. A second round with the logistics company, just yesterday. His classmate Jenny took four months to land a job. The new thought is quieter, and he can believe it: "It\'s slow, and I\'m still getting calls."',
+        'Still no word from the bank. By night one thought is shouting: "Nobody will ever hire me." Paolo tries to look at it the way a fair friend would. He has had three interviews this month, and his classmate Jenny took four months to land a job. He writes, "It\'s slow, and I\'m still getting calls." He half believes it. He reads it twice and turns off the light.',
       idea: [
         'Loops often run on thoughts that feel true and never get checked. "I ruined everything." "They think I\'m annoying." These are thinking traps, like jumping to conclusions or expecting the worst.',
-        "Checking a thought means looking at the evidence the way a fair friend would. You're looking for a balanced thought you can believe, even a little. Over time, the old thought gets quieter.",
+        "To check one, list what supports it and what doesn't, as if a friend had said it about themselves. Then write a version that fits both. Aim for one you believe even a little.",
       ],
       practice: {
         kind: 'tool',
@@ -244,10 +244,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'Act instead of analyze',
       story:
-        'Paolo has spent an hour rewording the first line of his resume. Version six looks like version two. He shuts the laptop and fixes the loose gate latch his mama has asked about for weeks. A screwdriver, two screws, ten minutes. His head feels quieter. When he sits back down, he picks a version in one minute and saves the file.',
+        "Paolo has spent an hour rewording the first line of his resume, and version six looks like version two. He shuts the laptop and fixes the gate latch his mama has been asking about for weeks. It takes two screws and ten minutes. When he sits back down he still can't choose, so he picks version two because it came first, and saves the file.",
       idea: [
-        "When you're stuck in your head, more thinking rarely gets you out. Doing something does. A small action, like washing dishes or sending that one email, pulls your attention into your hands.",
-        'Action also brings new information. A task you dread often shrinks once you start. Pick something you can finish in ten minutes, and let the doing break the loop.',
+        'More thinking rarely gets you out of a loop. Washing the dishes or sending that one email might, because your attention has to go to your hands for a while.',
+        "Pick something you can finish in about ten minutes. Dreaded tasks often turn out smaller once you start, and even when they don't, the dishes are done.",
       ],
       practice: {
         kind: 'tool',
@@ -263,10 +263,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'Good enough decisions',
       story:
-        "At the carinderia near the terminal, Paolo stares at the pots: adobo, monggo, pinakbet, fried tilapia. The server waits. A line forms behind him. Usually this takes him ten minutes, and he still regrets his pick. Today he gives himself a count of ten. Adobo and rice. He sits down. It's good. Tomorrow is Sunday lunch at Lola's, and Tito Ben always asks about work.",
+        'At the carinderia near the terminal, Paolo stares at the pots while a line forms behind him. Usually this takes ten minutes, and he regrets his pick anyway. Today he counts to ten in his head and says "adobo" at eight. Halfway through eating, he wishes he had gotten the tilapia. He finishes the adobo. Tomorrow is Sunday lunch at Lola\'s, and Tito Ben always asks about work.',
       idea: [
-        'Overthinking can turn choosing lunch into a half-hour job. Comparing every option feels careful. Past a point it only adds stress, and for small choices the options are usually close anyway.',
-        'Give small decisions a limit, like two minutes or a count of ten. Pick, then stop checking. Good enough is a real choice, and it saves your energy for decisions that matter more.',
+        'Overthinking can turn choosing lunch into a half-hour job. Comparing every option feels careful. For small choices the options are usually close anyway, so the extra comparing only adds stress.',
+        "Give small decisions a limit, like two minutes or a count of ten, and stop checking once you've picked. Sometimes you'll pick the worse one. For lunch, that costs you one okay lunch.",
       ],
       practice: {
         kind: 'try',
@@ -285,10 +285,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'The spotlight is smaller',
       story:
-        'At Sunday lunch at Lola\'s, Tito Ben calls across the table, "So, Paolo, working na?" Paolo laughs too loudly and mumbles something about "waiting po." He replays it all afternoon. In his head, everyone heard, and everyone thinks he\'s failing. Then, at merienda, he watches Tito Ben argue with Papa about the PBA, fully absorbed. Nobody is thinking about Paolo\'s answer. That night, he sends his friend Kyle a message.',
+        'At Sunday lunch at Lola\'s, Tito Ben calls across the table, "So, Paolo, working na?" Paolo laughs too loudly and mumbles something about "waiting po." He replays it all afternoon, sure the whole table heard and thinks he\'s failing. At merienda Tito Ben is arguing with Papa about the PBA and doesn\'t look at Paolo once. Paolo replays it on the ride home anyway. That night he messages his friend Kyle.',
       idea: [
-        'After something awkward, it can feel like everyone saw and everyone remembers. Psychologists call this the spotlight effect. People are busy with their own worries, and they notice far less about us than we think.',
-        'That moment you keep replaying? The other person has probably forgotten it already. Knowing this can help you put the replay down.',
+        'After something awkward, it can feel like everyone saw and everyone will remember. Psychologists call this the spotlight effect. Most people are busy with their own worries and pay us far less attention than we think.',
+        "The moment you keep replaying has likely faded for the other person already, even if it hasn't for you.",
       ],
       practice: {
         kind: 'pick',
@@ -301,25 +301,25 @@ export const OVERTHINKING_EN: FreedomPathContent = {
           'Someone seemed annoyed',
         ],
         replies: [
-          'Most people barely notice an awkward line, and they have likely moved on already.',
-          'A slow reply usually says more about their busy day than about you.',
-          'People notice your mistakes much less than you do, and everyone makes them.',
-          'Most people are busy thinking about how they look, so they likely missed what you noticed.',
-          'Their mood probably came from their own day, and if it still bugs you, you can ask them kindly.',
+          "An awkward line is usually gone from their head by the next topic. You're the one still replaying it.",
+          'Seen with no reply usually means busy or out of data. If it matters, one follow-up tomorrow is fine.',
+          "Whoever saw the mistake has likely seen plenty of others. You'll remember this one longer than they will.",
+          'Most people are busy checking how they look, so whatever bothered you about yours probably went past them.',
+          'Their mood probably came from their own day. If it still bugs you, ask them plainly.',
         ],
       },
       mission:
-        "At your next meal with others, notice what people talk about, and how often it's you.",
+        'At your next meal with others, count how often the talk turns to you.',
       carry:
-        'People think about you much less than you fear. You can put the replay down.',
+        'People think about you far less than you fear. Put the replay down when you catch it.',
     },
     {
       title: 'Screens that feed the loop',
       story:
-        "At eight, Paolo messages Kyle about a job lead. Seen. No reply. By midnight he has reread the chat a dozen times, checked if Kyle is online, and typed and deleted three follow-ups. He's sure Kyle is tired of him. It's past two when he puts the phone down. In the morning, tired, he goes easy on himself. The night showed him something: his phone feeds this loop. He picks two changes.",
+        "At eight, Paolo messages Kyle about a job lead. Seen, no reply. By midnight he has reread the chat a dozen times and typed and deleted three follow-ups. He is sure Kyle is tired of him. It's past two when he puts the phone down. In the morning he picks two changes: the phone charges in the kitchen, and no rereading chats.",
       idea: [
-        'Phones are good at feeding loops. You reread an old chat to check your tone. You search a symptom at midnight. You check if someone is online. Each one promises to settle the worry, and each one adds fuel.',
-        'Small changes to your phone can stop a loop before it starts. Choose one or two that feel doable this week.',
+        'Phones make loops easy to feed. You reread an old chat to check your tone, or search a symptom at midnight. It feels like it will settle the worry, and it usually adds to it.',
+        "Changing how your phone is set up works better than relying on willpower at 1 a.m. Choose one or two changes you'd actually keep this week.",
       ],
       practice: {
         kind: 'pick',
@@ -337,17 +337,17 @@ export const OVERTHINKING_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Tonight at ten, charge your phone outside your bedroom, or across the room, until morning.',
+        'Find a socket outside your bedroom, or across the room, and leave your phone there tonight.',
       carry:
         'Before you reread or search, pause and ask: will this settle it, or feed it?',
     },
     {
       title: 'Empty your head before bed',
       story:
-        'That night, before he leaves his phone charging in the kitchen, Paolo names what\'s on his mind: Kyle, the bank, the feeling of falling behind. Named, they look smaller. When a thought comes in the dark, he tells it, "It\'s on the list." He falls asleep before midnight for the first time in weeks. In the morning, Kyle has replied: "Sorry bai, fell asleep early. Basketball later?"',
+        'Before he leaves his phone charging in the kitchen, Paolo writes down what\'s on his mind: Kyle, the bank. When a thought comes in the dark, he tells it, "It\'s on the list." That works twice. The third time he lies awake anyway and falls asleep sometime after one. In the morning Kyle has replied: "Sorry bai, fell asleep early. Basketball later?"',
       idea: [
-        'Night is when loops get loud. The house is quiet, nothing distracts you, and a tired brain makes every worry look bigger.',
-        "Before bed, take a minute to name what's on your mind. Putting a worry into words, even with one tap, tells your brain it won't be forgotten. Then it can wait until morning, when you're rested.",
+        'Loops get loud at night. The house is quiet, and a tired brain makes every worry look bigger than it will at breakfast.',
+        "A minute before bed, put each worry into a word or two, even with one tap. Once it's written down, there's less reason to keep going over it in the dark so you won't forget.",
       ],
       practice: {
         kind: 'tool',
@@ -356,17 +356,17 @@ export const OVERTHINKING_EN: FreedomPathContent = {
           "Tonight, name what's on your mind so it can wait until morning.",
       },
       mission:
-        'Keep a pen and paper by your bed tonight. If a worry comes, write one word, then rest.',
+        'Put a pen and paper by your bed. If a worry comes in the night, write one word and lie back down.',
       carry:
-        'Worries look bigger at night. Name them, set them aside, and meet them in the morning.',
+        'Worries look bigger at night. Write the word down and deal with it in the morning.',
     },
     {
       title: 'Things that pull you in',
       story:
-        "After basketball with Kyle at the barangay court, Paolo pulls his old guitar from under the bed. It hasn't been played since thesis season. He tunes it slowly and finds the chords to a song from college. His fingertips sting. An hour slips by. When he looks up, he realizes he hasn't thought about the bank once. He leaves the guitar out, where he'll see it.",
+        "After basketball with Kyle at the barangay court, Paolo pulls his old guitar from under the bed. It hasn't been played since thesis season. He tunes it and works out the chords to a song from college, badly. His fingertips sting. It's an hour before he thinks to check his phone. He leaves the guitar leaning against the wall by his bed.",
       idea: [
-        'Your mind needs somewhere better to be. Activities that fully absorb you, like cooking, a sport or fixing something, leave little room for the loop. The best ones use your hands, your body or your focus.',
-        'Think of times you lost track of time in a good way. Those are your way out. Keep a few ready for when a loop starts.',
+        'A loop needs your attention to keep going. Things that take all of it, like cooking or fixing something, leave it less to run on. The best ones use your hands.',
+        'Think of the last time you lost track of time in a good way. Whatever you were doing goes on your list for the next time a loop starts.',
       ],
       practice: {
         kind: 'pick',
@@ -393,10 +393,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'A kinder voice',
       story:
-        'An email from the bank: "We regret to inform you." The old voice starts right away: "Of course. What\'s wrong with you?" Paolo stops and tries a line he picked this morning: "I\'ve handled hard things before." He says it slowly, twice. It still stings, and he lets it. Then he picks up the guitar. On Thursday, he has his final interview with the logistics company.',
+        'An email from the bank: "We regret to inform you." The old voice starts right away: "Of course. What\'s wrong with you?" Paolo tries a line he picked this morning: "I\'ve handled hard things before." He says it slowly, twice. It doesn\'t feel true yet. He plays guitar for a while, then reads the email again, which doesn\'t help. On Thursday he has his final interview with the logistics company.',
       idea: [
-        'How you talk to yourself in a loop matters. "Why can\'t I stop thinking about this?" only stacks a second worry on the first. A calm, kind line works better, the way a good friend would talk you down.',
-        'Pick lines you could really say to yourself. Short ones work best, because they come back to you when your mind is busy.',
+        '"Why can\'t I stop thinking about this?" sounds like a question. Inside a loop it works like a second worry stacked on the first. A calm line, the kind a friend would use to talk you down, helps more.',
+        'Pick lines you would actually say. Short ones are easier to remember when your mind is busy.',
       ],
       practice: {
         kind: 'pick',
@@ -420,10 +420,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'Maybe, maybe not',
       story:
-        'The final interview goes well, he thinks. On the jeepney home, the what-ifs start. What if they pick someone else? What if he talked too much? Paolo answers each one the same way: "Maybe, maybe not." That evening he leaves his email closed and helps his mama wrap lumpia for a neighbor\'s birthday. The question stays open. The next morning, his phone rings.',
+        'The final interview goes well, he thinks. On the jeepney home the what-ifs start: what if they pick someone else, what if he talked too much? Paolo answers each one, "Maybe, maybe not." It works on some of them. That evening he keeps his email closed and helps his mama wrap lumpia for a neighbor\'s birthday. He checks his email once before bed. Nothing yet.',
       idea: [
-        "A lot of overthinking is a search for certainty. You want to know for sure that the exam went fine, that your friend isn't upset. Most of life can't be known for sure, so the search never ends.",
-        'Answering a what-if with "maybe, maybe not" is practice in living with not knowing. Each time you leave a question open, it gets easier, and the loop has less to feed on.',
+        "A lot of overthinking is a search for certainty: that the exam went fine, that your friend isn't upset. Most of life can't be known for sure, so the search never ends.",
+        'Answering a what-if with "maybe, maybe not" leaves the question open on purpose. It will feel unfinished. The urge to settle it is what keeps the loop running, so getting used to that feeling is the practice.',
       ],
       practice: {
         kind: 'try',
@@ -444,10 +444,10 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'Talk it out, once',
       story:
-        'The logistics company offers Paolo the job. The pay is a little lower than he hoped, and the office is twenty minutes from home. Part of him wants to research for two weeks. Instead he video-calls Ate Bea, his older sister in Cebu, and tells her everything, once. She listens and gives her honest view. When he starts asking "But are you sure?" a third time, he catches it, laughs, and thanks her.',
+        'The logistics company offers Paolo the job. The pay is lower than he hoped, and the office is twenty minutes from home. Part of him wants to research for two weeks. Instead he video-calls Ate Bea, his older sister in Cebu, and tells her all of it. She gives her honest view. He asks "But are you sure?" three times before she says, "Pao, I already answered." He thanks her, then reads two more reviews anyway.',
       idea: [
         'Saying a worry out loud to someone you trust can shrink it. Hearing it in your own voice, and hearing their view, brings it back to its real size.',
-        "There's a catch. Asking the same question again and again feeds the loop. The relief lasts minutes, then the doubt comes back. Share it once, listen, and let their answer stand.",
+        'The catch is asking the same question over and over. Each answer brings a few minutes of relief, then the doubt is back and you ask again. Say it once, and let their answer stand.',
       ],
       practice: {
         kind: 'pick',
@@ -464,16 +464,16 @@ export const OVERTHINKING_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Share one worry with someone you trust today. Say it once, then let their answer stand.',
-      carry: 'Say it once, hear them out, and let their answer be enough.',
+        'Tell one person you trust about a worry today, and ask your question only once.',
+      carry: 'Ask once, and let their answer be enough.',
     },
     {
       title: 'Mistakes are allowed',
       story:
-        "Paolo gives himself one day to decide, with no more forums or reviews. He weighs what matters: the work, the commute, Ate Bea's view. By evening he writes his yes to HR, reads it once, and sends it. Then he spots a typo. The old urge rises: send a correction, apologize. He lets it be. HR replies with a start date and a smiley. Nobody mentions the typo.",
+        'Paolo gives himself one day to decide, with no more forums or reviews. By evening he writes his yes to HR, reads it once, and sends it. Then he spots "Thnak you" in the last line. He types a correction and an apology, deletes both, and goes to eat. HR replies the next morning with a start date and a smiley.',
       idea: [
         'Perfectionism and overthinking go together. If every message and choice has to be perfect, your mind will check it again and again. The bar sits so high that nothing ever feels done.',
-        'The way out is practice. Let small things be imperfect on purpose, and watch what happens. Usually nothing bad does, and your mind learns that good enough is safe.',
+        'Practice by letting small things go out imperfect on purpose, and see what happens. Usually nothing does. After a few rounds, checking once starts to feel like enough.',
       ],
       practice: {
         kind: 'try',
@@ -488,15 +488,15 @@ export const OVERTHINKING_EN: FreedomPathContent = {
       },
       mission:
         "Send one message or email today after reading it only once, and don't reopen it.",
-      carry: 'Done is better than perfect. Let one thing be good enough today.',
+      carry: 'Let one thing go out today after a single read.',
     },
     {
       title: 'What would you do with the time?',
       story:
-        "At Lola's birthday, Tito Ben asks about work again. This time Paolo laughs and tells him about the new job. After eating, he sits with Lola and hears her whole story of how she met Lolo. He's there for all of it, listening. That night, he thinks about what the loops have cost him. He writes three reasons on a card.",
+        'At Lola\'s birthday, Tito Ben asks about work again, and this time Paolo has an answer. After eating he sits beside Lola while she tells, for maybe the tenth time, how she met Lolo at a fiesta in Digos. He hears the whole thing without reaching for his phone. That night he writes on a card why he is doing this. "Sleep" goes first.',
       idea: [
-        'Think about the hours loops take each week: lying awake, rereading chats, running through what-ifs. Now picture getting some of that time back. What would you do with it?',
-        'Knowing why you\'re doing this keeps you going on hard days. When a loop pulls, remembering "I want to sleep" or "I want to be present with my family" makes stepping out worth it.',
+        'Try adding up the hours loops took from you this week, lying awake or rereading chats. What would you do with even half of that back?',
+        'Write your answer down. On a bad night, "I want to sleep" is easier to act on than "I should stop overthinking."',
       ],
       practice: {
         kind: 'pick',
@@ -507,23 +507,23 @@ export const OVERTHINKING_EN: FreedomPathContent = {
           'To be present with the people I love',
           'To get things done',
           'To enjoy my free time',
-          'To feel lighter',
+          'To feel less weighed down',
           'To decide faster',
           'To be kinder to myself',
         ],
       },
       mission:
-        'Write your top reason on a card tonight and put it where you charge your phone.',
+        'Put your top reason on a card next to where your phone charges at night.',
       carry:
-        'Keep your reason close today. It makes stepping out worth the effort.',
+        'When a loop pulls today, remember what you want the time back for.',
     },
     {
       title: 'Early signs',
       story:
-        'Two days before his first day, Paolo catches himself at four in the afternoon. He is rereading the HR email for the fourth time, jaw tight, searching "what to wear first day office." Three weeks ago, he would have noticed at 2 a.m. Now he notices early. He closes the browser, adds "first day" to his list for worry time, and irons his polo.',
+        'Two days before his first day, Paolo catches himself at four in the afternoon, rereading the HR email for the fourth time with his jaw tight. He has also searched "what to wear first day office" twice. He closes the browser and adds "first day" to his worry-time list. At worry time he settles on the blue polo and irons it.',
       idea: [
-        "Loops rarely start at full speed. They build. First you reread a message, then your shoulders tighten, then it's past midnight and you're still awake. Catch the early signs, and stepping out is easier.",
-        'Your signs are your own. Some are things you do, like checking again. Some are in your body, like a tight jaw. Pick the ones you notice first.',
+        "Loops build up. It might start with rereading one message, and an hour later you're replaying the whole week. Stepping out is much easier in the first few minutes.",
+        'Some early signs are things you do, like checking again. Some are in your body, like a tight jaw. Pick the ones that tend to show up first for you.',
       ],
       practice: {
         kind: 'pick',
@@ -548,18 +548,19 @@ export const OVERTHINKING_EN: FreedomPathContent = {
     {
       title: 'Your plan',
       story:
-        'The night before his first day, Paolo does his worry time after dinner, plays two songs, and leaves his phone charging in the kitchen. At eleven, a loop starts: what if they find out I don\'t know anything? He notices it, names it, and answers, "Maybe, maybe not." The loops still come. He steps out faster now. Some nights will still be long. Tonight, a little before midnight, he is asleep.',
+        'The night before his first day, Paolo does his worry time after dinner and leaves his phone charging in the kitchen. At eleven a loop starts: what if they find out I don\'t know anything? He names it and answers, "Maybe, maybe not." It comes back twice. The second time he gets up for water and reads the line in his wallet. He falls asleep sometime after midnight, with the alarm set for six.',
       idea: [
-        "Look back at these three weeks. You've learned to spot your loops, name them, check them, give worry its own time, and come back to the present. That's a lot of practice.",
-        'Loops will still come sometimes. A busy mind does that. Now you know how to step out. Keep your plan close, and come back to any day whenever you need it.',
+        'Paolo still overthinks, and some nights he will lose to it. What he has now is a few things to try when it starts, like naming the loop or saving it for worry time.',
+        "Your plan below is built from your picks. When a loop comes back, open it and try the first thing that fits. If you've forgotten how a tool works, you can reopen any of the 21 days.",
       ],
       practice: {
         kind: 'plan',
-        prompt: 'Here is the plan you built from your picks. Keep it close.',
+        prompt: 'Here is the plan you built from your picks over 21 days.',
       },
       mission:
-        "Copy three lines from your plan onto paper tonight and stick it where you'll see it each morning.",
-      carry: 'Loops will come. Now you know how to step out of them.',
+        "Copy the lines from your plan that you'd need at 2 a.m., and tape them near your bed.",
+      carry:
+        'When the next loop starts, open your plan and try the first thing on it.',
     },
   ],
 };

@@ -1,8 +1,20 @@
 import Link from 'next/link';
-import { VERSE_ATTRIBUTION } from '@/lib/blog/verses';
+import {
+  FREEDOM_VERSES,
+  VERSE_ATTRIBUTION,
+  VERSES,
+  type FreedomVerseKey,
+  type VerseKey,
+} from '@/lib/blog/verses';
 import type { FreedomCopy, FreedomLang } from '@/lib/freedom/copy';
-import { faithVerse, type FreedomFaith } from '@/lib/freedom/faith';
+import type { FreedomFaith } from '@/lib/freedom/faith';
 import { analyticsService } from '@/services/analyticsService';
+
+/** A word of hope's verse, from either list in verses.ts. */
+const faithVerse = (key: FreedomFaith['verse'], lang: FreedomLang) =>
+  key in FREEDOM_VERSES
+    ? FREEDOM_VERSES[key as FreedomVerseKey][lang]
+    : VERSES[key as VerseKey][lang];
 
 /**
  * Closes days 7, 14 and 21: a reflection tied to the hero's day, a verse and

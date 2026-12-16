@@ -29,6 +29,7 @@ import {
   type FreedomSlug,
 } from '@/lib/freedom';
 import { faithFor } from '@/lib/freedom/faith';
+import { FREEDOM_PHOTOS } from '@/lib/freedom/photos';
 import { freedomKey } from '@/lib/freedom/meta';
 import {
   nextDay,
@@ -37,37 +38,18 @@ import {
   yesCount,
 } from '@/lib/freedom/progress';
 import { useLanguageFromLink } from './FreedomCards';
-import { FreedomScene } from './FreedomScene';
+import { FreedomPicture } from './FreedomPicture';
 import { FreedomToolPanel, Practice } from './Practice';
 import { countText, TodayPanel } from './TodayPanel';
 import { WordOfHope } from './WordOfHope';
 
-const MILESTONE_DAYS = [1, 3, 7, 14, 21];
 const DAYS = Array.from({ length: FREEDOM_DAYS }, (_, i) => i + 1);
 
-/** The story's person, as a letter in a circle: no photo to stand in. */
-function HeroMark({
-  name,
-  size = 'h-10 w-10 text-lg',
-}: {
-  name: string;
-  size?: string;
-}) {
-  return (
-    <span
-      aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-full bg-[#DFE7CF] font-playfair font-bold text-[#6E5F47] ${size}`}
-    >
-      {name.charAt(0)}
-    </span>
-  );
-}
-
 /**
- * One Freedom path: its picture filling in, the milestones, today's
- * check-in, step and mission, a button for a hard moment, the day to do
- * (its scene from the story, idea, practice and mission), the 21 days as
- * a map, and when to get more help. English until the visitor has picked
+ * One Freedom path: its photo, which comes into colour one piece per day
+ * done, today's check-in, step and mission, a button for a hard moment,
+ * the day to do (its scene from the story, idea, practice and mission),
+ * the 21 days as a map, and when to get more help. English until the visitor has picked
  * Taglish, as on the other pages that share one address.
  */
 export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
@@ -165,7 +147,7 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
           {t.crumb}
         </Link>
 
-        {/* The picture, the count and the milestones. */}
+        {/* The photo and the count. */}
         <div className="mt-4 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:items-center md:gap-12">
           <div>
             <h1 className="font-playfair text-5xl leading-[0.95] tracking-[-0.04em] md:text-6xl">
@@ -179,17 +161,14 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
                 </p>
               ))}
             {!returning && (
-              <div className="mt-5 flex gap-3 rounded-2xl bg-[#F7F5EF] p-4">
-                <HeroMark name={path.hero.name} />
-                <div>
-                  <p className="font-poppins font-semibold">
-                    {t.meet(path.hero.name)}
-                  </p>
-                  <p className="mt-1 leading-snug">{path.hero.intro}</p>
-                  <p className="mt-2 text-sm text-[#8A7D68]">
-                    {t.madeUp(path.hero.name)}
-                  </p>
-                </div>
+              <div className="mt-5 border-l-4 border-[#D8D2C4] pl-4">
+                <p className="font-poppins font-semibold">
+                  {t.meet(path.hero.name)}
+                </p>
+                <p className="mt-1 leading-snug">{path.hero.intro}</p>
+                <p className="mt-2 text-sm text-[#8A7D68]">
+                  {t.madeUp(path.hero.name)}
+                </p>
               </div>
             )}
             <div className="mt-6 flex flex-wrap gap-3">
@@ -208,12 +187,20 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
           </div>
 
           <div className="rounded-3xl border border-[#E2DFDA] bg-white p-4 md:p-5">
-            <FreedomScene
+            <FreedomPicture
               slug={slug}
               done={doneCount}
-              label={t.daysDone(doneCount)}
+              fresh={justDone}
+              label={`${FREEDOM_PHOTOS[slug].place[fl]}. ${t.daysDone(doneCount)}`}
               className="rounded-2xl"
             />
+            <p className="mt-2 px-1 text-xs text-[#6E5F47]">
+              {FREEDOM_PHOTOS[slug].place[fl]}
+              <span className="text-[#8A7D68]">
+                {' '}
+                · {t.photoBy(FREEDOM_PHOTOS[slug].by)}
+              </span>
+            </p>
             <div className="mt-4 flex items-baseline justify-between gap-3 px-1">
               <p className="font-poppins font-semibold tabular-nums">
                 {t.daysDone(doneCount)}
@@ -224,53 +211,6 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
                 </p>
               )}
             </div>
-            <div
-              className="mt-2 h-2 overflow-hidden rounded-full bg-[#EFF3E7]"
-              aria-hidden
-            >
-              <div
-                className="h-full rounded-full bg-[#AEC488] transition-[width] duration-700 ease-out"
-                style={{ width: `${(doneCount / FREEDOM_DAYS) * 100}%` }}
-              />
-            </div>
-            {started && (
-              <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 px-1 text-sm tabular-nums text-[#8A7D68]">
-                {totals.map((line, index) => (
-                  <span key={line}>
-                    {index > 0 && (
-                      <span aria-hidden className="mr-3">
-                        ·
-                      </span>
-                    )}
-                    {line}
-                  </span>
-                ))}
-              </p>
-            )}
-            <ol className="mt-4 grid grid-cols-5 gap-2" aria-label={t.allDays}>
-              {MILESTONE_DAYS.map((mark) => {
-                const earned = doneCount >= mark;
-                return (
-                  <li key={mark} className="text-center">
-                    <span
-                      className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full border-2 font-poppins text-sm font-bold tabular-nums ${
-                        earned
-                          ? 'border-[#8FA86A] bg-[#AEC488] text-white'
-                          : 'border-dashed border-[#D8D2C4] text-[#B8AE98]'
-                      } ${earned && justDone === mark ? 'animate-[hb-pop_var(--hb-slow)_var(--hb-ease-out)_both]' : ''}`}
-                    >
-                      {mark}
-                    </span>
-                    <span className="mt-1 block text-xs leading-tight">
-                      {t.milestones[mark].name}
-                      <span className="sr-only">
-                        {earned ? ` (${t.doneMark})` : ''}
-                      </span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
           </div>
         </div>
 
@@ -370,12 +310,11 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
           </h2>
 
           {/* Today's scene in the hero's 21 days. */}
-          <figure className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 rounded-2xl bg-[#F7F5EF] p-5 md:items-start md:gap-x-4 md:p-6">
-            <HeroMark name={path.hero.name} size="h-11 w-11 text-xl" />
-            <figcaption className="font-poppins text-sm font-semibold uppercase tracking-wide text-[#8A7D68] md:pt-1">
+          <figure className="mt-6 rounded-2xl bg-[#F7F5EF] p-5 md:p-6">
+            <figcaption className="font-poppins text-sm font-semibold uppercase tracking-wide text-[#8A7D68]">
               {t.story(path.hero.name)}
             </figcaption>
-            <p className="col-span-2 text-lg leading-relaxed md:col-span-1 md:col-start-2 md:-mt-4">
+            <p className="mt-2 max-w-[65ch] text-lg leading-relaxed">
               {content.story}
             </p>
           </figure>
@@ -625,7 +564,7 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
                     className="group flex items-center gap-4 rounded-2xl border border-[#E2DFDA] bg-white p-3 hover:border-[#AEC488]"
                   >
                     <span className="w-28 shrink-0 overflow-hidden rounded-xl">
-                      <FreedomScene slug={other} done={0} compact />
+                      <FreedomPicture slug={other} done={0} compact />
                     </span>
                     <span>
                       <span className="block font-playfair text-xl leading-tight group-hover:underline">

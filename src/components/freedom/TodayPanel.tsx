@@ -42,27 +42,10 @@ export const countText = (path: FreedomPath, count: number) =>
     String(count)
   );
 
-function StepHead({
-  number,
-  done,
-  label,
-}: {
-  number: number;
-  done: boolean;
-  label: string;
-}) {
+function StepHead({ done, label }: { done: boolean; label: string }) {
   return (
     <p className="flex items-center gap-2 font-poppins text-sm font-semibold uppercase tracking-wide text-[#8A7D68]">
-      <span
-        aria-hidden
-        className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
-          done
-            ? 'bg-[#AEC488] text-white'
-            : 'border-2 border-[#D8D2C4] text-[#8A7D68]'
-        }`}
-      >
-        {done ? <Check className="h-4 w-4" /> : number}
-      </span>
+      {done && <Check aria-hidden className="h-4 w-4 text-[#6F8A4A]" />}
       {label}
     </p>
   );
@@ -153,16 +136,6 @@ export function TodayPanel({
         </h2>
         {showSteps && (
           <div className="flex items-center gap-3">
-            <span aria-hidden className="flex gap-1.5">
-              {steps.map((done, index) => (
-                <span
-                  key={index}
-                  className={`h-2.5 w-8 rounded-full transition-colors duration-500 ${
-                    done ? 'bg-[#AEC488]' : 'bg-[#EFF3E7]'
-                  }`}
-                />
-              ))}
-            </span>
             <p
               className="font-poppins text-sm font-semibold tabular-nums"
               aria-live="polite"
@@ -178,7 +151,7 @@ export function TodayPanel({
       <ol className="mt-6 grid gap-4 md:grid-cols-3">
         {/* 1. The check-in. */}
         <li className={stepClass(!!mark)}>
-          <StepHead number={1} done={!!mark} label={t.todayPanel.checkIn} />
+          <StepHead done={!!mark} label={t.todayPanel.checkIn} />
           <p className="mt-3 font-playfair text-2xl leading-tight tracking-[-0.02em]">
             {path.marker.ask}
           </p>
@@ -226,7 +199,7 @@ export function TodayPanel({
           <>
             {/* 2. Today's step. */}
             <li className={stepClass(doneToday)}>
-              <StepHead number={2} done={doneToday} label={t.todayPanel.step} />
+              <StepHead done={doneToday} label={t.todayPanel.step} />
               {stepDay !== undefined && (
                 <>
                   <p className="mt-3 font-poppins text-sm font-semibold tabular-nums text-[#8A7D68]">
@@ -264,7 +237,7 @@ export function TodayPanel({
 
             {/* 3. Today's mission, once the day is done. */}
             <li className={stepClass(missionTicked)}>
-              <StepHead number={3} done={missionTicked} label={t.mission} />
+              <StepHead done={missionTicked} label={t.mission} />
               {dayToday !== undefined ? (
                 <>
                   <p className="mt-3 text-lg leading-snug">
