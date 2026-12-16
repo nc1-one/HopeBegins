@@ -1062,7 +1062,7 @@ export const frStories1: Story[] = [
           'Si tu crois et que tu te sens quand même vide, ta foi est toujours là. Beaucoup de personnes dans la Bible se sont senties loin de Dieu et ont continué à lui parler malgré tout. Dis-lui exactement ce que tu ressens. Ça compte comme une prière.',
           'Les saisons comme celle de Mathieu ont une fin. Beaucoup de gens en ressortent avec une foi plus calme et plus stable, une foi qui sait que Dieu reste même quand les émotions s’en vont.',
           'Parles-en aussi à une personne : un pasteur, un responsable de groupe de maison, un ami qui saura écouter. Si ce poids dure plus de deux semaines, ou si tu as perdu l’envie de faire ce que tu aimais, va voir un médecin ou un psychologue. Se faire soigner fait partie de prendre soin de la vie que Dieu t’a donnée, et se faire aider, ça marche.',
-          'Quand tu veux un point de départ, [HopeBegins](/) est gratuit et porté par la foi chrétienne. Choisis ce que tu ressens et reçois une petite chose à essayer aujourd’hui, des outils pour t’apaiser, quelqu’un qui prie pour toi, et des lignes d’écoute gratuites pour parler à quelqu’un. Pour les jours lourds, lis [Versets bibliques pour les jours où ça ne va pas](/bible-verses-when-you-feel-down).',
+          'Quand tu veux un point de départ, [HopeBegins](/) est gratuit. Choisis ce que tu ressens et reçois une petite chose à essayer aujourd’hui, des outils pour t’apaiser, quelqu’un qui prie pour toi, et des lignes d’écoute gratuites pour parler à quelqu’un. Pour les jours lourds, lis [Versets bibliques pour les jours où ça ne va pas](/bible-verses-when-you-feel-down).',
         ],
       },
     ],

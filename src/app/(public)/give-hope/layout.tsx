@@ -12,7 +12,7 @@ export const metadata = pageMetadata(PATH, TITLE, DESCRIPTION, {
     'Give Hope',
     'donate to HopeBegins',
     'donate to mental health Philippines',
-    'faith-based charity Philippines',
+    'mental health charity Philippines',
     'volunteer to pray',
     'Hope Carrier',
   ],

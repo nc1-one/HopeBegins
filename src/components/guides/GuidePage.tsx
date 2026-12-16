@@ -227,7 +227,12 @@ export function GuidePage({
     name: guide.metaTitle,
     description: guide.metaDescription,
     lang: guide.lang,
-    image: `/og/guides/${intl ? guide.pair : guide.slug}.jpg`,
+    // A French, German, Spanish or Korean page shares its language's card,
+    // as its link preview does; the English cards carry English words.
+    image: intl
+      ? `/og/hopebegins-${guide.lang}.jpg`
+      : `/og/guides/${guide.slug}.jpg`,
+    translationOf: intl ? `/${guide.pair}` : undefined,
     crumb: guide.label,
     faq: guide.faq,
     reviewed,

@@ -27,54 +27,54 @@ export type IntlMetaPage = '/' | IntlPage;
 export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
   '/': {
     fr: {
-      title: 'Ça ne va pas aujourd’hui ? Soutien gratuit et prière',
+      title: 'Ça ne va pas aujourd’hui ? Soutien gratuit en santé mentale',
       description:
-        'Un soutien gratuit porté par la foi, en France et dans la francophonie, quand l’anxiété ou la solitude pèsent : outils, plan, prière. En crise : 3114.',
+        'Du soutien gratuit en santé mentale, en France et dans la francophonie, quand l’anxiété ou la solitude pèsent : outils, plan, lignes d’écoute. En crise : 3114.',
       keywords: [
         'HopeBegins',
         'je ne vais pas bien',
         'aide psychologique gratuite',
         'besoin de parler à quelqu’un',
-        'foi et santé mentale',
+        'soutien gratuit en santé mentale',
       ],
       crumb: 'Accueil',
     },
     de: {
-      title: 'Heute nicht okay? Kostenlose Hilfe und Gebet',
+      title: 'Heute nicht okay? Kostenlose Hilfe für die Psyche',
       description:
-        'Kostenlose, christlich geprägte Hilfe in Deutschland, Österreich und der Schweiz bei Angst und Einsamkeit: Übungen, ein Plan, Gebet. Krise: 0800 111 0 111.',
+        'Kostenlose Hilfe in Deutschland, Österreich und der Schweiz bei Angst, Stress und Einsamkeit: Übungen, ein Plan, Menschen zum Reden. Krise: 0800 111 0 111.',
       keywords: [
         'HopeBegins',
         'mir geht es nicht gut',
         'kostenlose Hilfe bei Angst',
         'jemanden zum Reden',
-        'Glaube und psychische Gesundheit',
+        'kostenlose Hilfe für die Psyche',
       ],
       crumb: 'Startseite',
     },
     es: {
-      title: '¿No estás bien hoy? Apoyo gratis y oración',
+      title: '¿No estás bien hoy? Apoyo gratis en salud mental',
       description:
-        'Apoyo gratuito y basado en la fe para México y toda Latinoamérica cuando la ansiedad o la soledad pesan: herramientas, un plan, oración y ayuda en tu país.',
+        'Apoyo gratuito en salud mental para México y toda Latinoamérica cuando la ansiedad o la soledad pesan: herramientas, un plan y ayuda en tu país.',
       keywords: [
         'HopeBegins',
         'no me siento bien',
         'ayuda psicológica gratis',
         'necesito hablar con alguien',
-        'fe y salud mental',
+        'apoyo emocional gratis',
       ],
       crumb: 'Inicio',
     },
     ko: {
-      title: '오늘 괜찮지 않나요? 무료 마음 돌봄과 기도',
+      title: '오늘 괜찮지 않나요? 무료 마음 돌봄',
       description:
-        'HopeBegins는 불안하고 우울하고 외로울 때 기댈 수 있는 무료 기독교 마음 돌봄이에요. 나만의 계획, 마음을 가라앉히는 도구, 기도가 있어요. 위기라면 109에 전화하세요.',
+        'HopeBegins는 불안하고 우울하고 외로울 때 기댈 수 있는 무료 마음 돌봄이에요. 나만의 계획, 마음을 가라앉히는 도구, 도움받을 곳이 있어요. 위기라면 109에 전화하세요.',
       keywords: [
         'HopeBegins',
         '마음이 힘들 때',
         '불안할 때',
         '우울할 때',
-        '기독교 위로',
+        '마음 건강',
       ],
       crumb: '홈',
     },
@@ -245,46 +245,46 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     fr: {
       title: 'Histoires d’espoir : le blog de HopeBegins',
       description:
-        'Le blog de HopeBegins : des histoires d’anxiété, de burn-out, de deuil et de foi, et les petites choses qui ont aidé à traverser des périodes difficiles.',
+        'Le blog de HopeBegins : des histoires d’anxiété, de burn-out et de deuil, et les petites choses qui ont aidé à traverser des périodes difficiles.',
       keywords: [
         'Histoires d’espoir',
         'témoignage anxiété',
         'témoignage burn-out',
         'témoignage deuil',
-        'témoignage de foi',
+        'histoires vraies',
       ],
       crumb: 'Histoires d’espoir',
     },
     de: {
       title: 'Geschichten der Hoffnung: der Blog von HopeBegins',
       description:
-        'Der Blog von HopeBegins: Geschichten über Angst, Burnout, Trauer und Glauben und die kleinen Dinge, die Menschen durch schwere Zeiten geholfen haben.',
+        'Der Blog von HopeBegins: Geschichten über Angst, Burnout und Trauer und die kleinen Dinge, die Menschen durch schwere Zeiten geholfen haben.',
       keywords: [
         'Geschichten der Hoffnung',
         'Erfahrungsberichte Angst',
         'Burnout Erfahrungen',
         'Trauer Erfahrungen',
-        'Glaube in schweren Zeiten',
+        'Hoffnung in schweren Zeiten',
       ],
       crumb: 'Geschichten der Hoffnung',
     },
     es: {
       title: 'Historias de esperanza: el blog de HopeBegins',
       description:
-        'El blog de HopeBegins: historias de ansiedad, burnout, duelo y fe, y las pequeñas cosas que ayudaron a otras personas a salir adelante en épocas difíciles.',
+        'El blog de HopeBegins: historias de ansiedad, burnout y duelo, y las pequeñas cosas que ayudaron a otras personas a salir adelante en épocas difíciles.',
       keywords: [
         'Historias de esperanza',
         'testimonios de ansiedad',
         'historias de superación',
         'cómo superar un duelo',
-        'fe en tiempos difíciles',
+        'esperanza en tiempos difíciles',
       ],
       crumb: 'Historias de esperanza',
     },
     ko: {
       title: '희망 이야기: HopeBegins 블로그',
       description:
-        '불안, 번아웃, 상실, 믿음에 관한 이야기와 힘든 시기를 지나게 해 준 작은 것들을 담은 HopeBegins 블로그예요.',
+        '불안, 번아웃, 상실에 관한 이야기와 힘든 시기를 지나게 해 준 작은 것들을 담은 HopeBegins 블로그예요.',
       keywords: [
         '희망 이야기',
         '불안 극복 후기',
@@ -405,7 +405,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
   },
   '/our-approach': {
     fr: {
-      title: 'Notre approche',
+      title: 'Qui est derrière HopeBegins et comment on t’aide',
       description:
         'Comment HopeBegins t’aide, du moment où ça ne va pas jusqu’aux mois suivants : pourquoi nous existons, nos buts, les six étapes et tous les outils gratuits.',
       keywords: [
@@ -418,7 +418,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: 'Notre approche',
     },
     de: {
-      title: 'Unser Ansatz',
+      title: 'Wer hinter HopeBegins steht und wie wir helfen',
       description:
         'So hilft HopeBegins, vom Moment, in dem etwas nicht stimmt, bis Monate später: warum es uns gibt, unsere Ziele, die sechs Schritte und alle kostenlosen Angebote.',
       keywords: [
@@ -431,7 +431,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: 'Unser Ansatz',
     },
     es: {
-      title: 'Nuestro enfoque',
+      title: 'Quién está detrás de HopeBegins y cómo ayudamos',
       description:
         'Cómo ayuda HopeBegins, desde que algo no anda bien hasta meses después: por qué existimos, qué buscamos, los seis pasos y todas las herramientas gratis.',
       keywords: [
@@ -444,7 +444,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: 'Nuestro enfoque',
     },
     ko: {
-      title: '저희가 돕는 방식',
+      title: 'HopeBegins를 만든 사람들과 돕는 방식',
       description:
         '마음이 힘들다고 느낀 순간부터 몇 달 뒤까지 HopeBegins가 어떻게 돕는지 소개해요. 시작한 이유와 목표, 여섯 단계, 무료로 쓸 수 있는 모든 것을 담았어요.',
       keywords: [
@@ -683,7 +683,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
         'que faire quand on perd espoir',
         'prière guidée',
         'méditation biblique',
-        'encouragement chrétien',
+        'mots d’encouragement',
       ],
       crumb: 'Cinq petites étapes',
     },
@@ -696,7 +696,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
         'was tun ohne Hoffnung',
         'Gebet in schweren Zeiten',
         'Andacht',
-        'christliche Ermutigung',
+        'Ermutigung in schweren Zeiten',
       ],
       crumb: 'Fünf kleine Schritte',
     },
@@ -709,7 +709,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
         'qué hacer cuando no hay esperanza',
         'oración guiada',
         'devocional',
-        'palabras de aliento cristianas',
+        'palabras de aliento',
       ],
       crumb: 'Cinco pasos',
     },
@@ -735,8 +735,8 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       keywords: [
         'Daily Hope',
         'encouragement quotidien',
-        'encouragement chrétien par e-mail',
-        'pensée chrétienne du jour',
+        'encouragement par e-mail',
+        'pensée positive du jour',
         '21 jours d’espoir',
       ],
       crumb: 'Daily Hope',
@@ -785,11 +785,11 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     fr: {
       title: 'HopeCasts : écoute des messages d’espoir',
       description:
-        'Écoute les HopeCasts, de courts messages audio sur l’anxiété, la guérison, la famille, le deuil et la foi, quand tu as besoin d’entendre de l’espoir. En anglais.',
+        'Écoute les HopeCasts, de courts messages audio sur l’anxiété, la guérison, la famille et le deuil, quand tu as besoin d’entendre de l’espoir. En anglais.',
       keywords: [
         'HopeCasts',
         'messages d’espoir',
-        'podcast chrétien',
+        'podcast d’encouragement',
         'podcast sur l’anxiété',
         'message d’encouragement',
       ],
@@ -798,11 +798,11 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     de: {
       title: 'HopeCasts: Botschaften der Hoffnung hören',
       description:
-        'Hör HopeCasts, kurze Audiobotschaften über Angst, Heilung, Familie, Trauer und Glauben, wann immer du Hoffnung brauchst. Auf Englisch.',
+        'Hör HopeCasts, kurze Audiobotschaften über Angst, Heilung, Familie und Trauer, wann immer du Hoffnung brauchst. Auf Englisch.',
       keywords: [
         'HopeCasts',
         'Botschaften der Hoffnung',
-        'christlicher Podcast',
+        'Podcast für schwere Tage',
         'Podcast gegen Angst',
         'Ermutigung zum Hören',
       ],
@@ -811,11 +811,11 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     es: {
       title: 'HopeCasts: escucha mensajes de esperanza',
       description:
-        'Escucha HopeCasts, mensajes cortos en audio sobre ansiedad, heridas que sanan, familia, duelo y fe, cuando necesites oír esperanza. En inglés.',
+        'Escucha HopeCasts, mensajes cortos en audio sobre ansiedad, heridas que sanan, familia y duelo, cuando necesites oír esperanza. En inglés.',
       keywords: [
         'HopeCasts',
         'mensajes de esperanza',
-        'podcast cristiano',
+        'podcast de ánimo',
         'podcast para la ansiedad',
         'mensajes de ánimo',
       ],
@@ -824,11 +824,11 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
     ko: {
       title: 'HopeCasts: 희망의 메시지 듣기',
       description:
-        '불안, 치유, 가족, 상실, 믿음에 관한 짧은 오디오 메시지 HopeCasts를 들어 보세요. 희망이 필요할 때 언제든요. 영어와 필리핀어로 되어 있어요.',
+        '불안, 치유, 가족, 상실에 관한 짧은 오디오 메시지 HopeCasts를 들어 보세요. 희망이 필요할 때 언제든요. 영어와 필리핀어로 되어 있어요.',
       keywords: [
         'HopeCasts',
         '희망의 메시지',
-        '기독교 팟캐스트',
+        '위로 팟캐스트',
         '불안 팟캐스트',
         '위로의 말씀 듣기',
       ],
@@ -842,7 +842,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
         'Fais un don, ou offre ton cœur et ton temps comme Hope Carrier, pour que HopeBegins reste gratuit pour la prochaine personne anxieuse, triste ou seule.',
       keywords: [
         'faire un don',
-        'don à une association chrétienne',
+        'don à une association',
         'soutenir la santé mentale',
         'bénévolat de prière',
         'Hope Carrier',
@@ -855,7 +855,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
         'Spende oder schenk dein Herz und deine Zeit als Hope Carrier, damit HopeBegins kostenlos bleibt für den nächsten Menschen, der Angst hat, traurig oder einsam ist.',
       keywords: [
         'spenden',
-        'christliche Organisation unterstützen',
+        'gemeinnützige Organisation unterstützen',
         'psychische Gesundheit unterstützen',
         'Ehrenamt Gebet',
         'Hope Carrier',
@@ -868,7 +868,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
         'Dona, o regala tu corazón y tu tiempo como Hope Carrier, para que HopeBegins siga siendo gratis para la próxima persona que sienta ansiedad, tristeza o soledad.',
       keywords: [
         'donar',
-        'donar a una organización cristiana',
+        'donar a una organización sin fines de lucro',
         'apoyar la salud mental',
         'voluntariado de oración',
         'Hope Carrier',
@@ -881,7 +881,7 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
         '후원하거나, Hope Carrier로 마음과 시간을 나눠 주세요. 불안하고 우울하고 외로운 다음 사람에게도 HopeBegins가 계속 무료로 남을 수 있어요.',
       keywords: [
         '후원하기',
-        '기독교 단체 후원',
+        '비영리 단체 후원',
         '정신 건강 후원',
         '중보기도 봉사',
         'Hope Carrier',
@@ -945,55 +945,54 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
   },
   '/fliptalk': {
     fr: {
-      title: 'FlipTalk : cartes pour parler de foi entre amis',
+      title: 'FlipTalk : cartes pour vraiment se parler entre amis',
       description:
-        'Des cartes chrétiennes gratuites en quatre paquets : amis et famille, couples, jeunes actifs et ados. Note ce que chaque carte t’a fait ressentir et découvre ton bilan. Sans inscription.',
+        'Des cartes de discussion gratuites en quatre paquets : amis et famille, couples, jeunes actifs et ados. Note ce que chaque carte t’a fait ressentir et découvre ton bilan. Sans inscription.',
       keywords: [
         'questions pour briser la glace',
-        'cartes de discussion chrétiennes',
-        'questions sur la foi',
-        'jeu chrétien en groupe',
-        'jeu de cartes chrétien',
+        'cartes de discussion',
+        'questions pour mieux se connaître',
+        'jeu de cartes en groupe',
+        'questions pour couple',
       ],
       crumb: 'FlipTalk',
     },
     de: {
-      title: 'FlipTalk: Gesprächskarten über den Glauben',
+      title: 'FlipTalk: Gesprächskarten für echte Gespräche',
       description:
-        'Kostenlose christliche Gesprächskarten in vier Decks: Freunde und Familie, Paare, junge Berufstätige und Jugendliche. Tipp an, wie sich jede Karte angefühlt hat, und sieh dir deinen Rückblick an. Ohne Anmeldung.',
+        'Kostenlose Gesprächskarten in vier Decks: Freunde und Familie, Paare, junge Berufstätige und Jugendliche. Tipp an, wie sich jede Karte angefühlt hat, und sieh dir deinen Rückblick an. Ohne Anmeldung.',
       keywords: [
-        'christliche Gesprächskarten',
-        'Fragen zum Glauben',
+        'Gesprächskarten',
+        'Kennenlernfragen',
         'Kennenlernfragen Jugendgruppe',
-        'Fragen für den Hauskreis',
-        'christliches Spiel für Gruppen',
+        'Fragen für Paare',
+        'Gesprächsspiel für Gruppen',
       ],
       crumb: 'FlipTalk',
     },
     es: {
-      title: 'FlipTalk: cartas para hablar de fe en familia',
+      title: 'FlipTalk: cartas para conversar en familia',
       description:
-        'Cartas cristianas gratis en cuatro mazos: amigos y familia, parejas, jóvenes profesionales y adolescentes. Toca cómo te hizo sentir cada carta y mira tu resumen. Sin registrarte.',
+        'Cartas de conversación gratis en cuatro mazos: amigos y familia, parejas, jóvenes profesionales y adolescentes. Toca cómo te hizo sentir cada carta y mira tu resumen. Sin registrarte.',
       keywords: [
         'preguntas para romper el hielo',
-        'cartas de conversación cristianas',
-        'preguntas sobre la fe',
-        'dinámicas para jóvenes cristianos',
-        'juego cristiano para grupos',
+        'cartas de conversación',
+        'preguntas para conocerse mejor',
+        'dinámicas para jóvenes',
+        'juego para grupos',
       ],
       crumb: 'FlipTalk',
     },
     ko: {
-      title: 'FlipTalk: 신앙 이야기를 나누는 대화 카드',
+      title: 'FlipTalk: 마음을 나누는 대화 카드',
       description:
-        '친구와 가족, 커플, 사회초년생, 청소년을 위한 네 가지 무료 기독교 대화 카드예요. 카드마다 어떤 마음이 들었는지 누르고 마지막에 돌아보기를 확인해요. 가입 없이 바로 해요.',
+        '친구와 가족, 커플, 사회초년생, 청소년을 위한 네 가지 무료 대화 카드예요. 카드마다 어떤 마음이 들었는지 누르고 마지막에 돌아보기를 확인해요. 가입 없이 바로 해요.',
       keywords: [
         '플립톡',
-        '기독교 대화 카드',
-        '신앙 나눔 질문',
+        '대화 카드',
+        '서로 알아가는 질문',
         '아이스브레이킹 질문',
-        '청년부 나눔 질문',
-        '교회 소그룹 게임',
+        '소그룹 게임',
       ],
       crumb: 'FlipTalk',
     },

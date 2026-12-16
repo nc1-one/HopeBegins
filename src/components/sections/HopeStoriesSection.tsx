@@ -38,7 +38,14 @@ const copy: PerLangNoTl<{ title: string; intro: string; share: string }> = {
   },
 };
 
-export function HopeStoriesSection({ lang }: { lang: Lang }) {
+export function HopeStoriesSection({
+  lang,
+  className = 'px-6 pb-24',
+}: {
+  lang: Lang;
+  /** The section's own spacing, which differs from page to page. */
+  className?: string;
+}) {
   const t = noTl(copy, lang);
   // Stories sent in through the site are in English or Taglish, so the
   // French, German, Spanish and Korean pages show the translated stories.
@@ -72,8 +79,8 @@ export function HopeStoriesSection({ lang }: { lang: Lang }) {
   }, [translated]);
 
   return (
-    <section aria-labelledby="stories-title" className="px-6 pb-24">
-      <div className="max-w-5xl mx-auto">
+    <section aria-labelledby="stories-title" className={className}>
+      <div className="mx-auto max-w-[64rem]">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2

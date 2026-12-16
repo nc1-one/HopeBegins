@@ -349,7 +349,7 @@ export const fr: GuideCopy = {
     faq: ['Bien sûr. Qu’est-ce que tu veux savoir ?'],
     faqMore: ['Voici d’autres questions qu’on nous pose :'],
     faqWhat: [
-      'HopeBegins est un soutien gratuit, porté par la foi, pour toute personne anxieuse, triste, épuisée ou seule. Il est né aux Philippines et parle maintenant six langues.',
+      'HopeBegins est un soutien gratuit en santé mentale pour toute personne anxieuse, triste, épuisée ou seule. Il est né aux Philippines et parle maintenant six langues.',
       'Tu y trouves des outils pour te calmer, un plan gratuit, la prière, Hope AI et les lignes d’écoute gratuites là où tu vis.',
     ],
     faqFree: [
@@ -565,7 +565,7 @@ export const fr: GuideCopy = {
     },
     fliptalk: {
       title: 'FlipTalk',
-      note: 'Des cartes chrétiennes pour des conversations plus profondes',
+      note: 'Des cartes pour des conversations plus profondes',
     },
     friendGuide: {
       title: 'Que dire à un ami en dépression',

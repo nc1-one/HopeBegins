@@ -15,7 +15,7 @@ export const fr: LangPack = {
   ui: {
     title: 'FlipTalk.',
     subtitle:
-      'Des cartes pour parler vraiment de la vie et de la foi. Choisis un paquet, retourne une carte et indique ce que tu as ressenti.',
+      'Des cartes pour parler vraiment de la vie. Choisis un paquet, retourne une carte et indique ce que tu as ressenti.',
     pickDeck: 'Choisis un paquet',
     decks: {
       all: {

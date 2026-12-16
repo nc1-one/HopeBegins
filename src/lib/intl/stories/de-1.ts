@@ -1061,7 +1061,7 @@ export const deStories1: Story[] = [
           'Wenn du glaubst und dich trotzdem leer fühlst, ist dein Glaube noch da. Viele Menschen in der Bibel fühlten sich fern von Gott und redeten trotzdem weiter mit ihm. Sag ihm genau, wie es sich anfühlt. Das zählt als Gebet.',
           'Zeiten wie die von Stefan gehen zu Ende. Viele kommen mit einem leiseren, beständigeren Glauben heraus, einem Glauben, der weiß, dass Gott bleibt, auch wenn die Gefühle gehen.',
           'Erzähl es auch einem Menschen: einem Pastor, der Leitung deines Hauskreises oder jemandem, der dir gut zuhört. Wenn die Schwere länger als zwei Wochen anhält oder du die Freude an Dingen verloren hast, die dir früher gutgetan haben, hol dir ärztliche oder psychotherapeutische Hilfe. Auch das gehört dazu, wenn du gut für das Leben sorgst, das Gott dir gegeben hat, und Hilfe wirkt.',
-          'Wenn du irgendwo anfangen willst: [HopeBegins](/) ist kostenlos und christlich geprägt. Wähl aus, wie es dir geht, und du bekommst eine kleine Sache für heute, Übungen zum Ruhigwerden, jemanden, der für dich betet, und [kostenlose Nummern, bei denen dir jemand zuhört](/help). Für schwere Tage lies [Bibelverse, wenn du traurig bist](/bible-verses-when-you-feel-down).',
+          'Wenn du irgendwo anfangen willst: [HopeBegins](/) ist kostenlos. Wähl aus, wie es dir geht, und du bekommst eine kleine Sache für heute, Übungen zum Ruhigwerden, jemanden, der für dich betet, und [kostenlose Nummern, bei denen dir jemand zuhört](/help). Für schwere Tage lies [Bibelverse, wenn du traurig bist](/bible-verses-when-you-feel-down).',
         ],
       },
     ],

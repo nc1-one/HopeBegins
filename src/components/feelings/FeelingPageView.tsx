@@ -112,7 +112,12 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
     name: page.metaTitle,
     description: page.metaDescription,
     lang: page.lang,
-    image: `/og/feelings/${intl ? page.pair : page.slug}.jpg`,
+    // A French, German, Spanish or Korean page shares its language's card,
+    // as its link preview does; the English cards carry English words.
+    image: intl
+      ? `/og/hopebegins-${page.lang}.jpg`
+      : `/og/feelings/${page.slug}.jpg`,
+    translationOf: intl ? `/${page.pair}` : undefined,
     crumb: page.heading.replace(/^¿/, '').replace(/[\s\u00a0]*[.?]$/, ''),
     faq: page.faq,
     reviewed,
@@ -130,13 +135,17 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
             <Link
               href={`/${page.pair}`}
               hrefLang={page.lang === 'tl' ? 'en' : 'tl'}
-              className="mb-6 inline-flex min-h-11 items-center gap-2 -ml-3 rounded-xl px-3 text-sm font-medium text-[#6E5F47] transition-colors hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
+              className="mb-2 inline-flex min-h-11 items-center gap-2 -ml-3 rounded-xl px-3 text-sm font-medium md:mb-6 text-[#6E5F47] transition-colors hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
             >
               <Languages className="h-4 w-4" />
               {ui.switchLabel}
             </Link>
           )}
-          <div className="relative mb-8 aspect-[4/3] overflow-hidden rounded-xl bg-[#EFF3E7] md:aspect-[16/9]">
+          {/*
+           * A short band on a phone, so the first thing to try is on the
+           * first screen; it's the photo they tapped on the home page.
+           */}
+          <div className="relative mb-5 aspect-[3/1] overflow-hidden rounded-xl bg-[#EFF3E7] md:mb-8 md:aspect-[16/9]">
             <Image
               src={topPhoto.src}
               alt=""
@@ -146,7 +155,8 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
               fetchPriority="high"
               loading="eager"
               sizes="(min-width: 768px) 672px, 100vw"
-              className="object-cover"
+              className="object-cover md:object-center!"
+              style={{ objectPosition: topPhoto.focus ?? '50% 30%' }}
             />
           </div>
           <OptionPageHeader title={page.heading} subtitle={page.intro} />
@@ -178,7 +188,11 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
             </div>
           )}
 
-          <Reveal as="section" aria-labelledby="tools-title" className="mt-10">
+          <Reveal
+            as="section"
+            aria-labelledby="tools-title"
+            className="mt-8 md:mt-10"
+          >
             <h2
               id="tools-title"
               className="font-playfair text-3xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]"

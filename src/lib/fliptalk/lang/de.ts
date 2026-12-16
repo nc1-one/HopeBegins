@@ -12,7 +12,7 @@ export const de: LangPack = {
   ui: {
     title: 'FlipTalk.',
     subtitle:
-      'Karten für echte Gespräche über das Leben und den Glauben. Wähl ein Deck, dreh eine Karte um und tipp an, wie sie sich angefühlt hat.',
+      'Karten für echte Gespräche über das Leben. Wähl ein Deck, dreh eine Karte um und tipp an, wie sie sich angefühlt hat.',
     pickDeck: 'Wähl ein Deck',
     decks: {
       all: {

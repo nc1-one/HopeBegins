@@ -26,7 +26,7 @@ export const metadata = pageMetadata(DEVOTIONS_PATH, TITLE, DESCRIPTION, {
     'daily devotional',
     'free devotional',
     'bible reading plan',
-    'christian devotional online',
+    'devotional online',
     'devotional for anxiety',
   ],
 });

@@ -442,7 +442,7 @@ export const translations2: Story[] = [
           'Kung nananampalataya ka pero parang wala pa ring laman ang loob mo, nandiyan pa rin ang pananampalataya mo. Maraming tao sa Bible ang nakaramdam na malayo ang Diyos at patuloy pa ring nakipag-usap sa Kanya. Sabihin mo sa Kanya kung ano talaga ang nararamdaman mo. Dasal na iyon.',
           'Natatapos ang mga season na tulad ng kay Mark. Maraming lumalabas sa mga ito na may mas tahimik at mas matatag na pananampalataya, isang pananampalatayang alam na nananatili ang Diyos kahit nawawala ang pakiramdam.',
           'Magsabi ka rin sa isang tao: pastor, small group leader, o kaibigang marunong makinig. Kung higit dalawang linggo na ang bigat, o nawalan ka na ng gana sa mga bagay na dati mong gusto, magpatingin sa doktor o counselor. Bahagi ng pag-aalaga sa buhay na ibinigay ng Diyos ang paghingi ng tulong medikal, at nakakatulong ito.',
-          'Kapag gusto mo ng masisimulan, libre at faith-driven ang [HopeBegins](/). Piliin kung ano ang nararamdaman mo at bibigyan ka nito ng isang maliit na bagay na masusubukan mo ngayong araw. May mga calming tool din, may magdarasal para sa iyo, at may e-coach na puwede mong i-message sa Messenger. Para sa mabibigat na araw, basahin ang [Bible verse para sa malungkot](/bible-verse-para-sa-malungkot).',
+          'Kapag gusto mo ng masisimulan, libre ang [HopeBegins](/). Piliin kung ano ang nararamdaman mo at bibigyan ka nito ng isang maliit na bagay na masusubukan mo ngayong araw. May mga calming tool din, may magdarasal para sa iyo, at may e-coach na puwede mong i-message sa Messenger. Para sa mabibigat na araw, basahin ang [Bible verse para sa malungkot](/bible-verse-para-sa-malungkot).',
         ],
       },
     ],

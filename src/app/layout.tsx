@@ -1,3 +1,4 @@
+import { brandName } from '@/lib/brand';
 import type { Metadata } from 'next';
 import { Poppins, DM_Sans, Playfair_Display } from 'next/font/google';
 import './globals.css';
@@ -22,7 +23,7 @@ const dmSans = DM_Sans({
 });
 
 const SITE_DESCRIPTION =
-  'Feeling anxious, low or alone? Free, faith-driven support right now: calming tools, a personal plan, someone to pray for you, and the free helplines where you live.';
+  'Feeling anxious, low or alone? Free mental health support right now: calming tools, a personal plan, someone to talk to, and the free helplines where you live.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hopebegins.today'),
@@ -33,16 +34,17 @@ export const metadata: Metadata = {
     statusBarStyle: 'default',
   },
   title: {
-    default: 'HopeBegins: Not okay today?',
+    default: brandName(),
+    // Short, so each page's own title fits in search results.
     template: '%s | HopeBegins',
   },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: 'website',
     url: '/',
-    siteName: 'HopeBegins',
+    siteName: brandName(),
     locale: 'en_US',
-    title: 'Not okay today? HopeBegins',
+    title: brandName(),
     description: SITE_DESCRIPTION,
     images: [
       {
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Not okay today? HopeBegins',
+    title: brandName(),
     description: SITE_DESCRIPTION,
     images: ['/og/hopebegins.jpg'],
   },

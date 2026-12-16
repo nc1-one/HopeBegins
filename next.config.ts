@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { LANG_INFO } from './src/lib/i18n';
 import { PRIVATE_PATHS } from './src/lib/privatePaths';
 import { TAGLISH_TWINS } from './src/lib/taglishTwins';
 
@@ -54,6 +55,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // The language of the /fr, /de, /es and /ko pages, for search engines
+      // and AI crawlers that don't run the script that sets <html lang>.
+      ...(['fr', 'de', 'es', 'ko'] as const).flatMap((lang) =>
+        [`/${lang}`, `/${lang}/:path*`].map((source) => ({
+          source,
+          headers: [
+            { key: 'Content-Language', value: LANG_INFO[lang].htmlLang },
+          ],
+        }))
+      ),
       // Keeps private pages out of search results even when linked elsewhere.
       ...PRIVATE_PATHS.map((path) => ({
         source: `${path}/:rest*`,

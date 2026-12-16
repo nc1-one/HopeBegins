@@ -129,7 +129,7 @@ export function StoryView({ story }: { story: Story }) {
     headline: story.title,
     description: story.metaDescription,
     lang: story.lang,
-    image: storyImage(story).url,
+    image: storyImage(story),
     published: story.published,
     keywords: story.keywords,
     section: THEMES[story.lang][story.theme],

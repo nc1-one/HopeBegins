@@ -12,7 +12,7 @@ export const en: LangPack = {
   ui: {
     title: 'FlipTalk.',
     subtitle:
-      'Cards for real talk about life and faith. Pick a deck, flip a card, and tap how it felt.',
+      'Cards for real talk about life. Pick a deck, flip a card, and tap how it felt.',
     pickDeck: 'Pick a deck',
     decks: {
       all: { name: 'All In', text: 'Friends, family and small groups.' },

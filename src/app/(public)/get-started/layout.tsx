@@ -13,7 +13,7 @@ export const metadata = pageMetadata(PATH, TITLE, DESCRIPTION, {
     'what to do when you feel hopeless',
     'guided prayer',
     'devotional for hope',
-    'Christian encouragement',
+    'words of encouragement',
     'Hopeful Beginning',
   ],
   languages: hreflang(PATH),

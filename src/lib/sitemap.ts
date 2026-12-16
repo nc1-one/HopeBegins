@@ -18,31 +18,46 @@ import { isTwinReady, TAGLISH_TWINS } from '@/lib/taglishTwins';
 // stay open to Google through the site's own links; leaving them out keeps
 // the sitemap to pages that answer a search.
 const UPDATED: Record<string, string> = {
-  '': '2026-10-30',
-  '/action-plan': '2026-10-30',
-  '/prayers': '2026-10-18',
+  '': '2026-12-15',
+  '/action-plan': '2026-12-11',
+  '/prayers': '2026-12-11',
   '/hope-ai': '2026-10-18',
   '/hopecasts': '2026-10-18',
   '/daily-hope': '2026-10-18',
-  '/give-hope': '2026-10-18',
-  '/our-approach': '2026-10-18',
+  '/give-hope': '2026-12-15',
+  '/our-approach': '2026-12-15',
   '/laro-muna': '2026-10-17',
   '/fliptalk': '2026-11-29',
   '/devotions': '2026-11-30',
-  '/tools': '2026-10-30',
+  '/tools': '2026-12-12',
   '/help': '2026-10-30',
   '/safety-plan': '2026-12-11',
-  [BLOG_PATH]: '2026-10-23',
+  [BLOG_PATH]: '2026-12-15',
   '/be-carrier': '2026-10-18',
 };
-const FEELING_PAGES_UPDATED = '2026-10-30';
-const GUIDES_UPDATED = '2026-10-30';
+const FEELING_PAGES_UPDATED = '2026-12-15';
+const GUIDES_UPDATED = '2026-12-12';
 // The devotionals, in English only. Their single days stay out: each is
 // one dated reading for someone already following the series, so they are
 // noindex too (devotions/[plan]/[day]/page.tsx).
 const DEVOTIONS_UPDATED = '2026-11-30';
-// The French, German, Spanish and Korean pages went up together.
+// The French, German, Spanish and Korean pages went up together. A core
+// page in those languages shares its layout with the English one, so it
+// takes whichever date is later; their feeling pages and guides last
+// changed with the English ones.
 const INTL_UPDATED = '2026-10-30';
+const INTL_PAGES_UPDATED = '2026-12-15';
+// Pages with little to read in French, German, Spanish or Korean yet (the
+// podcast is in English and Filipino, and the others are mostly a button),
+// kept out of those sitemaps so search engines spend their time on the
+// pages that answer a search. They stay open through the site's links.
+const INTL_THIN = new Set([
+  '/hopecasts',
+  '/hope-ai',
+  '/laro-muna',
+  '/daily-hope',
+]);
+const later = (a: string, b: string) => (a > b ? a : b);
 
 /** A sitemap entry and the language of its page, for the sitemap per language. */
 export type SitemapEntry = MetadataRoute.Sitemap[number] & { lang: Lang };
@@ -83,11 +98,13 @@ export function sitemapEntries(): SitemapEntry[] {
     .filter(isTwinReady)
     .map((twin) => entry('tl', twin.tl, UPDATED[twin.en], twin.en));
   const intlCore = Object.entries(UPDATED)
-    .map(([path]) => path || '/')
-    .filter((path) => path === '/' || isIntlPage(path))
-    .flatMap((path) =>
+    .map(([path, date]) => [path || '/', date] as const)
+    .filter(
+      ([path]) => (path === '/' || isIntlPage(path)) && !INTL_THIN.has(path)
+    )
+    .flatMap(([path, date]) =>
       INTL_LANGS.map((lang) =>
-        entry(lang, withLocale(lang, path), INTL_UPDATED, path)
+        entry(lang, withLocale(lang, path), later(INTL_UPDATED, date), path)
       )
     );
   const feelings = feelingPages.map((page) =>
@@ -117,7 +134,7 @@ export function sitemapEntries(): SitemapEntry[] {
     entry(
       page.lang,
       withLocale(page.lang as (typeof INTL_LANGS)[number], `/${page.slug}`),
-      INTL_UPDATED,
+      INTL_PAGES_UPDATED,
       `/${page.pair}`
     )
   );

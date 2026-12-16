@@ -5,6 +5,7 @@ import { ChevronDown, Facebook, Instagram, Linkedin } from 'lucide-react';
 import Link from '@/components/ui/LocalLink';
 import headerLogo from '@/assets/images/header-logo.png';
 import { LEGAL_NAME } from '@/lib/founders';
+import { BRAND_LINE } from '@/lib/brand';
 import {
   isIntlLang,
   noTl,
@@ -40,11 +41,9 @@ const copy: PerLangNoTl<{
   give: string;
   privacy: string;
   feelingsNav: string;
-  tagline: string;
   beCarrier: string;
   carrierLogin: string;
   social: (network: string) => string;
-  logo: string;
 }> = {
   en: {
     freeHelp: 'Free help',
@@ -56,11 +55,9 @@ const copy: PerLangNoTl<{
     give: 'Give',
     privacy: 'Privacy',
     feelingsNav: 'What you might be feeling',
-    tagline: 'Faith-driven mental health support.',
     beCarrier: 'Be a Hope Carrier',
     carrierLogin: 'Hope Carrier login',
     social: (network) => `HopeBegins on ${network}`,
-    logo: 'HopeBegins logo',
   },
   fr: {
     freeHelp: 'Aide gratuite',
@@ -72,11 +69,9 @@ const copy: PerLangNoTl<{
     give: 'Faire un don',
     privacy: 'Confidentialité',
     feelingsNav: 'Ce que tu ressens peut-être',
-    tagline: 'Soutien en santé mentale, porté par la foi.',
     beCarrier: 'Devenir Hope Carrier',
     carrierLogin: 'Connexion Hope Carrier',
     social: (network) => `HopeBegins sur ${network}`,
-    logo: 'Logo HopeBegins',
   },
   de: {
     freeHelp: 'Kostenlose Hilfe',
@@ -88,11 +83,9 @@ const copy: PerLangNoTl<{
     give: 'Spenden',
     privacy: 'Datenschutz',
     feelingsNav: 'Was du vielleicht fühlst',
-    tagline: 'Hilfe für die psychische Gesundheit, getragen vom Glauben.',
     beCarrier: 'Hope Carrier werden',
     carrierLogin: 'Login für Hope Carrier',
     social: (network) => `HopeBegins auf ${network}`,
-    logo: 'HopeBegins-Logo',
   },
   es: {
     freeHelp: 'Ayuda gratuita',
@@ -104,11 +97,9 @@ const copy: PerLangNoTl<{
     give: 'Donar',
     privacy: 'Privacidad',
     feelingsNav: 'Lo que quizá sientes',
-    tagline: 'Apoyo en salud mental desde la fe.',
     beCarrier: 'Hazte Hope Carrier',
     carrierLogin: 'Acceso para Hope Carriers',
     social: (network) => `HopeBegins en ${network}`,
-    logo: 'Logo de HopeBegins',
   },
   ko: {
     freeHelp: '무료 상담 전화',
@@ -120,11 +111,9 @@ const copy: PerLangNoTl<{
     give: '후원하기',
     privacy: '개인정보 처리방침',
     feelingsNav: '이런 마음이 들 때',
-    tagline: '신앙에 뿌리를 둔 마음 건강 지원',
     beCarrier: 'Hope Carrier 되기',
     carrierLogin: 'Hope Carrier 로그인',
     social: (network) => `HopeBegins ${network}`,
-    logo: 'HopeBegins 로고',
   },
 };
 
@@ -203,18 +192,22 @@ export function FooterContent({
     <footer className="mt-auto bg-[#6b634d] px-6 py-10 text-white">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          {/* The full name: HopeBegins - Free Mental Health Support. */}
           <Link
             href="/"
-            className="inline-block w-fit opacity-90 hover:opacity-100"
+            className="inline-flex w-fit flex-col gap-1 opacity-90 hover:opacity-100"
           >
             <Image
               src={headerLogo}
-              alt={t.logo}
+              alt="HopeBegins"
               width={150}
               height={55}
               style={{ height: 'auto' }}
               className="brightness-0 invert"
             />
+            <span className="font-poppins text-sm font-semibold">
+              {BRAND_LINE[lang]}
+            </span>
           </Link>
           <nav aria-label="HopeBegins">
             <ul className="flex flex-wrap gap-x-6 font-poppins text-sm font-bold text-white/90">
@@ -258,9 +251,7 @@ export function FooterContent({
         )}
 
         <div className="mt-4 flex flex-col gap-2 border-t border-white/15 pt-4 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © 2026 {LEGAL_NAME} {t.tagline}
-          </p>
+          <p>© 2026 {LEGAL_NAME}</p>
           <div className="flex flex-wrap items-center gap-x-4">
             {carrierLinks.map((link) => (
               <Link key={link.href} href={link.href} className={linkClass}>
