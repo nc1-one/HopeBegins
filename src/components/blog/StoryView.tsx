@@ -31,6 +31,8 @@ import { intlStories, sitePage } from '@/lib/intl';
 import { englishPathOf } from '@/lib/intlRoutes';
 import { pathIn } from '@/lib/taglishTwins';
 import { jsonLdHtml, storyJsonLd } from '@/lib/structuredData';
+import { KeepItFree } from '@/components/ui/KeepItFree';
+import { KEEP_IT_FREE, giveGiftHref } from '@/lib/keepItFree';
 
 const eyebrowClass =
   'font-poppins text-xs font-semibold uppercase tracking-[0.12em] text-[#6E5F47]/75';
@@ -350,6 +352,15 @@ export function StoryView({ story }: { story: Story }) {
               ))}
             </div>
           </Reveal>
+
+          {/* A story read to the end: a quiet line about keeping it free. */}
+          <KeepItFree
+            className="mt-14"
+            lead={KEEP_IT_FREE[story.lang].story}
+            cta={KEEP_IT_FREE[story.lang].cta}
+            href={giveGiftHref(story.lang)}
+            linkName={`keep_free_story_${english}`}
+          />
 
           <p className="mt-12 text-sm leading-relaxed text-[#6E5F47]/85">
             {VERSE_ATTRIBUTION[story.lang]}
