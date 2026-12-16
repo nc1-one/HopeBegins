@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react';
 import Link from '@/components/ui/LocalLink';
 import { ArrowDown, ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { EcoachLink } from '@/components/ui/EcoachLink';
@@ -270,8 +276,8 @@ interface MenuCopy {
 const menuCopy: PerLang<MenuCopy> = {
   en: {
     notOkay: { before: 'Not okay ', today: 'today', after: '?' },
-    greeting: "We're glad you're here.",
-    lead: "HopeBegins is free help for hard days, from Christians who care. Tell us how you feel, and you'll have something to try in less than a minute.",
+    greeting: "You're safe here.",
+    lead: "We're glad you came. Take a breath and tell us how you feel. In less than a minute, you'll have something to try.",
     facts: ['Free', 'No sign-up', 'Real people when you want them'],
     heading: 'How are you feeling right now?',
     back: 'Back',
@@ -294,8 +300,8 @@ const menuCopy: PerLang<MenuCopy> = {
   tl: {
     // The first screen stays in English on the Taglish home, as before.
     notOkay: { before: 'Not okay ', today: 'today', after: '?' },
-    greeting: 'Buti nandito ka.',
-    lead: 'Libreng tulong ang HopeBegins sa mabibigat na araw, mula sa mga Kristiyanong nagmamalasakit. Sabihin mo kung ano ang nararamdaman mo, at may masusubukan ka na sa loob ng isang minuto.',
+    greeting: 'Ligtas ka rito.',
+    lead: 'Buti nandito ka. Huminga muna, tapos sabihin mo kung ano ang nararamdaman mo. Sa loob ng isang minuto, may masusubukan ka na.',
     facts: ['Libre', 'Walang sign-up', 'May totoong tao kapag kailangan mo'],
     heading: 'Ano ang nararamdaman mo ngayon?',
     back: 'Bumalik',
@@ -325,8 +331,8 @@ const menuCopy: PerLang<MenuCopy> = {
       today: 'aujourd’hui',
       after: ' ?',
     },
-    greeting: 'On est contents que tu sois là.',
-    lead: 'HopeBegins, c’est de l’aide gratuite pour les jours difficiles, par des chrétiens qui tiennent à toi. Dis-nous ce que tu ressens, et en moins d’une minute tu auras quelque chose à essayer.',
+    greeting: 'Ici, tu es en sécurité.',
+    lead: 'On est contents que tu sois là. Prends une respiration et dis-nous ce que tu ressens. En moins d’une minute, tu auras quelque chose à essayer.',
     facts: [
       'Gratuit',
       'Sans inscription',
@@ -355,8 +361,8 @@ const menuCopy: PerLang<MenuCopy> = {
   },
   de: {
     notOkay: { before: '', today: 'Heute', after: ' nicht okay?' },
-    greeting: 'Schön, dass du da bist.',
-    lead: 'HopeBegins ist kostenlose Hilfe für schwere Tage, von Christen, denen du wichtig bist. Sag uns, wie es dir geht, und in weniger als einer Minute hast du etwas zum Ausprobieren.',
+    greeting: 'Hier bist du gut aufgehoben.',
+    lead: 'Schön, dass du da bist. Atme kurz durch und sag uns, wie es dir geht. In weniger als einer Minute hast du etwas zum Ausprobieren.',
     facts: [
       'Kostenlos',
       'Ohne Anmeldung',
@@ -386,8 +392,8 @@ const menuCopy: PerLang<MenuCopy> = {
   },
   es: {
     notOkay: { before: '¿No estás bien ', today: 'hoy', after: '?' },
-    greeting: 'Qué bueno que estés aquí.',
-    lead: 'HopeBegins es ayuda gratis para los días difíciles, de cristianos a quienes les importas. Cuéntanos cómo te sientes y en menos de un minuto tendrás algo para probar.',
+    greeting: 'Aquí estás a salvo.',
+    lead: 'Qué bueno que llegaste. Respira hondo y cuéntanos cómo te sientes. En menos de un minuto tendrás algo para probar.',
     facts: [
       'Gratis',
       'Sin registrarte',
@@ -416,8 +422,8 @@ const menuCopy: PerLang<MenuCopy> = {
   },
   ko: {
     notOkay: { before: '', today: '오늘', after: ' 괜찮지 않나요?' },
-    greeting: '잘 오셨어요.',
-    lead: 'HopeBegins는 힘든 날을 위한 무료 도움이에요. 마음을 다해 돕는 그리스도인들이 만들었어요. 지금 마음을 골라 주세요. 1분 안에 해 볼 수 있는 걸 알려 드릴게요.',
+    greeting: '여기서는 안심해도 돼요.',
+    lead: '와 줘서 고마워요. 숨을 한 번 고르고 지금 마음을 골라 주세요. 1분 안에 해 볼 수 있는 걸 알려 드릴게요.',
     facts: ['무료', '가입 없이', '원하면 사람과 직접 이야기'],
     heading: '지금 마음이 어때요?',
     back: '뒤로',
@@ -577,7 +583,7 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
   ];
 
   if (!showPaths) {
-    const welcomePhoto = pickPhoto('care');
+    const welcomePhoto = pickPhoto('welcome');
     return (
       <>
         {/*
@@ -595,7 +601,7 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
             <div>
               <h1
                 id="looking-for-hope-title"
-                className="font-playfair tracking-[-0.04em]"
+                className="hb-welcome-rise font-playfair tracking-[-0.04em]"
               >
                 <span className="block text-xl italic tracking-[-0.02em] text-[#8A7D68] md:text-2xl">
                   {t.notOkay.before}
@@ -606,10 +612,10 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
                   {t.greeting}
                 </span>
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">
+              <p className="hb-welcome-in mt-5 max-w-xl text-lg leading-relaxed [--hb-delay:80ms] md:text-xl">
                 {t.lead}
               </p>
-              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 font-poppins text-sm font-medium">
+              <ul className="hb-welcome-in mt-4 flex flex-wrap gap-x-5 gap-y-1.5 font-poppins text-sm font-medium [--hb-delay:160ms]">
                 {t.facts.map((fact) => (
                   <li key={fact} className="inline-flex items-center gap-1.5">
                     <Check
@@ -622,7 +628,7 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
               </ul>
 
               {(myTool || savedPlan || hasCheckedIn) && (
-                <div className="mt-6 rounded-2xl bg-[#EFF3E7] p-4">
+                <div className="hb-welcome-in mt-6 rounded-2xl bg-[#EFF3E7] p-4 [--hb-delay:200ms]">
                   <p className="font-poppins font-semibold">
                     {t.welcomeBack}
                     {savedPlan?.name ? `, ${savedPlan.name}` : ''}.
@@ -660,18 +666,27 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
               )}
 
               {/* The one question, and every answer to it. */}
-              <div className="mt-8 rounded-3xl bg-[#EFF3E7] p-3 sm:p-5">
+              <div className="hb-welcome-in mt-8 rounded-3xl bg-[#EFF3E7] p-3 [--hb-delay:240ms] sm:p-5">
                 <h2 className="px-1 pt-1 font-poppins text-lg font-semibold sm:text-xl">
                   {t.heading}
                 </h2>
                 <ul className="mt-3 grid gap-2 sm:mt-4 sm:grid-cols-2">
-                  {choices.map((choice) => (
-                    <li key={choice.id}>
+                  {choices.map((choice, index) => (
+                    <li
+                      key={choice.id}
+                      // One after another, so the eye meets them in order.
+                      className="hb-welcome-in"
+                      style={
+                        {
+                          '--hb-delay': `${320 + index * 45}ms`,
+                        } as CSSProperties
+                      }
+                    >
                       <TrackedLink
                         href={choice.href}
                         // Named as in the menu, so the dashboard counts both.
                         linkName={`menu_feeling_${choice.id}`}
-                        className="group flex h-full min-h-[4.25rem] items-center gap-3 rounded-2xl border border-[#E2DFDA] bg-white px-4 py-3 transition-colors hover:border-[#AEC488] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
+                        className="group flex h-full min-h-[4.25rem] items-center gap-3 rounded-2xl border border-[#E2DFDA] bg-white px-4 py-3 transition-[transform,box-shadow,border-color] duration-[var(--hb-base)] ease-[var(--hb-ease-out)] hover:-translate-y-0.5 hover:border-[#AEC488] hover:shadow-[0_12px_24px_-18px_rgba(56,48,36,0.5)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block font-poppins text-[15px] font-semibold leading-snug">
@@ -704,36 +719,45 @@ export function LookingForHope({ about }: { about?: React.ReactNode }) {
               />
             </div>
 
-            {/* People caring for each other, and who started HopeBegins. */}
-            <figure className="relative self-start overflow-hidden rounded-3xl bg-[#EFF3E7] lg:mt-2">
-              <span className="relative block aspect-[4/3] lg:aspect-[4/5]">
-                <Image
-                  src={welcomePhoto.src}
-                  alt={welcomePhoto.alt}
-                  fill
-                  // First on a computer's screen; under the question on a phone.
-                  loading="eager"
-                  sizes="(min-width: 1024px) 400px, 100vw"
-                  className="object-cover"
-                />
-              </span>
-              <figcaption className="absolute inset-x-3 bottom-3">
-                <Link
-                  href={FOUNDERS_PATH}
-                  className="flex items-center gap-3 rounded-2xl bg-white p-3 pr-4 text-sm leading-snug shadow-[0_8px_24px_-12px_rgba(56,48,36,0.35)] transition-colors hover:bg-[#FCFDFA] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
-                >
+            {/*
+             * Someone at ease, and who started HopeBegins. The glow behind
+             * the photo breathes slowly, 4 seconds in and 6 out.
+             */}
+            <div className="relative isolate self-start lg:mt-2">
+              <span
+                aria-hidden
+                className="hb-halo pointer-events-none absolute -inset-3 -z-10 rounded-[2.5rem] bg-[#DCE6C9] blur-2xl lg:-inset-6"
+              />
+              <figure className="relative overflow-hidden rounded-3xl bg-[#EFF3E7]">
+                <span className="relative block aspect-[4/3] lg:aspect-[4/5]">
                   <Image
-                    src={FOUNDERS_PHOTO}
-                    alt={foundersAlt(lang)}
-                    width={44}
-                    height={44}
-                    className="h-11 w-11 shrink-0 rounded-full object-cover object-[50%_20%]"
+                    src={welcomePhoto.src}
+                    alt={welcomePhoto.alt}
+                    fill
+                    // First on a computer's screen; under the question on a phone.
+                    loading="eager"
+                    sizes="(min-width: 1024px) 400px, 100vw"
+                    className="hb-welcome-photo object-cover"
                   />
-                  <span className="min-w-0 flex-1">{t.founders}</span>
-                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
-                </Link>
-              </figcaption>
-            </figure>
+                </span>
+                <figcaption className="hb-welcome-in absolute inset-x-3 bottom-3 [--hb-delay:700ms]">
+                  <Link
+                    href={FOUNDERS_PATH}
+                    className="flex items-center gap-3 rounded-2xl bg-white p-3 pr-4 text-sm leading-snug shadow-[0_8px_24px_-12px_rgba(56,48,36,0.35)] transition-colors hover:bg-[#FCFDFA] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
+                  >
+                    <Image
+                      src={FOUNDERS_PHOTO}
+                      alt={foundersAlt(lang)}
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 shrink-0 rounded-full object-cover object-[50%_20%]"
+                    />
+                    <span className="min-w-0 flex-1">{t.founders}</span>
+                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+                  </Link>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </section>
         {about}

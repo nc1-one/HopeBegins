@@ -19,7 +19,8 @@ export type PhotoId =
   | 'talk'
   | 'morning'
   | 'dawn'
-  | 'care';
+  | 'care'
+  | 'welcome';
 
 export interface Photo {
   src: string;
@@ -175,6 +176,14 @@ const SETS: Record<PhotoId, Photo[]> = {
       alt: 'A grandmother laughing with the baby in her arms',
     },
   ],
+  // The home page's first photo: one person at ease, outdoors in daylight,
+  // beside "You're safe here. Take a breath."
+  welcome: [
+    {
+      src: `${dir}/anxious-garden-breath.jpg`,
+      alt: 'A woman resting with her eyes closed among plants',
+    },
+  ],
 };
 
 /** The photos change every six hours; pages are rebuilt on the same beat. */
@@ -195,6 +204,12 @@ const LOCAL_SETS: Partial<Record<Lang, Partial<Record<PhotoId, Photo[]>>>> = {
   // Seoul), 6941123, 7437166, 31955787 (Seoul), 33125408 (Gapyeong), 26633730,
   // 5990491, 17113716 (Seoul), 5693383.
   ko: {
+    welcome: [
+      {
+        src: `${dir}/ko/hope-spring-park.jpg`,
+        alt: '봄꽃이 핀 공원에서 웃고 있는 여성',
+      },
+    ],
     anxious: [
       {
         src: `${dir}/ko/anxious-window-coffee.jpg`,
@@ -262,6 +277,12 @@ const LOCAL_SETS: Partial<Record<Lang, Partial<Record<PhotoId, Photo[]>>>> = {
   // 7556602, 7504709, 8393494, 35395123, 5176889 (Paris), 2930966, 30037076
   // (Gordes, Provence), 7086010.
   fr: {
+    welcome: [
+      {
+        src: `${dir}/fr/hope-lavender.jpg`,
+        alt: 'Une femme assise au soleil dans un champ de lavande',
+      },
+    ],
     anxious: [
       {
         src: `${dir}/fr/anxious-tea-window.jpg`,
@@ -333,6 +354,12 @@ const LOCAL_SETS: Partial<Record<Lang, Partial<Record<PhotoId, Photo[]>>>> = {
   // (Berlin), 5990944, 13875643 (Bayreuth), 29451794, 7505203 (Berlin),
   // 30887276, 4275885 (Krün, Bavaria), 10451989.
   de: {
+    welcome: [
+      {
+        src: `${dir}/de/hope-field.jpg`,
+        alt: 'Eine Frau steht mit geschlossenen Augen in einem sonnigen Feld',
+      },
+    ],
     anxious: [
       {
         src: `${dir}/de/anxious-blanket-tea.jpg`,
@@ -403,6 +430,12 @@ const LOCAL_SETS: Partial<Record<Lang, Partial<Record<PhotoId, Photo[]>>>> = {
   // (Ecuador), 36765285, 18257257 (Mexico), 15699965 (Cocora Valley, Colombia;
   // also the home screen), 36883134.
   es: {
+    welcome: [
+      {
+        src: `${dir}/es/hope-field.jpg`,
+        alt: 'Una mujer sonríe en un campo verde bajo el sol',
+      },
+    ],
     anxious: [
       {
         src: `${dir}/es/anxious-coffee-kitchen.jpg`,

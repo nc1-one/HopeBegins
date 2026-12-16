@@ -297,7 +297,7 @@ const HOME: PerLangNoTl<HomeCopy> = {
         },
         {
           title: 'Try one small thing',
-          text: 'A short exercise made for that feeling, like slow breathing or a prayer. About two minutes.',
+          text: 'A short exercise made for that feeling, like slow breathing. About two minutes.',
         },
         {
           title: 'Keep going at your own pace',
@@ -388,7 +388,7 @@ const HOME: PerLangNoTl<HomeCopy> = {
         },
         {
           title: 'Essaie une petite chose',
-          text: 'Un court exercice pensé pour ce que tu ressens, comme une respiration lente ou une prière. Environ deux minutes.',
+          text: 'Un court exercice pensé pour ce que tu ressens, comme une respiration lente. Environ deux minutes.',
         },
         {
           title: 'Continue à ton rythme',
@@ -479,7 +479,7 @@ const HOME: PerLangNoTl<HomeCopy> = {
         },
         {
           title: 'Probier eine kleine Sache aus',
-          text: 'Eine kurze Übung für genau dieses Gefühl, etwa langsames Atmen oder ein Gebet. Ungefähr zwei Minuten.',
+          text: 'Eine kurze Übung für genau dieses Gefühl, etwa langsames Atmen. Ungefähr zwei Minuten.',
         },
         {
           title: 'Mach in deinem Tempo weiter',
@@ -570,7 +570,7 @@ const HOME: PerLangNoTl<HomeCopy> = {
         },
         {
           title: 'Prueba algo pequeño',
-          text: 'Un ejercicio corto pensado para lo que sientes, como respirar despacio o una oración. Unos dos minutos.',
+          text: 'Un ejercicio corto pensado para lo que sientes, como respirar despacio. Unos dos minutos.',
         },
         {
           title: 'Sigue a tu ritmo',
@@ -661,7 +661,7 @@ const HOME: PerLangNoTl<HomeCopy> = {
         },
         {
           title: '작은 것 하나를 해 봐요',
-          text: '그 마음에 맞춘 짧은 연습이에요. 천천히 숨쉬기나 기도처럼요. 2분쯤 걸려요.',
+          text: '그 마음에 맞춘 짧은 연습이에요. 천천히 숨쉬기 같은 거예요. 2분쯤 걸려요.',
         },
         {
           title: '내 속도로 이어 가요',
@@ -793,7 +793,10 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
           </h2>
           <ol className="mt-8 grid gap-8 md:mt-10 md:grid-cols-3 md:gap-10">
             {home.steps.items.map((step, index) => (
-              <li key={step.title} className="border-t-2 border-[#6E5F47] pt-4">
+              <li
+                key={step.title}
+                className="hb-scroll-in border-t-2 border-[#6E5F47] pt-4"
+              >
                 <span
                   aria-hidden
                   className="font-playfair text-4xl leading-none text-[#AEC488]"
@@ -817,7 +820,7 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
         className="scroll-mt-24 border-t border-[#E2DFDA] px-6 py-14 md:py-20"
       >
         <div className="mx-auto grid max-w-[64rem] gap-8 md:grid-cols-2 md:items-center md:gap-14">
-          <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[#EFF3E7]">
+          <span className="hb-scroll-in relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[#EFF3E7]">
             <Image
               src={talkPhoto.src}
               alt=""
@@ -830,7 +833,7 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
             <h2 id="talk-title" className={sectionTitleClass}>
               {home.talk.title}
             </h2>
-            <ul className="mt-6 divide-y divide-[#E2DFDA] border-y border-[#E2DFDA]">
+            <ul className="hb-scroll-in mt-6 divide-y divide-[#E2DFDA] border-y border-[#E2DFDA]">
               <li>
                 <EcoachLink linkName="ecoach_home" className={talkRowClass}>
                   <TalkRow item={home.talk.person} />
@@ -866,7 +869,7 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
             </h2>
             <p className="max-w-md text-lg leading-relaxed">{home.free.lead}</p>
           </div>
-          <ul className="mt-8 border-t-2 border-[#6E5F47] md:mt-10">
+          <ul className="hb-scroll-in mt-8 border-t-2 border-[#6E5F47] md:mt-10">
             {home.free.rows.map((row) => (
               <li key={row.href} className="border-b border-[#E2DFDA]">
                 <Link
@@ -895,7 +898,7 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
         className="bg-[#EFF3E7] px-6 py-16 md:py-24"
       >
         <div className="mx-auto grid max-w-[64rem] gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16">
-          <figure>
+          <figure className="hb-scroll-in">
             <blockquote
               lang={lang}
               className="text-balance font-playfair text-[1.75rem] italic leading-[1.2] tracking-[-0.01em] md:text-[2.5rem]"
@@ -933,7 +936,7 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
             alt={foundersAlt(lang)}
             placeholder="blur"
             sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 100vw"
-            className="aspect-[4/3] w-full rounded-2xl object-cover object-[50%_10%]"
+            className="hb-scroll-in aspect-[4/3] w-full rounded-2xl object-cover object-[50%_10%]"
           />
           <div>
             <h2 id="who-title" className={sectionTitleClass}>
