@@ -4,7 +4,7 @@ export const OVERTHINKING_TL: FreedomPathContent = {
   slug: 'overthinking',
   metaTitle: 'Paano tumigil sa overthinking: libreng plano | HopeBegins',
   metaDescription:
-    'Libreng 21-araw na path para tumigil sa overthinking. Ilang minuto kada araw: maikling kuwento, CBT practice na ita-tap, at maliit na mission palabas sa loop.',
+    'Libreng 21-araw na path para tumigil sa overthinking. Ilang minuto kada araw: maikling idea, CBT practice na ita-tap, at maliit na mission palabas sa loop.',
   keywords: [
     'paano tumigil sa overthinking',
     'overthinking',
@@ -15,14 +15,9 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     'overthinking tagalog',
   ],
   intro: [
-    'Para ito sa mga panahong ayaw bumitaw ng isip mo: paulit-ulit mong binabalikan ang isang usapan, o iniisip ang lahat ng puwedeng pumalpak bukas. Kapag nag-o-overthink ka, parang inaayos mo ang problema. Kadalasan, napupuyat at napapagod ka lang.',
-    'Mga limang minuto lang kada araw: isang eksena sa kuwento ni Paolo, isang maikling idea mula sa CBT, isang practice na ita-tap mo, at isang maliit na mission para sa araw mo. Binibilang ng daily check-in ang mga araw na nakalabas ka sa loop. Sa day 21, magiging sarili mong plano ang mga pinili mo. Na-miss ang isang araw? Ituloy lang kung saan ka huminto. Walang nare-reset.',
+    'Para sa iyo ito kung ayaw bumitaw ng isip mo, kung paulit-ulit mong nire-replay ang isang usapan habang nasa jeep pauwi, o kung nagsisimula ang mga what-if tungkol sa bukas pagkapatay mo ng ilaw. Kapag nag-o-overthink ka, parang inaayos mo ang problema. Kadalasan, napupuyat ka lang. Sa loob ng 21 araw, matututunan mong mahuli nang maaga ang loop at lumabas dito, at may sarili kang plano sa dulo, galing sa mga sagot mo.',
+    'Mga limang minuto lang ang bawat araw. Nagsisimula ito sa isang linya tungkol sa sarili mong araw, tapos may isang maikling idea mula sa CBT, isang practice na ita-tap mo, at isang mission para mamaya. Binibilang ng daily check-in ang mga araw na nakalabas ka sa loop, at hindi bumababa ang total na iyon kahit kailan. Walang nare-reset kapag may na-miss kang araw o may gabing nanalo ang loop, at sa phone mo lang naka-save ang mga sagot mo.',
   ],
-  hero: {
-    name: 'Paolo',
-    intro:
-      '23 na si Paolo, fresh grad sa Davao na naghihintay ng tawag mula sa job interviews. Binabasa niya ulit ang chats niya para i-check ang tono, at nire-replay ang mga sagot niya sa interview nang 2 a.m. Ang gusto lang niya, makatulog nang buong gabi.',
-  },
   marker: {
     ask: 'Nakalabas ka ba sa loop ngayon?',
     yes: 'Nakalabas ako sa loop ngayon',
@@ -66,8 +61,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
   days: [
     {
       title: 'Ang loop',
-      story:
-        '2 a.m. na sa Davao, at gising pa rin si Paolo. Nire-replay niya ang isang sagot niya sa interview sa bangko kahapon: "Bakit ko pa sinabing I work best under pressure?" Binabalikan niya ulit, sigurado siyang konting isip pa, maaayos na rin. Makalipas ang isang oras, wala pa ring naaayos, at mahapdi na ang mga mata niya. Bandang alas-tres, nag-search siya ng "how to stop replaying things," nabasa ang kalahati ng isang article, tapos nakatulog nang nasa dibdib pa ang phone.',
+      opener:
+        'Ano ang laman ng isip mo kapag patay na ang ilaw at nakataob na ang phone? Para sa iba, usapan kaninang hapon, at sa iba naman, bayarin bago mag-sweldo. Ngayon, papangalanan mo ang mga topic na laging binabalikan ng isip mo.',
       idea: [
         'Kapag nag-o-overthink ka, parang may inaayos ka, na para bang konting isip na lang at makukuha mo na ang sagot. Kadalasan, natatapos ang isang oras kung saan ito nagsimula, at mas pagod ka pa.',
         'Dalawa ang klase nito. Rumination ang pag-replay ng nakaraan, gaya ng nasabi mo o dapat sana ginawa mo. Worry naman ang pag-rehearse ng future at kung ano ang puwedeng pumalpak. Pareho silang paikot-ikot at walang napupuntahan. Para makalabas, makakatulong na alam mo kung anong mga topic ang laging binabalikan ng isip mo.',
@@ -95,8 +90,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Kailan ito nagsisimula',
-      story:
-        'Binabantayan na ni Paolo kung kailan nagsisimula ang mga loop niya. Dumating ang una sa jeep pauwi, pagka-text niya ng thank you sa isang recruiter. Mukha ba akong atat? Nagsimula ang isa pa nang alas-diyes, pagkapatay niya ng ilaw. May mga nalampasan siya na naalala na lang niya mamaya. Pagdating ng gabi, anim na ang nakalista sa notes niya, at apat doon, pagkatapos mag-message o habang nakahiga.',
+      opener:
+        'Puwedeng magsimula ang replay pagka-send mo ng message, o kapag tahimik na ang bahay at electric fan na lang ang naririnig mo. Ngayong araw, babantayan mo kung kailan nagsisimula ang mga loop mo, at isusulat mo ito.',
       idea: [
         'May sariling schedule ang mga loop. Sa marami, habang nakahiga sa kama at patay na ang ilaw. Sa iba, pagkatapos ng isang usapan, o sa biyahe pauwi.',
         'Kapag alam mo ang mga oras mo, puwede kang may handa na bago pa dumating ang loop. Iyan ang ihahanda natin sa mga susunod na araw.',
@@ -125,8 +120,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Pangalanan ito',
-      story:
-        'Sa jeep papuntang Bankerohan market, nahuli ni Paolo ang hinlalaki niyang nag-i-scroll pataas para basahin ulit ang chat nila ng recruiter kahapon. Sinabi niya sa isip, "Ayan na naman ang loop." Medyo nakakatawa pakinggan. Ibinulsa niya ang phone. Dalawang stop lang ang lumipas, hawak na naman niya ito, at binasa pa rin niya ulit ang chat. Pagsapit ng gabi, apat na loop ang napangalanan niya sa tally. Dalawang beses niyang nabasa ulit ang chat.',
+      opener:
+        'Kapag kusang nag-i-scroll pataas ang hinlalaki mo para basahin ulit ang chat kahapon, bago mo pa napagdesisyunan, nagsimula na ang loop. I-practice mo ngayon na hulihin ang moment na iyon at bigyan ito ng pangalan.',
       idea: [
         'Parang masyadong simple para gumana ang pagpangalan sa loop. Kapag sinabi mo sa isip na "Ayan na naman ang loop," parang nakaapak ka na nang isang hakbang palabas sa iniisip. Ikaw na ang nagkukuwento tungkol dito, imbes na ikaw ang nasa loob nito.',
         'Kadalasan, hindi agad umaalis ang iniisip. Ang nakukuha mo, isa o dalawang segundo para pumili kung ano ang susunod mong gagawin, at may mga araw na sapat na iyon para ibaba ang phone.',
@@ -148,8 +143,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'May magagawa ba ako ngayon?',
-      story:
-        'Isinulat ni Paolo ang mga worry niya sa likod ng lumang resibo. Tatawag pa kaya ang bangko? Nakalimutan na ba siya ng logistics company? Sabi nila, magre-reply sila sa loob ng isang linggo, pero sampung araw na. Tinanong niya ang bawat worry kung may magagawa ba siya ngayong araw. Sa bangko, wala. Sa logistics company, meron. Nag-send siya ng maikli at magalang na email, tapos tinulungan ang mama niya sa pagluluto ng lunch.',
+      opener:
+        'May mga worry na sumasama sa iyo buong linggo, mula sa commute sa umaga hanggang sa dinner. May magagawa ka ba talaga tungkol sa mga iyon ngayong araw? Iyan ang gagamitin mo para paghiwalayin sila, tapos kikilos ka sa mga sinagot mo ng oo.',
       idea: [
         'May mga worry na nakakatulong. Kung may exam ka sa Biyernes, puwedeng ang worry ang magtulak sa iyong mag-aral ngayong gabi. Sa ibang worry naman, wala kang puwedeng gawin, gaya ng ibig sabihin ng maikling reply ng kaibigan mo.',
         'Kaya paghiwalayin sila. Kung may magagawa ka, nagiging task ang worry, at gagawin mo ang task. Kung wala, itabi muna ito at ituloy ang araw mo.',
@@ -177,8 +172,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Lumayo nang kaunti sa iniisip',
-      story:
-        '"Pinalpak ko ang interview." Buong umaga itong sumusunod kay Paolo habang nagwawalis siya sa bakuran. Kapag kinokontra niya, lalo lang itong lumalakas. Kaya iba ang sinubukan niyang sabihin: "Napapansin kong iniisip ko na pinalpak ko ang interview." Weird pakinggan. Tumahimik ang iniisip nang ilang minuto, tapos bumalik, kaya inulit niya ang sinabi niya. Natapos niya ang bakuran. Pagdating ng lunch, limang beses na niya itong nasabi.',
+      opener:
+        'Minsan, sinusundan ka ng iniisip na tulad ng "Sablay ako kanina" mula almusal hanggang lunch, paulit-ulit habang ginagawa mo ang iba pa. Susubukan mo ngayon ang isang maikling linya para marinig mo ito nang hindi ka nito hinihila.',
       idea: [
         'May mga iniisip na kumakapit na parang kawit: "Napahiya ako." "Galit sila sa akin." Habang kinokontra mo sila, lalo silang kumakapit.',
         'Imbes na kontrahin, lagyan ito ng "Napapansin kong iniisip ko na" sa unahan. Parehong salita, pero ngayon, pinapanood mo na lang itong dumaan, parang jeep na hindi mo sasakyan. Puwedeng bumalik-balik pa ito. Ituloy mo pa rin ang araw mo.',
@@ -196,8 +191,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'May sariling oras ang worry',
-      story:
-        'Buong araw, tuwing may dumarating na worry, sinasabihan ito ni Paolo ng "Mamaya na," at nagsusulat siya ng isang salita sa notebook. Pagkatapos mag-dinner, nag-set siya ng 15-minute timer sa mesa at binasa ang listahan: bangko, email, pera, si Tito Ben sa Linggo. Hindi na niya maalala kung bakit parang urgent ang "email." Ang pera, urgent pa rin. Pagtunog ng timer, hindi pa siya tapos sa pera, pero isinara niya ang notebook at sinamahan ang papa niyang nanonood ng game.',
+      opener:
+        'Hindi tinitingnan ng worry kung tamang oras ba. Sumusulpot ito sa gitna ng klase, o habang nagbibilang ka ng sukli sa sari-sari store. Bibigyan mo ito ngayon ng sarili nitong oras, at sasanayin mong sabihan itong maghintay muna.',
       idea: [
         'Bihirang gumana ang pagsabi sa sarili na tumigil mag-alala. Mas gumagana kapag binigyan mo ang worry ng appointment: 15 minuto sa parehong oras araw-araw, pagkatapos mag-dinner at malayo pa sa tulog.',
         'Sa maghapon, kapag may biglang worry, magsulat ng isang salita para dito at sabihing, "Mamaya na." Pagdating ng worry time, isa-isahin ang listahan. Pagtunog ng timer, tumigil na, kahit hindi ka pa tapos.',
@@ -215,8 +210,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Labas muna sa isip',
-      story:
-        'Naghihintay si Paolo sa malamig na lobby sa Lanang para sa second interview sa logistics company na sumagot sa email niya. Paano kung tanungin nila ang grades niya? Pinilit niyang pangalanan ang mga nakikita niya, at hanggang orasan lang ang naabot niya, na nagsasabing labing-isang minuto pa. Tapos, balik na naman siya sa grades. Nagsimula ulit siya sa orasan. Pangatlong subok na niya nang tawagin siya ng receptionist.',
+      opener:
+        'Sa isang mahabang paghihintay, gaano katagal ka talagang nandoon mismo? Sa pila sa clinic o habang stuck sa traffic, madalas nasa ibang lugar ang isip natin, nagre-replay o nagre-rehearse. Ngayon, gagamitin mo ang senses mo para bumalik kung nasaan ka talaga.',
       idea: [
         'Nasa nakaraan o nasa future ang overthinking. Ang mata at tainga mo, sa ngayon lang nakakapag-report. Kapag pinilit mong pangalanan ang nasa harap mo, mas kaunti ang natitirang puwang para sa replay.',
         'Malamang babalik ka sa loop sa kalagitnaan. Kapag nangyari iyon, magsimula ulit sa huling bagay na napangalanan mo.',
@@ -233,8 +228,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Totoo ba?',
-      story:
-        'Wala pa ring balita mula sa bangko. Pagsapit ng gabi, may isang iniisip na sumisigaw: "Wala talagang tatanggap sa akin." Sinubukan ni Paolo na tingnan ito gaya ng gagawin ng isang patas na kaibigan. Tatlong interview na siya ngayong buwan, at apat na buwan bago nakahanap ng trabaho ang classmate niyang si Jenny. Isinulat niya, "Mabagal, pero may tumatawag pa rin sa akin." Medyo naniniwala na siya, hindi pa buo. Binasa niya ito nang dalawang beses at pinatay ang ilaw.',
+      opener:
+        '"Lagi na lang akong palpak." "Hindi ko na maaayos ang buhay ko." Sa gabi, parang facts ang tunog ng mga ganitong iniisip. Ngayon, iche-check mo ang pinakamaingay sa mga ito laban sa mga talagang alam mo.',
       idea: [
         'Madalas, tumatakbo ang loop sa mga iniisip na parang totoo pero hindi pa nasusuri. "Sinira ko ang lahat." "Iniisip nilang nakakainis ako." Thinking traps ang tawag dito, gaya ng biglang pag-conclude o pag-expect agad ng pinakamasama.',
         'Para suriin ang isa, ilista kung ano ang sumusuporta dito at ano ang hindi, na parang kaibigan mo ang nagsabi nito tungkol sa sarili niya. Tapos, sumulat ng bersyong tugma sa dalawang listahan. Hanapin ang bersyong kaya mong paniwalaan, kahit kaunti.',
@@ -252,8 +247,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Kumilos imbes na mag-analyze',
-      story:
-        'Isang oras nang binabago ni Paolo ang unang linya ng resume niya, at mukhang version two lang ang version six. Isinara niya ang laptop at inayos ang trangka ng gate na ilang linggo nang ipinapaayos ng mama niya. Dalawang turnilyo at sampung minuto lang. Pagbalik niya sa upuan, hindi pa rin siya makapili, kaya version two na lang, kasi iyon ang nauna, at ni-save niya ang file.',
+      opener:
+        'Kayang ubusin ng pag-reword sa iisang linya ang isang buong oras, tapos mukhang second draft lang din pala ang sixth draft mo. Kapag nahuli mo iyan ngayon, isara mo ang laptop at bigyan ang mga kamay mo ng trabahong sampung minuto lang.',
       idea: [
         'Bihirang makalabas sa loop sa dagdag na pag-iisip. Puwedeng makatulong ang paghuhugas ng pinggan o ang pag-send ng email na iyon, kasi kailangang mapunta muna sa mga kamay mo ang atensyon mo.',
         'Pumili ng isang bagay na matatapos mo sa mga sampung minuto. Madalas, lumiliit ang kinatatakutang gawain kapag nasimulan mo na, at kahit hindi, at least hugas na ang pinggan.',
@@ -271,8 +266,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Good enough na desisyon',
-      story:
-        'Sa carinderia malapit sa terminal, nakatitig si Paolo sa mga kaldero habang humahaba ang pila sa likod niya. Kadalasan, sampung minuto siya rito, at nagsisisi pa rin siya sa pinili niya. Ngayon, nagbilang siya hanggang sampu sa isip, at sinabing "adobo" pagdating ng walo. Sa kalagitnaan ng pagkain, naisip niyang sana tilapia na lang. Inubos pa rin niya ang adobo. Bukas, Sunday lunch kina Lola, at laging nagtatanong si Tito Ben tungkol sa trabaho.',
+      opener:
+        'Kapag nasa harap ka ng carinderia at humahaba ang pila sa likod mo, parang desisyong pagsisisihan mo ang bawat kaldero. Ngayong araw, lalagyan mo ng time limit ang maliliit na desisyon, at paninindigan mo ang napili mo.',
       idea: [
         'Dahil sa overthinking, puwedeng umabot ng kalahating oras ang pagpili ng kakainin. Parang maingat ang pagkumpara sa bawat option. Pero sa maliliit na pagpili, halos pare-pareho lang naman ang mga option, kaya dagdag stress lang ang sobrang pagkumpara.',
         'Bigyan ng limit ang maliliit na desisyon, gaya ng dalawang minuto o pagbilang hanggang sampu, at tigilan na ang pag-check kapag nakapili ka na. Minsan, mas pangit ang mapipili mo. Sa lunch, ang kapalit lang noon ay isang so-so na lunch.',
@@ -296,8 +291,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Mas maliit ang spotlight',
-      story:
-        'Sa Sunday lunch kina Lola, sumigaw si Tito Ben mula sa kabilang dulo ng mesa, "So, Paolo, working na?" Masyadong malakas ang tawa ni Paolo, tapos may binulong siyang "waiting po." Buong hapon niya itong nire-replay, sigurado siyang narinig ng buong mesa at iniisip nilang palpak siya. Pag-merienda, abala si Tito Ben sa pakikipagtalo kay Papa tungkol sa PBA, at ni minsan hindi tumingin kay Paolo. Nire-replay pa rin ito ni Paolo sa biyahe pauwi. Nang gabing iyon, nag-message siya sa kaibigan niyang si Kyle.',
+      opener:
+        'Kung tinanong ka ng tito mo sa Sunday lunch kung may trabaho ka na, at napalakas ang tawa mo, puwedeng buong hapon mo iyong i-replay. Ngayon, aalamin mo kung gaano talaga kalaki ang atensyon ng ibang tao sa iyo.',
       idea: [
         'Pagkatapos ng isang awkward na sandali, parang nakita ng lahat at maaalala ng lahat. Spotlight effect ang tawag dito ng mga psychologist. Abala ang karamihan sa sarili nilang mga alalahanin, at mas kaunti ang atensyon nila sa atin kaysa sa inaakala natin.',
         'Iyong sandaling paulit-ulit mong nire-replay, malamang kupas na iyon sa kausap mo, kahit sariwa pa sa iyo.',
@@ -327,8 +322,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Mga screen na nagpapalala ng loop',
-      story:
-        'Alas-otso, nag-message si Paolo kay Kyle tungkol sa isang job lead. Seen, walang reply. Pagdating ng hatinggabi, mga sampung beses na niyang nabasa ulit ang chat, at tatlong follow-up na ang tinype at binura niya. Sigurado siyang sawa na sa kanya si Kyle. Lampas alas-dos na nang bitawan niya ang phone. Kinaumagahan, pumili siya ng dalawang babaguhin: sa kusina na magcha-charge ang phone, at bawal na ang pagbabasa ulit ng chats.',
+      opener:
+        'Ang naka-seen na message, puwedeng mauwi sa sampung beses na pagbasa ulit ng chat bago maghatinggabi, at ilang follow-up na tinype mo tapos binura. Aayusin mo ngayon ang setup ng phone mo para mas mahirap mangyari iyon.',
       idea: [
         'Ang daling gatungan ng loop kapag hawak mo ang phone. Binabasa mo ulit ang lumang chat para i-check ang tono mo, o nagse-search ka ng sintomas nang hatinggabi. Akala mo mapapakalma ka nito, pero kadalasan, lalo lang nitong pinapalala ang worry.',
         'Mas gumagana ang pag-ayos ng setup ng phone mo kaysa umasa sa willpower nang 1 a.m. Pumili ng isa o dalawang pagbabago na talagang kaya mong panindigan ngayong linggo.',
@@ -355,8 +350,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Ilabas muna ang iniisip bago matulog',
-      story:
-        'Bago iwan ang phone na naka-charge sa kusina, isinulat ni Paolo ang nasa isip niya: si Kyle, ang bangko. Kapag may dumating na iniisip sa dilim, sinasabi niya, "Nasa listahan ka na." Gumana iyon nang dalawang beses. Sa pangatlo, gising pa rin siya nang matagal, at nakatulog na lang siya lampas ala-una. Kinaumagahan, nag-reply na si Kyle: "Sorry bai, nakatulog ako agad. Basketball mamaya?"',
+      opener:
+        'Kung nakahiga ka sa dilim at paulit-ulit mong iniisip ang bukas para walang makalimutan, trabaho ng notebook ang ginagawa ng isip mo. Mamayang gabi, ipapasa mo ang trabahong iyon sa isang note.',
       idea: [
         'Sa gabi lumalakas ang mga loop. Tahimik ang bahay, at pinapalaki ng pagod na utak ang bawat worry, mas malaki pa kaysa sa itsura nito pagdating ng almusal.',
         'Isang minuto bago matulog, gawing isa o dalawang salita ang bawat worry, kahit sa isang tap lang. Kapag nakasulat na ito, mas kaunti ang dahilan para paulit-ulit itong isipin sa dilim para lang hindi makalimutan.',
@@ -374,8 +369,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Mga bagay na nakakalibang sa iyo',
-      story:
-        'Pagkatapos mag-basketball kasama si Kyle sa barangay court, hinugot ni Paolo ang luma niyang gitara sa ilalim ng kama. Hindi pa ito nagagamit mula noong thesis season. In-tune niya ito at kinapa ang chords ng isang kanta noong college, sablay-sablay pa. Mahapdi ang mga daliri niya. Isang oras ang lumipas bago niya naisipang tingnan ang phone. Isinandal niya ang gitara sa pader sa tabi ng kama.',
+      opener:
+        'May bagay ba na kaya mong gawin nang ilang oras nang hindi man lang tumitingin sa phone, gaya ng pag-gitara o pickup game sa barangay court? Ilista mo kung ano ang mga nakakalibang sa iyo nang ganoon, para handa ka na pagsimula ng susunod na loop.',
       idea: [
         'Kailangan ng loop ang atensyon mo para tumakbo. Kapag buo ang atensyon mo sa isang bagay, gaya ng pagluluto o pag-aayos ng sira, mas kaunti ang natitira para sa loop. Pinakamaganda ang mga gumagamit ng kamay mo.',
         'Isipin ang huling beses na nalibang ka nang husto at hindi mo namalayan ang oras. Kung ano man ang ginagawa mo noon, isama mo sa listahan para sa susunod na magsimula ang loop.',
@@ -404,8 +399,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Mas mabait na boses',
-      story:
-        'May email mula sa bangko: "We regret to inform you." Agad na nagsalita ang dating boses: "Siyempre naman. Ano bang mali sa iyo?" Sinubukan ni Paolo ang linyang pinili niya kaninang umaga: "Nakayanan ko na ang mahihirap na bagay dati." Dahan-dahan niya itong sinabi, dalawang beses. Hindi pa ito parang totoo. Nag-gitara siya nang kaunti, tapos binasa ulit ang email, na hindi rin nakatulong. Sa Huwebes, final interview na niya sa logistics company.',
+      opener:
+        'Paano mo kinakausap ang sarili mo pagkatapos ng rejection email, o ng pagkakamali sa trabaho? Sa marami, biglang nagiging harsh ang boses sa loob ng ulo nila. Pipili ka ngayon ng mga linyang mas gusto mong marinig.',
       idea: [
         'Mukhang tanong ang "Bakit hindi ko ito matigilang isipin?" Pero kapag nasa loop ka, para itong pangalawang worry na ipinatong sa una. Mas nakakatulong ang kalmadong linya, iyong klase ng sasabihin ng kaibigan para pakalmahin ka.',
         'Pumili ng mga linyang talagang sasabihin mo. Mas madaling maalala ang maiikli kapag abala ang isip mo.',
@@ -432,8 +427,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Baka oo, baka hindi',
-      story:
-        'Sa tingin ni Paolo, maayos ang final interview. Sa jeep pauwi, nagsimula ang mga what-if: paano kung iba ang piliin nila, paano kung napasobra ang daldal niya? Sinagot ni Paolo ang bawat isa ng "Baka oo, baka hindi." Gumana ito sa ilan. Nang gabing iyon, hindi niya binuksan ang email niya, at tinulungan ang mama niya sa pagbabalot ng lumpia para sa birthday ng kapitbahay. Isang beses niyang chineck ang email bago matulog. Wala pa.',
+      opener:
+        'Pagkatapos ng interview o ng medical test, puwedeng mapuno ng what-if ang buong gabi mo habang naghihintay. Ngayon, ipa-practice mo ang isang maikling sagot sa mga what-if na hindi sinusubukang tapusin ang mga ito.',
       idea: [
         'Madalas, kasiguraduhan ang hinahanap ng overthinking: na okay ang exam mo, na hindi nagtatampo ang kaibigan mo. Pero karamihan sa buhay, hindi masisiguro, kaya walang katapusan ang paghahanap.',
         'Kapag sinagot mo ang isang what-if ng "baka oo, baka hindi," sadya mong iniiwang bukas ang tanong. Parang bitin ito. Ang kagustuhang tapusin ito ang nagpapatakbo sa loop, kaya ang masanay sa bitin na pakiramdam na iyon ang practice.',
@@ -457,8 +452,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Ikuwento, isang beses lang',
-      story:
-        'Inalok ng logistics company si Paolo ng trabaho. Mas mababa ang sweldo kaysa sa inaasahan niya, at dalawampung minuto ang opisina mula sa bahay. May parte sa kanya na gustong mag-research muna nang dalawang linggo. Pero nag-video call siya kay Ate Bea sa Cebu, at ikinuwento ang lahat. Sinabi ni Ate Bea ang totoo niyang opinyon. Tatlong beses nagtanong si Paolo ng "Pero sigurado ka ba?" bago sinabi ni Ate Bea, "Pao, sinagot ko na iyan." Nagpasalamat siya, tapos nagbasa pa rin ng dalawa pang review.',
+      opener:
+        '"Pero sigurado ka ba?" Kung tatlong beses mo nang naitanong iyan sa ate mo o sa best friend mo tungkol sa iisang desisyon, aalamin mo ngayon kung sino ang puwede mong kausapin, at ipa-practice mong magtanong nang isang beses lang.',
       idea: [
         'Puwedeng lumiit ang worry kapag sinabi mo ito nang malakas sa taong pinagkakatiwalaan mo. Kapag narinig mo ito sa sarili mong boses, at narinig mo ang pananaw nila, bumabalik ito sa totoong laki nito.',
         'Ang catch ay ang paulit-ulit na pagtatanong ng parehong bagay. Ilang minuto lang ang ginhawa sa bawat sagot, tapos bumabalik ang duda at magtatanong ka ulit. Sabihin ito nang isang beses, at tanggapin na ang sagot nila.',
@@ -483,8 +478,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Puwedeng magkamali',
-      story:
-        'Binigyan ni Paolo ang sarili ng isang araw para magdesisyon, wala nang forums o reviews. Pagsapit ng gabi, isinulat niya ang oo niya sa HR, binasa nang isang beses, at ni-send. Tapos, nakita niya ang "Thnak you" sa huling linya. Nag-type siya ng correction at sorry, binura pareho, at kumain na lang. Kinaumagahan, nag-reply ang HR ng start date at isang smiley.',
+      opener:
+        'Malaki ang nauubos na oras kapag apat na beses mong binabasa ang message bago i-send, tapos binubuksan mo pa ulit para maghanap ng typo. Ngayon, ipa-practice mong ituring na tapos ang isang maliit na bagay kahit hindi pa ito perfect.',
       idea: [
         'Magkasama ang perfectionism at overthinking. Kung dapat perfect ang bawat message at desisyon, paulit-ulit itong iche-check ng isip mo. Sobrang taas ng standard, kaya parang walang natatapos.',
         'Sadyang hayaang hindi perfect ang maliliit na bagay, i-send o i-post mo pa rin, tapos tingnan kung ano ang mangyayari. Kadalasan, wala. Pagkalipas ng ilang ulit, parang sapat na ang isang beses na pag-check.',
@@ -507,8 +502,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Ano ang gagawin mo sa oras?',
-      story:
-        'Sa birthday ni Lola, nagtanong ulit si Tito Ben tungkol sa trabaho, at ngayon, may sagot na si Paolo. Pagkatapos kumain, umupo siya sa tabi ni Lola habang ikinukuwento nito, siguro pang-sampung beses na, kung paano niya nakilala si Lolo sa isang fiesta sa Digos. Pinakinggan niya ang buong kuwento nang hindi dinudukot ang phone. Nang gabing iyon, isinulat niya sa isang card kung bakit niya ito ginagawa. "Makatulog" ang una.',
+      opener:
+        'Higit pa sa tulog ang kinukuha ng overthinking. Puwede nitong kunin ang buong Sunday lunch sa bahay ng lola mo, nandoon ka pero nasa ibang lugar ang kalahati ng isip mo. Sa araw na ito, papangalanan mo kung para saan mo gustong mabawi ang oras na iyon.',
       idea: [
         'Subukang bilangin ang mga oras na kinuha sa iyo ng loop ngayong linggo, nakahiga pero gising, o nagbabasa ulit ng chats. Ano ang gagawin mo kung maibabalik sa iyo kahit kalahati noon?',
         'Isulat ang sagot mo. Sa masamang gabi, mas madaling sundin ang "Gusto kong makatulog" kaysa sa "Dapat tumigil na ako sa overthinking."',
@@ -534,8 +529,8 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Mga unang senyales',
-      story:
-        'Dalawang araw bago ang first day niya, nahuli ni Paolo ang sarili nang alas-kuwatro ng hapon, pang-apat na beses nang binabasa ang email ng HR, naninigas ang panga. Dalawang beses na rin niyang na-search ang "what to wear first day office." Isinara niya ang browser at idinagdag ang "first day" sa listahan niya para sa worry time. Pagdating ng worry time, napagpasyahan niyang ang blue polo na lang, at pinlantsa niya ito.',
+      opener:
+        'Bago pa lamunin ng loop ang isip mo, puwedeng naninigas na ang panga mo, o pangatlong beses mo nang binubuksan ang parehong email. Hahanapin mo ngayon ang mga senyales na kadalasang unang lumalabas sa iyo.',
       idea: [
         'Unti-unting lumalakas ang loop. Puwedeng magsimula ito sa pagbabasa ulit ng isang message, tapos makalipas ang isang oras, nire-replay mo na ang buong linggo. Mas madaling lumabas sa unang ilang minuto.',
         'May mga senyales na ginagawa mo, gaya ng pag-check ulit. May mga nasa katawan mo, gaya ng naninigas na panga. Piliin ang mga kadalasang unang lumalabas sa iyo.',
@@ -563,10 +558,10 @@ export const OVERTHINKING_TL: FreedomPathContent = {
     },
     {
       title: 'Ang plano mo',
-      story:
-        'Gabi bago ang first day niya, ginawa ni Paolo ang worry time niya pagkatapos mag-dinner, at iniwan ang phone na naka-charge sa kusina. Alas-onse, nagsimula ang isang loop: paano kung malaman nilang wala akong alam? Pinangalanan niya ito at sinagot ng "Baka oo, baka hindi." Dalawang beses itong bumalik. Sa pangalawa, bumangon siya para uminom ng tubig at binasa ang linyang nasa wallet niya. Nakatulog siya lampas hatinggabi na, naka-set ang alarm nang alas-sais.',
+      opener:
+        'Sa gabing pagod ka o may hinihintay kang balita, puwede pa ring magsimula ang loop nang 2 a.m. Sa loob ng 20 araw, pumili ka ng mga nakakatulong sa iyo para makalabas. Ngayon, magiging isang plano ang mga pinili mo, na puwede mong buksan kapag nangyari iyon.',
       idea: [
-        'Nag-o-overthink pa rin si Paolo, at may mga gabing matatalo pa rin siya. Ang meron siya ngayon, ilang puwedeng gawin kapag nagsimula ito, gaya ng pagpangalan sa loop o pagtabi nito para sa worry time.',
+        'Malamang mag-o-overthink ka pa rin minsan, at may mga gabing mananalo pa rin ang loop. Ang meron ka na ngayon, ilang puwedeng gawin kapag nagsimula ito, gaya ng pagpangalan sa loop o pagtabi nito para sa worry time.',
         'Nabuo ang plano mo sa ibaba mula sa mga pinili mo. Kapag bumalik ang loop, buksan ito at subukan ang unang tugma. Kung nakalimutan mo kung paano gumagana ang isang tool, puwede mong buksan ulit ang kahit alin sa 21 araw.',
       ],
       practice: {

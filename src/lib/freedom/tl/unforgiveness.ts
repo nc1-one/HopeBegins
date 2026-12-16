@@ -15,14 +15,9 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     'how to forgive someone',
   ],
   intro: [
-    'Para sa iyo ang path na ito kung may dala kang lumang sakit, gaya ng away sa pamilya o mga salitang masakit pa rin kahit ilang taon na. Dito, ang pagpapatawad ay ang pagbitaw sa sama ng loob para sa sarili mong kapayapaan. Hindi ito kailanman nangangahulugang okay lang ang nangyari, na kakalimutan mo, na magtitiwala ka ulit o na magbabati kayo. Puwede mong panatilihin ang boundaries mo, una ang kaligtasan mo, at ikaw ang magpapasya kung gagawin mo ito at kailan.',
-    'Mga limang minuto lang bawat araw: isang eksena mula sa kuwento ni Tess, isang maikling idea, isang practice na gagawin mo sa pag-tap, at isang mission para mamaya. May daily check-in para ma-mark mo ang mga araw na pinili mo ang kapayapaan. Kung ma-miss mo ang isang araw, ituloy lang kung saan ka huminto. Walang nare-reset, at hindi bumababa ang total mo.',
+    'Para sa iyo ang path na ito kung may lumang sakit na sumusunod pa rin sa iyo, gaya ng away sa pamilya o mga salitang masakit pa rin kahit ilang taon na. Sa loob ng 21 araw, matututo kang palamigin ang galit kapag bumabalik ito, at titigil ka sa pagganti sa kabila. Dito, pagbitaw sa sama ng loob para sa sarili mong kapayapaan ang ibig sabihin ng pagpapatawad. Hindi ito kailanman nangangahulugang ayos lang ang nangyari, na kakalimutan mo, na magtitiwala ka ulit o na magbabati kayo.',
+    'Kung sinasaktan ka pa rin ng isang tao, una ang kaligtasan mo, at puwedeng maghintay ang pagpapatawad. Hawak mo pa rin ang boundaries mo sa buong path, at ikaw ang magpapasya kung gagawin mo ito at kailan. Mga limang minuto lang ang bawat araw, na may opening line, isang idea, isang practice na gagawin mo sa pag-tap at isang mission para mamaya. Minamarkahan ng daily check-in ang mga araw na pinili mo ang kapayapaan, at hindi bumababa ang total na iyon. Walang nare-reset kapag na-miss mo ang isang araw o nahirapan ka, at sa phone mo lang naka-save ang mga sagot mo.',
   ],
-  hero: {
-    name: 'Tess',
-    intro:
-      'Grade 5 teacher sa public school sa Iloilo si Tess, 34. Sa lamay ni Tatay two years ago, pinagbintangan siya ng ate niyang si Joy sa harap ng kamag-anakan na inangkin niya ang bahay. Hindi na sila nag-uusap mula noon. Pagod na si Tess, at gusto na niyang maging payapa.',
-  },
   marker: {
     ask: 'Pinili mo ba ang kapayapaan ngayon?',
     yes: 'Pinili ko ang kapayapaan ngayon',
@@ -62,8 +57,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
   days: [
     {
       title: 'Ang dinadala mo',
-      story:
-        'Lampas hatinggabi na sa lumang bahay ng pamilya sa Jaro, at gising na naman si Tess habang tulog si Ben. Sa isip niya, nasa lamay ulit siya ni Tatay, at malakas ang boses ni Joy sa tabi ng kabaong: "Inagaw mo ang bahay." Dalawang taon na, at nakikipagtalo pa rin siya kay Joy sa dilim. Kanina sa hapunan, nasinghalan niya si Mika dahil lang binanggit nito si Tita Joy. Mag-aalas-dos na, at may klase siya ng alas-siyete.',
+      opener:
+        'Kahit nasa malayo na ang nanakit sa iyo, o matagal nang wala sa buhay mo, puwede pa ring sumabay ang sakit sa biyahe mo papasok sa trabaho o school tuwing umaga. Ngayong araw, pipiliin mo ang sarili mong mga dahilan kung bakit gusto mong lumaya rito.',
       idea: [
         'Puwedeng sumunod sa iyo nang ilang taon ang isang lumang sakit. Nire-replay mo ito sa gabi, at sapat na ang may bumanggit ng isang pangalan sa hapunan para manigas ang panga mo. Nakakapagod dalhin iyan araw-araw.',
         'Tungkol ang path na ito sa pagbaba ng ilan dito, para sa sarili mo. Magsimula sa bakit. Sa masamang araw, mas madaling kapitan ang dahilang ikaw mismo ang pumili kaysa sa dahilang ibinigay lang ng iba.',
@@ -90,8 +85,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Ang hindi ibig sabihin ng pagpapatawad',
-      story:
-        'Sa faculty room, sabi ng kaibigan ni Tess na si Rina, "Baka panahon na para patawarin mo si Joy." Nainis agad si Tess. Patawarin? Parang sasabihin niyang okay lang ang nangyari sa lamay, o iimbitahin niya si Joy sa Sunday lunch at magkukunwaring walang nangyari. Kinagabihan, nabasa niya na hindi ibig sabihin ng pagpapatawad ang pag-excuse, paglimot o pakikipagbati. Hindi niya sigurado kung ano pa ang natitira. Ibinaba niya ang phone at tiningnan ang homework ni Enzo.',
+      opener:
+        'Kapag may nagsabi sa iyong "Patawarin mo na, pamilya naman kayo," tumututol ba agad ang buong loob mo? Dito mo makikita kung ano ang hinihingi ng pagpapatawad sa path na ito, at kung ano ang hinding-hindi nito hinihingi.',
       idea: [
         'Dito, dalawang bagay ang ibig sabihin ng pagpapatawad. Hindi mo na hinahayaang ang sakit ang magpatakbo ng mga araw mo, at hindi mo na sinusubukang pagbayarin ang nanakit sa iyo. Hindi ito pag-excuse, paglimot, pagtitiwala ulit o pakikipagbati.',
         'Puwede kang magpatawad at magkaroon pa rin ng boundaries. Kung sinasaktan ka pa rin ng isang tao, una ang kaligtasan mo, at puwedeng maghintay ang pagpapatawad. Hindi ikaw kailanman ang dapat sisihin sa pananakit sa iyo, at ikaw ang magpapasya kung gagawin mo ito at kailan.',
@@ -124,8 +119,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Kapag bumabalik ang sakit',
-      story:
-        'Habang naghihintay ng jeep pagkatapos ng klase, nag-Facebook si Tess. Nandoon si Joy, nag-post ng lumang litrato ni Tatay sa harap ng bahay: "May mga taong nakakalimot kung sino ang nauna." Sumikip ang dibdib ni Tess at nanginig ang mga kamay niya. Hindi siya nag-comment. Ibinalik niya ang phone sa bag at binilang ang mga kanto pauwi. Pagdating ng ikaapat na kanto, kinuha niya ulit ang phone at binasa ang post.',
+      opener:
+        'Isang post lang nila sa feed mo habang nasa jeep ka pauwi, puwede nang sumikip ang dibdib mo hanggang gabi. Pagkatapos ng araw na ito, may listahan ka na ng mga sandaling kadalasang nagpapabalik sa sakit.',
       idea: [
         'Kadalasan, bumabalik ang lumang sakit sa parehong mga oras, gaya ng holidays o isang klase ng post. Iyan ang mga trigger mo. Katawan mo ang unang nagre-react, at galit ka na bago ka pa makapag-isip.',
         'Kapag kilala mo na ang madalas mong mga trigger, hindi ka na basta nabibigla. Puwede mong i-mute ang isang account bago mag-Pasko, o pagpasyahan na agad na uuwi ka nang maaga sa party.',
@@ -151,8 +146,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Pakalmahin muna ang katawan',
-      story:
-        'Sa Undas, maagang dinala ni Tess ang mga bata sa sementeryo para magsindi ng kandila para kay Tatay bago dumating ang iba. Tapos nakita niya ang pamilya ni Joy na naglalakad papalapit. Uminit ang mukha niya. Sinabi ni Tess sa mga bata na babalik siya agad, naglakad papunta sa gate, at huminga nang dahan-dahan, mas mahaba ang hinga palabas. Pagkalipas ng dalawang minuto, medyo steady na ang mga kamay niya. Bumalik siya at tumango kay Joy. Umiwas ng tingin si Joy. Sinindihan ni Tess ang huling kandila, at maaga silang umuwi.',
+      opener:
+        'Makita mo lang sila sa kabilang dulo ng venue sa debut ng pinsan mo, baka gusto mo nang ibuhos doon mismo ang lahat ng kinikimkim mo. Ang dalawang minutong paghinga na susubukan mo ngayon ang magbibigay sa iyo ng oras bago ka magsalita.',
       idea: [
         'Kapag bumalik ang lumang sakit, kumikilos ang katawan mo na parang may away. Bumibilis ang tibok ng puso mo at mahirap mag-isip nang diretso. Hindi magandang oras iyan para mag-reply kahit kanino.',
         'Huminga nang mas mahaba palabas kaysa papasok, nang mga dalawang minuto. Bumabagal ang tibok ng puso mo. Baka nandiyan pa rin ang galit pagkatapos, pero mas malinaw na sa iyo kung ano ang gagawin mo rito.',
@@ -169,8 +164,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Ang nawawala sa iyo',
-      story:
-        'Sabado sa palengke, nakasalubong ni Tess si Tita Nene, na nagtanong kung pupunta siya sa family reunion. Sabi ni Tess, busy siya. Sa tricycle pauwi, binilang niya ang kinuha ng sama ng loob na ito, simula sa dalawang Pasko kasama ang mga pinsan at maraming gabing puyat. Pag-uwi, inilista niya ito sa likod ng lesson planner niya. Umabot ito ng labing-isang linya. Isinara niya ang planner at nagsimulang magluto ng hapunan.',
+      opener:
+        'Ilang reunion at Noche Buena na ang nilaktawan mo, o maaga mong iniwan, dahil baka nandoon sila? Bibilangin mo ngayon kung ano na ang nawala sa iyo dahil sa sama ng loob na ito.',
       idea: [
         'Parang pinaparusahan ng sama ng loob ang kabila. Kadalasan, halos hindi nila ito ramdam. Ikaw ang gising sa gabi, at ikaw ang hindi pumupunta sa reunion.',
         'Kapag isinulat mo ang nawawala sa iyo, may malinaw kang dahilan para bitawan ito. Pumili ng isang gusto mong bawiin muna. Kadalasan, magandang simula ang tulog.',
@@ -192,14 +187,14 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
         ],
       },
       mission:
-        'Bawiin ngayong gabi ang isang bagay na kinuha ng sama ng loob, gaya ng maagang tulog o paglalaro ng cards kasama ang mga bata.',
+        'Bawiin ngayong gabi ang isang bagay na kinuha ng sama ng loob, gaya ng maagang tulog o paglalaro ng cards kasama ang pamilya.',
       carry:
         'Mas malaki ang nawawala sa iyo dahil sa sama ng loob kaysa sa kanila.',
     },
     {
       title: 'Ang replay',
-      story:
-        'Nagche-check si Tess ng test papers nang magsimula ulit ang replay: si Joy na nakaturo sa kanya, at ang mga kamag-anak na biglang tumahimik. Huminto ang red pen niya. Ngayon, sinabi niya sa isip, "Napapansin kong iniisip ko na naniwala ang lahat kay Joy." Medyo nakatulong, at tsinek niya ang susunod na papel. Dalawang beses pang bumalik ang replay bago mag-lunch. Sa una, napangalanan niya ito. Sa pangalawa, sampung minuto na siyang nasa loob nito bago niya naalala.',
+      opener:
+        'Habang naghuhugas ka ng bigas o sumasagot ng email, puwedeng biglang mag-replay ang buong eksena, at dalawampung minuto na ang lumipas bago mo mapansin. Ang tool ngayong araw ang magbibigay sa iyo ng paraan para makalabas dito nang mas mabilis.',
       idea: [
         'Parang inaayos mo ang problema kapag nire-replay mo ang sakit. Kadalasan, binubuksan lang nito ulit ang sugat, at nagsisimula ulit ang galit. Rumination ang tawag dito.',
         'Subukang lagyan ang replay ng "Napapansin kong iniisip ko na..." sa unahan. Nagiging isip na lang ito na dumadaan, imbes na bagay na nangyayari sa iyo ngayon mismo. Tapos bumalik sa ginagawa ng mga kamay mo.',
@@ -216,10 +211,10 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Pangalanan ang sakit',
-      story:
-        'Habang nagmemerienda, tinanong ni Rina si Tess kung ano ang pinakamasakit sa nangyari sa lamay. Nagsimula si Tess sa bahay, na kay Nanay naman talaga, tapos huminto. Ang pinakamasakit ay si Joy mismo, ang manang niyang dating nagtitirintas ng buhok niya, na pinagbintangan siya sa harap ng buong pamilya habang nakahimlay si Tatay. Sinabi ito ni Tess nang malakas, at napaluha siya. Iniusog ni Rina ang plato ng turon palapit sa kanya at naghintay.',
+      opener:
+        'Kung may magtanong kung ano ang pinakamasakit, magsisimula ka ba sa ginawa nila, o sa kinuha nito sa iyo? Ngayong araw, papangalanan mo nang diretso kung ano mismo ang nasira.',
       idea: [
-        'Mahirap bitawan ang sakit na hindi mo pa napapangalanan. Masyadong malabo ang "Nasaktan ako." Mas magagamit mo ang "Ipinahiya niya ako sa harap ng mga kamag-anak namin."',
+        'Mahirap bitawan ang sakit na hindi mo pa napapangalanan. Masyadong malabo ang "Nasaktan ako." Mas magagamit mo ang "Ipinahiya nila ako sa harap ng buong pamilya."',
         'Kapag sinabi mo ito nang diretso, kadalasan nababawasan ang kirot, at nakikita mo kung ano ang kailangang alagaan. Totoo ang nangyari, at hindi ikaw kailanman ang dapat sisihin sa pananakit sa iyo.',
       ],
       practice: {
@@ -243,10 +238,10 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Ang boundaries mo',
-      story:
-        'Umilaw ang family group chat. Sabi ni Tita Nene: "Sabi ni Joy, dapat ibenta ang bahay. Tess, ano sa tingin mo?" Nag-type si Tess ng tatlong galit na paragraph, tapos huminto. Binura niya ang lahat at isinulat: "Mahal ko kayong lahat. Hindi ko na pag-uusapan ang bahay dito." Ni-mute niya ang chat nang isang linggo. Buong gabi siyang kabado, at dalawang beses niyang binuksan ang chat para tingnan kung sino ang sumagot.',
+      opener:
+        'Sa maraming pamilya, umaabot din sa group chat ang lumang away, kasama ang isang tita na nagtatanong kung ano ang say mo. Pagpasyahan mo na ngayon kung ano ang gagawin mo at hindi mo gagawin kapag nangyari iyon.',
       idea: [
-        'Ang boundary ay desisyon tungkol sa gagawin mo, gaya ng pag-alis sa chat kapag napag-usapan ang bahay. Nakasalalay ito sa kilos mo, kaya gumagana ito makisama man ang kabila o hindi.',
+        'Ang boundary ay desisyon tungkol sa gagawin mo, gaya ng pag-alis sa chat kapag napag-usapan na naman ang lumang away. Nakasalalay ito sa kilos mo, kaya gumagana ito makisama man ang kabila o hindi.',
         'Sabihin ito minsan, sa isang kalmadong pangungusap, tapos panindigan. Nag-iimbita ng away ang mahahabang paliwanag. Puwede kang magpatawad at magkaroon pa rin ng boundaries sa kanila.',
       ],
       practice: {
@@ -270,8 +265,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Kung nangyayari pa rin ito',
-      story:
-        'Sabi ni Nanay, baka bisitahin siya ni Joy sa bahay sa susunod na buwan. Unang naisip ni Tess na umalis sa araw na iyon. Tapos tinanong niya ang sarili kung sinasaktan pa ba siya ni Joy. Dalawang taon na ang lamay, at mula noon, puro posts at katahimikan lang. Ligtas si Tess sa sarili niyang bahay. Nagpasya siya na kung dumating si Joy, babatiin niya ito at lalabas saglit kung magtaasan ng boses.',
+      opener:
+        'May mga sakit na matagal nang tapos, at may mga nangyayari pa rin tuwing magkasama kayo sa iisang bahay. Aalamin mo ngayon kung alin ang sa iyo, at kung ano ang ibig sabihin nito para sa kaligtasan mo.',
       idea: [
         'Bago ka magsimulang magpatawad, tanungin muna kung tapos na ba ang pananakit. Magkaiba ang kailangan ng sakit na tapos na at ng sakit na nangyayari pa.',
         'Kung sinasaktan ka pa rin ng isang tao, o hindi ka ligtas, una ang kaligtasan mo at puwedeng maghintay ang pagpapatawad. Kumausap ngayong araw ng taong pinagkakatiwalaan mo, ng counselor o ng pulis.',
@@ -299,8 +294,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Ang side nila, nang hindi sila ine-excuse',
-      story:
-        'Habang nagche-check ng papers sa mesa sa kusina, naalala ni Tess ang sinabi ni Nanay: nawalan ng trabaho ang asawa ni Joy noong taong namatay si Tatay. Nasa Manila si Joy, malayo sa higaan ni Tatay sa ospital, may mga bayarin at tatlong anak. Inisip ni Tess ang ate niya sa lamay, walang pera at takot na maiwang walang-wala. Hindi pa rin nito ginagawang okay ang sinabi ni Joy. Galit pa rin si Tess, at bumalik siya sa pagche-check.',
+      opener:
+        'Ano kaya ang pinagdadaanan nila noong taong nangyari iyon? Susubukan mong hulaan ito ngayon nang maingat, at kasingmali pa rin ng dati ang ginawa nila.',
       idea: [
         'Tungkol ang step na ito sa paghula kung ano ang pinagdadaanan ng kabila noon. Kapag nagluluksa o gipit ang tao, nakakapagsalita siya ng mga bagay na hindi niya sasabihin sa normal na araw.',
         'Hindi ito excuse. Puwede mong maintindihan kung bakit may ginawa ang isang tao at sabihin pa rin na mali iyon. Kadalasan, lumalamig nang kaunti ang galit kapag nakikita mo na ulit siyang tao.',
@@ -335,8 +330,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Noong ikaw ang pinatawad',
-      story:
-        'Nakita ni Tess ang lumang litrato nila ni Rina noong first year nila sa pagtuturo. Naalala niya noong nasinghalan niya si Rina sa harap ng buong faculty dahil sa isang mix-up na siya mismo ang may mali. Isang linggong nagtampo si Rina. Tapos nagdala ito ng pancit sa classroom ni Tess at sinabing, "Okay na tayo." Sinubukan ni Tess na isiping gawin din iyon para kay Joy. Hindi pa niya kaya.',
+      opener:
+        'Noong nag-aaral ka pa, o sa dati mong trabaho, malamang may taong nagpatawad sa iyo sa isang nasabi o nagawa mo. Hanapin mo ang alaalang iyon ngayon, at kung ano ang pakiramdam na ikaw ang nasa kabilang side.',
       idea: [
         'Alalahanin ang isang pagkakataong may nagpalampas ng isang bagay para sa iyo, gaya ng pangakong hindi mo tinupad o masakit na salitang nasabi mo. Subukang alalahanin ang araw na sinabi nilang okay na kayo.',
         'Hindi ka agad magpapatawad dahil lang naalala mo ito. Pero naaalala mong napunta ka na rin sa kabilang side, at mas mahirap nang makita ang kabila bilang puro masama.',
@@ -361,8 +356,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Magpasya',
-      story:
-        'Linggo ng gabi, tulog na ang mga bata, at nakaupo si Tess sa hagdan sa harap ng lumang bahay. Tinanong niya ang sarili kung paano siya gumaganti kay Joy. Kadalasan, pananahimik, at pag-like sa mga comment na nangungutya kay Joy. Hindi niya kayang paalisin ang sakit ngayong gabi. Kaya niyang tumigil sa pag-like ng mga comment na iyon. Isinulat ni Tess ang petsa sa planner niya at isang linya: "Titigil na ako sa pagganti kay Joy."',
+      opener:
+        'Kung hihintayin mong maging handa kang magpatawad, puwedeng abutin iyon ng ilang taon. Ang desisyong gagawin mo ngayon, puwede mong gawin kahit galit ka pa, at mamarkahan mo ang petsa.',
       idea: [
         'Kadalasan, dalawang parte ang pagpapatawad. Una ang desisyong tumigil sa pagganti, paghihiganti man iyon o pananahimik para parusahan sila. Kaya mong gawin ang desisyong iyan ngayon, kahit galit ka pa.',
         'Mas matagal dumating ang pakiramdam, minsan ilang buwan pa. Kapag bumalik ang galit, babalikan mo ang desisyong nagawa mo na, imbes na magsimula ulit sa zero.',
@@ -386,8 +381,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Ang sulat na hindi ipapadala',
-      story:
-        'Sa mesa sa kusina, pagkatapos maghugas ng pinggan, sumulat si Tess kay Joy. Hindi niya ito kailanman ipapadala. Tatlong linya ang lumabas: "Ipinahiya mo ako sa lamay ni Tatay. May nasira sa pagitan natin. Sana nag-sorry ka." Tapos isang pang-apat: "Hindi ko na hihintaying gawin mo iyon." Umiyak siya nang kaunti, tinupi ang papel at isiningit sa lumang lesson book. Hindi pa siya sigurado kung totoo na ang huling linya.',
+      opener:
+        'Malamang may speech kang ilang taon nang pinapraktis sa isip, habang naliligo o nasa tricycle pauwi, para sa araw na masasabi mo na ang lahat. Ngayon, isusulat mo na ito sa papel, ilang linya na ikaw lang ang babasa.',
       idea: [
         'Sa sulat na hindi mo ipapadala, masasabi mo ang lahat nang walang sasagot pabalik. Nakakatulong sa maraming tao ang ganitong pagsusulat para mas malinaw silang makapag-isip tungkol sa sakit.',
         'Sapat na ang apat na linya: ano ang nangyari, paano ka nasaktan, ano ang gusto mo sanang sinabi nila, at ano ang binibitawan mo. Pagkatapos, itago o punitin, ikaw ang bahala.',
@@ -412,8 +407,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Mga salita para kapag bumalik ang sakit',
-      story:
-        'Pumunta si Tess sa birthday ng isang pinsan, ang una niyang family party sa loob ng dalawang taon. Sa tabi ng lechon, bumulong ang pinsan niyang si Liza: "Sabi ni Joy, inalagaan mo lang si Tatay para makuha ang bahay." Uminit ang mukha ni Tess. Kinagabihan, bumalik ang replay, kasinlakas ng dati. Kinaumagahan, nasinghalan niya si Enzo dahil sa sapatos nito, tapos lumuhod siya at nag-sorry. Sa jeep, sinimulan niyang ilista ang puwede niyang sabihin sa susunod.',
+      opener:
+        'Kapag bumalik ang sakit sa gitna ng party o sa gabi bago matulog, kadalasan lalo lang itong pinapalala ng mga salitang umiikot sa isip mo. Ngayong araw, pipili ka ng ilang maiikling linya na sarili mo, para iyon ang sabihin mo sa sarili.',
       idea: [
         'Kapag bumubuhos ang galit, walang matinong salitang pumapasok sa isip. Kaya pumili na ngayon ng ilang maiikling linya habang kalmado ka, para may handa ka kapag may pinsang bumulong ng tsismis.',
         'Normal ang pagbalik ng sakit pagkatapos ng ilang magagandang linggo. May tumama lang sa sugat, at buo pa rin ang desisyon mo.',
@@ -439,8 +434,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Itabi ang scorecard',
-      story:
-        'Masakit pa rin ang sinabi ni Liza, kaya nag-draft si Tess ng Facebook post: "May mga taong naaalala ka lang kapag may ari-arian na." Nakaabang na ang daliri niya sa Post. Malalaman agad ni Joy kung para kanino iyon, pati ng bawat tita. Sinave ito ni Tess bilang draft at isinama sina Mika at Enzo para mag-halo-halo sa tabi ng ilog. Dalawang beses niyang binuksan ulit ang draft. Kinagabihan, binura niya ito.',
+      opener:
+        'May patamang post ka na bang nabuo sa isip mo, walang pangalan pero gets agad ng bawat tita? Ngayon, mahuhuli mo ang paraan ng pagganti na pinakamadalas mong gawin.',
       idea: [
         'Kadalasan, tahimik ang pagganti, gaya ng patamang post o silent treatment. Parang patas ito nang mga isang minuto. Pagkatapos, tuloy lang ang away, at ikaw ang kailangang magpatuloy nito.',
         'Piliin ang pinakamadalas mong gawin. Kapag nahuli mo ang sarili, may swap ka nang handa.',
@@ -472,8 +467,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Hayaang bumitaw ang katawan',
-      story:
-        'Pagkatapos ng klase, naglakad si Tess sa Esplanade sa tabi ng ilog nang labinlimang minuto. Masakit ang panga niya sa katitiim ng bagang, at nakataas ang mga balikat niya hanggang tenga. Ibinaba niya ang mga ito, at makalipas ang isang minuto, nakataas na ulit. Malapit sa tulay, bigla siyang naiyak, na ikinagulat niya, at humarap siya sa ilog para hindi makita ng mga nagja-jogging. Hindi pa rin maganda ang tulog niya nang gabing iyon, pero hindi na masakit ang panga niya kinaumagahan.',
+      opener:
+        'Tingnan mo ang mga balikat mo ngayon. Kung halos abot-tenga na ang mga ito, diyan pala nakatambay ang sama ng loob mo. Pumili ng isang paraan para lumuwag ito ngayong araw.',
       idea: [
         'Kadalasan, lumalabas sa katawan ang matagal na sama ng loob, gaya ng masikip na panga o sikmurang laging nakabuhol. Hindi iyan maaayos ng mas matinding pag-iisip.',
         'Mas nakakatulong ang paggalaw. Nabibigyan ng labasan ang tensyon ng labinlimang minutong lakad o pag-stretch ng balikat, at kasama rin ang pag-iyak kung dumating ito.',
@@ -498,8 +493,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Kausapin sila, o hindi?',
-      story:
-        'Sa balkonahe pagkatapos ng hapunan, tinanong ni Ben si Tess kung ano talaga ang gusto niya kay Joy. Parang sobra pa ang isang malaking usapan kung saan masasabi ang lahat. Mali rin sa pakiramdam ang hindi na makita si Joy kailanman, lalo na ngayong tumatanda na si Nanay. Pagkatapos ng ilang sandali, sinabi ni Tess na okay na sa kanya ang magalang na hello sa Pasko at walang away. Tumango si Ben. Sa susunod na linggo na ang birthday ni Joy.',
+      opener:
+        'Tuwing malapit na ang isang family birthday o ang Pasko, bumabalik na naman ang lumang tanong. Gusto mo pa ba silang makasama sa buhay mo, at sa paanong paraan? Bubuuin mo ngayon ang sarili mong sagot, anuman ang isipin ng mga tita.',
       idea: [
         'Magkaibang desisyon ang pagpapatawad at ang pakikipag-ayos ulit. Maraming nagpapatawad at hindi na nakikipag-usap kailanman. May iba namang kuntento na sa magalang na hello sa mga family event.',
         'Isipin kung ano ang gusto mo at kung ano ang ligtas. Kung hindi ligtas na kausapin sila, tama ang lumayo. Anuman ang piliin mo ngayon, puwede mo itong baguhin mamaya.',
@@ -529,8 +524,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Kung ikaw ang lalapit',
-      story:
-        'Magte-38 si Joy sa Sabado. Habang recess, nag-draft si Tess ng message: "Happy birthday, Joy. Sana maging mabuti ang taong ito sa iyo at sa mga bata." Walang banggit sa bahay, walang parinig. Naghintay siya ng isang araw, tapos ipinakita ito kay Rina habang nagkakape. Tumango si Rina. "Mabait, at wala itong hinihingi." In-save ito ni Tess para sa Sabado ng umaga, tapos pinalitan niya ang "mabuti" ng "maganda," at ibinalik ulit.',
+      opener:
+        'Puwedeng ilang araw na nakatengga sa drafts ang unang message pagkatapos ng matagal na hindi pag-uusap, habang paulit-ulit mong pinapalitan ang isang salita. Pag-iisipan mo ngayon kung ano ang ipapadala, kung meron man, at paano mo aalagaan ang sarili mo, sumagot man sila o hindi.',
       idea: [
         'Kung magpapasya kang lumapit, magsimula sa maikling bati. Huwag nang isama ang lumang away at anumang paghingi ng sorry. Ang simpleng hello ang may pinakamagandang tsansang maging maayos.',
         'Isulat ito, maghintay ng isang araw, at basahin ulit kapag kalmado ka na. Bago mo ipadala, isipin kung paano mo ito haharapin kung walang sumagot.',
@@ -552,8 +547,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Sino ang tumutulong sa paghilom mo',
-      story:
-        'Sabado ng umaga, ipinadala ni Tess ang birthday message. Pagdating ng tanghali, Seen na. Walang reply. Bumalik ang dating kirot, at nahiya siya na sinubukan pa niya. Imbes na mag-replay nang mag-isa, tinawagan niya si Rina, na nakinig at nagpaalala kung bakit niya ito ipinadala. Tapos isinama ni Ben ang mga bata para bumili ng merienda para makaidlip si Tess. Pagsapit ng gabi, masakit pa rin. Tiningnan niya ang phone nang isang beses pa, tapos iniwan itong naka-charge sa kwarto.',
+      opener:
+        'Sino sa buhay mo ang puwede mong tawagan nang alas-diyes ng gabi nang hindi na ikinukuwento ang buong history? Pangalanan mo sila ngayon, kahit maikli ang listahan.',
       idea: [
         'Kapag mag-isa kang nagre-replay sa gabi, kadalasan lumalaki ang sakit. Pumili ng isa o dalawang taong nagpapakalma sa iyo imbes na nanggagatong, gaya ng kaibigang nakikinig o counselor.',
         'Kapag bumalik ang sakit, tawagan ang isa sa kanila bago pa umandar ang replay. Kapag sinabi mo ito nang malakas sa taong walang kinakampihan, kadalasan lumiliit ito.',
@@ -580,8 +575,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Ang mga susunod mong hakbang',
-      story:
-        'Makalipas ang dalawang araw, sumagot si Joy: "Salamat." Iyon lang. Dati, mapupuyat sana si Tess buong gabi sa isang salitang iyon galing kay Joy. Binasa niya ito, itinaob ang phone at tinulungan si Mika sa fractions. Pagkatapos, isinulat niya sa planner ang dalawang susunod na hakbang: umiwas sa away sa group chat, at batiin si Joy sa Pasko. Sinalungguhitan niya ang pangalawa.',
+      opener:
+        'Hindi titigil ang mga family gathering pagkatapos ng 21 araw na ito, at hindi rin titigil ang mga sandaling nanggagatong. Ngayong araw, pipiliin mo kung ano ang ipagpapatuloy mo pagkatapos ng path.',
       idea: [
         'Babalik-balik ang galit, kadalasan tuwing holidays o kapag may nanggatong. Tuwing mangyayari iyon, pipiliin mo ulit ang pinili mo dati. Para sa karamihan, dumadali ito, pero hindi pantay ang pag-usad.',
         'Pumili ng mga hakbang na talagang gagawin mo kahit sa ordinaryong Martes. Sapat na ang isa o dalawa.',
@@ -608,8 +603,8 @@ export const UNFORGIVENESS_TL: FreedomPathContent = {
     },
     {
       title: 'Ang plano mo',
-      story:
-        'Sunday lunch sa lumang bahay. Tinanong ni Nanay kung uuwi si Joy sa Pasko. "Baka," sabi ni Tess. "Kung uuwi siya, babatiin ko siya." Totoo iyon, kahit hindi pa buo. May mga gabing nakikipagtalo pa rin siya kay Joy sa dilim, at baka hindi kailanman mag-sorry si Joy. Pagkatapos ng lunch, tinulungan ni Tess si Nanay na bilangin ang magagandang plato para sa Pasko. Isinama niya sa bilang ang pamilya ni Joy.',
+      opener:
+        'Sa susunod na mabanggit ang pangalan nila sa Sunday lunch kina Lola, makakatulong kung may plano kang mabubuksan sa loob ng isang minuto. Ngayong araw, makukuha mo iyon, gawa sa sarili mong mga pinili.',
       idea: [
         'Nasa ibaba ang lahat ng pinili mo sa tatlong linggong ito, mula sa mga dahilan mo noong unang araw hanggang sa mga taong tatawagan mo.',
         'Babalik pa rin ang lumang sakit sa mga hindi inaasahang oras, sa isang family party o kapag may bumanggit ng pangalan. Kapag nangyari iyon, buksan ito at gamitin ang parteng kailangan mo. Baka hindi kailanman mag-sorry ang kabila. Walang parte ng planong ito na nakasalalay sa kanila.',

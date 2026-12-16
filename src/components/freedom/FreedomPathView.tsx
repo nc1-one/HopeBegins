@@ -48,7 +48,7 @@ const DAYS = Array.from({ length: FREEDOM_DAYS }, (_, i) => i + 1);
 /**
  * One Freedom path: its photo, which comes into colour one piece per day
  * done, today's check-in, step and mission, a button for a hard moment,
- * the day to do (its scene from the story, idea, practice and mission),
+ * the day to do (its opening line, idea, practice and mission),
  * the 21 days as a map, and when to get more help. English until the visitor has picked
  * Taglish, as on the other pages that share one address.
  */
@@ -77,6 +77,7 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
   const [sosOpen, setSosOpen] = useState(false);
   const [askReset, setAskReset] = useState(false);
   const dayRef = useRef<HTMLElement>(null);
+  const pictureRef = useRef<HTMLDivElement>(null);
   const sosRef = useRef<HTMLButtonElement>(null);
   const sosSectionRef = useRef<HTMLElement>(null);
 
@@ -126,11 +127,21 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // Stay on the day just done, to see it ticked and what it earned.
+  // Finishing a day goes back up to the photo, where its piece flips over
+  // to colour, so people see what the day did. The day stays open below.
   const finishDay = () => {
     setChosen(day);
     markDone(day);
     setJustDone(day);
+    requestAnimationFrame(() => {
+      const still = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      pictureRef.current?.scrollIntoView({
+        block: 'center',
+        behavior: still ? 'auto' : 'smooth',
+      });
+    });
   };
 
   const milestone = justDone !== undefined ? t.milestones[justDone] : undefined;
@@ -160,17 +171,6 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
                   {paragraph}
                 </p>
               ))}
-            {!returning && (
-              <div className="mt-5 border-l-4 border-[#D8D2C4] pl-4">
-                <p className="font-poppins font-semibold">
-                  {t.meet(path.hero.name)}
-                </p>
-                <p className="mt-1 leading-snug">{path.hero.intro}</p>
-                <p className="mt-2 text-sm text-[#8A7D68]">
-                  {t.madeUp(path.hero.name)}
-                </p>
-              </div>
-            )}
             <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
@@ -186,7 +186,10 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-[#E2DFDA] bg-white p-4 md:p-5">
+          <div
+            ref={pictureRef}
+            className="scroll-mt-28 rounded-3xl border border-[#E2DFDA] bg-white p-4 md:p-5"
+          >
             <FreedomPicture
               slug={slug}
               done={doneCount}
@@ -200,6 +203,16 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
                 {' '}
                 · {t.photoBy(FREEDOM_PHOTOS[slug].by)}
               </span>
+            </p>
+            <p
+              aria-live="polite"
+              className="px-1 font-poppins font-semibold text-[#5c4f3b]"
+            >
+              {justDone !== undefined && (
+                <span className="hb-panel-in mt-3 block rounded-xl bg-[#EFF3E7] px-3 py-2 [animation-delay:1200ms]">
+                  {t.pieceIn(justDone)}
+                </span>
+              )}
             </p>
             <div className="mt-4 flex items-baseline justify-between gap-3 px-1">
               <p className="font-poppins font-semibold tabular-nums">
@@ -309,15 +322,10 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
             {content.title}
           </h2>
 
-          {/* Today's scene in the hero's 21 days. */}
-          <figure className="mt-6 rounded-2xl bg-[#F7F5EF] p-5 md:p-6">
-            <figcaption className="font-poppins text-sm font-semibold uppercase tracking-wide text-[#8A7D68]">
-              {t.story(path.hero.name)}
-            </figcaption>
-            <p className="mt-2 max-w-[65ch] text-lg leading-relaxed">
-              {content.story}
-            </p>
-          </figure>
+          {/* Today, said straight to the reader. */}
+          <p className="mt-4 max-w-[60ch] text-xl leading-relaxed md:text-2xl md:leading-snug">
+            {content.opener}
+          </p>
 
           <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
             <div>

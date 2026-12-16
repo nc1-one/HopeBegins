@@ -15,14 +15,9 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     'forgiveness without reconciliation',
   ],
   intro: [
-    'This path is for anyone carrying an old hurt, like a family fight or words that still sting years later. Here, forgiving means putting down the grudge for your own peace. It never means saying it was okay, forgetting, trusting again or making up. You can keep your boundaries, your safety comes first, and you decide if and when.',
-    "Each day takes about five minutes: a scene from Tess's story, one short idea, a practice you do by tapping, and a mission for later. A daily check-in lets you mark the days you chose peace. Miss a day and pick up where you left off. Nothing resets, and your total never goes down.",
+    'This path is for you if an old hurt still follows you around, like a family fight or words that sting years later. Over 21 days you practice cooling the anger when it flares, and you learn to stop paying the other person back. Forgiving here means putting down the grudge for your own peace. It never means saying it was okay, forgetting, trusting them again or making up.',
+    'If someone is still hurting you, your safety comes first and forgiving can wait. You keep your boundaries the whole way through, and you decide if and when. Each day takes about five minutes, with an opening line, one idea, one practice you do by tapping and one mission for later. A daily check-in marks the days you chose peace, and the total never goes down. A missed day or a hard one resets nothing, and your answers stay on this phone.',
   ],
-  hero: {
-    name: 'Tess',
-    intro:
-      "Tess is 34 and teaches Grade 5 at a public school in Iloilo. At their father's wake two years ago, her older sister Joy accused her, in front of relatives, of taking the family house. They haven't spoken since. Tess is tired of carrying it and wants her peace back.",
-  },
   marker: {
     ask: 'Chose peace today?',
     yes: 'I chose peace today',
@@ -62,8 +57,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
   days: [
     {
       title: "What you're carrying",
-      story:
-        "It is past midnight in the old family house in Jaro, and Tess is awake again while Ben sleeps. In her head she is back at Tatay's wake, with Joy's voice loud over the coffin: \"You took the house.\" Two years later, Tess still argues with her in the dark. At dinner she snapped at Mika just for saying Tita Joy's name. It is nearly two now, and she has a class at seven.",
+      opener:
+        'Whoever hurt you may be miles away or long out of your life, and the hurt can still ride with you to work or school every morning. Today you choose your own reasons for wanting to be free of it.',
       idea: [
         'An old hurt can follow you for years. You replay it at night, and someone saying a name at dinner is enough to make your jaw tight. Carrying that every day wears you out.',
         'This path is about putting some of it down, for your own sake. Start with why. On a bad day, a reason you picked yourself is easier to hold on to than one someone handed you.',
@@ -90,8 +85,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'What forgiveness is not',
-      story:
-        "In the faculty room, Tess's friend Rina says, \"Maybe it's time to forgive Joy.\" Tess bristles. Forgive? That sounds like saying the wake was fine, or inviting Joy to Sunday lunch and pretending. That evening she reads that forgiving doesn't mean excusing, forgetting or making up. She isn't sure what that leaves. She puts the phone down and goes to check Enzo's homework.",
+      opener:
+        'When someone tells you to just forgive and move on, because family is family, does everything in you say no? Here is what forgiving asks of you on this path, and what it never asks.',
       idea: [
         "Forgiving, as this path uses the word, means two things. You stop letting the hurt run your days, and you stop trying to make the other person pay. It doesn't mean excusing them, forgetting, trusting them again or making up.",
         'You can forgive and keep boundaries. If someone is still hurting you, your safety comes first and forgiveness can wait. Being hurt was never your fault, and you decide if and when.',
@@ -123,8 +118,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'When it flares',
-      story:
-        'Waiting for the jeepney after class, Tess opens Facebook. There is Joy, posting an old photo of Tatay in front of the house: "Some people forget who was there first." Tess\'s chest goes tight and her hands shake. She doesn\'t comment. She puts the phone in her bag and counts the stops home. Four stops in, she takes it out and reads the post again.',
+      opener:
+        "One post from them in your feed on the jeepney ride home can tighten your chest for the rest of the evening. By the end of today you'll have a list of the moments that tend to set it off.",
       idea: [
         "Old hurts tend to flare at the same few times, like the holidays or a certain kind of post. Those are your triggers. Your body reacts first, and the anger is up before you've had a single thought.",
         'Once you know your usual ones, they stop catching you off guard. You can mute an account before Christmas, or decide ahead of time to leave a party early.',
@@ -150,8 +145,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Cool the body first',
-      story:
-        "On Undas, Tess takes the kids to the cemetery early to light candles for Tatay before the rest of the family comes. Then she sees Joy's family walking up the path. Her face burns. Tess tells the kids she'll be right back, walks to the gate and breathes slowly, out longer than in. After two minutes her hands are steadier. She goes back and nods at Joy. Joy looks away. Tess lights the last candle, and they leave early.",
+      opener:
+        "Seeing them across the room at a cousin's debut can make you want to say everything you've been holding in, right there. The two minutes of breathing you practice today give you time before you speak.",
       idea: [
         "When an old hurt flares, your body acts as if there's a fight on. Your heart speeds up and it's hard to think straight. That is a bad time to reply to anything.",
         "Breathe out longer than you breathe in, for about two minutes. It slows your heart down. The anger may still be there afterward, and you'll be clearer about what to do with it.",
@@ -168,8 +163,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'What it costs',
-      story:
-        "Saturday at the palengke, Tess runs into Tita Nene, who asks if she'll come to the family reunion. Tess says she's busy. On the tricycle home she counts what this grudge has taken from her, starting with two Christmases with her cousins and a lot of sleep. At home she writes the list in the back of her lesson planner. It runs to eleven lines. She closes the planner and starts on dinner.",
+      opener:
+        'How many family reunions and Noche Buenas have you skipped, or left early, because they might be there? Today you count up what this grudge has cost you so far.',
       idea: [
         "A grudge feels like it punishes the other person. Most of the time they barely feel it. You're the one lying awake and skipping the reunion.",
         'Writing down what it costs gives you a plain reason to set it down. Pick one cost to win back first. Sleep is usually a good place to start.',
@@ -191,13 +186,13 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
         ],
       },
       mission:
-        'Take back one thing the grudge took from you tonight, like an early night or a game of cards with the kids.',
+        'Take back one thing the grudge took from you tonight, like an early night or a game of cards with family.',
       carry: 'The grudge costs you more than it costs them.',
     },
     {
       title: 'The replay',
-      story:
-        'Tess is checking test papers when the replay starts again: Joy pointing at her, and the relatives going quiet. Her red pen stops. This time she says in her head, "I\'m having the thought that everyone believed Joy." It helps a little, and she marks the next paper. The replay comes back twice before lunch. The first time she names it. The second time she is ten minutes in before she remembers to.',
+      opener:
+        "Halfway through washing the rice or answering an email, the whole scene can start replaying, and twenty minutes go by before you notice. Today's tool gives you a way to step out of it sooner.",
       idea: [
         'Replaying a hurt can feel like working it out. Usually it just reopens the wound, and the anger starts over. The word for this is rumination.',
         'One way out is to put "I\'m having the thought that..." in front of the replay. It turns the scene into a thought you are having, instead of something happening to you right now. Then go back to what your hands were doing.',
@@ -213,10 +208,10 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Name the hurt',
-      story:
-        "Over merienda, Rina asks Tess what hurt most about the wake. Tess starts with the house, which was always Nanay's anyway, then stops. What hurt most was Joy, the big sister who used to braid her hair, accusing her in front of the whole family while Tatay lay there. Tess says it out loud, and her eyes fill. Rina slides the plate of turon across the table and waits.",
+      opener:
+        'If someone asked what hurt the most, would you start with what they did, or with what it took from you? Today you name exactly what was damaged, in plain words.',
       idea: [
-        'It\'s hard to let go of a hurt you haven\'t named. "It hurt" is too vague. "She shamed me in front of our relatives" gives you something to work with.',
+        'It\'s hard to let go of a hurt you haven\'t named. "It hurt" is too vague. "They shamed me in front of the whole family" gives you something to work with.',
         'Saying it plainly often takes some of the sting out, and it shows you what needs looking after. What happened was real, and being hurt was never your fault.',
       ],
       practice: {
@@ -239,10 +234,10 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Your boundaries',
-      story:
-        'The family group chat lights up. Tita Nene writes: "Joy says the house should be sold. Tess, what do you say?" Tess types three angry paragraphs, then stops. She deletes them and writes: "I love you all. I won\'t talk about the house here anymore." She mutes the chat for a week. Her stomach is in knots all evening, and twice she opens the chat to see who replied.',
+      opener:
+        "In a lot of families, the old argument finds its way into the group chat sooner or later, with a tita asking what you think. Decide now what you will and won't do when that happens.",
       idea: [
-        'A boundary is a decision about what you will do, like leaving the chat when the house comes up. It depends on your actions, so it works whether or not the other person cooperates.',
+        'A boundary is a decision about what you will do, like leaving the chat when the old fight comes up. It depends on your actions, so it works whether or not the other person cooperates.',
         'Say it once in one calm sentence, then act on it. Long explanations invite arguments. You can forgive someone and keep boundaries with them at the same time.',
       ],
       practice: {
@@ -266,8 +261,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'If it is still happening',
-      story:
-        "Nanay says Joy might visit her at the house next month. Tess's first thought is to be away that day. Then she asks herself whether Joy is still hurting her. The wake was two years ago, and since then there have been posts and silence, nothing more. Tess is safe in her own home. She decides that if Joy comes, she will say hello and step outside if voices rise.",
+      opener:
+        "Some hurts ended years ago, and some still happen every time you're under the same roof. Today you check which kind yours is, and what that means for your safety.",
       idea: [
         'Before you work on forgiving, ask whether the harm is over. A hurt from the past and a hurt that keeps happening need different things from you.',
         "If someone is still hurting you, or you don't feel safe, your safety comes first and forgiveness can wait. Talk today to someone you trust, a counselor or the police.",
@@ -295,8 +290,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Their side, without excusing',
-      story:
-        "Grading at the kitchen table, Tess remembers something Nanay said: Joy's husband lost his job the year Tatay died. Joy was in Manila, far from Tatay's hospital bed, with bills and three kids. Tess pictures her sister at the wake, broke and scared of being left with nothing. That doesn't make what Joy said okay. Tess is still angry, and she goes back to grading.",
+      opener:
+        'What was going on in their life the year it happened? Today you make a careful guess, and what they did stays exactly as wrong as it was.',
       idea: [
         'This step is about guessing what was going on for the other person at the time. Grief and money trouble make people say things they would never say on an ordinary day.',
         "Understanding why doesn't excuse it. You can see why someone did something and still say it was wrong. Often the anger cools a little once the other person looks like a person again.",
@@ -330,8 +325,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'When you were forgiven',
-      story:
-        "Tess finds an old photo of herself and Rina from their first year of teaching. She remembers snapping at Rina in front of the whole faculty over a mix-up that was Tess's own fault. Rina was hurt for a week. Then she brought pancit to Tess's classroom and said, \"We're okay now.\" Tess tries to picture doing the same for Joy. She can't get there yet.",
+      opener:
+        'Somewhere back in school or at an old job, someone probably forgave you for something you said or did. Go looking for that memory today, and for what it was like to be on that side.',
       idea: [
         'Think of a time someone let something go for you, like a promise you broke or something harsh you said. Try to remember the day they told you it was okay.',
         "Remembering that won't make you forgive anyone on the spot. It reminds you that you have been on the other side, and it makes it harder to see the other person as all bad.",
@@ -355,8 +350,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Decide',
-      story:
-        'Sunday night, after the kids are asleep, Tess sits on the front steps of the old house and asks herself how she has been paying Joy back. Mostly it is the silence, and liking comments that make fun of Joy. She can\'t make the hurt go away tonight. She can stop liking those comments. Tess writes the date in her planner and one line: "I stop paying Joy back."',
+      opener:
+        "Waiting until you feel ready to forgive can take years. The decision in front of you today is one you can make while you're still angry, and you'll mark the date.",
       idea: [
         "Forgiving usually comes in two parts. The first is deciding to stop paying the other person back, whether that's revenge or a silence meant to punish. You can make that decision today, even while you're still angry.",
         'The feelings take longer, sometimes months. When the anger comes back, you return to the decision you already made instead of starting from zero.',
@@ -379,8 +374,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'The unsent letter',
-      story:
-        'At the kitchen table, after the dishes, Tess writes to Joy. She will never send it. Three lines come out: "You shamed me at Tatay\'s wake. It broke something between us. I wish you had said sorry." Then a fourth: "I\'m letting go of needing you to." She cries a little, folds the page and tucks it into an old lesson book. She isn\'t sure the last line is true yet.',
+      opener:
+        "There's probably a speech you've rehearsed for years, in the shower or on the tricycle home, for the day you finally get to say it all. Today it goes on paper, a few lines that only you will read.",
       idea: [
         "A letter you won't send lets you say all of it with nobody answering back. Writing about a hurt this way helps a lot of people think more clearly about it.",
         "Four lines is plenty: what happened, how it hurt, what you wish they'd said, and what you're letting go of. Keep it or tear it up afterward, whichever you like.",
@@ -404,8 +399,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Words for when it flares',
-      story:
-        'Tess goes to a cousin\'s birthday, her first family party in two years. By the lechon, cousin Liza leans in: "Joy says you only cared for Tatay to get the house." Tess\'s face burns. That night the replay is back, loud as ever. In the morning she snaps at Enzo over his shoes, then kneels and says sorry. On the jeepney she starts a list of things she could say next time.',
+      opener:
+        'When it flares at a party or late at night, the words running through your head usually make it worse. Today you choose a few short lines of your own to say to yourself instead.',
       idea: [
         "When anger floods in, nothing wise comes to mind. So pick a few short lines now, while you're calm, and one will be ready when a cousin leans in with gossip.",
         'A flare after a few good weeks is common. Someone touched a sore spot, and the decision you made still stands.',
@@ -431,8 +426,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Put down the scorecard',
-      story:
-        'Still stung by Liza\'s words, Tess drafts a Facebook post: "Some people only remember you when there\'s property involved." Her thumb hovers over Post. Joy would know exactly who it was about, and so would every tita. Tess saves it as a draft and takes Mika and Enzo for halo-halo by the river. Twice she opens the draft again. That night she deletes it.',
+      opener:
+        "Is there a post you've half-written in your head, with no names in it, that every tita would still understand? Today is for spotting the way of getting even that you fall into most.",
       idea: [
         "Paying someone back is often quiet, like a pointed post or the silent treatment. It feels fair for about a minute. After that it keeps the fight going, and you're the one who has to keep it up.",
         'Pick the one you do most. When you catch yourself at it, have a swap ready.',
@@ -465,8 +460,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Let the body let go',
-      story:
-        "After school, Tess walks the Esplanade along the river for fifteen minutes. Her jaw aches from clenching, and her shoulders are up near her ears. She drops them, and a minute later they are up again. Near the bridge she starts crying, which surprises her, and she turns toward the water so the joggers won't see. She still sleeps badly that night, though her jaw doesn't ache in the morning.",
+      opener:
+        "Check your shoulders right now. If they're halfway up to your ears, that's where the grudge has been sitting. Pick one way to shake some of it loose today.",
       idea: [
         "A long grudge usually shows up in the body, often as a tight jaw or a stomach that's always in a knot. Thinking about it harder won't undo that.",
         'Moving helps more. A fifteen-minute walk or a shoulder stretch gives the tension somewhere to go, and crying counts too if it comes.',
@@ -490,8 +485,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Talk to them, or not?',
-      story:
-        "On the porch after dinner, Ben asks Tess what she actually wants with Joy. A big talk where everything gets said still feels like too much. Never seeing her again feels wrong too, with Nanay getting older. After a while Tess says she would settle for a polite hello at Christmas and no fighting. Ben nods. Joy's birthday is next week.",
+      opener:
+        'With a family birthday or Christmas coming up, the old question comes back. Do you want them in your life again, and in what way? Today you work out your own answer, whatever the titas think.',
       idea: [
         'Forgiving someone and getting back in touch are separate decisions. Plenty of people forgive and never speak again. Others settle for a polite hello at family events.',
         "Think about what you want and what is safe. If talking to them isn't safe, distance is the right choice. Whatever you pick now, you can change it later.",
@@ -521,8 +516,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'If you reach out',
-      story:
-        'Joy turns 38 on Saturday. During recess, Tess drafts a message: "Happy birthday, Joy. I hope this year is good to you and the kids." No mention of the house, no hints. She waits a day, then shows it to Rina over coffee. Rina nods. "It\'s kind, and it asks for nothing." Tess saves it for Saturday morning, then changes "good to you" to "kind to you" and back again.',
+      opener:
+        "A first message after a long silence can sit in your drafts for days while you change one word back and forth. You'll work out what to send today, if anything, and how to look after yourself whatever comes back.",
       idea: [
         'If you decide to reach out, start with a short greeting. Leave out the old argument and any request for an apology. A plain hello has the best chance of going well.',
         "Write it, wait a day, and read it again when you're calm. Before you send it, think about how you'll handle it if nobody replies at all.",
@@ -544,8 +539,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Who helps you heal',
-      story:
-        'Saturday morning, Tess sends the birthday message. By noon it says Seen. No reply. The old sting comes back, and she feels foolish for trying. Instead of replaying it alone, she calls Rina, who listens and reminds her why she sent it. Then Ben takes the kids out for merienda so Tess can nap. By evening it still stings. She checks the phone once more, then leaves it charging in the bedroom.',
+      opener:
+        'Who in your life can you call at 10 p.m. without having to explain the whole history first? Name them today, even if the list is short.',
       idea: [
         'Replaying a hurt alone at night tends to make it bigger. Pick one or two people who calm you down instead of stirring things up, like a friend who listens or a counselor.',
         "When it flares, call one of them before the replay gets going. Saying it out loud to someone who won't take sides usually shrinks it.",
@@ -571,8 +566,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Your next steps',
-      story:
-        'Two days later, Joy replies: "Thanks." Just that. Not long ago one word from Joy would have kept Tess up all night. She reads it, puts the phone face down and helps Mika with her fractions. Later she writes two next steps in her planner: stay out of group chat fights, and say hello to Joy at Christmas. She underlines the second one.',
+      opener:
+        "Family gatherings won't stop after these 21 days, and neither will the moments that stir it all up. Today you choose what you'll keep doing once the path ends.",
       idea: [
         'The anger will come back now and then, usually around the holidays or when someone stirs it up. Each time, you make the same choice you made before. For most people it gets easier, though not in a straight line.',
         "Pick next steps you'd actually do on an ordinary Tuesday. One or two are plenty.",
@@ -597,8 +592,8 @@ export const UNFORGIVENESS_EN: FreedomPathContent = {
     },
     {
       title: 'Your plan',
-      story:
-        'Sunday lunch at the old house. Nanay asks if Joy is coming home for Christmas. "Maybe," Tess says. "If she does, I\'ll say hello." She means it, mostly. Some nights she still argues with Joy in the dark, and Joy may never say sorry. After lunch Tess helps Nanay count the good plates for Christmas. She counts enough for Joy\'s family too.',
+      opener:
+        "The next time their name comes up at Sunday lunch at Lola's, it helps to have a plan you can open in a minute. Today you get one, made from your own picks.",
       idea: [
         "Below is everything you picked over these three weeks, from your reasons on the first day to the people you'd call.",
         'The old hurt will still come back at odd times, at a family party or when a name comes up. When it does, open this and use the part that fits. The other person may never apologize. Nothing in this plan depends on them.',

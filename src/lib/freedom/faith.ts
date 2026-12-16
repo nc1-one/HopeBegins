@@ -1,6 +1,6 @@
 /**
  * A word of hope at the end of each week of a Freedom path (days 7, 14 and
- * 21): a short reflection that ties the hero's day to the gospel, a verse
+ * 21): a short reflection that ties the week's work to the gospel, a verse
  * and a prayer to borrow. The owner asked for faith here "in a subtle way",
  * so it reads as an offer: it closes the day after the mission, and the
  * rest of the path stays plain help for anyone.
@@ -34,7 +34,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'A crowded mind',
       body: [
-        "Carla's mind filled the silence with the worst guess. Psalm 94 talks about the same thing, a head full of anxious thoughts, and says God's comfort met the writer in the middle of them.",
+        "When your mind fills a silence with the worst guess, Psalm 94 knows the feeling. Its writer had a head full of anxious thoughts, and he says God's comfort met him right in the middle of them.",
         "You can pray with the messy thoughts still there. God doesn't ask you to sort them out first.",
       ],
       verse: 'psa-94-19',
@@ -44,7 +44,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     14: {
       title: 'Afraid and trusting',
       body: [
-        'Carla sent the message with her stomach churning. Psalm 56 was written by someone who was scared. When he was afraid, he chose to trust God, with the fear still there.',
+        "This week you've done things anxiety told you to skip, probably with your stomach churning. Psalm 56 was written by someone who was scared too. When he was afraid, he chose to trust God, with the fear still there.",
         "On a hard day, faith often looks like that. You take the step while you're still scared, and you ask God to stay close.",
       ],
       verse: 'psa-56-3',
@@ -66,7 +66,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'Just today',
       body: [
-        'In the lobby, Paolo pulled himself back to what was in front of him. Jesus pointed people to the present too. He told them to look at the birds and the wildflowers, and said each day has enough trouble of its own.',
+        "Bringing your mind back to what's in front of you is an old idea. Jesus pointed people to the present too. He told them to look at the birds and the wildflowers, and said each day has enough trouble of its own.",
         "Tomorrow is in God's hands. Today is the one you can live.",
       ],
       verse: 'mat-6-34',
@@ -76,7 +76,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     14: {
       title: 'Hand it over',
       body: [
-        'Paolo got an hour away from the loop with an old guitar. Peter gives another place to put a worry: on God.',
+        'Busy hands can buy you an hour away from a loop. Peter gives another place to put a worry: on God.',
         "He says to cast it, the way you'd throw down a load you can't carry anymore. His reason is short. God cares for you, about the 2 a.m. worries too.",
       ],
       verse: '1pe-5-7',
@@ -98,7 +98,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'What to do with real guilt',
       body: [
-        "Some of what Ken carried was never his. Some of it was. For the part that's really yours, John gives a plain way through: tell God the truth about it. He promises God will forgive and make you clean, because God is faithful.",
+        "Some of what you carry was never yours. Some of it was. For the part that's really yours, John gives a plain way through: tell God the truth about it. He promises God will forgive and make you clean, because God is faithful.",
         'False guilt goes a different way. Name it and put it down. God never handed it to you.',
       ],
       verse: '1jn-1-9',
@@ -108,8 +108,8 @@ const EN: Record<FreedomSlug, FaithSet> = {
     14: {
       title: 'New every morning',
       body: [
-        "At five in the morning, Ken tried being kind to himself. Lamentations was written after Jerusalem burned, and in the middle of that grief the writer says God's mercies are new every morning.",
-        "If God meets you with mercy each morning, you can try some of it on yourself. A hand on your chest, a slow breath, the words you'd say to a friend.",
+        "Being kind to yourself can feel strange, even undeserved. Lamentations was written after Jerusalem burned, and in the middle of that grief the writer says God's mercies are new every morning.",
+        "If God meets you with mercy each morning, you can try some of it on yourself. A hand on your chest and the words you'd say to a friend are a good place to start.",
       ],
       verse: 'lam-3-22-23',
       prayer:
@@ -130,7 +130,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'Near the broken-hearted',
       body: [
-        'Tess finally said out loud what hurt most. The Psalms are full of people saying that kind of thing to God: who betrayed them, who shamed them, which friend turned. None of it is too raw for him.',
+        'Saying out loud what hurt most is hard. The Psalms are full of people saying exactly that to God: who betrayed them, which friend turned on them. None of it is too raw for him.',
         'You can tell him exactly what happened, in your own words.',
       ],
       verse: 'psa-34-18',
@@ -140,7 +140,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     14: {
       title: "As far as it's up to you",
       body: [
-        "When Liza stirred up the old hurt, Tess still chose her words. Paul wrote about peace with a condition: if it's possible, as much as it's up to you.",
+        "When someone stirs up an old hurt, choosing your words takes real effort. Paul wrote about peace with a condition: if it's possible, as much as it's up to you.",
         "Some of peace is up to you and some of it isn't. You can do your part, keep your boundaries and leave the rest with God. Choosing peace never means letting someone keep hurting you.",
       ],
       verse: 'rom-12-18',
@@ -162,7 +162,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'A way out',
       body: [
-        "Migo's swap list worked faster than he expected. Paul wrote that the temptations we face are common to everyone, and that with each one God gives a way out.",
+        "A swap list can work faster than you'd expect. Paul wrote that the temptations we face are common to everyone, and that with each one God gives a way out.",
         'Sometimes the way out is cold water or a walk to the sari-sari store. Taking it counts, and you can thank God for it.',
       ],
       verse: '1co-10-13',
@@ -172,7 +172,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     14: {
       title: 'Help at 2 a.m.',
       body: [
-        'Migo sat on the floor at two in the morning and rode it out. Hebrews says Jesus was tempted in every way we are, so he knows that moment from the inside.',
+        'Riding out an urge at two in the morning can feel lonely. Hebrews says Jesus was tempted in every way we are, so he knows that moment from the inside.',
         'So you can pray in the middle of an urge and ask for help right then, without waiting until you feel better.',
       ],
       verse: 'heb-4-15-16',
@@ -181,7 +181,7 @@ const EN: Record<FreedomSlug, FaithSet> = {
     21: {
       title: 'Free indeed',
       body: [
-        "Migo keeps his plan on a card in his wallet. In John 8, Jesus talks about a freedom that goes deeper than habits: being forgiven and made part of God's family.",
+        "Your plan is ready. Keep it where you'll see it, like a card in your wallet. In John 8, Jesus talks about a freedom that goes deeper than habits: being forgiven and made part of God's family.",
         "He died and rose again to make that possible, and it's a gift. It never depended on a perfect record, and a slip doesn't cancel it.",
       ],
       verse: 'jhn-8-36',
@@ -196,7 +196,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'Masikip na isip',
       body: [
-        'Pinunan ng isip ni Carla ng pinakamasamang hula ang katahimikan. Ganito rin ang sinasabi ng Psalm 94: punong-puno ng balisang isip ang sumulat, at doon mismo siya inaliw ng Diyos.',
+        'Kapag pinupuno ng isip mo ng pinakamasamang hula ang katahimikan, kilala ng Psalm 94 ang pakiramdam na iyan. Punong-puno ng balisang isip ang sumulat nito, at doon mismo siya inaliw ng Diyos.',
         'Puwede kang magdasal kahit magulo pa ang isip mo. Hindi hinihintay ng Diyos na ayusin mo muna ito.',
       ],
       verse: 'psa-94-19',
@@ -206,7 +206,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     14: {
       title: 'Takot pero nagtitiwala',
       body: [
-        'Pinadala ni Carla ang message kahit kumakabog ang sikmura niya. Isinulat ang Psalm 56 ng taong takot. Kapag natatakot siya, pinipili niyang magtiwala sa Diyos, kahit nandiyan pa ang takot.',
+        'Ngayong linggo, ginawa mo ang mga bagay na sinabi ng anxiety na iwasan mo, malamang habang kumakabog ang sikmura mo. Isinulat ang Psalm 56 ng taong takot din. Kapag natatakot siya, pinipili niyang magtiwala sa Diyos, kahit nandiyan pa ang takot.',
         'Sa mabigat na araw, madalas ganyan ang pananampalataya. Gagawin mo ang hakbang kahit takot ka pa, at hihilingin mo sa Diyos na samahan ka.',
       ],
       verse: 'psa-56-3',
@@ -228,7 +228,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'Ngayon lang',
       body: [
-        'Sa lobby, ibinalik ni Paolo ang sarili niya sa nasa harap niya. Doon din itinuro ni Jesus ang mga tao. Pinatingin niya sila sa mga ibon at sa mga bulaklak sa parang, at sinabi niyang may sapat nang problema ang bawat araw.',
+        'Hindi bagong idea ang pagbalik ng isip sa nasa harap mo. Doon din itinuro ni Jesus ang mga tao. Pinatingin niya sila sa mga ibon at sa mga bulaklak sa parang, at sinabi niyang may sapat nang problema ang bawat araw.',
         'Nasa kamay ng Diyos ang bukas. Ang ngayon ang kaya mong isabuhay.',
       ],
       verse: 'mat-6-34',
@@ -238,7 +238,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     14: {
       title: 'Ibigay mo na',
       body: [
-        'Nakaalis si Paolo sa loop nang isang oras dahil sa lumang gitara. May isa pang lugar na sinasabi si Pedro para sa alalahanin: sa Diyos.',
+        'Kapag abala ang mga kamay mo, puwede kang makalayo sa loop nang isang oras. May isa pang lugar na sinasabi si Pedro para sa alalahanin: sa Diyos.',
         'Ihagis daw ito sa kanya, gaya ng pagbaba mo ng bigat na hindi mo na kayang buhatin. Maikli ang dahilan niya. May malasakit sa iyo ang Diyos, pati sa mga alalahanin mo nang alas-dos ng madaling-araw.',
       ],
       verse: '1pe-5-7',
@@ -260,7 +260,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'Kapag talagang iyo',
       body: [
-        'May mga pinapasan si Ken na hindi naman kanya. May mga talagang kanya. Para sa bahaging talagang iyo, simple ang daan na binibigay ni Juan: sabihin mo sa Diyos ang totoo. Nangako siyang magpapatawad at maglilinis ang Diyos, dahil tapat siya.',
+        'May mga pinapasan ka na hindi naman sa iyo. May mga talagang iyo. Para sa bahaging talagang iyo, simple ang daan na binibigay ni Juan: sabihin mo sa Diyos ang totoo. Nangako siyang magpapatawad at maglilinis ang Diyos, dahil tapat siya.',
         'Iba ang false guilt. Pangalanan mo ito at ibaba. Hindi ito kailanman ipinasan sa iyo ng Diyos.',
       ],
       verse: '1jn-1-9',
@@ -270,8 +270,8 @@ const TL: Record<FreedomSlug, FaithSet> = {
     14: {
       title: 'Bago tuwing umaga',
       body: [
-        'Alas-singko ng umaga, sinubukan ni Ken na maging mabait sa sarili. Isinulat ang Panaghoy matapos masunog ang Jerusalem, at sa gitna ng pagdadalamhating iyon, sinabi ng sumulat na bago tuwing umaga ang awa ng Diyos.',
-        'Kung sinasalubong ka ng Diyos ng awa tuwing umaga, puwede mo ring subukan ang kaunti nito sa sarili mo. Kamay sa dibdib, mabagal na hinga, at ang mga salitang sasabihin mo sa isang kaibigan.',
+        'Puwedeng nakakailang, o parang hindi mo deserve, ang maging mabait sa sarili. Isinulat ang Panaghoy matapos masunog ang Jerusalem, at sa gitna ng pagdadalamhating iyon, sinabi ng sumulat na bago tuwing umaga ang awa ng Diyos.',
+        'Kung sinasalubong ka ng Diyos ng awa tuwing umaga, puwede mo ring subukan ang kaunti nito sa sarili mo. Magandang simula ang kamay sa dibdib at ang mga salitang sasabihin mo sa isang kaibigan.',
       ],
       verse: 'lam-3-22-23',
       prayer:
@@ -292,7 +292,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'Malapit sa sugatang puso',
       body: [
-        'Sa wakas, nasabi ni Tess nang malakas kung ano ang pinakamasakit. Puno ang Psalms ng mga taong ganyan din ang sinabi sa Diyos: kung sino ang nagtaksil, kung sino ang nagpahiya, kung aling kaibigan ang tumalikod. Walang masyadong hilaw para sa kanya.',
+        'Mahirap sabihin nang malakas kung ano ang pinakamasakit. Puno ang Psalms ng mga taong ganyan mismo ang sinabi sa Diyos: kung sino ang nagtaksil, kung aling kaibigan ang tumalikod. Walang masyadong hilaw para sa kanya.',
         'Puwede mong sabihin sa kanya ang eksaktong nangyari, sa sarili mong salita.',
       ],
       verse: 'psa-34-18',
@@ -302,7 +302,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     14: {
       title: "Hangga't nasa iyo",
       body: [
-        'Nang hinalukay ni Liza ang lumang sakit, pinili pa rin ni Tess ang mga salita niya. Isinulat ni Pablo ang tungkol sa kapayapaan na may kondisyon: kung maaari, ayon sa makakaya mo.',
+        'Kapag may humalukay ng lumang sakit, kailangan ng totoong pagsisikap para piliin ang mga salita mo. Isinulat ni Pablo ang tungkol sa kapayapaan na may kondisyon: kung maaari, ayon sa makakaya mo.',
         'May bahagi ng kapayapaan na nasa iyo at may bahaging wala. Puwede mong gawin ang parte mo, panatilihin ang boundaries mo, at ipaubaya sa Diyos ang iba. Kailanman, hindi ibig sabihin ng pagpili ng kapayapaan na hahayaan mong saktan ka ulit.',
       ],
       verse: 'rom-12-18',
@@ -324,7 +324,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     7: {
       title: 'May daan palabas',
       body: [
-        'Mas mabilis gumana ang swap list ni Migo kaysa inaasahan niya. Isinulat ni Pablo na karaniwan sa lahat ng tao ang mga tuksong hinaharap natin, at sa bawat isa, nagbibigay ang Diyos ng daan palabas.',
+        'Puwedeng mas mabilis gumana ang swap list kaysa inaasahan mo. Isinulat ni Pablo na karaniwan sa lahat ng tao ang mga tuksong hinaharap natin, at sa bawat isa, nagbibigay ang Diyos ng daan palabas.',
         'Minsan, malamig na tubig lang ang daang iyon, o lakad papunta sa sari-sari store. Bilang iyon, at puwede kang magpasalamat sa Diyos para dito.',
       ],
       verse: '1co-10-13',
@@ -334,7 +334,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     14: {
       title: 'Tulong nang alas-dos',
       body: [
-        'Umupo si Migo sa sahig nang alas-dos ng madaling-araw at hinintay na lumipas ang urge. Sabi ng Hebrews, tinukso si Jesus sa lahat ng paraan gaya natin, kaya alam niya ang ganoong sandali mula sa loob.',
+        'Puwedeng pakiramdam mo mag-isa ka habang hinihintay mong lumipas ang urge nang alas-dos ng madaling-araw. Sabi ng Hebrews, tinukso si Jesus sa lahat ng paraan gaya natin, kaya alam niya ang ganoong sandali mula sa loob.',
         'Kaya puwede kang magdasal sa gitna mismo ng urge at humingi agad ng tulong, nang hindi hinihintay na gumaan muna ang pakiramdam mo.',
       ],
       verse: 'heb-4-15-16',
@@ -344,7 +344,7 @@ const TL: Record<FreedomSlug, FaithSet> = {
     21: {
       title: 'Tunay na laya',
       body: [
-        'Nasa card sa wallet ni Migo ang plan niya. Sa Juan 8, nagsalita si Jesus tungkol sa kalayaang mas malalim pa sa mga habit: ang mapatawad at maging bahagi ng pamilya ng Diyos.',
+        'Handa na ang plan mo. Itabi mo ito kung saan mo makikita, gaya ng card sa wallet mo. Sa Juan 8, nagsalita si Jesus tungkol sa kalayaang mas malalim pa sa mga habit: ang mapatawad at maging bahagi ng pamilya ng Diyos.',
         'Namatay at muling nabuhay siya para maging posible iyon, at regalo ito. Hindi ito kailanman nakasalalay sa perpektong record, at hindi ito binubura ng isang slip.',
       ],
       verse: 'jhn-8-36',

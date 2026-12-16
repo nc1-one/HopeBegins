@@ -17,7 +17,7 @@ const faithVerse = (key: FreedomFaith['verse'], lang: FreedomLang) =>
     : VERSES[key as VerseKey][lang];
 
 /**
- * Closes days 7, 14 and 21: a reflection tied to the hero's day, a verse and
+ * Closes days 7, 14 and 21: a reflection tied to the week's work, a verse and
  * a prayer to borrow, then a way to ask a Hope Carrier to pray. It comes
  * after the mission, so the day's help stands on its own before it.
  */

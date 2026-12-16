@@ -15,14 +15,9 @@ export const ANXIETY_EN: FreedomPathContent = {
     'what to do during a panic attack',
   ],
   intro: [
-    'This path is for you if worry, a racing heart or a tight chest keeps getting in the way of your day. Over 21 days you learn how anxiety works and practice the skills that turn it down: slow breathing, checking worried thoughts, and facing what you avoid, a bit at a time.',
-    "Each day takes a few minutes: a scene from Carla's story, one short idea, one practice you do by tapping, and one mission for your day. A daily check-in asks if you did one brave thing, like a step toward something anxiety says to avoid, or using a tool instead of escaping. Missed a day? Pick up where you left off. Nothing resets.",
+    'This path is for you if anxiety keeps getting in the way of your day, from the tight chest before work to the invites you keep turning down. Over 21 days you learn how anxiety works in your body and your thoughts, and you practice the skills that turn it down, starting with slow breathing and ending with facing what you avoid, easiest first.',
+    'Each day takes a few minutes. It opens with a line about your own day, then gives you one idea, one practice you do by tapping, and one mission for later, off the phone. A daily check-in asks if you did one brave thing, like a step toward something anxiety says to avoid, or using a tool instead of escaping. Each yes adds to a total that never goes down. If you miss a day or anxiety wins one, nothing resets, and your answers stay on your phone.',
   ],
-  hero: {
-    name: 'Carla',
-    intro:
-      "Carla is 27, a bank teller in Pasig who rides the MRT to work. Her chest tightens before the morning huddle, and she lets calls from unknown numbers ring out. Lately she has been skipping her barkada's get-togethers, and she misses them.",
-  },
   marker: {
     ask: 'Did one brave thing today?',
     yes: 'I did one brave thing today',
@@ -60,8 +55,8 @@ export const ANXIETY_EN: FreedomPathContent = {
   days: [
     {
       title: 'Your alarm system',
-      story:
-        "Monday morning at the bank branch in Pasig. When the manager calls everyone to the huddle, Carla's chest tightens and her hands shake. Her doctor checked her heart last month and found nothing wrong, so what is this? In the restroom she reads that anxiety works like an alarm, and she taps the signs she has. Then she fixes her ID lace and goes back out. The huddle has already started without her.",
+      opener:
+        'When your heart pounds before a meeting or your chest tightens in a jeepney stuck in traffic, it can feel like something is wrong with you. Today you learn what your body is actually doing, and tap where you feel it.',
       idea: [
         "Anxiety is your body's alarm. When your brain senses danger, it speeds up your heart and your breathing so you can run or fight. That helps when the danger is real.",
         'The trouble is that yours also goes off at 2 a.m., or when your manager says your name. Nothing is broken in you. The alarm is set too sensitive, and the next 20 days are about turning it down.',
@@ -88,8 +83,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Breathe out longer',
-      story:
-        "The MRT from Cubao stops between stations, packed and warm. Carla's breath goes short and fast. She holds the strap and counts: in for four, out for six. The train doesn't move for eleven minutes. She loses count twice and starts over. Her heart slows a little, not much. At Ortigas she gets off with the crowd, still counting under her breath. That night she taps her first brave day.",
+      opener:
+        'On a packed MRT stuck between stations, or in a waiting room before your name is called, your breathing can go short and quick before you notice. Today you learn a way to slow it down that nobody around you can see.',
       idea: [
         'When the alarm goes off, your breathing gets fast and shallow. A slow, long breath out sends a message back that you are safe, and your heart starts to slow down.',
         'Breathing is the one part of the alarm you can control on purpose. Breathe in for about four counts and out for six. Two minutes of it usually turns the alarm down a notch, on the MRT or at your desk.',
@@ -107,8 +102,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'When it shows up',
-      story:
-        "After a long Sunday lunch at her Lola's in Marikina, Carla is in bed by nine, scrolling. Then the dread about the Monday huddle arrives. It came last Sunday too, at almost the same hour. She taps her patterns: work, night, social media and what people think of her. She puts the phone in the drawer of her side table. Twenty minutes later she takes it out again and scrolls until eleven.",
+      opener:
+        "Does the dread show up on Sunday night, in bed after the long lunch at Lola's, with Monday getting closer? Tap the times it tends to come for you, and they go into the plan you build on day 21.",
       idea: [
         "Anxiety often keeps a schedule. For a lot of people it rises on Sunday night or the day a bill arrives, and it gets worse when they're tired or hungry.",
         'Once you know your hours, you can plan around them: breathe before the meeting, charge the phone outside the bedroom. If yours seems to come from nowhere, tap that too, and look again in a week.',
@@ -136,8 +131,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Back to right now',
-      story:
-        "At the teller window, a client raises his voice about the long wait. He leaves, and Carla's mind runs ahead to a complaint and a memo with her name on it. Her hands shake as she counts the next deposit, and she loses track halfway. She puts both palms flat on the cool counter for a few seconds, then starts the count again from zero. The next client is already at the window.",
+      opener:
+        'One sharp comment from a customer or a boss can send your mind straight to the complaint and the memo with your name on it, while your body is still at your desk. Today you practice bringing your attention back into the room.',
       idea: [
         "Anxiety is mostly about the future. It keeps asking what if: what if I mess up, what if they're angry? Your body reacts as if that moment is already here.",
         "Your senses can only report on right now. Naming what you see and what's under your hands pulls your attention back into the room, and the alarm has less to work with.",
@@ -155,8 +150,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'It rises and falls',
-      story:
-        "On her break, Carla's phone buzzes with an unknown number. Her stomach drops. She lets it ring out, as always, then searches the number online three times. Nothing comes up. She checks her missed calls again on the MRT and once more before dinner, and the worry is still there each time. That night she taps the two habits she knows best: checking her phone and going over it again and again.",
+      opener:
+        'If an unknown number on your screen makes your stomach drop, what do you usually do next? Do you let it ring out and then search the number online? The practice below shows what those quick fixes do to the feeling afterwards.',
       idea: [
         'Anxiety comes in waves. It rises, peaks and falls, usually within minutes, if you let it pass. Fighting it or running from it tends to keep the wave going longer.',
         'Quick-relief habits like checking or leaving help for a moment. They also tell your alarm the feeling was dangerous, so next time it rings sooner. Tap what you usually do.',
@@ -190,8 +185,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Catch the what-ifs',
-      story:
-        'Mid-morning, Carla gets a message from her supervisor, Ma\'am Joy: "Can we talk after closing?" Her mind jumps to a mistake, then to trouble. She opens the thought check. How likely is it, really? Her cash has balanced every day this month. That helps a little, and her stomach stays tight all afternoon anyway. At closing, Ma\'am Joy asks her to help train the new teller. Carla says yes and goes to balance her drawer.',
+      opener:
+        'A message from your boss that only says "Can we talk after work?" can fill a whole afternoon with what-ifs. Today you pick the loudest one and check it.',
       idea: [
         'Your thoughts and your alarm feed each other. A thought like "What if I mess this up?" speeds up your heart, and a fast heart makes the thought feel more true.',
         'A worried thought is a guess, and you can check a guess. How likely is it, really? What would you say to a friend who had the same thought? Ask both before you believe it.',
@@ -209,8 +204,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Thinking traps',
-      story:
-        'Friday night, the barkada group chat fills with photos from the videoke night Carla skipped. She sends a heart. An hour later, nobody has replied. "They\'re tired of me," she thinks, and her chest goes tight. She opens the list of thinking traps and stops at mind reading. She doesn\'t actually know what they think. She puts the phone face down and makes salabat. At midnight Bea replies with a sleeping emoji.',
+      opener:
+        'If an hour of silence after your message in the barkada chat turns into "they\'re tired of me," you\'ve just met one of the thinking traps. Today you learn which ones you fall into most, and how to catch them.',
       idea: [
         "An anxious mind falls into the same few traps, like expecting the worst or guessing what other people think. They show up more when you're tired.",
         'Once you can say "that\'s mind reading," the thought sounds more like an old habit of yours. Each trap has a question that catches it. Tap one below to see it.',
@@ -241,8 +236,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Give worry a time',
-      story:
-        "Carla's worries leak into her whole day, from the electric bill to her mother's blood pressure. She types each one into her notes and tells it, \"Later.\" It keeps slipping; twice she searches blood pressure numbers at her desk anyway. At six thirty, at the dining table, she reads the list. She can act on two: pay the bill and book her mother's checkup. She does both before dinner. The rest stay on the list.",
+      opener:
+        "Worries about the electric bill or your mother's blood pressure don't wait for a good time. They show up at your desk and follow you into the shower. You're going to give them a time of their own.",
       idea: [
         'Trying to stop worrying rarely works. Worry time is a different approach: you save your worries for about 15 minutes at the same hour each day.',
         'When a worry shows up, write it down and tell it, "Later." At worry time, ask of each one: can I do something about this? If yes, pick the first thing to do. If no, cross it off for today.',
@@ -259,8 +254,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: "Your body's basics",
-      story:
-        'Payday. Carla skips breakfast again and drinks a large iced coffee before the huddle. By ten her heart is racing and her hands shake while she counts bills. Anxiety or caffeine? Probably both. At merienda she orders milk tea out of habit and is halfway through before she thinks about it. On the way home she stops at the sari-sari store for pandesal and eggs for tomorrow.',
+      opener:
+        "Is your breakfast a large iced coffee on the way to work, with milk tea at merienda? Some of that racing heart by ten o'clock could be the caffeine. Pick one small change to try this week.",
       idea: [
         'Coffee and energy drinks speed up your heart, and a fast heart feels a lot like anxiety. So does the shakiness of a skipped meal. Poor sleep makes the alarm go off more easily.',
         "Alcohol calms some people for an evening and makes the next day worse. These usually aren't the cause of anxiety. They do turn the volume up, and they're easier to change than most things.",
@@ -287,8 +282,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Move it out',
-      story:
-        "Audit week at the branch. All day Carla's foot taps under the counter. At home she lies down to scroll, and her body won't settle. She gets up and walks around the barangay for ten minutes, twice past the same basketball court. Her head is still busy, though her legs are finally tired. Back home there's a message from her cousin Mae: the birthday party is on Saturday.",
+      opener:
+        "On days when your foot taps under the desk from morning until five, your body often won't settle, even when you finally lie down to scroll. Pick one way to move today, and do it before the day is over.",
       idea: [
         'Anxiety fills your body with energy for running or fighting. When you stay still, that energy has nowhere to go, so it buzzes around as tension and restless thoughts.',
         "Moving uses up some of it, and you settle more easily afterwards. It doesn't have to be exercise. A brisk walk counts, and so does dancing to one song in your room.",
@@ -312,8 +307,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: "What you've been avoiding",
-      story:
-        "Saturday. Carla wakes up already dreading Mae's party, mostly the titas asking about boyfriends. By noon her chest is tight. She messages Mae that she isn't feeling well and stays home. The relief comes fast. By evening she feels heavy and keeps checking Mae's stories. That night she taps \"Anxiety won today,\" and her count stays at six brave days. She starts a list of what she has been avoiding and stops at eleven.",
+      opener:
+        'When you text "sorry, not feeling well" an hour before a party, the relief comes fast. Later, scrolling through everyone\'s stories, it often turns heavy. Today you take an honest look at what you\'ve been skipping lately.',
       idea: [
         'Avoiding works right away. You skip the call or put off the doctor, and the relief feels like proof that skipping was right.',
         'But since you never go, you never find out the thing was manageable. The fear stays the same size, and the list of things you avoid gets longer. Today is only for seeing the list.',
@@ -339,8 +334,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Build your ladder',
-      story:
-        "Sunday. Carla looks at yesterday's list and gets tired just reading it. She copies it onto the back of a receipt, easiest at the bottom. Answering one call from an unknown number goes first. Replying in the barkada chat comes next, then merienda with officemates. Saying one thing at the morning huddle is near the top, and the barkada reunion is the top rung. She circles the bottom one and puts the receipt in her wallet.",
+      opener:
+        "Looking at a long list of things you avoid can wear you out before you've done any of them. Today you put them in order, easiest at the bottom, and find a first step small enough to actually take.",
       idea: [
         'You get out of avoidance by facing things in order, easiest first. A good first rung makes you a bit nervous and is still clearly doable. If it scares you badly, break it into something smaller.',
         'Stay in each step until the anxiety eases, and repeat it a few times before you climb. The second time is usually easier than the first, which tells you it is time to move up.',
@@ -368,8 +363,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Take one step',
-      story:
-        "At lunch, an unknown number lights up Carla's phone. Her heart jumps. She lets it ring twice, breathes out long and answers. It's the clinic, confirming her mother's checkup for Thursday. The call takes one minute. Her anxiety goes to seven out of ten while she talks and is down to three before she finishes her rice. That night she taps \"I did one brave thing today.\"",
+      opener:
+        "What's on the bottom rung of your ladder? It might be answering a call from an unknown number, or sending the message you've sat on for a week. Today you take it, or a smaller step if it still feels too big.",
       idea: [
         'Today you take the bottom step of your ladder. Expect the anxiety to go up as you start. That means the practice is working.',
         'Stay until it starts to come down, which is often sooner than you expect. Rate it out of ten at the start and again at the end. If it gets to be too much, stop, breathe slowly, and pick a smaller step next time.',
@@ -392,8 +387,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Drop one safety habit',
-      story:
-        "Carla wants to say sorry to Mae for missing the party. She types a message, deletes it and starts again. She is on her sixth reread when she stops and sends it as it is. Then she puts her phone in her bag for an hour, which is the hard part. Her stomach churns the whole time. When she checks, Mae has seen it and hasn't replied.",
+      opener:
+        "How many times do you reread a message before you send it, and how often do you check whether it's been seen? Try going without one of those habits today, a little, and notice what happens.",
       idea: [
         'Safety habits are things you do to feel less anxious, like asking for reassurance or rereading a message before sending it. They help for a moment.',
         'Over time, your alarm decides the habit is what kept you safe, so it stays on high. Drop one, even a little, and you see you were fine without it. If checking or asking takes up hours of your day, a counselor can guide you through this.',
@@ -414,8 +409,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Talk to yourself like a friend',
-      story:
-        'At the morning huddle, the manager suddenly asks Carla to explain the new savings promo. Her face goes hot and her voice shakes, and she gets through it. In the pantry afterwards, the old voice starts: "What\'s wrong with you? Everyone saw." Carla answers it the way her sister Ella would: "That was anxiety, and you answered anyway." It sounds a bit fake. She says it again while she refills her water bottle.',
+      opener:
+        "After your voice shakes in a meeting, there's often a second voice waiting in the pantry, the one that says everyone noticed. Today you decide what to say back.",
       idea: [
         'Anxious moments often come with a harsh inner voice: "What\'s wrong with you? Pull yourself together." That voice adds fear on top of fear and makes the alarm louder.',
         "Try answering it the way a good friend would. Choose the words ahead of time, since they're hard to find in the moment. Pick lines you believe, even if they feel strange to say the first few times.",
@@ -442,8 +437,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Living with not knowing',
-      story:
-        "The barkada chat posts the reunion: next Saturday, at a restaurant in Kapitolyo. Carla's mind fills with questions, mostly whether they're upset she missed so much. She starts a message to Bea asking who's coming, then deletes it. She types \"I'll be there\" in the group chat and sends it before she can reread it. Then she checks the chat four times before bed. Two people react with a thumbs up.",
+      opener:
+        "Wanting to know for certain who's coming to the reunion, or what a lab result will say, can keep you asking and checking all day. Today's practice is leaving one small thing unanswered, on purpose.",
       idea: [
         'A lot of anxiety is a hunger for certainty. You search and ask until you feel sure, and the sure feeling never lasts, because nobody can be certain about people or the future.',
         'Putting up with not knowing gets easier with practice. Start where it costs little, like waiting an hour before you check for a reply. The bigger unknowns get a bit easier after that.',
@@ -466,8 +461,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'One minute of now',
-      story:
-        "All morning, Carla's mind races ahead to Saturday. On the MRT she tries one minute of attention on the coffee in her hand, how warm the cup is and how bitter the first sip. Her mind goes to the reunion six times in that minute, and she brings it back to the cup each time. By Ortigas she is thinking about Saturday again. She finishes the coffee walking to the branch.",
+      opener:
+        'Your mind can spend the whole ride to work on something happening Saturday, while the coffee in your hand goes cold. Today you practice bringing it back to the cup, as often as it wanders.',
       idea: [
         "Mindfulness means bringing your attention back to what you're doing right now, each time anxiety pulls it into the future. You'll lose it again quickly. Bringing it back is the exercise.",
         'It works best in ordinary moments, like the first sip of coffee or the walk to the jeepney stop. One minute of full attention gives your mind a short break from the what-ifs.',
@@ -491,8 +486,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Let someone in',
-      story:
-        'At night, Carla\'s younger sister Ella knocks with two mugs of hot choco. "You\'ve been quiet for weeks, Ate." Carla almost says she\'s fine. Instead she says, "I\'ve been anxious lately. Really anxious." It comes out awkward. Ella sits on the bed, mostly listens, then asks what helps. Carla shows her the slow breathing, and Ella does it wrong and laughs. Before she leaves, she makes Carla promise to text before the reunion.',
+      opener:
+        '"I\'m fine" is the easy answer when your sister or a friend asks why you\'ve been so quiet. Today you pick someone who could hear the truth instead, even in one short sentence.',
       idea: [
         "Anxiety keeps you quiet. You worry about being a burden, or that people won't get it, and kept inside, it tends to feel bigger than it is.",
         'Telling one person you trust usually brings some relief, and it means someone can check on you on hard days. The first sentence can be short: "I\'ve been anxious lately."',
@@ -517,8 +512,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'What anxiety has cost you',
-      story:
-        'Mae still hasn\'t replied, so after work Carla takes a box of ensaymada to her house and says sorry in person. Mae hugs her and says, "Next time, just come late." On the jeepney home, Carla counts what anxiety has taken this year. Mae\'s birthday is on it, and most of the barkada nights since March. She taps what she wants back and puts time with people she loves at the top.',
+      opener:
+        'This year, how many birthdays and barkada nights has anxiety talked you out of? Today you count what it has cost you and decide what you want back first.',
       idea: [
         'Anxiety takes things slowly enough that you stop counting: a skipped party here, a night of sleep lost to what-ifs there.',
         "Knowing what you want back gives you a reason to do the hard steps on this path. When a step scares you, remembering why you're doing it helps you go through with it.",
@@ -544,8 +539,8 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'What works for you',
-      story:
-        'Friday huddle. Carla has planned one sentence: a client praised her teammate Paolo this week. Her heart races while she waits for a gap. She breathes out long twice and tells herself, "One thing at a time." Then she says it, a little too fast. The manager nods and moves on to the cash count. At lunch Paolo thanks her, a bit embarrassed. Tomorrow is the reunion.',
+      opener:
+        "Out of everything you've tried here, which tool did you actually reach for when it got bad, at your desk or on the ride home? The ones you choose go into your plan tomorrow.",
       idea: [
         "You've tried a lot of tools in three weeks, and a few probably did most of the work. They won't be the same few for everyone.",
         "Pick yours now, while you're calm, so you aren't hunting for them with your heart racing. A tool that helped even a little belongs on the list. They go into your plan tomorrow.",
@@ -573,10 +568,10 @@ export const ANXIETY_EN: FreedomPathContent = {
     },
     {
       title: 'Your plan',
-      story:
-        'Saturday night, outside the restaurant in Kapitolyo, Carla\'s chest is tight. She breathes in for four, out for six, and texts Ella: "I\'m here." Inside, Bea waves her over. For the first hour Carla mostly listens and eats. Someone asks about the bank, and she answers without rehearsing. She leaves before the videoke starts. On the jeepney home she takes out the receipt and crosses off the top rung.',
+      opener:
+        "Everything you tapped over these days now comes together on one page, the plan you can open at 2 a.m. or on the way to a hard conversation. Today you read it through once while you're calm.",
       idea: [
-        "Three weeks ago, anxiety was a racing heart with no explanation. Now you know it's an alarm that goes off too easily, and you have ways to turn it down.",
+        "Anxiety can feel like a racing heart with no explanation. By now you know it's an alarm that goes off too easily, and you have ways to turn it down.",
         "It will go off again, maybe on a Sunday night or before something new. When it does, open the plan below. It's built from your own picks, and the next rung of your ladder is in it.",
       ],
       practice: {

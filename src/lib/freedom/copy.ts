@@ -31,6 +31,8 @@ export interface FreedomCopy {
   waits: string;
   allDays: string;
   milestones: Record<number, { name: string; line: string }>;
+  /** Under the photo, once a day is done and its piece has flipped. */
+  pieceIn: (day: number) => string;
   toGo: (left: number) => string;
   winsNone: string;
   plan: {
@@ -53,10 +55,6 @@ export interface FreedomCopy {
     eyebrow: string;
     cta: string;
   };
-  /** "Migo's story". */
-  story: (name: string) => string;
-  meet: (name: string) => string;
-  madeUp: (name: string) => string;
   mission: string;
   missionHint: string;
   missionTick: string;
@@ -122,13 +120,13 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
   en: {
     hub: {
       title: 'Freedom',
-      lead: 'Pick what you want freedom from. Each path takes 21 days, a few minutes a day, and follows one person through the same struggle.',
+      lead: 'Pick what you want freedom from. Each path takes 21 days, about five minutes a day, and each day ends with something to do in your real life, away from the phone.',
       pick: 'Pick a path',
       howTitle: 'How the 21 days work',
       how: [
         {
-          title: 'A story and a step',
-          text: "Each day has a short scene from one person's 21 days, an idea, something to tap and a task for later. About five minutes.",
+          title: 'An idea and a mission',
+          text: "Each day gives you one idea about what you're up against, something to tap, and a mission for later today. About five minutes.",
         },
         {
           title: 'Check in every day',
@@ -164,6 +162,12 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
     waits: 'Come back tomorrow for the next step.',
     allDays: 'All 21 days',
     milestones: MILESTONES_EN,
+    pieceIn: (day) =>
+      day === 1
+        ? 'Day 1 done. Each day you finish turns one more piece of this photo to colour.'
+        : day === 21
+          ? 'Day 21 done. The whole photo is in colour now.'
+          : `Day ${day} done. One more piece is in colour.`,
     toGo: (left) => (left === 1 ? '1 day to go' : `${left} days to go`),
     winsNone:
       'Hard moments you ride out with the button above are counted here.',
@@ -187,10 +191,6 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
       eyebrow: '21 days, a few minutes a day',
       cta: 'See the 21 days',
     },
-    story: (name) => `${name}'s story`,
-    meet: (name) => `Meet ${name}`,
-    madeUp: (name) =>
-      `${name} is made up, drawn from what many people go through.`,
     mission: "Today's mission",
     missionHint: 'Do it later today, then come back and tick it.',
     missionTick: 'I did it',
@@ -233,13 +233,13 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
   tl: {
     hub: {
       title: 'Freedom',
-      lead: 'Piliin kung saan mo gustong lumaya. 21 araw ang bawat path, ilang minuto lang kada araw, at sinusundan nito ang isang taong dumadaan sa parehong laban.',
+      lead: 'Piliin kung saan mo gustong lumaya. 21 araw ang bawat path, mga limang minuto kada araw, at bawat araw may gagawin ka sa totoong buhay, malayo sa phone.',
       pick: 'Pumili ng path',
       howTitle: 'Paano gumagana ang 21 araw',
       how: [
         {
-          title: 'Kuwento at hakbang',
-          text: 'Bawat araw may maikling eksena sa 21 araw ng isang tao, isang idea, isang ita-tap mo at isang mission para mamaya. Mga limang minuto.',
+          title: 'Idea at mission',
+          text: 'Bawat araw may isang idea tungkol sa kinakaharap mo, isang ita-tap mo, at isang mission para mamaya. Mga limang minuto.',
         },
         {
           title: 'Mag-check in araw-araw',
@@ -276,6 +276,12 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
     waits: 'Balik bukas para sa susunod na hakbang.',
     allDays: 'Lahat ng 21 araw',
     milestones: MILESTONES_TL,
+    pieceIn: (day) =>
+      day === 1
+        ? 'Tapos ang day 1. Bawat araw na matatapos mo, may isa pang piraso ng larawang ito na nagkakakulay.'
+        : day === 21
+          ? 'Tapos ang day 21. Buo na ang kulay ng larawan.'
+          : `Tapos ang day ${day}. May isa pang pirasong may kulay na.`,
     toGo: (left) => (left === 1 ? '1 araw na lang' : `${left} araw na lang`),
     winsNone:
       'Dito mabibilang ang mga mabigat na sandali na nalampasan mo gamit ang button sa itaas.',
@@ -300,10 +306,6 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
       eyebrow: '21 araw, ilang minuto kada araw',
       cta: 'Tingnan ang 21 araw',
     },
-    story: (name) => `Kuwento ni ${name}`,
-    meet: (name) => `Kilalanin si ${name}`,
-    madeUp: (name) =>
-      `Gawa-gawa lang si ${name}, hango sa pinagdadaanan ng maraming tao.`,
     mission: 'Mission ngayong araw',
     missionHint: 'Gawin mo mamaya, tapos bumalik dito at i-tick.',
     missionTick: 'Nagawa ko',
