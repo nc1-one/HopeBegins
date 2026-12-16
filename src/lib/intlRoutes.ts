@@ -2,6 +2,7 @@ import { BLOG_PATH } from './blog/meta';
 import {
   isIntlLang,
   isIntlPage,
+  isIntlSubpage,
   LANGS,
   localeAt,
   stripLocale,
@@ -67,7 +68,8 @@ export function pathInLang(english: string, lang: Lang): string | undefined {
     if (taglish) return story ? `${BLOG_PATH}/${taglish}` : `/${taglish}`;
     return pathIn(english, 'tl');
   }
-  if (english === '/' || isIntlPage(english)) return withLocale(lang, english);
+  if (english === '/' || isIntlPage(english) || isIntlSubpage(english))
+    return withLocale(lang, english);
   const local = story
     ? INTL_STORY_SLUGS[lang][story]
     : INTL_PAGE_SLUGS[lang][english.slice(1)];

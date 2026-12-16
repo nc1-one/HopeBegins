@@ -3,7 +3,7 @@ import { config } from '@/config';
 import { feelingPages } from '@/lib/feelingPages';
 import { guides } from '@/lib/guidePages';
 import { BLOG_PATH, stories, storyPath } from '@/lib/blog';
-import { DEVOTIONALS, devotionalPath } from '@/lib/devotions';
+import { DEVOTIONALS, DEVOTIONS_PATH, devotionalPath } from '@/lib/devotions';
 import { hreflang } from '@/lib/hreflang';
 import { INTL_LANGS, isIntlPage, withLocale, type Lang } from '@/lib/i18n';
 import { intlFeelingPages, intlGuides, intlStories } from '@/lib/intl';
@@ -37,10 +37,12 @@ const UPDATED: Record<string, string> = {
 };
 const FEELING_PAGES_UPDATED = '2026-12-15';
 const GUIDES_UPDATED = '2026-12-12';
-// The devotionals, in English only. Their single days stay out: each is
-// one dated reading for someone already following the series, so they are
-// noindex too (devotions/[plan]/[day]/page.tsx).
+// The devotionals. Their single days stay out: each is one dated reading
+// for someone already following the series, so they are noindex too
+// (devotions/DevotionViews.tsx). French, German, Spanish and Korean came
+// later.
 const DEVOTIONS_UPDATED = '2026-11-30';
+const INTL_DEVOTIONS_UPDATED = '2026-12-16';
 // The French, German, Spanish and Korean pages went up together. A core
 // page in those languages shares its layout with the English one, so it
 // takes whichever date is later; their feeling pages and guides last
@@ -104,7 +106,14 @@ export function sitemapEntries(): SitemapEntry[] {
     )
     .flatMap(([path, date]) =>
       INTL_LANGS.map((lang) =>
-        entry(lang, withLocale(lang, path), later(INTL_UPDATED, date), path)
+        entry(
+          lang,
+          withLocale(lang, path),
+          path === DEVOTIONS_PATH
+            ? INTL_DEVOTIONS_UPDATED
+            : later(INTL_UPDATED, date),
+          path
+        )
       )
     );
   const feelings = feelingPages.map((page) =>
@@ -146,15 +155,14 @@ export function sitemapEntries(): SitemapEntry[] {
       englishPathOf(storyPath(story))
     )
   );
-  const devotionPages = [
-    ...DEVOTIONALS.map((devotional) => devotionalPath(devotional.slug)),
-  ].map(
-    (path): SitemapEntry => ({
-      lang: 'en',
-      url: url(path),
-      lastModified: DEVOTIONS_UPDATED,
-    })
-  );
+  const devotionPages = DEVOTIONALS.map((devotional) =>
+    devotionalPath(devotional.slug)
+  ).flatMap((path) => [
+    entry('en', path, DEVOTIONS_UPDATED),
+    ...INTL_LANGS.map((lang) =>
+      entry(lang, withLocale(lang, path), INTL_DEVOTIONS_UPDATED, path)
+    ),
+  ]);
   return [
     ...pages,
     ...twinPages,

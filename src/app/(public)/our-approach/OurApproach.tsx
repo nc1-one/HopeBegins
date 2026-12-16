@@ -78,9 +78,9 @@ const copy: PerLangNoTl<{
     makePlan: 'Make my free plan',
   },
   fr: {
-    title: 'On marche avec toi jusqu’à ce que tu t’en sortes.',
+    title: 'De l’aide dès la première minute, et dans les mois qui suivent.',
     intro:
-      'HopeBegins, c’est un soutien gratuit pour la santé mentale, porté par la foi. Né aux Philippines, il existe maintenant aussi en français. Tu trouves de l’aide dès que quelque chose ne va pas, et tu repars avec un outil que tu peux continuer à utiliser.',
+      'HopeBegins, c’est un soutien gratuit pour la santé mentale, porté par la foi. Tu trouves de l’aide dès que quelque chose ne va pas, et tu repars avec un outil que tu peux continuer à utiliser.',
     whyTitle: 'Pourquoi on a commencé',
     why: [
       'HopeBegins a commencé aux Philippines, avec un petit groupe qui priait pour les gens. Aujourd’hui, on y vient pour demander qu’on prie pour soi, se faire un plan pour la semaine et trouver quelqu’un à qui parler.',
@@ -103,9 +103,9 @@ const copy: PerLangNoTl<{
     makePlan: 'Faire mon plan gratuit',
   },
   de: {
-    title: 'Wir gehen mit dir, bis du es geschafft hast.',
+    title: 'Hilfe in der ersten Minute und in den Monaten danach.',
     intro:
-      'HopeBegins ist kostenlose Unterstützung für die psychische Gesundheit, getragen vom Glauben. Es hat auf den Philippinen angefangen und gibt es jetzt auch auf Deutsch. Du bekommst Hilfe, sobald sich etwas nicht gut anfühlt, und nimmst eine Übung mit, die du weiter nutzen kannst.',
+      'HopeBegins ist kostenlose Unterstützung für die psychische Gesundheit, getragen vom Glauben. Du bekommst Hilfe, sobald sich etwas nicht gut anfühlt, und nimmst eine Übung mit, die du weiter nutzen kannst.',
     whyTitle: 'Warum wir angefangen haben',
     why: [
       'HopeBegins hat auf den Philippinen als kleine Gruppe angefangen, die für Menschen gebetet hat. Heute bitten Menschen hier um Gebet, machen einen Plan für ihre Woche und finden jemanden zum Reden.',
@@ -128,9 +128,9 @@ const copy: PerLangNoTl<{
     makePlan: 'Meinen kostenlosen Plan machen',
   },
   es: {
-    title: 'Caminamos contigo hasta que salgas adelante.',
+    title: 'Ayuda desde el primer minuto, y en los meses que siguen.',
     intro:
-      'HopeBegins es apoyo gratuito para la salud mental, inspirado en la fe. Nació en Filipinas y ahora también está en español. Recibes ayuda en cuanto sientes que algo no anda bien, y te llevas una herramienta que puedes seguir usando.',
+      'HopeBegins es apoyo gratuito para la salud mental, inspirado en la fe. Recibes ayuda en cuanto sientes que algo no anda bien, y te llevas una herramienta que puedes seguir usando.',
     whyTitle: 'Por qué empezamos',
     why: [
       'HopeBegins empezó en Filipinas como un grupo pequeño que oraba por las personas. Hoy la gente viene a pedir oración, a hacer un plan para la semana y a encontrar a alguien con quien hablar.',
@@ -153,9 +153,9 @@ const copy: PerLangNoTl<{
     makePlan: 'Hacer mi plan gratis',
   },
   ko: {
-    title: '이겨낼 때까지 곁에서 함께 걸을게요',
+    title: '첫 1분부터 몇 달 뒤까지 함께하는 도움',
     intro:
-      'HopeBegins는 신앙에 뿌리를 둔 무료 마음 건강 지원이에요. 필리핀에서 시작해 이제 한국어로도 만날 수 있어요. 마음이 힘들다고 느끼는 바로 그때 도움을 받고, 앞으로도 계속 쓸 수 있는 도구 하나를 챙겨 가요.',
+      'HopeBegins는 신앙에 뿌리를 둔 무료 마음 건강 지원이에요. 마음이 힘들다고 느끼는 바로 그때 도움을 받고, 앞으로도 계속 쓸 수 있는 도구 하나를 챙겨 가요.',
     whyTitle: '저희가 시작한 이유',
     why: [
       'HopeBegins는 필리핀에서 사람들을 위해 기도하던 작은 모임으로 시작했어요. 지금은 많은 사람이 이곳에서 기도를 부탁하고, 한 주 계획을 세우고, 이야기할 사람을 찾아요.',

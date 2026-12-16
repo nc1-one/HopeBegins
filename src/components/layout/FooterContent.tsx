@@ -35,6 +35,7 @@ const copy: PerLangNoTl<{
   freeHelp: string;
   tools: string;
   blog: string;
+  devotions: string;
   games: string;
   talk: string;
   approach: string;
@@ -49,6 +50,7 @@ const copy: PerLangNoTl<{
     freeHelp: 'Free help',
     tools: 'Tools',
     blog: 'Blog',
+    devotions: 'Devotions',
     games: 'Games',
     talk: 'FlipTalk',
     approach: 'Our approach',
@@ -63,6 +65,7 @@ const copy: PerLangNoTl<{
     freeHelp: 'Aide gratuite',
     tools: 'Outils',
     blog: 'Blog',
+    devotions: 'Méditations',
     games: 'Jeux',
     talk: 'FlipTalk',
     approach: 'Notre approche',
@@ -77,6 +80,7 @@ const copy: PerLangNoTl<{
     freeHelp: 'Kostenlose Hilfe',
     tools: 'Übungen',
     blog: 'Blog',
+    devotions: 'Andachten',
     games: 'Spiele',
     talk: 'FlipTalk',
     approach: 'Unser Ansatz',
@@ -91,6 +95,7 @@ const copy: PerLangNoTl<{
     freeHelp: 'Ayuda gratuita',
     tools: 'Herramientas',
     blog: 'Blog',
+    devotions: 'Devocionales',
     games: 'Juegos',
     talk: 'FlipTalk',
     approach: 'Nuestro enfoque',
@@ -105,6 +110,7 @@ const copy: PerLangNoTl<{
     freeHelp: '무료 상담 전화',
     tools: '도구',
     blog: '블로그',
+    devotions: '묵상',
     games: '게임',
     talk: 'FlipTalk',
     approach: '돕는 방식',
@@ -159,9 +165,8 @@ export function FooterContent({
     },
     { href: '/tools', label: t.tools },
     { href: '/blog', label: t.blog },
-    // The devotionals sit with the blog, as in the Stories menu. They are in
-    // English, so only English and Taglish pages list them.
-    ...(isIntl ? [] : [{ href: '/devotions', label: 'Devotions' }]),
+    // The devotionals sit with the blog, as in the Stories menu.
+    { href: '/devotions', label: t.devotions },
     { href: '/laro-muna', label: t.games },
     { href: '/fliptalk', label: t.talk },
     { href: '/our-approach', label: t.approach },

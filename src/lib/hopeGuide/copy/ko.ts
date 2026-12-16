@@ -538,7 +538,7 @@ export const ko: GuideCopy = {
       title: 'HopeCasts',
       note: '들을 수 있는 짧은 희망의 메시지, 영어와 필리핀어',
     },
-    devotions: { title: 'Devotions', note: '매일 조금씩 성경 읽기' },
+    devotions: { title: '묵상', note: '매일 조금씩 성경 읽기' },
     stories: {
       title: '희망 이야기',
       note: '힘든 시기를 지나온 실제 이야기',
