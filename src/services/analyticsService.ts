@@ -81,6 +81,20 @@ export const analyticsService = {
     analyticsService.recordClick(`visit_${page}`);
   },
   /**
+   * Counts something seen, such as a word of hope scrolled into view, once
+   * per browser session, the way a page visit is counted.
+   */
+  recordSeen: (name: string) => {
+    const key = `hopebegins.seen.${name}.${currentLanguage()}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      // Storage blocked: count it anyway.
+    }
+    analyticsService.recordClick(name);
+  },
+  /**
    * Counts a visit's country once per browser session ("country_kr"), by
    * the phone's time zone; "country_other" when it's somewhere the site has
    * no lines for or doesn't say. Nothing else about the person is sent.

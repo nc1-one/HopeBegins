@@ -410,6 +410,7 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
               lang={fl}
               copy={t.faith}
               clickName={`${freedomKey(slug)}_pray_${day}`}
+              viewName={`${freedomKey(slug)}_hope_${day}`}
             />
           )}
 

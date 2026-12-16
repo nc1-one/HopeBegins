@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 import {
   FREEDOM_VERSES,
   VERSE_ATTRIBUTION,
@@ -26,16 +29,35 @@ export function WordOfHope({
   lang,
   copy,
   clickName,
+  viewName,
 }: {
   faith: FreedomFaith;
   lang: FreedomLang;
   copy: FreedomCopy['faith'];
   /** Counted when someone opens the prayer request page. */
   clickName: string;
+  /** Counted once per visit, when half of the card is on screen. */
+  viewName: string;
 }) {
   const verse = faithVerse(faith.verse, lang);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const card = ref.current;
+    if (!card || typeof IntersectionObserver === 'undefined') return;
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        watch.disconnect();
+        analyticsService.recordSeen(viewName);
+      },
+      { threshold: 0.5 }
+    );
+    watch.observe(card);
+    return () => watch.disconnect();
+  }, [viewName]);
   return (
     <section
+      ref={ref}
       aria-labelledby="hope-title"
       className="mt-8 rounded-2xl bg-[#EEF4F3] p-5 md:p-8"
     >
