@@ -9,7 +9,28 @@ import { GUILT_AND_SHAME_TL } from './tl/guilt-and-shame';
 import { OVERTHINKING_TL } from './tl/overthinking';
 import { PORN_TL } from './tl/porn';
 import { UNFORGIVENESS_TL } from './tl/unforgiveness';
+import { ANXIETY_FR } from './fr/anxiety';
+import { GUILT_AND_SHAME_FR } from './fr/guilt-and-shame';
+import { OVERTHINKING_FR } from './fr/overthinking';
+import { PORN_FR } from './fr/porn';
+import { UNFORGIVENESS_FR } from './fr/unforgiveness';
+import { ANXIETY_DE } from './de/anxiety';
+import { GUILT_AND_SHAME_DE } from './de/guilt-and-shame';
+import { OVERTHINKING_DE } from './de/overthinking';
+import { PORN_DE } from './de/porn';
+import { UNFORGIVENESS_DE } from './de/unforgiveness';
+import { ANXIETY_ES } from './es/anxiety';
+import { GUILT_AND_SHAME_ES } from './es/guilt-and-shame';
+import { OVERTHINKING_ES } from './es/overthinking';
+import { PORN_ES } from './es/porn';
+import { UNFORGIVENESS_ES } from './es/unforgiveness';
+import { ANXIETY_KO } from './ko/anxiety';
+import { GUILT_AND_SHAME_KO } from './ko/guilt-and-shame';
+import { OVERTHINKING_KO } from './ko/overthinking';
+import { PORN_KO } from './ko/porn';
+import { UNFORGIVENESS_KO } from './ko/unforgiveness';
 import { freedomLang, type FreedomLang } from './copy';
+import { faithSet, type FaithSet } from './faith';
 import { FREEDOM_META } from './meta';
 import type { FreedomPath, FreedomPathContent, FreedomSlug } from './types';
 
@@ -19,15 +40,45 @@ export { FREEDOM_COPY, freedomLang, type FreedomLang } from './copy';
 export * from './meta';
 
 /**
- * English and Taglish for now; French, German, Spanish and Korean follow
- * once the founders have reviewed the English days. Both languages share
- * one address and follow the visitor's choice; a path missing in Taglish
- * would show in English.
+ * Every path in every language. English and Taglish share one address and
+ * follow the visitor's choice; French, German, Spanish and Korean have
+ * their own (/fr/freedom/anxiety). The four were adapted to each country
+ * from the English days, with the same days, practices and options in the
+ * same order, since progress on a phone is saved by position. A path
+ * missing in a language would show in English.
  */
 const PATHS: Record<
   FreedomLang,
   Partial<Record<FreedomSlug, FreedomPathContent>>
 > = {
+  fr: {
+    anxiety: ANXIETY_FR,
+    overthinking: OVERTHINKING_FR,
+    'guilt-and-shame': GUILT_AND_SHAME_FR,
+    unforgiveness: UNFORGIVENESS_FR,
+    porn: PORN_FR,
+  },
+  de: {
+    anxiety: ANXIETY_DE,
+    overthinking: OVERTHINKING_DE,
+    'guilt-and-shame': GUILT_AND_SHAME_DE,
+    unforgiveness: UNFORGIVENESS_DE,
+    porn: PORN_DE,
+  },
+  es: {
+    anxiety: ANXIETY_ES,
+    overthinking: OVERTHINKING_ES,
+    'guilt-and-shame': GUILT_AND_SHAME_ES,
+    unforgiveness: UNFORGIVENESS_ES,
+    porn: PORN_ES,
+  },
+  ko: {
+    anxiety: ANXIETY_KO,
+    overthinking: OVERTHINKING_KO,
+    'guilt-and-shame': GUILT_AND_SHAME_KO,
+    unforgiveness: UNFORGIVENESS_KO,
+    porn: PORN_KO,
+  },
   en: {
     anxiety: ANXIETY_EN,
     overthinking: OVERTHINKING_EN,
@@ -56,29 +107,28 @@ export function getFreedomPath(
   return { ...content, ...FREEDOM_META[own ? fl : 'en'][slug] };
 }
 
-/**
- * The option texts picked into one kit key, across every day, in day
- * order: the plan on day 21.
- */
-export function kitPicks(
-  path: FreedomPath,
-  picks: Record<number, number[]>,
-  key: string
-) {
-  const items: string[] = [];
-  path.days.forEach((day, index) => {
-    const practice = day.practice;
-    if (practice.kind !== 'pick' || practice.kit !== key) return;
-    for (const position of picks[index + 1] ?? []) {
-      const text = practice.options[position];
-      if (text && !items.includes(text)) items.push(text);
-    }
-  });
-  return items;
+export { kitDay, kitPicks } from './kit';
+
+/** One language of a path, as its page hands it to the browser. */
+export interface FreedomPathText {
+  path: FreedomPath;
+  /** The words of hope on days 7, 14 and 21. */
+  faith: FaithSet;
 }
 
-/** The first day that fills a kit key, to send them back to it. */
-export const kitDay = (path: FreedomPath, key: string) =>
-  path.days.findIndex(
-    (day) => day.practice.kind === 'pick' && day.practice.kit === key
-  ) + 1;
+/**
+ * A path in the languages its page can show: the page's own language at
+ * /fr, /de, /es and /ko, English and Taglish at the shared address. Built
+ * on the server, so a phone downloads those days only, never all 30
+ * paths.
+ */
+export const freedomPathText = (
+  slug: FreedomSlug,
+  langs: FreedomLang[]
+): Partial<Record<FreedomLang, FreedomPathText>> =>
+  Object.fromEntries(
+    langs.map((lang) => [
+      lang,
+      { path: getFreedomPath(slug, lang), faith: faithSet(lang, slug) },
+    ])
+  );

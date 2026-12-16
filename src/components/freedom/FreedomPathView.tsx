@@ -17,20 +17,23 @@ import {
   secondaryClass,
 } from '@/components/tools/toolStyles';
 import { usePageLanguage } from '@/lib/pageLanguage';
+// The light parts of Freedom only: the days come from the page, in its
+// own languages, so the index with every path never reaches the browser.
+import type { FreedomPathText } from '@/lib/freedom';
 import {
   FREEDOM_COPY,
-  FREEDOM_DAYS,
-  FREEDOM_PATH,
-  FREEDOM_SLUGS,
   freedomLang,
-  freedomPathOf,
-  getFreedomPath,
-  kitPicks,
-  type FreedomSlug,
-} from '@/lib/freedom';
-import { faithFor } from '@/lib/freedom/faith';
+  type FreedomLang,
+} from '@/lib/freedom/copy';
+import type { FreedomFaith } from '@/lib/freedom/faith';
+import { kitPicks } from '@/lib/freedom/kit';
+import { FREEDOM_META, freedomHref, freedomKey } from '@/lib/freedom/meta';
 import { FREEDOM_PHOTOS } from '@/lib/freedom/photos';
-import { freedomKey } from '@/lib/freedom/meta';
+import {
+  FREEDOM_DAYS,
+  FREEDOM_SLUGS,
+  type FreedomSlug,
+} from '@/lib/freedom/types';
 import { KeepItFree } from '@/components/ui/KeepItFree';
 import {
   KEEP_IT_FREE,
@@ -58,12 +61,20 @@ const DAYS = Array.from({ length: FREEDOM_DAYS }, (_, i) => i + 1);
  * the 21 days as a map, and when to get more help. English until the visitor has picked
  * Taglish, as on the other pages that share one address.
  */
-export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
+export function FreedomPathView({
+  slug,
+  text,
+}: {
+  slug: FreedomSlug;
+  /** The path in each language this page can show, from freedomPathText. */
+  text: Partial<Record<FreedomLang, FreedomPathText>>;
+}) {
   useLanguageFromLink();
   const lang = usePageLanguage();
   const fl = freedomLang(lang);
   const t = FREEDOM_COPY[fl];
-  const path = getFreedomPath(slug, fl);
+  const own = text[fl] ?? text.en ?? Object.values(text)[0]!;
+  const path = own.path;
   const {
     progress,
     started,
@@ -92,7 +103,9 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
   const isDone = progress.done.includes(day);
   const missionOpen = isDone || (day === next && canDoToday);
   const missionTicked = day in progress.missions;
-  const faith = faithFor(fl, slug, day);
+  const faith: FreedomFaith | undefined = (
+    own.faith as Partial<Record<number, FreedomFaith>>
+  )[day];
   const returning = started && doneCount > 0;
   const totals = [
     countText(path, yesCount(progress)),
@@ -157,7 +170,7 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
     <div className="px-6 pb-16 pt-6 text-[#6E5F47]">
       <div className="mx-auto max-w-[64rem]">
         <Link
-          href={FREEDOM_PATH}
+          href={freedomHref(fl)}
           className="inline-flex min-h-11 items-center gap-2 font-poppins text-sm font-medium hover:underline"
         >
           <ArrowLeft aria-hidden className="h-4 w-4" />
@@ -571,11 +584,11 @@ export function FreedomPathView({ slug }: { slug: FreedomSlug }) {
           </h2>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2">
             {FREEDOM_SLUGS.filter((other) => other !== slug).map((other) => {
-              const otherPath = getFreedomPath(other, fl);
+              const otherPath = FREEDOM_META[fl][other];
               return (
                 <li key={other}>
                   <Link
-                    href={freedomPathOf(other)}
+                    href={freedomHref(fl, other)}
                     className="group flex items-center gap-4 rounded-2xl border border-[#E2DFDA] bg-white p-3 hover:border-[#AEC488]"
                   >
                     <span className="w-28 shrink-0 overflow-hidden rounded-xl">

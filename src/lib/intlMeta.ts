@@ -1051,4 +1051,76 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: '묵상',
     },
   },
+  '/freedom': {
+    fr: {
+      title: 'Liberté : 21 jours contre l’anxiété et plus',
+      description:
+        'Cinq programmes gratuits de 21 jours, quelques minutes par jour : anxiété, ruminations, culpabilité et honte, rancune, porno. Sans compte, sur ton téléphone.',
+      keywords: [
+        'comment gérer l’anxiété',
+        'comment arrêter de ruminer',
+        'comment arrêter le porno',
+        'comment pardonner à quelqu’un',
+        'se libérer de la culpabilité',
+        'exercices TCC',
+        'programme 21 jours santé mentale',
+        'exercices thérapie cognitive et comportementale',
+        'aide psychologique gratuite',
+      ],
+      crumb: 'Liberté',
+    },
+    de: {
+      title: 'Freiheit: 21 Tage gegen Angst, Scham und Pornos',
+      description:
+        'Fünf kostenlose 21-Tage-Programme, ein paar Minuten am Tag: Angst, Grübeln, Schuld und Scham, Groll und Pornos. Ohne Konto, alles bleibt auf deinem Handy.',
+      keywords: [
+        'Grübeln stoppen',
+        'Angst überwinden',
+        'von Pornos loskommen',
+        'Pornosucht überwinden',
+        'Schuldgefühle loswerden',
+        'Scham überwinden',
+        'Groll loslassen',
+        'jemandem vergeben lernen',
+        'KVT Übungen kostenlos',
+        'Selbsthilfe Programm psychische Gesundheit',
+      ],
+      crumb: 'Freiheit',
+    },
+    es: {
+      title: 'Libertad: 21 días contra la ansiedad y más',
+      description:
+        'Cinco programas gratis de 21 días, unos minutos al día: ansiedad, pensar de más, culpa y vergüenza, rencor y porno. Sin cuenta, y todo queda en tu celular.',
+      keywords: [
+        'cómo controlar la ansiedad',
+        'cómo dejar de pensar de más',
+        'cómo dejar de sobrepensar',
+        'cómo dejar de ver porno',
+        'cómo perdonar a alguien',
+        'cómo superar la culpa y la vergüenza',
+        'reto de 21 días salud mental',
+        'ejercicios de terapia cognitivo conductual',
+        'ayuda psicológica gratis',
+      ],
+      crumb: 'Libertad',
+    },
+    ko: {
+      title: '자유: 불안, 수치심, 포르노에서 벗어나는 21일',
+      description:
+        '불안, 생각 과잉, 죄책감과 수치심, 원망, 포르노에서 벗어나는 무료 21일 과정. 하루 몇 분, 계정 없이 휴대폰에만 저장돼요.',
+      keywords: [
+        '불안 극복 방법',
+        '생각 많을 때 멈추는 법',
+        '생각 과잉 고치는 법',
+        '포르노 끊는 법',
+        '야동 끊는 법',
+        '용서하는 방법',
+        '죄책감에서 벗어나는 법',
+        '인지행동치료 혼자 하기',
+        '무료 마음 건강 프로그램',
+        '21일 챌린지',
+      ],
+      crumb: '자유',
+    },
+  },
 };

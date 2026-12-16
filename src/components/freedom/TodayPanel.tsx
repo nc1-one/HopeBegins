@@ -3,12 +3,10 @@
 import { useState, useSyncExternalStore } from 'react';
 import { Check } from 'lucide-react';
 import { secondaryClass } from '@/components/tools/toolStyles';
+import { isIntlLang, LANG_INFO } from '@/lib/i18n';
 import { localDay } from '@/lib/toolNotes';
-import {
-  FREEDOM_COPY,
-  type FreedomLang,
-  type FreedomPath,
-} from '@/lib/freedom';
+import { FREEDOM_COPY, type FreedomLang } from '@/lib/freedom/copy';
+import type { FreedomPath } from '@/lib/freedom/types';
 import {
   daysAgo,
   yesCount,
@@ -91,7 +89,11 @@ export function TodayPanel({
   const t = FREEDOM_COPY[lang];
   const today = useToday();
   const [askYesterday, setAskYesterday] = useState(false);
-  const locale = lang === 'tl' ? 'fil-PH' : 'en-PH';
+  const locale = isIntlLang(lang)
+    ? LANG_INFO[lang].locale
+    : lang === 'tl'
+      ? 'fil-PH'
+      : 'en-PH';
 
   const mark = today ? progress.marks[today] : undefined;
   const yesterday = today ? daysAgo(1, toDate(today)) : '';

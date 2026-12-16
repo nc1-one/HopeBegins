@@ -33,6 +33,7 @@ const UPDATED: Record<string, string> = {
   '/fliptalk': '2026-11-29',
   '/devotions': '2026-11-30',
   // Freedom, the 21-day paths, in English (Taglish on the same address).
+  // French, German, Spanish and Korean follow under /xx (intlCore below).
   [FREEDOM_PATH]: FREEDOM_UPDATED,
   ...Object.fromEntries(
     FREEDOM_SLUGS.map((slug) => [freedomPathOf(slug), FREEDOM_UPDATED])
@@ -110,7 +111,11 @@ export function sitemapEntries(): SitemapEntry[] {
   const intlCore = Object.entries(UPDATED)
     .map(([path, date]) => [path || '/', date] as const)
     .filter(
-      ([path]) => (path === '/' || isIntlPage(path)) && !INTL_THIN.has(path)
+      ([path]) =>
+        (path === '/' ||
+          isIntlPage(path) ||
+          path.startsWith(`${FREEDOM_PATH}/`)) &&
+        !INTL_THIN.has(path)
     )
     .flatMap(([path, date]) =>
       INTL_LANGS.map((lang) =>

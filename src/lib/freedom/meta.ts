@@ -1,4 +1,8 @@
-import type { Lang } from '@/lib/i18n';
+import { isIntlLang, withLocale, type Lang } from '@/lib/i18n';
+import { META_DE } from './de/meta';
+import { META_ES } from './es/meta';
+import { META_FR } from './fr/meta';
+import { META_KO } from './ko/meta';
 import type { FreedomSlug } from './types';
 
 /*
@@ -11,19 +15,20 @@ export const FREEDOM_PATH = '/freedom';
 export const freedomPathOf = (slug: FreedomSlug) => `${FREEDOM_PATH}/${slug}`;
 
 /**
- * A link to Freedom from a page in a language: from a Taglish page it
- * carries ?lang=tl, so the path opens in Taglish (FreedomCards.tsx).
+ * A link to Freedom from a page in a language. French, German, Spanish and
+ * Korean have their own addresses (/fr/freedom/anxiety). English and
+ * Taglish share one, so from a Taglish page the link carries ?lang=tl and
+ * the path opens in Taglish (FreedomCards.tsx).
  */
-export const freedomHref = (lang: Lang, slug?: FreedomSlug) =>
-  `${slug ? freedomPathOf(slug) : FREEDOM_PATH}${lang === 'tl' ? '?lang=tl' : ''}`;
+export function freedomHref(lang: Lang, slug?: FreedomSlug) {
+  const path = slug ? freedomPathOf(slug) : FREEDOM_PATH;
+  if (isIntlLang(lang)) return withLocale(lang, path);
+  return `${path}${lang === 'tl' ? '?lang=tl' : ''}`;
+}
 
 /** A path's name in counts: freedom_guilt_and_shame_day_3. */
 export const freedomKey = (slug: FreedomSlug) =>
   `freedom_${slug.replace(/-/g, '_')}`;
-
-/** Whether the paths exist in a language yet (English and Taglish). */
-export const hasFreedom = (lang: Lang): lang is 'en' | 'tl' =>
-  lang === 'en' || lang === 'tl';
 
 export const isFreedomSlug = (slug: string): slug is FreedomSlug =>
   Object.hasOwn(FREEDOM_META.en, slug);
@@ -37,10 +42,11 @@ export interface FreedomMeta {
   promise: string;
 }
 
-export const FREEDOM_META: Record<
-  'en' | 'tl',
-  Record<FreedomSlug, FreedomMeta>
-> = {
+export const FREEDOM_META: Record<Lang, Record<FreedomSlug, FreedomMeta>> = {
+  fr: META_FR,
+  de: META_DE,
+  es: META_ES,
+  ko: META_KO,
   en: {
     anxiety: {
       name: 'Freedom from anxiety',

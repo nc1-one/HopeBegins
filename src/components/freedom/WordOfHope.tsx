@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/LocalLink';
 import { useEffect, useRef } from 'react';
 import {
   FREEDOM_VERSES,

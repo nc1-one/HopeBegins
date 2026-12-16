@@ -61,10 +61,14 @@ export const KEEP_IT_FREE: PerLang<KeepItFreeCopy> = {
   },
 };
 
-/** Under a Freedom path, once at least one day is done (English and Taglish only). */
-export const KEEP_IT_FREE_FREEDOM: Record<'en' | 'tl', string> = {
+/** Under a Freedom path, once at least one day is done. */
+export const KEEP_IT_FREE_FREEDOM: Record<Lang, string> = {
   en: 'All 21 days are free, for anyone who needs them. If this path is helping you, a gift keeps it free for the next person.',
   tl: 'Libre ang buong 21 araw para sa kahit sinong nangangailangan. Kung nakakatulong sa iyo ang path na ito, makakatulong ang isang gift para libre pa rin ito sa susunod na tao.',
+  fr: 'Les 21 jours sont gratuits pour toute personne qui en a besoin. Si ce programme t’aide, un don le garde gratuit pour la prochaine personne.',
+  de: 'Alle 21 Tage sind kostenlos, für alle, die sie brauchen. Wenn dir dieses Programm hilft, sorgt eine Spende dafür, dass es auch für den nächsten Menschen kostenlos bleibt.',
+  es: 'Los 21 días son gratis para cualquier persona que los necesite. Si este programa te está ayudando, una donación lo mantiene gratis para la próxima persona.',
+  ko: '21일 과정은 필요한 누구에게나 전부 무료예요. 이 과정이 도움이 되고 있다면, 후원으로 다음 사람도 무료로 함께할 수 있어요.',
 };
 
 /** The gift on the Give Hope page, in the reader's language (Taglish gets the English page). */

@@ -5,8 +5,11 @@
  * so it reads as an offer: it closes the day after the mission, and the
  * rest of the path stays plain help for anyone.
  *
- * Every word here is HopeBegins' own except the verses, which come by key
- * from src/lib/blog/verses.ts (WEB and Ang Dating Biblia, read by script).
+ * English and Taglish are here; French, German, Spanish and Korean are in
+ * each language's faith.ts. Every word is HopeBegins' own except the
+ * verses, which come by key from src/lib/blog/verses.ts (read by script:
+ * WEB, Ang Dating Biblia, Louis Segond 1910, Luther 1912, Reina-Valera 1909
+ * and 개역한글).
  * Paraphrases of Scripture stay unquoted. Evangelical stance: grace is a
  * gift through Jesus, who died and rose again; faith goes alongside help,
  * and a struggle is never blamed on weak faith. Needs Hope's review.
@@ -14,6 +17,10 @@
 import type { FreedomVerseKey, VerseKey } from '@/lib/blog/verses';
 
 import type { FreedomLang } from './copy';
+import { FAITH_DE } from './de/faith';
+import { FAITH_ES } from './es/faith';
+import { FAITH_FR } from './fr/faith';
+import { FAITH_KO } from './ko/faith';
 import type { FreedomSlug } from './types';
 
 export const FAITH_DAYS = [7, 14, 21] as const;
@@ -27,7 +34,7 @@ export interface FreedomFaith {
   prayer: string;
 }
 
-type FaithSet = Record<FaithDay, FreedomFaith>;
+export type FaithSet = Record<FaithDay, FreedomFaith>;
 
 const EN: Record<FreedomSlug, FaithSet> = {
   anxiety: {
@@ -357,15 +364,12 @@ const TL: Record<FreedomSlug, FaithSet> = {
 const FAITH: Record<FreedomLang, Record<FreedomSlug, FaithSet>> = {
   en: EN,
   tl: TL,
+  fr: FAITH_FR,
+  de: FAITH_DE,
+  es: FAITH_ES,
+  ko: FAITH_KO,
 };
 
-export const isFaithDay = (day: number): day is FaithDay =>
-  (FAITH_DAYS as readonly number[]).includes(day);
-
-/** The word of hope for a day, if that day closes a week. */
-export const faithFor = (
-  lang: FreedomLang,
-  slug: FreedomSlug,
-  day: number
-): FreedomFaith | undefined =>
-  isFaithDay(day) ? FAITH[lang][slug][day] : undefined;
+/** The three words of hope of one path in one language. */
+export const faithSet = (lang: FreedomLang, slug: FreedomSlug): FaithSet =>
+  FAITH[lang][slug];

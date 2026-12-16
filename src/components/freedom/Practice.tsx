@@ -10,20 +10,56 @@ import {
 } from '@/components/tools/toolStyles';
 import type { Lang } from '@/lib/i18n';
 import { useMarkExercise } from '@/lib/exerciseActivity';
-import {
-  FREEDOM_COPY,
-  freedomLang,
-  kitDay,
-  kitPicks,
-  type FreedomPath,
-  type FreedomTool,
-  type Practice as PracticeType,
-} from '@/lib/freedom';
+// The light parts of Freedom only: the index carries every path's days.
+import { FREEDOM_COPY, freedomLang } from '@/lib/freedom/copy';
+import { kitDay, kitPicks } from '@/lib/freedom/kit';
+import type {
+  FreedomPath,
+  FreedomTool,
+  Practice as PracticeType,
+} from '@/lib/freedom/types';
 
 /** A guided tool, or the urge wave with their own swap list. */
 
-/** A prompt that already says how to answer: tap, pick, piliin. */
-const SAYS_HOW = /\b(i-)?tap\b|\bpick\b|\bpiliin\b|\bpumili\b/i;
+/**
+ * Words that, in a prompt, already say how to answer (tap, pick, piliin,
+ * touche, tippe, toca, 눌러): then the page adds no hint of its own.
+ * Korean words match inside a word, since their endings change.
+ */
+const SAYS_HOW_WORDS = [
+  'tap',
+  'i-tap',
+  'pick',
+  'piliin',
+  'pumili',
+  'touche',
+  'choisis',
+  'coche',
+  'sélectionne',
+  'tippe',
+  'tipp',
+  'wähl',
+  'wähle',
+  'such dir',
+  'antippen',
+  'toca',
+  'tócalo',
+  'tócala',
+  'elige',
+  'escoge',
+  'marca',
+  '눌러',
+  '누르',
+  '골라',
+  '고르',
+];
+const HANGUL = /[\uac00-\ud7af]/;
+const saysHow = (prompt: string) =>
+  SAYS_HOW_WORDS.some((word) =>
+    HANGUL.test(word)
+      ? prompt.includes(word)
+      : new RegExp(`(?<![\\p{L}-])${word}(?!\\p{L})`, 'iu').test(prompt)
+  );
 
 export function FreedomToolPanel({
   tool,
@@ -131,7 +167,7 @@ export function Practice({
         <p className="leading-relaxed">{practice.prompt}</p>
         {/* Most prompts already say "Tap all that fit"; one with answers
             asks for one thing. */}
-        {!practice.replies && !SAYS_HOW.test(practice.prompt) && (
+        {!practice.replies && !saysHow(practice.prompt) && (
           <p className="mt-1 text-sm text-[#8A7D68]">{t.pickHint}</p>
         )}
         <div className="mt-3 flex flex-wrap gap-2">
@@ -168,7 +204,7 @@ export function Practice({
     return (
       <div>
         <p className="leading-relaxed">{practice.prompt}</p>
-        {!SAYS_HOW.test(practice.prompt) && (
+        {!saysHow(practice.prompt) && (
           <p className="mt-1 text-sm text-[#8A7D68]">{t.tryHint}</p>
         )}
         <ul className="mt-3 space-y-2">
