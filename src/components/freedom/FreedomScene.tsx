@@ -6,10 +6,13 @@ import type { FreedomSlug } from '@/lib/freedom/types';
 /**
  * Each path's picture, filling in as days are done, never going back:
  * the porn path climbs a mountain trail to the summit, the anxiety path
- * sails a bangka from choppy water to a calm island, and the overthinking
- * path untangles a string until the kite flies. Drawn flat in the site's
- * colours, with a sun that rises as the days add up. A newly done day
- * eases into place; with reduced motion it simply appears.
+ * sails a bangka from choppy water to a calm island, the overthinking
+ * path untangles a string until the kite flies, the unforgiveness path
+ * sets down a stone a day on the way to a shady tree, and the guilt and
+ * shame path lifts its head as the cloud clears and a plant grows a leaf
+ * a day. Drawn flat in the site's colours, with a sun that rises as the
+ * days add up. A newly done day eases into place; with reduced motion it
+ * simply appears.
  */
 
 const BROWN = '#6E5F47';
@@ -339,6 +342,210 @@ function Kite({ v }: { v: number }) {
   );
 }
 
+/** A walker, leaning under a sack that empties as the days add up. */
+function Walker({ x, y, p }: { x: number; y: number; p: number }) {
+  const lean = lerp(5, 0, p);
+  const sack = lerp(11, 0, p);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {sack > 1 && (
+        <>
+          <circle cx={lean - 8} cy={-21} r={sack} fill={MUTED} />
+          <line
+            x1={lean - 8}
+            y1={-21 - sack * 0.6}
+            x2={lean}
+            y2={-25}
+            stroke={BROWN}
+            strokeWidth="1.5"
+          />
+        </>
+      )}
+      <path
+        d={`M-4 0 L0 -12 L4 0 M0 -12 L${lean} -26`}
+        stroke={BROWN}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <circle cx={lean * 1.3} cy={-32} r="5" fill={BROWN} />
+    </g>
+  );
+}
+
+const ROAD: [number, number][] = [
+  [26, 204],
+  [110, 199],
+  [190, 191],
+  [272, 180],
+];
+
+function Stones({ v, compact }: { v: number; compact: boolean }) {
+  const p = v / 21;
+  const road = along(ROAD, 21);
+  const done = Math.floor(v + 0.001);
+  const [wx, wy] = road.at(p);
+  const crown = lerp(14, 30, p);
+  return (
+    <>
+      <Sky p={p} />
+      <path
+        d={`M0 194 Q120 182 240 190 T${W} 178 L${W} ${H} L0 ${H} Z`}
+        fill={LEAF_LIGHT}
+      />
+      <path
+        d="M0 210 Q140 202 260 210 T360 204 L360 220 L0 220 Z"
+        fill={SAGE}
+        opacity="0.5"
+      />
+      <polyline
+        points={ROAD.map(([x, y]) => `${x},${y}`).join(' ')}
+        fill="none"
+        stroke={MUTED}
+        strokeWidth="2"
+        strokeDasharray="1 6"
+        strokeLinecap="round"
+      />
+      <line
+        x1="300"
+        y1="182"
+        x2="300"
+        y2="132"
+        stroke={BROWN}
+        strokeWidth="4"
+      />
+      <circle cx="300" cy={150 - crown * 0.6} r={crown} fill={SAGE} />
+      <circle
+        cx={300 + crown * 0.45}
+        cy={150 - crown * 0.9}
+        r={crown * 0.55}
+        fill={SAGE_DARK}
+        opacity="0.5"
+      />
+      {done >= 21 &&
+        [
+          [-16, -22],
+          [10, -34],
+          [18, -12],
+          [-6, -40],
+        ].map(([dx, dy]) => (
+          <circle
+            key={`${dx}${dy}`}
+            cx={300 + dx}
+            cy={150 - crown * 0.6 + dy * 0.6}
+            r="3"
+            fill={SUN}
+          />
+        ))}
+      {!compact &&
+        road.marks.map(([x, y], i) =>
+          i < done ? (
+            <ellipse key={i} cx={x} cy={y + 7} rx="4.5" ry="3" fill={MUTED} />
+          ) : (
+            <circle key={i} cx={x} cy={y + 7} r="1.5" fill="#D8D2C4" />
+          )
+        )}
+      <Walker x={wx} y={wy} p={p} />
+    </>
+  );
+}
+
+function Lift({ v }: { v: number }) {
+  const p = v / 21;
+  const done = Math.floor(v + 0.001);
+  const cloudX = lerp(132, 46, p);
+  const cloudY = lerp(86, 40, p);
+  const cloud = lerp(1, 0.5, p);
+  const rain = clamp(1 - p * 1.6);
+  const shoulder: [number, number] = [lerp(3, 0, p), lerp(-29, -33, p)];
+  const head: [number, number] = [lerp(9, 0, p), lerp(-31, -41, p)];
+  const arm = lerp(2, 9, p);
+  const stem = (n: number) => 8 + 84 * (n / 21);
+  return (
+    <>
+      <Sky p={p} />
+      <path
+        d={`M0 196 Q100 188 200 194 T${W} 190 L${W} ${H} L0 ${H} Z`}
+        fill={LEAF_LIGHT}
+      />
+      <g
+        transform={`translate(${cloudX} ${cloudY}) scale(${cloud})`}
+        opacity={lerp(1, 0.45, p)}
+      >
+        {rain > 0 &&
+          [-24, -12, 0, 12, 24].map((x) => (
+            <line
+              key={x}
+              x1={x}
+              y1="14"
+              x2={x - 5}
+              y2="40"
+              stroke={SEA}
+              strokeWidth="2"
+              strokeLinecap="round"
+              opacity={rain}
+            />
+          ))}
+        <ellipse cx="0" cy="0" rx="40" ry="16" fill="#D9D4CA" />
+        <ellipse cx="-14" cy="-10" rx="18" ry="14" fill="#D9D4CA" />
+        <ellipse cx="12" cy="-12" rx="20" ry="16" fill="#D9D4CA" />
+      </g>
+      <g transform="translate(132 196)">
+        <path
+          d={`M-4 0 L0 -14 L4 0 M0 -14 L${shoulder[0]} ${shoulder[1]} M${shoulder[0]} ${shoulder[1] + 3} L${-arm} -16 M${shoulder[0]} ${shoulder[1] + 3} L${arm + shoulder[0]} -16`}
+          stroke={BROWN}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <circle cx={head[0]} cy={head[1]} r="5.5" fill={BROWN} />
+      </g>
+      <g transform="translate(232 196)">
+        <line
+          x1="0"
+          y1="0"
+          x2="0"
+          y2={-stem(v)}
+          stroke={SAGE_DARK}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        {Array.from({ length: Math.min(done, 21) }, (_, i) => {
+          const side = i % 2 ? 1 : -1;
+          const y = -stem(i + 1) + 6;
+          return (
+            <ellipse
+              key={i}
+              cx={side * 6}
+              cy={y}
+              rx="6"
+              ry="2.6"
+              fill={i % 3 ? SAGE : SAGE_DARK}
+              transform={`rotate(${side * -32} ${side * 6} ${y})`}
+            />
+          );
+        })}
+        {done >= 21 && (
+          <g transform={`translate(0 ${-stem(21) - 4})`}>
+            {[0, 72, 144, 216, 288].map((angle) => (
+              <ellipse
+                key={angle}
+                cx="0"
+                cy="-6"
+                rx="3.5"
+                ry="6"
+                fill={SUN}
+                transform={`rotate(${angle})`}
+              />
+            ))}
+            <circle r="3" fill={BROWN} />
+          </g>
+        )}
+      </g>
+    </>
+  );
+}
+
 export function FreedomScene({
   slug,
   done,
@@ -368,6 +575,10 @@ export function FreedomScene({
         <Climb v={v} compact={compact} />
       ) : slug === 'anxiety' ? (
         <Water v={v} compact={compact} />
+      ) : slug === 'unforgiveness' ? (
+        <Stones v={v} compact={compact} />
+      ) : slug === 'guilt-and-shame' ? (
+        <Lift v={v} />
       ) : (
         <Kite v={v} />
       )}

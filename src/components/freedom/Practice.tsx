@@ -65,7 +65,7 @@ export function Practice({
   lang,
   picks,
   allPicks,
-  wins,
+  totals,
   onPicks,
   onGoTo,
 }: {
@@ -74,7 +74,8 @@ export function Practice({
   lang: Lang;
   picks: number[];
   allPicks: Record<number, number[]>;
-  wins: number;
+  /** "12 porn-free days", "5 missions done": for the plan. */
+  totals: string[];
   onPicks: (picks: number[]) => void;
   onGoTo: (day: number) => void;
 }) {
@@ -232,7 +233,18 @@ export function Practice({
             <dt className="font-poppins text-sm font-semibold uppercase tracking-wide text-[#8A7D68]">
               {t.plan.wins}
             </dt>
-            <dd className="mt-1 font-playfair text-3xl tabular-nums">{wins}</dd>
+            <dd className="mt-1">
+              <ul className="space-y-0.5">
+                {totals.map((line) => (
+                  <li
+                    key={line}
+                    className="font-playfair text-2xl tracking-[-0.02em] tabular-nums"
+                  >
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
         </dl>
       </div>

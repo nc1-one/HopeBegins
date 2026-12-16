@@ -155,7 +155,7 @@ const toolsMenu: Partial<
     all: { label: 'All tools', note: 'Quick help for a hard moment' },
     freedom: {
       label: 'Freedom',
-      note: '21 days for anxiety, overthinking or porn',
+      note: 'Five 21-day paths, a few minutes a day',
     },
   },
   tl: {
@@ -165,7 +165,7 @@ const toolsMenu: Partial<
     },
     freedom: {
       label: 'Freedom',
-      note: '21 araw para sa anxiety, overthinking o porn',
+      note: 'Limang 21-araw na path, ilang minuto kada araw',
     },
   },
 };

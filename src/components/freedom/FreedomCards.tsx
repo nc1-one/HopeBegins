@@ -18,6 +18,7 @@ import {
 import { nextDay, useFreedomProgress } from '@/lib/freedom/progress';
 import { analyticsService } from '@/services/analyticsService';
 import { FreedomScene } from './FreedomScene';
+import { freedomCellClass } from './grid';
 
 /** One path as a card: its picture as it stands, its name, where they are. */
 export function FreedomCard({
@@ -43,7 +44,9 @@ export function FreedomCard({
     <Link
       href={freedomHref(fl, slug)}
       onClick={() =>
-        analyticsService.recordClick(`freedom_card_${from}_${slug}`)
+        analyticsService.recordClick(
+          `freedom_card_${from}_${slug.replace(/-/g, '_')}`
+        )
       }
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#E2DFDA] bg-white text-[#6E5F47] transition-colors hover:border-[#AEC488] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
     >
@@ -78,7 +81,7 @@ export function useLanguageFromLink() {
   }, []);
 }
 
-/** The /freedom page: the three paths, then how the days work. */
+/** The /freedom page: the paths, then how the days work. */
 export function FreedomHub() {
   useLanguageFromLink();
   const lang = usePageLanguage();
@@ -93,9 +96,9 @@ export function FreedomHub() {
         <p className="mt-5 max-w-2xl text-xl leading-relaxed">{t.hub.lead}</p>
 
         <h2 className="sr-only">{t.hub.pick}</h2>
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
-          {FREEDOM_SLUGS.map((slug) => (
-            <li key={slug}>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {FREEDOM_SLUGS.map((slug, index) => (
+            <li key={slug} className={freedomCellClass(index)}>
               <FreedomCard slug={slug} lang={fl} from="hub" />
             </li>
           ))}
@@ -183,7 +186,9 @@ function FreedomInviteCard({
     <Link
       href={freedomHref(lang, slug)}
       onClick={() =>
-        analyticsService.recordClick(`freedom_invite_${from}_${slug}`)
+        analyticsService.recordClick(
+          `freedom_invite_${from}_${slug.replace(/-/g, '_')}`
+        )
       }
       className={`group grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-[#DFE7CF] bg-white p-3 text-[#6E5F47] transition-colors hover:border-[#AEC488] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50 sm:grid-cols-[9rem_minmax(0,1fr)] ${className}`}
     >

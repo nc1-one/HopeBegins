@@ -4,9 +4,9 @@ import { pageMetadata } from '@/lib/pageMetadata';
 import { FreedomHub } from '@/components/freedom/FreedomCards';
 import { FREEDOM_PATH } from '@/lib/freedom';
 
-const TITLE = 'Freedom: 21-day paths from anxiety, overthinking and porn';
+const TITLE = 'Freedom: 21-day paths from anxiety, shame, porn and more';
 const DESCRIPTION =
-  'Three free 21-day paths, a few minutes a day: freedom from anxiety, overthinking and porn. Tap-first CBT steps, no account, and it stays on your phone.';
+  'Five free 21-day paths, a few minutes a day: anxiety, overthinking, guilt and shame, unforgiveness and porn. No account, and it stays on your phone.';
 
 export const metadata = pageMetadata(FREEDOM_PATH, TITLE, DESCRIPTION, {
   image: {
@@ -18,6 +18,8 @@ export const metadata = pageMetadata(FREEDOM_PATH, TITLE, DESCRIPTION, {
     'how to stop overthinking',
     'how to overcome anxiety',
     'how to stop watching porn',
+    'how to forgive someone',
+    'how to let go of guilt and shame',
     'CBT self help',
     'free mental health program',
   ],

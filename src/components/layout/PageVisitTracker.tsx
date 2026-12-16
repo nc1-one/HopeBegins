@@ -6,7 +6,7 @@ import { feelingPaths } from '@/lib/pagePaths';
 import { BLOG_PATH, storySlugAt } from '@/lib/blog/meta';
 import { englishPathOf } from '@/lib/intlRoutes';
 import { analyticsService } from '@/services/analyticsService';
-import { FREEDOM_PATH, freedomPathOf } from '@/lib/freedom/meta';
+import { FREEDOM_PATH, freedomKey, freedomPathOf } from '@/lib/freedom/meta';
 import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 
 // Pages whose visits show on the admin dashboard, by the name they are
@@ -25,10 +25,10 @@ const TRACKED: Record<string, string> = {
   '/laro-muna': 'laro_muna',
   '/fliptalk': 'fliptalk',
   '/devotions': 'devotions',
-  // Freedom and its three paths: freedom, freedom_anxiety and so on.
+  // Freedom and its paths: freedom, freedom_anxiety and so on.
   [FREEDOM_PATH]: 'freedom',
   ...Object.fromEntries(
-    FREEDOM_SLUGS.map((slug) => [freedomPathOf(slug), `freedom_${slug}`])
+    FREEDOM_SLUGS.map((slug) => [freedomPathOf(slug), freedomKey(slug)])
   ),
   '/tools': 'tools',
   '/check-in': 'check_in',

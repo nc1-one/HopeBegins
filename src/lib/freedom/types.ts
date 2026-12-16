@@ -1,15 +1,27 @@
 /**
  * Freedom: 21-day paths away from something that has been running the
- * show, a few minutes a day. Each day is a short idea, one practice done by
- * tapping, and a line to take into the day. Progress stays on the phone
- * and counts days done, never days in a row, so a missed day or a slip
- * never sends anyone back to the start.
+ * show, a few minutes a day. Each day is a scene from one person's story,
+ * a short idea, one practice done by tapping, one mission for the day, and
+ * a line to take into it. A daily check-in ("I'm porn-free today") marks
+ * the calendar. Progress stays on the phone and counts what was done,
+ * never days in a row, so a missed day or a slip never takes anything away.
  */
 
-export type FreedomSlug = 'anxiety' | 'overthinking' | 'porn';
+export type FreedomSlug =
+  | 'anxiety'
+  | 'overthinking'
+  | 'guilt-and-shame'
+  | 'unforgiveness'
+  | 'porn';
 
 /** Hub order: the widest need first. */
-export const FREEDOM_SLUGS: FreedomSlug[] = ['anxiety', 'overthinking', 'porn'];
+export const FREEDOM_SLUGS: FreedomSlug[] = [
+  'anxiety',
+  'overthinking',
+  'guilt-and-shame',
+  'unforgiveness',
+  'porn',
+];
 
 export const FREEDOM_DAYS = 21;
 
@@ -22,6 +34,7 @@ export type FreedomTool =
   | 'unhook'
   | 'thought-check'
   | 'worry-note'
+  | 'message'
   | 'urge';
 
 /** What a day asks them to do, always by tapping first. */
@@ -47,9 +60,16 @@ export type Practice =
 
 export interface FreedomDay {
   title: string;
-  /** One or two short paragraphs. */
+  /**
+   * Today's scene in the hero's story, 40 to 80 words, present tense: what
+   * happens to them, and how they use today's idea or mission.
+   */
+  story: string;
+  /** The one idea for today, plain and practical: 1 or 2 short paragraphs. */
   idea: string[];
   practice: Practice;
+  /** One concrete thing to do today, off the phone, starting with a verb. */
+  mission: string;
   /** One sentence to take into the day. */
   carry: string;
 }
@@ -67,6 +87,25 @@ export interface FreedomPath {
   keywords: string[];
   /** Two short paragraphs at the top of the path page. */
   intro: string[];
+  /**
+   * The person whose 21 days the story follows. Made up from what many
+   * people go through; the page says so.
+   */
+  hero: { name: string; intro: string };
+  /**
+   * The daily check-in, any day: "Porn-free today?". Each yes marks the
+   * calendar and adds to a total that never goes down; a hard day is
+   * kept on the phone only, and answered kindly.
+   */
+  marker: {
+    ask: string;
+    yes: string;
+    hard: string;
+    yesReply: string;
+    hardReply: string;
+    /** '{n} porn-free day' and '{n} porn-free days'. */
+    count: { one: string; many: string };
+  };
   /** The button for a hard moment, any day. */
   sos: { label: string; note: string; tool: FreedomTool };
   /** Each use of the SOS button is a win: '{n} urges ridden out'. */

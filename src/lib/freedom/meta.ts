@@ -17,12 +17,16 @@ export const freedomPathOf = (slug: FreedomSlug) => `${FREEDOM_PATH}/${slug}`;
 export const freedomHref = (lang: Lang, slug?: FreedomSlug) =>
   `${slug ? freedomPathOf(slug) : FREEDOM_PATH}${lang === 'tl' ? '?lang=tl' : ''}`;
 
+/** A path's name in counts: freedom_guilt_and_shame_day_3. */
+export const freedomKey = (slug: FreedomSlug) =>
+  `freedom_${slug.replace(/-/g, '_')}`;
+
 /** Whether the paths exist in a language yet (English and Taglish). */
 export const hasFreedom = (lang: Lang): lang is 'en' | 'tl' =>
   lang === 'en' || lang === 'tl';
 
 export const isFreedomSlug = (slug: string): slug is FreedomSlug =>
-  slug === 'anxiety' || slug === 'overthinking' || slug === 'porn';
+  Object.hasOwn(FREEDOM_META.en, slug);
 
 export interface FreedomMeta {
   /** "Freedom from anxiety": the page heading and card title. */
@@ -50,6 +54,18 @@ export const FREEDOM_META: Record<
       promise:
         'Step out of the loops in your head, a few minutes a day for 21 days.',
     },
+    'guilt-and-shame': {
+      name: 'Freedom from guilt and shame',
+      short: 'Guilt and shame',
+      promise:
+        "Own what's yours, make right what you can, and stop treating yourself as a verdict.",
+    },
+    unforgiveness: {
+      name: 'Freedom from unforgiveness',
+      short: 'Unforgiveness',
+      promise:
+        'Set down an old hurt for your own peace, at your pace, with boundaries that keep you safe.',
+    },
     porn: {
       name: 'Freedom from porn',
       short: 'Porn',
@@ -69,6 +85,18 @@ export const FREEDOM_META: Record<
       short: 'Overthinking',
       promise:
         'Lumabas sa mga loop sa isip mo, ilang minuto lang kada araw sa loob ng 21 araw.',
+    },
+    'guilt-and-shame': {
+      name: 'Lumaya sa guilt at hiya',
+      short: 'Guilt at hiya',
+      promise:
+        'Panindigan ang sa iyo, ayusin ang kaya mo, at tigilan ang paghatol sa sarili.',
+    },
+    unforgiveness: {
+      name: 'Lumaya sa sama ng loob',
+      short: 'Sama ng loob',
+      promise:
+        'Bitawan ang lumang sakit para sa sarili mong kapayapaan, sa sarili mong bilis.',
     },
     porn: {
       name: 'Lumaya sa porn',

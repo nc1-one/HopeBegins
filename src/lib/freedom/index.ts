@@ -1,10 +1,14 @@
 import type { Lang } from '@/lib/i18n';
 import { ANXIETY_EN } from './en/anxiety';
+import { GUILT_AND_SHAME_EN } from './en/guilt-and-shame';
 import { OVERTHINKING_EN } from './en/overthinking';
 import { PORN_EN } from './en/porn';
+import { UNFORGIVENESS_EN } from './en/unforgiveness';
 import { ANXIETY_TL } from './tl/anxiety';
+import { GUILT_AND_SHAME_TL } from './tl/guilt-and-shame';
 import { OVERTHINKING_TL } from './tl/overthinking';
 import { PORN_TL } from './tl/porn';
+import { UNFORGIVENESS_TL } from './tl/unforgiveness';
 import { freedomLang, type FreedomLang } from './copy';
 import { FREEDOM_META } from './meta';
 import type { FreedomPath, FreedomPathContent, FreedomSlug } from './types';
@@ -24,8 +28,20 @@ const PATHS: Record<
   FreedomLang,
   Partial<Record<FreedomSlug, FreedomPathContent>>
 > = {
-  en: { anxiety: ANXIETY_EN, overthinking: OVERTHINKING_EN, porn: PORN_EN },
-  tl: { anxiety: ANXIETY_TL, overthinking: OVERTHINKING_TL, porn: PORN_TL },
+  en: {
+    anxiety: ANXIETY_EN,
+    overthinking: OVERTHINKING_EN,
+    'guilt-and-shame': GUILT_AND_SHAME_EN,
+    unforgiveness: UNFORGIVENESS_EN,
+    porn: PORN_EN,
+  },
+  tl: {
+    anxiety: ANXIETY_TL,
+    overthinking: OVERTHINKING_TL,
+    'guilt-and-shame': GUILT_AND_SHAME_TL,
+    unforgiveness: UNFORGIVENESS_TL,
+    porn: PORN_TL,
+  },
 };
 
 /** A path in a language, with its name and line from the shared list. */

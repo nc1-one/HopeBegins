@@ -7,6 +7,7 @@ import { photo, photoTurn } from '@/lib/photos';
 import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { FOUNDERS_PATH, FOUNDERS_PHOTO, foundersAlt } from '@/lib/founders';
 import { FreedomInvite } from '@/components/freedom/FreedomCards';
+import { freedomCellClass } from '@/components/freedom/grid';
 import { hasFreedom } from '@/lib/freedom/meta';
 import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 
@@ -765,11 +766,11 @@ const rowArrowClass =
 const FREEDOM_HOME: Record<'en' | 'tl', { title: string; lead: string }> = {
   en: {
     title: 'Freedom, a few minutes a day',
-    lead: 'Three 21-day paths, for anxiety, overthinking or porn. One short step a day, saved on your phone. A missed day or a slip never sends you back to the start.',
+    lead: 'Five 21-day paths: anxiety, overthinking, guilt and shame, unforgiveness, and porn. A story, one small step and a check-in each day, saved on your phone. A missed day or a slip never sends you back to the start.',
   },
   tl: {
     title: 'Freedom, ilang minuto bawat araw',
-    lead: 'Tatlong 21-araw na path para sa anxiety, overthinking o porn. Isang maikling hakbang bawat araw, naka-save sa phone mo. Walang balik sa simula kapag may na-miss na araw o nadulas ka.',
+    lead: 'Limang 21-araw na path: anxiety, overthinking, guilt at hiya, sama ng loob, at porn. Isang kuwento, isang maliit na hakbang at check-in bawat araw, naka-save sa phone mo. Walang balik sa simula kapag may na-miss na araw o nadulas ka.',
   },
 };
 
@@ -916,9 +917,9 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
                 {FREEDOM_HOME[lang].lead}
               </p>
             </div>
-            <ul className="hb-scroll-in mt-8 grid gap-3 md:mt-10 lg:grid-cols-3">
-              {FREEDOM_SLUGS.map((slug) => (
-                <li key={slug}>
+            <ul className="hb-scroll-in mt-8 grid gap-3 sm:grid-cols-2 md:mt-10 lg:grid-cols-6">
+              {FREEDOM_SLUGS.map((slug, index) => (
+                <li key={slug} className={freedomCellClass(index)}>
                   <FreedomInvite
                     slug={slug}
                     lang={lang}

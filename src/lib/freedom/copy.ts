@@ -53,6 +53,46 @@ export interface FreedomCopy {
     eyebrow: string;
     cta: string;
   };
+  /** "Migo's story". */
+  story: (name: string) => string;
+  meet: (name: string) => string;
+  madeUp: (name: string) => string;
+  mission: string;
+  missionHint: string;
+  missionTick: string;
+  missionDone: string;
+  missionAhead: string;
+  /** The word of hope that closes days 7, 14 and 21 (see faith.ts). */
+  faith: {
+    title: string;
+    prayer: string;
+    ask: string;
+    askLink: string;
+  };
+  missionsDone: (count: number) => string;
+  tomorrow: (title: string) => string;
+  todayPanel: {
+    title: string;
+    progress: (count: number) => string;
+    allThree: string;
+    checkIn: string;
+    step: string;
+    openDay: (day: number) => string;
+    dayDone: (day: number) => string;
+    missionFirst: string;
+    afterAll: string;
+  };
+  checkIn: {
+    change: string;
+    forgot: string;
+    yesterday: string;
+    lastDays: string;
+    yes: string;
+    hard: string;
+    none: string;
+    neverResets: string;
+    hardTool: string;
+  };
 }
 
 const MILESTONES_EN = {
@@ -90,25 +130,25 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
   en: {
     hub: {
       title: 'Freedom',
-      lead: '21 days, a few minutes a day. Pick what you want freedom from, and take one small step each day.',
+      lead: "21 days, a few minutes a day. Pick what you want freedom from, follow one person's story, and take one small step each day.",
       pick: 'Pick a path',
       howTitle: 'How the 21 days work',
       how: [
         {
-          title: 'One small step a day',
-          text: 'A short idea, one thing to try, and a line to take into your day. About five minutes.',
+          title: 'A story and a step',
+          text: "Each day: a scene from one person's 21 days, one idea, something to tap, and a mission for later. About five minutes.",
         },
         {
-          title: 'Tap, no typing',
-          text: 'Each day starts with choices you tap. What you pick builds your own plan by day 21.',
+          title: 'Check in every day',
+          text: 'One tap says how today went. Good days add to a total that never goes down.',
         },
         {
           title: 'Miss a day, nothing resets',
-          text: 'We count days done, never days in a row. A missed day waits for you.',
+          text: 'We count what you do, never days in a row. A missed day or a slip waits for you, and your total stays.',
         },
         {
           title: 'It stays on your phone',
-          text: 'No account. What you tap stays on this phone. We only count that a day was done.',
+          text: 'No account. What you tap stays on this phone. We only count that something was done, never what you picked.',
         },
       ],
       privacy: 'No account. What you tap stays on this phone.',
@@ -140,7 +180,7 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
       empty: 'Nothing picked yet. Go back to',
       from: (day) => `day ${day}`,
       keep: 'Take a screenshot to keep your plan, or come back to this day anytime.',
-      wins: 'Hard moments ridden out',
+      wins: 'What you did',
     },
     pickHint: 'Tap as many as fit.',
     pickedSaved: 'Saved on this phone for your plan on day 21.',
@@ -155,29 +195,70 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
       eyebrow: '21 days, a few minutes a day',
       cta: 'See the 21 days',
     },
+    story: (name) => `${name}'s story`,
+    meet: (name) => `Meet ${name}`,
+    madeUp: (name) =>
+      `${name} is made up, from what many people go through. You follow along one day at a time.`,
+    mission: "Today's mission",
+    missionHint: 'Do it later today, then come back and tick it.',
+    missionTick: 'I did it',
+    missionDone: 'Mission done',
+    missionAhead: 'This mission opens on its day.',
+    faith: {
+      title: 'A word of hope',
+      prayer: 'A prayer you can borrow',
+      ask: 'Would you like someone to pray for you?',
+      askLink: 'Send a prayer request',
+    },
+    missionsDone: (count) =>
+      count === 1 ? '1 mission done' : `${count} missions done`,
+    tomorrow: (title) => `Tomorrow: ${title}`,
+    todayPanel: {
+      title: 'Today',
+      progress: (count) => `${count} of 3 done today`,
+      allThree: 'All three done today. See you tomorrow.',
+      checkIn: 'Check in',
+      step: "Today's step",
+      openDay: (day) => `Open day ${day}`,
+      dayDone: (day) => `Day ${day} done`,
+      missionFirst: "Do today's step to get your mission.",
+      afterAll:
+        'All 21 days are done. Keep checking in, and reread your plan on day 21 when you need it.',
+    },
+    checkIn: {
+      change: 'You can change it anytime today.',
+      forgot: 'Forgot to check in yesterday?',
+      yesterday: 'Yesterday',
+      lastDays: 'The last 14 days',
+      yes: 'Yes',
+      hard: 'Hard day',
+      none: 'No check-in',
+      neverResets: 'This total never goes down.',
+      hardTool: 'Use it now',
+    },
   },
   tl: {
     hub: {
       title: 'Freedom',
-      lead: '21 araw, ilang minuto lang kada araw. Piliin kung saan mo gustong lumaya, at gumawa ng isang maliit na hakbang bawat araw.',
+      lead: '21 araw, ilang minuto lang kada araw. Piliin kung saan mo gustong lumaya, sabayan ang kuwento ng isang tao, at gumawa ng isang maliit na hakbang bawat araw.',
       pick: 'Pumili ng path',
       howTitle: 'Paano gumagana ang 21 araw',
       how: [
         {
-          title: 'Isang maliit na hakbang kada araw',
-          text: 'Isang maikling idea, isang susubukan, at isang linya na dadalhin mo sa araw mo. Mga limang minuto.',
+          title: 'Kuwento at hakbang',
+          text: 'Bawat araw: isang eksena sa 21 araw ng isang tao, isang idea, isang ita-tap mo, at isang mission para mamaya. Mga limang minuto.',
         },
         {
-          title: 'Tap lang, walang typing',
-          text: 'Bawat araw, may mga pagpipilian na ita-tap mo. Ang mga pinili mo ang bubuo ng sarili mong plano sa day 21.',
+          title: 'Mag-check in araw-araw',
+          text: 'Isang tap para sabihin kung kumusta ang araw mo. Ang magagandang araw ay nadadagdag sa total na hindi kailanman bababa.',
         },
         {
           title: 'Na-miss ang isang araw? Walang nawawala',
-          text: 'Binibilang namin ang mga araw na natapos, hindi kung sunod-sunod. Naghihintay lang ang araw na na-miss mo.',
+          text: 'Binibilang namin ang nagawa mo, hindi kung sunod-sunod. Naghihintay lang ang araw na na-miss mo, at nandiyan pa rin ang total mo.',
         },
         {
           title: 'Sa phone mo lang',
-          text: 'Walang account. Ang mga ta-tap mo ay nasa phone na ito lang. Ang binibilang lang namin ay may natapos na araw.',
+          text: 'Walang account. Ang mga ta-tap mo ay nasa phone na ito lang. Binibilang lang namin na may nagawa, hindi kung ano ang pinili mo.',
         },
       ],
       privacy: 'Walang account. Nasa phone na ito lang ang mga ta-tap mo.',
@@ -210,7 +291,7 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
       empty: 'Wala pang napili. Balikan ang',
       from: (day) => `day ${day}`,
       keep: 'Mag-screenshot para itago ang plano mo, o balikan ang araw na ito kahit kailan.',
-      wins: 'Mga mabigat na sandaling nalampasan',
+      wins: 'Ang mga nagawa mo',
     },
     pickHint: 'I-tap lahat ng tugma.',
     pickedSaved: 'Naka-save sa phone na ito para sa plano mo sa day 21.',
@@ -225,6 +306,46 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
     invite: {
       eyebrow: '21 araw, ilang minuto kada araw',
       cta: 'Tingnan ang 21 araw',
+    },
+    story: (name) => `Kuwento ni ${name}`,
+    meet: (name) => `Kilalanin si ${name}`,
+    madeUp: (name) =>
+      `Gawa-gawa lang si ${name}, mula sa pinagdadaanan ng maraming tao. Sasabayan mo siya araw-araw.`,
+    mission: 'Mission ngayong araw',
+    missionHint: 'Gawin mo mamaya, tapos bumalik dito at i-tick.',
+    missionTick: 'Nagawa ko',
+    missionDone: 'Tapos ang mission',
+    missionAhead: 'Magbubukas ang mission na ito sa araw nito.',
+    faith: {
+      title: 'Salitang may pag-asa',
+      prayer: 'Dasal na puwede mong hiramin',
+      ask: 'Gusto mo bang may magdasal para sa iyo?',
+      askLink: 'Magpadala ng prayer request',
+    },
+    missionsDone: (count) => `${count} mission ang nagawa`,
+    tomorrow: (title) => `Bukas: ${title}`,
+    todayPanel: {
+      title: 'Ngayong araw',
+      progress: (count) => `${count} sa 3 ang tapos ngayon`,
+      allThree: 'Tapos lahat ng tatlo ngayon. Kita tayo bukas.',
+      checkIn: 'Mag-check in',
+      step: 'Hakbang ngayon',
+      openDay: (day) => `Buksan ang day ${day}`,
+      dayDone: (day) => `Tapos ang day ${day}`,
+      missionFirst: 'Tapusin ang hakbang ngayon para makuha ang mission mo.',
+      afterAll:
+        'Tapos na ang 21 araw. Ituloy ang check-in, at balikan ang plano mo sa day 21 kapag kailangan mo.',
+    },
+    checkIn: {
+      change: 'Puwede mo itong palitan ngayong araw.',
+      forgot: 'Nakalimutang mag-check in kahapon?',
+      yesterday: 'Kahapon',
+      lastDays: 'Huling 14 na araw',
+      yes: 'Oo',
+      hard: 'Mabigat na araw',
+      none: 'Walang check-in',
+      neverResets: 'Hindi kailanman bababa ang total na ito.',
+      hardTool: 'Gamitin ngayon',
     },
   },
 };

@@ -1,0 +1,75 @@
+import Link from 'next/link';
+import { VERSE_ATTRIBUTION } from '@/lib/blog/verses';
+import type { FreedomCopy, FreedomLang } from '@/lib/freedom/copy';
+import { faithVerse, type FreedomFaith } from '@/lib/freedom/faith';
+import { analyticsService } from '@/services/analyticsService';
+
+/**
+ * Closes days 7, 14 and 21: a reflection tied to the hero's day, a verse and
+ * a prayer to borrow, then a way to ask a Hope Carrier to pray. It comes
+ * after the mission, so the day's help stands on its own before it.
+ */
+export function WordOfHope({
+  faith,
+  lang,
+  copy,
+  clickName,
+}: {
+  faith: FreedomFaith;
+  lang: FreedomLang;
+  copy: FreedomCopy['faith'];
+  /** Counted when someone opens the prayer request page. */
+  clickName: string;
+}) {
+  const verse = faithVerse(faith.verse, lang);
+  return (
+    <section
+      aria-labelledby="hope-title"
+      className="mt-8 rounded-2xl bg-[#EEF4F3] p-5 md:p-8"
+    >
+      <p className="font-poppins text-sm font-semibold uppercase tracking-wide text-[#4A6964]">
+        {copy.title}
+      </p>
+      <h3
+        id="hope-title"
+        className="mt-1 text-balance font-playfair text-3xl leading-tight tracking-[-0.03em]"
+      >
+        {faith.title}
+      </h3>
+      <div className="mt-4 grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10">
+        <div className="space-y-3">
+          {faith.body.map((paragraph) => (
+            <p key={paragraph} className="text-lg leading-relaxed">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <div>
+          <figure className="border-l-4 border-[#91AFAA] pl-4">
+            <blockquote className="font-playfair text-lg leading-snug md:text-xl">
+              {verse.text}
+            </blockquote>
+            <figcaption className="mt-2 font-poppins text-sm font-semibold text-[#4A6964]">
+              {verse.reference}
+            </figcaption>
+          </figure>
+          <h4 className="mt-6 font-poppins text-sm font-semibold uppercase tracking-wide text-[#4A6964]">
+            {copy.prayer}
+          </h4>
+          <p className="mt-1 italic leading-relaxed">{faith.prayer}</p>
+        </div>
+      </div>
+      <p className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-[#D3E2DF] pt-4">
+        <span>{copy.ask}</span>
+        <Link
+          href="/prayers"
+          onClick={() => analyticsService.recordClick(clickName)}
+          className="font-semibold underline underline-offset-4 hover:decoration-2"
+        >
+          {copy.askLink}
+        </Link>
+      </p>
+      <p className="mt-2 text-xs text-[#5C5244]">{VERSE_ATTRIBUTION[lang]}</p>
+    </section>
+  );
+}
