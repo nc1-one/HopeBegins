@@ -8,7 +8,7 @@ import type { Lang } from '@/lib/i18n';
 import { usePageLanguage } from '@/lib/pageLanguage';
 // The cards show on other pages, so they load the names, never the days.
 import { FREEDOM_COPY, freedomLang } from '@/lib/freedom/copy';
-import { FREEDOM_META, freedomHref, hasFreedom } from '@/lib/freedom/meta';
+import { FREEDOM_META, freedomHref } from '@/lib/freedom/meta';
 import { setLanguage } from '@/lib/languagePreference';
 import {
   FREEDOM_DAYS,
@@ -133,7 +133,7 @@ export function FreedomHub() {
 
 /**
  * A path offered on another page, such as a feeling page: one line, the
- * picture, and a way in. English and Taglish only for now.
+ * picture, and a way in.
  */
 export function FreedomInvite({
   slug,
@@ -152,7 +152,6 @@ export function FreedomInvite({
 }) {
   const readerLang = usePageLanguage();
   const lang = pageLang ?? readerLang;
-  if (!hasFreedom(lang)) return null;
   return (
     <FreedomInviteCard
       slug={slug}
@@ -172,7 +171,7 @@ function FreedomInviteCard({
   className,
 }: {
   slug: FreedomSlug;
-  lang: 'en' | 'tl';
+  lang: Lang;
   from: string;
   inList: boolean;
   className: string;

@@ -20,7 +20,6 @@ import { CrisisSentence } from '@/components/help/Crisis';
 import { FreedomInvite } from '@/components/freedom/FreedomCards';
 import { freedomCellClass } from '@/components/freedom/grid';
 import { FREEDOM_COPY } from '@/lib/freedom/copy';
-import { hasFreedom } from '@/lib/freedom/meta';
 import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 
 /**
@@ -1150,36 +1149,34 @@ export function Toolbox({ lang: pageLang }: { lang?: FeelingLang } = {}) {
           </div>
         </section>
 
-        {/* Freedom, the 21-day paths, in English and Taglish so far. */}
-        {hasFreedom(lang) && (
-          <section
-            aria-labelledby="tools-freedom"
-            className="mt-12 border-t border-[#E2DFDA] pt-8"
+        {/* Freedom, the 21-day paths. */}
+        <section
+          aria-labelledby="tools-freedom"
+          className="mt-12 border-t border-[#E2DFDA] pt-8"
+        >
+          <h2
+            id="tools-freedom"
+            className="font-playfair text-3xl md:text-4xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]"
           >
-            <h2
-              id="tools-freedom"
-              className="font-playfair text-3xl md:text-4xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]"
-            >
-              {FREEDOM_COPY[lang].hub.title}
-            </h2>
-            <p className="mt-3 max-w-2xl leading-relaxed text-[#6E5F47]">
-              {FREEDOM_COPY[lang].hub.lead}
-            </p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-              {FREEDOM_SLUGS.map((slug, index) => (
-                <li key={slug} className={freedomCellClass(index)}>
-                  <FreedomInvite
-                    slug={slug}
-                    lang={lang}
-                    from="tools"
-                    inList
-                    className="h-full"
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+            {FREEDOM_COPY[lang].hub.title}
+          </h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-[#6E5F47]">
+            {FREEDOM_COPY[lang].hub.lead}
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+            {FREEDOM_SLUGS.map((slug, index) => (
+              <li key={slug} className={freedomCellClass(index)}>
+                <FreedomInvite
+                  slug={slug}
+                  lang={lang}
+                  from="tools"
+                  inList
+                  className="h-full"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Hope AI, prayer, Daily Hope and the rest live here too, with
             the other things to do now. */}

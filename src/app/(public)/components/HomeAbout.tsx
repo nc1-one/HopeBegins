@@ -8,7 +8,6 @@ import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { FOUNDERS_PATH, FOUNDERS_PHOTO, foundersAlt } from '@/lib/founders';
 import { FreedomInvite } from '@/components/freedom/FreedomCards';
 import { freedomCellClass } from '@/components/freedom/grid';
-import { hasFreedom } from '@/lib/freedom/meta';
 import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 
 interface Feeling {
@@ -763,7 +762,7 @@ const rowLinkClass =
 const rowArrowClass =
   'h-4 w-4 shrink-0 text-[#B5AC9E] transition-transform group-hover:translate-x-0.5 group-hover:text-[#6E5F47] motion-reduce:transition-none';
 // The Freedom section on the home page, in the two languages it has.
-const FREEDOM_HOME: Record<'en' | 'tl', { title: string; lead: string }> = {
+const FREEDOM_HOME: Record<Lang, { title: string; lead: string }> = {
   en: {
     title: 'Freedom, a few minutes a day',
     lead: 'Five 21-day paths: anxiety, overthinking, guilt and shame, unforgiveness, and porn. About five minutes a day, all on your phone. Miss a day or slip, and you carry on from where you stopped.',
@@ -771,6 +770,22 @@ const FREEDOM_HOME: Record<'en' | 'tl', { title: string; lead: string }> = {
   tl: {
     title: 'Freedom, ilang minuto bawat araw',
     lead: 'Limang 21-araw na path: anxiety, overthinking, guilt at hiya, sama ng loob, at porn. Mga limang minuto kada araw, at nasa phone mo lang ang lahat. Kapag may na-miss kang araw o nag-slip ka, ituloy mo lang kung saan ka huminto.',
+  },
+  fr: {
+    title: 'Liberté, quelques minutes par jour',
+    lead: 'Cinq programmes de 21\u00a0jours\u00a0: l’anxiété, les ruminations, la culpabilité et la honte, la rancune, le porno. Environ cinq minutes par jour, tout sur ton téléphone. Un jour manqué ou un écart, et tu reprends là où tu en étais.',
+  },
+  de: {
+    title: 'Freiheit, ein paar Minuten am Tag',
+    lead: 'Fünf 21-Tage-Programme: Angst, Grübeln, Schuld und Scham, Groll und Pornos. Etwa fünf Minuten am Tag, alles auf deinem Handy. Einen Tag verpasst oder einen Ausrutscher gehabt? Du machst da weiter, wo du aufgehört hast.',
+  },
+  es: {
+    title: 'Libertad, unos minutos al día',
+    lead: 'Cinco programas de 21 días: la ansiedad, pensar de más, la culpa y la vergüenza, el rencor y el porno. Unos cinco minutos al día, todo en tu celular. Si te saltas un día o tienes un tropiezo, sigues desde donde te quedaste.',
+  },
+  ko: {
+    title: '자유, 하루 몇 분이면 돼요',
+    lead: '불안, 생각 과잉, 죄책감과 수치심, 원망, 포르노에서 벗어나는 21일 과정 다섯 가지예요. 하루 5분 정도, 모두 휴대폰 안에서 해요. 하루를 놓치거나 실수해도 멈춘 곳에서 다시 이어 가면 돼요.',
   },
 };
 
@@ -902,37 +917,35 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
         </div>
       </section>
 
-      {/* Freedom: the 21-day paths, in English and Taglish so far. */}
-      {hasFreedom(lang) && (
-        <section
-          aria-labelledby="freedom-title"
-          className="border-t border-[#E2DFDA] px-6 py-14 md:py-20"
-        >
-          <div className="mx-auto max-w-[64rem]">
-            <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-14">
-              <h2 id="freedom-title" className={sectionTitleClass}>
-                {FREEDOM_HOME[lang].title}
-              </h2>
-              <p className="max-w-md text-lg leading-relaxed">
-                {FREEDOM_HOME[lang].lead}
-              </p>
-            </div>
-            <ul className="hb-scroll-in mt-8 grid gap-3 sm:grid-cols-2 md:mt-10 lg:grid-cols-6">
-              {FREEDOM_SLUGS.map((slug, index) => (
-                <li key={slug} className={freedomCellClass(index)}>
-                  <FreedomInvite
-                    slug={slug}
-                    lang={lang}
-                    from="home"
-                    inList
-                    className="h-full"
-                  />
-                </li>
-              ))}
-            </ul>
+      {/* Freedom: the 21-day paths. */}
+      <section
+        aria-labelledby="freedom-title"
+        className="border-t border-[#E2DFDA] px-6 py-14 md:py-20"
+      >
+        <div className="mx-auto max-w-[64rem]">
+          <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-14">
+            <h2 id="freedom-title" className={sectionTitleClass}>
+              {FREEDOM_HOME[lang].title}
+            </h2>
+            <p className="max-w-md text-lg leading-relaxed">
+              {FREEDOM_HOME[lang].lead}
+            </p>
           </div>
-        </section>
-      )}
+          <ul className="hb-scroll-in mt-8 grid gap-3 sm:grid-cols-2 md:mt-10 lg:grid-cols-6">
+            {FREEDOM_SLUGS.map((slug, index) => (
+              <li key={slug} className={freedomCellClass(index)}>
+                <FreedomInvite
+                  slug={slug}
+                  lang={lang}
+                  from="home"
+                  inList
+                  className="h-full"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* Real people's stories, one at a time, and a way to add one. */}
       <HopeStoriesSection lang={lang} className="px-6 py-14 md:py-20" />

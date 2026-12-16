@@ -146,11 +146,51 @@ const storiesMenu: Record<
   },
 };
 
-// In English and Taglish, Tools opens on the tools and on Freedom, the
-// 21-day paths (written in those two languages so far).
-const toolsMenu: Partial<
-  Record<Lang, Record<'all' | 'freedom', Omit<NavSubLink, 'href'>>>
+// Tools opens on the tools and on Freedom, the 21-day paths.
+const toolsMenu: Record<
+  Lang,
+  Record<'all' | 'freedom', Omit<NavSubLink, 'href'>>
 > = {
+  fr: {
+    all: {
+      label: 'Tous les outils',
+      note: 'Une aide rapide pour un moment difficile',
+    },
+    freedom: {
+      label: 'Liberté',
+      note: 'Cinq programmes de 21 jours, quelques minutes par jour',
+    },
+  },
+  de: {
+    all: {
+      label: 'Alle Übungen',
+      note: 'Schnelle Hilfe für einen schweren Moment',
+    },
+    freedom: {
+      label: 'Freiheit',
+      note: 'Fünf 21-Tage-Programme, ein paar Minuten am Tag',
+    },
+  },
+  es: {
+    all: {
+      label: 'Todas las herramientas',
+      note: 'Ayuda rápida para un momento difícil',
+    },
+    freedom: {
+      label: 'Libertad',
+      note: 'Cinco programas de 21 días, unos minutos al día',
+    },
+  },
+  ko: {
+    all: {
+      label: '모든 도구',
+      note: '힘든 순간에 바로 쓰는 도움',
+    },
+    freedom: {
+      label: '자유',
+      note: '21일 과정 다섯 가지, 하루 몇 분',
+    },
+  },
   en: {
     all: { label: 'All tools', note: 'Quick help for a hard moment' },
     freedom: {

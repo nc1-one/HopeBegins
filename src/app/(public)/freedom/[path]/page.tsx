@@ -8,6 +8,7 @@ import {
   FREEDOM_PATH,
   FREEDOM_SLUGS,
   freedomPathOf,
+  freedomPathText,
   getFreedomPath,
   isFreedomSlug,
 } from '@/lib/freedom';
@@ -47,7 +48,7 @@ export default async function FreedomPathPage({ params }: Props) {
         crumb={path.name}
         trail={[{ name: 'Freedom', path: FREEDOM_PATH }]}
       />
-      <FreedomPathView slug={slug} />
+      <FreedomPathView slug={slug} text={freedomPathText(slug, ['en', 'tl'])} />
     </>
   );
 }

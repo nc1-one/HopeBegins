@@ -62,11 +62,11 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
   // Taps count under the English slug, so one page counts as one in every
   // language: next_step_plan_tired-of-everything.
   const english = englishPathOf(path).slice(1);
-  // The 21-day path that goes with this page, in English and Taglish.
+  // The 21-day path that goes with this page, found by its English slug.
   const freedom =
     page.lang === 'en'
       ? FEELING_TO_FREEDOM[page.slug]
-      : page.lang === 'tl' && page.pair
+      : page.pair
         ? FEELING_TO_FREEDOM[page.pair]
         : undefined;
   // A person, prayer or the plan, right after the first tool: the step

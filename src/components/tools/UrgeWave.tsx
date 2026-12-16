@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { FeelingLang } from '@/lib/feelingPages';
+import type { Lang } from '@/lib/i18n';
 import type { ToolSource } from '@/services/analyticsService';
 import { analyticsService } from '@/services/analyticsService';
 import {
@@ -42,7 +43,132 @@ interface Words {
   secondsLeft: (s: number) => string;
 }
 
-const WORDS: Record<'en' | 'tl', Words> = {
+const WORDS: Record<Lang, Words> = {
+  fr: {
+    title: 'Surfer sur la vague',
+    where: 'Où sens-tu l’envie ?',
+    places: [
+      'La poitrine',
+      'Le ventre',
+      'Les mains',
+      'La tête',
+      'Tout le corps',
+      'Difficile à dire',
+    ],
+    strong: 'À quel point est-elle forte en ce moment ?',
+    ride: 'Commencer',
+    cues: [
+      'Inspire lentement, et expire plus longtemps.',
+      'Observe l’envie. Où est-elle ? Quelle taille a-t-elle ? Regarde-la, simplement.',
+      'C’est peut-être maintenant qu’elle est la plus forte. Laisse-la là et continue de respirer.',
+      'Sens-la qui commence à baisser, petit à petit.',
+      'Sens tes pieds sur le sol. Tu as tenu jusqu’au bout de la vague.',
+    ],
+    breatheIn: 'Inspire',
+    breatheOut: 'Expire',
+    passed: 'Elle est passée',
+    stop: 'Arrêter',
+    now: 'Et maintenant, à quel point est-elle forte ?',
+    fell: (before, after) =>
+      `De ${before} à ${after}. La vague retombe, et tu as tenu bon.`,
+    same: 'Toujours forte ? Change de pièce et fais tout de suite une chose de ta liste.',
+    swaps: 'Fais une de ces choses maintenant',
+    done: 'Terminé',
+    close: 'Fermer',
+    secondsLeft: (s) => `Encore ${s} secondes`,
+  },
+  de: {
+    title: 'Die Welle reiten',
+    where: 'Wo spürst du den Drang?',
+    places: [
+      'Brust',
+      'Bauch',
+      'Hände',
+      'Kopf',
+      'Ganzer Körper',
+      'Schwer zu sagen',
+    ],
+    strong: 'Wie stark ist er gerade?',
+    ride: 'Los geht’s',
+    cues: [
+      'Atme langsam ein, und atme länger aus.',
+      'Bemerk den Drang. Wo sitzt er? Wie groß ist er? Schau ihm einfach zu.',
+      'Vielleicht ist er jetzt am stärksten. Lass ihn da sein und atme weiter.',
+      'Spür, wie er nach und nach nachlässt.',
+      'Spür deine Füße auf dem Boden. Du hast die Welle durchgestanden.',
+    ],
+    breatheIn: 'Ein',
+    breatheOut: 'Aus',
+    passed: 'Er ist vorbei',
+    stop: 'Beenden',
+    now: 'Wie stark ist er jetzt?',
+    fell: (before, after) =>
+      `Von ${before} auf ${after}. So ebbt die Welle ab, und du hast sie durchgestanden.`,
+    same: 'Immer noch stark? Geh in einen anderen Raum und mach sofort eine Sache von deiner Liste.',
+    swaps: 'Mach als Nächstes eins davon',
+    done: 'Fertig',
+    close: 'Schließen',
+    secondsLeft: (s) => `Noch ${s} Sekunden`,
+  },
+  es: {
+    title: 'Surfea la ola',
+    where: '¿Dónde sientes las ganas?',
+    places: [
+      'Pecho',
+      'Estómago',
+      'Manos',
+      'Cabeza',
+      'Todo el cuerpo',
+      'No sabría decir',
+    ],
+    strong: '¿Con qué fuerza las sientes ahora mismo?',
+    ride: 'Empezar a surfear la ola',
+    cues: [
+      'Inhala despacio y exhala todavía más despacio.',
+      'Nota las ganas. ¿Dónde están? ¿Qué tan grandes son? Solo obsérvalas.',
+      'Puede que ahora se sientan más fuertes. Déjalas estar ahí y sigue respirando.',
+      'Siente cómo empiezan a bajar, poco a poco.',
+      'Nota tus pies en el piso. Aguantaste hasta que pasó.',
+    ],
+    breatheIn: 'Inhala',
+    breatheOut: 'Exhala',
+    passed: 'Ya pasó',
+    stop: 'Parar',
+    now: '¿Y ahora, con qué fuerza las sientes?',
+    fell: (before, after) =>
+      `De ${before} a ${after}. Así baja la ola, y tú la surfeaste.`,
+    same: '¿Siguen fuertes? Cambia de cuarto y haz ahora mismo una cosa de tu lista.',
+    swaps: 'Haz una de estas ahora',
+    done: 'Listo',
+    close: 'Cerrar',
+    secondsLeft: (s) => `Quedan ${s} segundos`,
+  },
+  ko: {
+    title: '충동의 파도 타기',
+    where: '충동이 어디에서 느껴지나요?',
+    places: ['가슴', '배', '손', '머리', '온몸', '잘 모르겠어요'],
+    strong: '지금 얼마나 강한가요?',
+    ride: '파도 타기 시작',
+    cues: [
+      '천천히 들이마시고, 더 길게 내쉬어요.',
+      '충동을 알아차려 보세요. 어디에 있나요? 얼마나 큰가요? 그냥 지켜보기만 해요.',
+      '지금이 가장 강할 수 있어요. 그대로 두고 계속 숨을 쉬어요.',
+      '조금씩 잦아드는 걸 느껴 보세요.',
+      '바닥에 닿은 발을 느껴 보세요. 파도를 끝까지 탔어요.',
+    ],
+    breatheIn: '들이마셔요',
+    breatheOut: '내쉬어요',
+    passed: '지나갔어요',
+    stop: '그만하기',
+    now: '지금은 얼마나 강한가요?',
+    fell: (before, after) =>
+      `처음엔 ${before}, 지금은 ${after}. 파도가 잦아들었고, 끝까지 잘 탔어요.`,
+    same: '아직 강한가요? 다른 방으로 옮기고, 목록에 있는 일 하나를 지금 바로 해 보세요.',
+    swaps: '이어서 이 중 하나를 해 보세요',
+    done: '완료',
+    close: '닫기',
+    secondsLeft: (s) => `${s}초 남았어요`,
+  },
   en: {
     title: 'Ride the wave',
     where: 'Where do you feel the urge?',
@@ -104,7 +230,31 @@ const WORDS: Record<'en' | 'tl', Words> = {
   },
 };
 
-const FALLBACK_SWAPS: Record<'en' | 'tl', string[]> = {
+const FALLBACK_SWAPS: Record<Lang, string[]> = {
+  fr: [
+    'Aller marcher',
+    'Me passer de l’eau froide sur le visage',
+    'Écrire à quelqu’un',
+    'Quitter la pièce',
+  ],
+  de: [
+    'Spazieren gehen',
+    'Mir kaltes Wasser ins Gesicht spritzen',
+    'Jemandem schreiben',
+    'Den Raum verlassen',
+  ],
+  es: [
+    'Salir a caminar',
+    'Echarme agua fría en la cara',
+    'Escribirle a alguien',
+    'Salir del cuarto',
+  ],
+  ko: [
+    '산책하기',
+    '찬물로 세수하기',
+    '누군가에게 메시지 보내기',
+    '방에서 나가기',
+  ],
   en: [
     'Go for a walk',
     'Splash cold water on my face',
@@ -176,7 +326,7 @@ export function UrgeWave({
   /** Their own swap list, from the path's picks. */
   swaps?: string[];
 }) {
-  const w = WORDS[lang === 'tl' ? 'tl' : 'en'];
+  const w = WORDS[lang];
   const [stage, setStage] = useState<'notice' | 'ride' | 'after' | 'done'>(
     'notice'
   );
@@ -217,9 +367,7 @@ export function UrgeWave({
     w.cues[Math.min(w.cues.length - 1, Math.floor(t * w.cues.length))];
   // Breathe in for 4 seconds, out for 6.
   const breathingIn = elapsed % 10 < 4;
-  const list = swaps?.length
-    ? swaps
-    : FALLBACK_SWAPS[lang === 'tl' ? 'tl' : 'en'];
+  const list = swaps?.length ? swaps : FALLBACK_SWAPS[lang];
 
   return (
     <div ref={panelRef} tabIndex={-1} className={panelClass}>

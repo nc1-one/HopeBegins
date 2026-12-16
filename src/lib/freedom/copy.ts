@@ -1,8 +1,15 @@
+import { isLang, type Lang } from '@/lib/i18n';
+import { COPY_DE } from './de/ui';
+import { COPY_ES } from './es/ui';
+import { COPY_FR } from './fr/ui';
+import { COPY_KO } from './ko/ui';
+
 /**
- * The words around the Freedom paths, in English and Taglish. The paths'
- * own days live in en/ and tl/.
+ * The words around the Freedom paths, in every language. English and
+ * Taglish are here; French, German, Spanish and Korean are in each
+ * language's ui.ts. The paths' own days live in en/, tl/ and the rest.
  */
-export type FreedomLang = 'en' | 'tl';
+export type FreedomLang = Lang;
 
 export interface FreedomCopy {
   hub: {
@@ -117,6 +124,10 @@ const MILESTONES_TL = {
 };
 
 export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
+  fr: COPY_FR,
+  de: COPY_DE,
+  es: COPY_ES,
+  ko: COPY_KO,
   en: {
     hub: {
       title: 'Freedom',
@@ -347,4 +358,4 @@ export const FREEDOM_COPY: Record<FreedomLang, FreedomCopy> = {
 };
 
 export const freedomLang = (lang: string): FreedomLang =>
-  lang === 'tl' ? 'tl' : 'en';
+  isLang(lang) ? lang : 'en';

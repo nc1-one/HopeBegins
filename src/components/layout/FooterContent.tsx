@@ -15,7 +15,7 @@ import {
   type PerLangNoTl,
 } from '@/lib/i18n';
 import { usePageLanguage } from '@/lib/pageLanguage';
-import { freedomHref, hasFreedom } from '@/lib/freedom/meta';
+import { freedomHref } from '@/lib/freedom/meta';
 
 /** A French, German, Spanish or Korean feeling page, for the quiet row. */
 export interface FooterFeeling {
@@ -124,6 +124,16 @@ const copy: PerLangNoTl<{
   },
 };
 
+/** Freedom, the 21-day paths: its name in the footer. */
+const freedomLabel: Record<Lang, string> = {
+  en: 'Freedom',
+  tl: 'Freedom',
+  fr: 'Liberté',
+  de: 'Freiheit',
+  es: 'Libertad',
+  ko: '자유',
+};
+
 const socials = [
   {
     href: 'https://www.facebook.com/hopebeginstoday',
@@ -165,10 +175,8 @@ export function FooterContent({
       label: t.freeHelp,
     },
     { href: '/tools', label: t.tools },
-    // The 21-day paths, written in English and Taglish so far.
-    ...(hasFreedom(lang)
-      ? [{ href: freedomHref(lang), label: 'Freedom' }]
-      : []),
+    // The 21-day paths.
+    { href: freedomHref(lang), label: freedomLabel[lang] },
     { href: '/blog', label: t.blog },
     // The devotionals sit with the blog, as in the Stories menu.
     { href: '/devotions', label: t.devotions },
