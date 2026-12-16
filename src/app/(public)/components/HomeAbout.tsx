@@ -6,6 +6,10 @@ import { EcoachLink } from '@/components/ui/EcoachLink';
 import { photo, photoTurn } from '@/lib/photos';
 import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { FOUNDERS_PATH, FOUNDERS_PHOTO, foundersAlt } from '@/lib/founders';
+import { FreedomInvite } from '@/components/freedom/FreedomCards';
+import { freedomCellClass } from '@/components/freedom/grid';
+import { hasFreedom } from '@/lib/freedom/meta';
+import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 
 interface Feeling {
   href: string;
@@ -758,6 +762,18 @@ const rowLinkClass =
   'group flex min-h-11 items-center justify-between gap-4 py-2.5 transition-colors hover:text-[#5c4f3b] focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4';
 const rowArrowClass =
   'h-4 w-4 shrink-0 text-[#B5AC9E] transition-transform group-hover:translate-x-0.5 group-hover:text-[#6E5F47] motion-reduce:transition-none';
+// The Freedom section on the home page, in the two languages it has.
+const FREEDOM_HOME: Record<'en' | 'tl', { title: string; lead: string }> = {
+  en: {
+    title: 'Freedom, a few minutes a day',
+    lead: 'Five 21-day paths: anxiety, overthinking, guilt and shame, unforgiveness, and porn. Each follows one person through the same thing, and it all stays on your phone. Miss a day or slip, and you carry on from where you stopped.',
+  },
+  tl: {
+    title: 'Freedom, ilang minuto bawat araw',
+    lead: 'Limang 21-araw na path: anxiety, overthinking, guilt at hiya, sama ng loob, at porn. Sinusundan ng bawat isa ang isang taong dumadaan sa parehong laban, at nasa phone mo lang ang lahat. Kapag may na-miss kang araw o nag-slip ka, ituloy mo lang kung saan ka huminto.',
+  },
+};
+
 const sectionTitleClass =
   'text-balance font-playfair text-[2rem] leading-[1] tracking-[-0.03em] md:text-5xl';
 const inlineLinkClass =
@@ -885,6 +901,38 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
           </ul>
         </div>
       </section>
+
+      {/* Freedom: the 21-day paths, in English and Taglish so far. */}
+      {hasFreedom(lang) && (
+        <section
+          aria-labelledby="freedom-title"
+          className="border-t border-[#E2DFDA] px-6 py-14 md:py-20"
+        >
+          <div className="mx-auto max-w-[64rem]">
+            <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-14">
+              <h2 id="freedom-title" className={sectionTitleClass}>
+                {FREEDOM_HOME[lang].title}
+              </h2>
+              <p className="max-w-md text-lg leading-relaxed">
+                {FREEDOM_HOME[lang].lead}
+              </p>
+            </div>
+            <ul className="hb-scroll-in mt-8 grid gap-3 sm:grid-cols-2 md:mt-10 lg:grid-cols-6">
+              {FREEDOM_SLUGS.map((slug, index) => (
+                <li key={slug} className={freedomCellClass(index)}>
+                  <FreedomInvite
+                    slug={slug}
+                    lang={lang}
+                    from="home"
+                    inList
+                    className="h-full"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Real people's stories, one at a time, and a way to add one. */}
       <HopeStoriesSection lang={lang} className="px-6 py-14 md:py-20" />

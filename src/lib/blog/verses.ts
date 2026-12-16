@@ -485,6 +485,92 @@ export const VERSES = {
 
 export type VerseKey = keyof typeof VERSES;
 
+/**
+ * Verses for the Freedom paths (days 7, 14 and 21), in English and Taglish
+ * only, since the paths are in those two languages. Read by script on
+ * 2026-12-16, the same way as the verses above: the WEB from ebible.org
+ * (engwebp), matched against BibleGateway's WEB, and Ang Dating Biblia
+ * (1905) from BibleGateway, matched character for character against the
+ * Cloud-Bible copy of the CrossWire TagAngBiblia text. Taglish book names
+ * are the ones BibleGateway uses for ADB1905. Romans 8:1 was left out: the
+ * WEB adds a clause most translations drop, which reads like a condition.
+ * Never retype these either.
+ */
+export const FREEDOM_VERSES = {
+  '1jn-1-9': {
+    en: {
+      reference: '1 John 1:9',
+      text: 'If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness.',
+    },
+    tl: {
+      reference: '1 Juan 1:9',
+      text: "Kung ipinahahayag natin ang ating mga kasalanan, ay tapat at banal siya na tayo'y patatawarin sa ating mga kasalanan, at tayo'y lilinisin sa lahat ng kalikuan.",
+    },
+  },
+  '2co-5-17': {
+    en: {
+      reference: '2 Corinthians 5:17',
+      text: 'Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new.',
+    },
+    tl: {
+      reference: '2 Corinto 5:17',
+      text: "Kaya't kung ang sinoman ay na kay Cristo, siya'y bagong nilalang: ang mga dating bagay ay nagsilipas na; narito, sila'y pawang naging mga bago.",
+    },
+  },
+  'eph-4-32': {
+    en: {
+      reference: 'Ephesians 4:32',
+      text: 'And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.',
+    },
+    tl: {
+      reference: 'Efeso 4:32',
+      text: "At magmagandang-loob kayo sa isa't isa, mga mahabagin, na mangagpatawaran kayo sa isa't isa, gaya naman ng pagpapatawad sa inyo ng Dios kay Cristo.",
+    },
+  },
+  'rom-12-18': {
+    en: {
+      reference: 'Romans 12:18',
+      text: 'If it is possible, as much as it is up to you, be at peace with all men.',
+    },
+    tl: {
+      reference: 'Roma 12:18',
+      text: 'Kung maaari, ayon sa inyong makakaya, ay magkaroon kayo ng kapayapaan sa lahat ng mga tao.',
+    },
+  },
+  '1co-10-13': {
+    en: {
+      reference: '1 Corinthians 10:13',
+      text: 'No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it.',
+    },
+    tl: {
+      reference: '1 Corinto 10:13',
+      text: "Hindi dumating sa inyo ang anomang tukso kundi yaong matitiis ng tao: datapuwa't tapat ang Dios, na hindi niya itutulot na kayo'y tuksuhin ng higit sa inyong makakaya; kundi kalakip din ng tukso ay gagawin naman ang paraan ng pagilag, upang ito'y inyong matiis.",
+    },
+  },
+  'heb-4-15-16': {
+    en: {
+      reference: 'Hebrews 4:15-16',
+      text: 'For we don’t have a high priest who can’t be touched with the feeling of our infirmities, but one who has been in all points tempted like we are, yet without sin. Let’s therefore draw near with boldness to the throne of grace, that we may receive mercy and may find grace for help in time of need.',
+    },
+    tl: {
+      reference: 'Mga Hebreo 4:15-16',
+      text: "Sapagka't tayo'y walang isang dakilang saserdote na hindi maaaring mahabag sa ating kahinaan, kundi isa na tinukso sa lahat ng mga paraan gaya rin naman natin gayon ma'y walang kasalanan. Magsilapit nga tayong may pagkakatiwala sa luklukan ng biyaya, upang tayo'y magsipagtamo ng awa, at mangakasumpong ng biyaya upang tumulong sa atin sa panahon ng pangangailangan.",
+    },
+  },
+  'jhn-8-36': {
+    en: {
+      reference: 'John 8:36',
+      text: 'If therefore the Son makes you free, you will be free indeed.',
+    },
+    tl: {
+      reference: 'Juan 8:36',
+      text: "Kung palayain nga kayo ng Anak, kayo'y magiging tunay na laya.",
+    },
+  },
+} as const;
+
+export type FreedomVerseKey = keyof typeof FREEDOM_VERSES;
+
 export const VERSE_ATTRIBUTION = {
   en: 'Scripture quotations are from the World English Bible (WEB), public domain.',
   tl: 'Galing ang mga verse sa Ang Dating Biblia (1905), public domain.',

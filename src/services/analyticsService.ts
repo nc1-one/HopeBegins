@@ -22,7 +22,8 @@ export type ToolSource =
   | 'home'
   | 'plan'
   | 'page'
-  | 'checkin';
+  | 'checkin'
+  | 'freedom';
 
 const visitKey = (page: string) =>
   `hopebegins.visited.${page}.${currentLanguage()}`;

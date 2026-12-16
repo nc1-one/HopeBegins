@@ -557,6 +557,18 @@
   }
 }
 
+/* Freedom: a finished day's piece of the photo comes into colour. */
+@keyframes hb-piece {
+  from {
+    opacity: 0;
+    filter: grayscale(1);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
 /* Everything above, and every other animation, stops for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   *,

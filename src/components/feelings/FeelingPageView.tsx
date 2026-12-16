@@ -9,6 +9,8 @@ import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
+import { FreedomInvite } from '@/components/freedom/FreedomCards';
+import { FEELING_TO_FREEDOM } from '@/lib/freedom/meta';
 import { ExerciseLauncher } from '@/components/tools/ExerciseLauncher';
 import {
   exerciseWords,
@@ -60,6 +62,13 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
   // Taps count under the English slug, so one page counts as one in every
   // language: next_step_plan_tired-of-everything.
   const english = englishPathOf(path).slice(1);
+  // The 21-day path that goes with this page, in English and Taglish.
+  const freedom =
+    page.lang === 'en'
+      ? FEELING_TO_FREEDOM[page.slug]
+      : page.lang === 'tl' && page.pair
+        ? FEELING_TO_FREEDOM[page.pair]
+        : undefined;
   // A person, prayer or the plan, right after the first tool: the step
   // after a moment of relief, before the reader leaves.
   const nextStep = (
@@ -220,6 +229,14 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
                 </Fragment>
               ))}
             </div>
+            {freedom && (
+              <FreedomInvite
+                slug={freedom}
+                lang={page.lang}
+                from={english}
+                className="mt-6"
+              />
+            )}
           </Reveal>
 
           {page.explain && (
