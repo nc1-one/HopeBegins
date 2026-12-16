@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { STORY_META, THEME_IDS, THEMES } from '@/lib/blog/meta';
 import { DEVOTIONALS, dayLinks } from '@/lib/devotions';
+import { FREEDOM_META } from '@/lib/freedom/meta';
+import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 import type { LanguageFilter } from '@/lib/clickLanguages';
 import type { ClickAnalytics } from '@/types/admin';
 import {
@@ -8,6 +10,7 @@ import {
   bySlug,
   count,
   devotionDay,
+  freedomHope,
   hasEcoach,
   slugLabel,
   startingWith,
@@ -157,6 +160,24 @@ export function Pages({
           />
         </Panel>
       ))}
+
+      <Panel
+        title="Freedom, words of hope (days 7, 14 and 21)"
+        note="Finished is the day's Done button. Saw it counts once per visit, when half of the word of hope is on screen, whether the day is done or read ahead; counted from 16 Dec 2026. Asked for prayer is taps on its link to the prayer page."
+      >
+        <NumberTable
+          columns={['Word of hope', 'Finished', 'Saw it', 'Asked for prayer']}
+          rows={FREEDOM_SLUGS.flatMap((slug) =>
+            ([7, 14, 21] as const).map((day) => {
+              const { finished, views, prayed } = freedomHope(t, slug, day);
+              return {
+                label: `${FREEDOM_META.en[slug].name}, day ${day}`,
+                values: [finished, views, prayed],
+              };
+            })
+          )}
+        />
+      </Panel>
 
       <Panel
         title="Blog stories by theme"

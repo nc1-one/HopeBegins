@@ -1,6 +1,6 @@
 import { TAGLISH_TO_ENGLISH } from '@/lib/intlRoutes.generated';
 import { FREEDOM_META, freedomKey } from '@/lib/freedom/meta';
-import { FREEDOM_SLUGS } from '@/lib/freedom/types';
+import { FREEDOM_SLUGS, type FreedomSlug } from '@/lib/freedom/types';
 
 /*
  * Every number on the dashboard and in the PDF report, defined once, from
@@ -319,6 +319,21 @@ PAGES.push(
     ];
   })
 );
+
+/**
+ * A Freedom word of hope (days 7, 14 and 21): how many finished that day,
+ * how many saw the word of hope (once per visit, half of it on screen),
+ * and how many tapped through to ask for prayer. Views count from
+ * 2026-12-16.
+ */
+export const freedomHope = (t: Totals, slug: FreedomSlug, day: number) => {
+  const key = freedomKey(slug);
+  return {
+    finished: count(t, `${key}_day_${day}`),
+    views: count(t, `${key}_hope_${day}`),
+    prayed: count(t, `${key}_pray_${day}`),
+  };
+};
 
 /**
  * One devotional day: its views (once per visit), how often it was
