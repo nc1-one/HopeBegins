@@ -188,6 +188,12 @@ export const TAGLISH_TO_ENGLISH: Record<string, string> = {
   'panic-attack-ano-gagawin': 'panic-attack-what-to-do',
   'hindi-ko-alam-gagawin-ko-sa-buhay': 'i-feel-lost',
   'burnout-sa-trabaho': 'burnout',
+  'pagkawala-ng-mahal-sa-buhay': 'grieving-a-loved-one',
+  'pananakit-sa-sarili': 'self-harm-urges',
+  'paano-mag-move-on-sa-ex': 'how-to-get-over-a-breakup',
+  'paano-kontrolin-ang-galit': 'how-to-control-anger',
+  'hindi-ako-ligtas-sa-bahay': 'not-safe-at-home',
+  'paano-tumigil-sa-bisyo': 'how-to-stop-an-addiction',
   'ano-ang-sasabihin-sa-kaibigang-depressed':
     'what-to-say-to-a-depressed-friend',
   'bible-verse-para-sa-anxiety': 'bible-verses-for-anxiety',
