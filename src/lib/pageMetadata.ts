@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { FeelingLang } from './feelingPages';
 import { LANG_INFO } from './i18n';
+import { brandName } from './brand';
 import { hreflang } from './hreflang';
 import { isTwinReady, type TaglishTwin } from './taglishTwins';
 
@@ -88,7 +89,7 @@ export function pageMetadata(
     alternates: { canonical: path, ...(languages && { languages }) },
     openGraph: {
       type: 'website',
-      siteName: 'HopeBegins',
+      siteName: brandName(lang),
       locale: LANG_INFO[lang].ogLocale,
       url: path,
       title: shareTitle,

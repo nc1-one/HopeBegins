@@ -10,7 +10,7 @@ export const es: LangPack = {
   ui: {
     title: 'FlipTalk.',
     subtitle:
-      'Cartas para hablar de verdad sobre la vida y la fe. Elige un mazo, voltea una carta y marca cómo te hizo sentir.',
+      'Cartas para hablar de verdad sobre la vida. Elige un mazo, voltea una carta y marca cómo te hizo sentir.',
     pickDeck: 'Elige un mazo',
     decks: {
       all: { name: 'Con todo', text: 'Amigos, familia y grupos pequeños.' },

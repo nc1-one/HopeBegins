@@ -187,32 +187,32 @@ const feelings: ({ id: string; photo: PhotoId } & PerLang<{
     en: {
       label: "I don't have hope",
       href: '/get-started',
-      next: 'Five short steps, with a prayer',
+      next: 'Five short steps, one at a time',
     },
     tl: {
       label: 'Wala na akong pag-asa',
       href: '/get-started',
-      next: 'Limang maikling hakbang, may dasal',
+      next: 'Limang maikling hakbang, isa-isa',
     },
     fr: {
       label: 'Je n’ai plus d’espoir',
       href: '/get-started',
-      next: 'Cinq petites étapes, avec une prière',
+      next: 'Cinq petites étapes, une à la fois',
     },
     de: {
       label: 'Ich habe keine Hoffnung mehr',
       href: '/get-started',
-      next: 'Fünf kurze Schritte, mit einem Gebet',
+      next: 'Fünf kurze Schritte, einer nach dem anderen',
     },
     es: {
       label: 'Ya no tengo esperanza',
       href: '/get-started',
-      next: 'Cinco pasos cortos, con una oración',
+      next: 'Cinco pasos cortos, uno a la vez',
     },
     ko: {
       label: '희망이 없어요',
       href: '/get-started',
-      next: '기도와 함께하는 다섯 걸음',
+      next: '하나씩 천천히, 다섯 걸음',
     },
   },
 ];

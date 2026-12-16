@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/pageMetadata';
 
 const TITLE = 'Stories of Hope: the HopeBegins blog';
 const DESCRIPTION =
-  'The HopeBegins blog: stories of anxiety, burnout, grief and faith, and the small things that helped Filipinos through hard seasons. In English and Taglish.';
+  'The HopeBegins blog: stories of anxiety, burnout and grief, and the small things that helped Filipinos through hard seasons. In English and Taglish.';
 const OG_IMAGE = '/og/blog.jpg';
 
 const base = pageMetadata(BLOG_PATH, TITLE, DESCRIPTION, {
@@ -19,7 +19,6 @@ const base = pageMetadata(BLOG_PATH, TITLE, DESCRIPTION, {
     'anxiety',
     'burnout',
     'grief',
-    'faith',
     'Mga Kuwento ng Pag-asa',
     'kuwento ng pag-asa',
   ],

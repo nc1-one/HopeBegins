@@ -1,3 +1,4 @@
+import { brandName } from '../brand';
 import type { Metadata } from 'next';
 import { LANG_INFO } from '../i18n';
 import { hreflang } from '../intlMetadata';
@@ -35,7 +36,7 @@ export function storyMetadata(story: Story | undefined): Metadata {
     },
     openGraph: {
       type: 'article',
-      siteName: 'HopeBegins',
+      siteName: brandName(story.lang),
       locale: LANG_INFO[story.lang].ogLocale,
       url: storyPath(story),
       title: siteTitle(story.metaTitle),

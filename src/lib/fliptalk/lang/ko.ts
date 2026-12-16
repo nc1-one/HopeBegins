@@ -11,7 +11,7 @@ export const ko: LangPack = {
   ui: {
     title: 'FlipTalk',
     subtitle:
-      '삶과 신앙을 솔직하게 나누는 대화 카드예요. 카드를 고르고, 한 장씩 뒤집고, 어땠는지 눌러 봐요.',
+      '삶을 솔직하게 나누는 대화 카드예요. 카드를 고르고, 한 장씩 뒤집고, 어땠는지 눌러 봐요.',
     pickDeck: '어떤 카드로 할까요?',
     decks: {
       all: { name: '다모여', text: '친구, 가족, 소그룹과 함께해요.' },

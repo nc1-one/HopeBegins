@@ -331,7 +331,7 @@ export const en: GuideCopy = {
     faq: ['Sure. What would you like to know?'],
     faqMore: ['Here are more questions people ask:'],
     faqWhat: [
-      'HopeBegins is free, faith-driven support for anyone who feels anxious, low, tired or alone. It started in the Philippines and now speaks six languages.',
+      'HopeBegins is free mental health support for anyone who feels anxious, low, tired or alone. It started in the Philippines and now speaks six languages.',
       "You'll find calming tools, a free plan, prayer, Hope AI and the free helplines where you live.",
     ],
     faqFree: [
@@ -550,7 +550,7 @@ export const en: GuideCopy = {
     },
     fliptalk: {
       title: 'FlipTalk',
-      note: 'Christian conversation cards for deeper talks',
+      note: 'Conversation cards for deeper talks',
     },
     friendGuide: {
       title: 'What to say to a depressed friend',

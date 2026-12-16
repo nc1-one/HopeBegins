@@ -4,7 +4,6 @@ import { noTl, type Lang, type PerLangNoTl } from '@/lib/i18n';
 import Link from '@/components/ui/LocalLink';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { photo, photoTurn } from '@/lib/photos';
-import { VERSES, VERSE_ATTRIBUTION } from '@/lib/blog/verses';
 import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { FOUNDERS_PATH, FOUNDERS_PHOTO, foundersAlt } from '@/lib/founders';
 
@@ -22,7 +21,7 @@ interface AboutCopy {
   story: string;
   /** A second paragraph in another language: Taglish on the English page. */
   aside?: { text: string; lang: string };
-  /** The guides people search for most: Bible verses, and helping a friend. */
+  /** The guides people read most. */
   guidesTitle: string;
   guides: Feeling[];
   /**
@@ -49,10 +48,10 @@ interface AboutCopy {
 const COPY: PerLangNoTl<AboutCopy> = {
   en: {
     title: 'Free mental health support, wherever you are',
-    body: 'HopeBegins is free, faith-driven support for anyone who feels anxious, low, tired or alone.',
+    body: 'HopeBegins is free help for anyone who feels anxious, low, tired or alone.',
     story:
       'HopeBegins started in the Philippines. Today it also reaches people in France, Germany, Austria, Switzerland, Latin America and Korea, each in their own language.',
-    guidesTitle: 'Bible verses, and how to help a friend',
+    guidesTitle: 'Guides people read most',
     guides: [
       {
         href: '/bible-verses-when-you-feel-down',
@@ -98,10 +97,10 @@ const COPY: PerLangNoTl<AboutCopy> = {
   },
   fr: {
     title: 'Un soutien gratuit pour ta santé mentale',
-    body: 'HopeBegins est un soutien gratuit, porté par la foi chrétienne, pour toute personne en France, en Belgique, en Suisse ou au Québec qui se sent anxieuse, à plat, épuisée ou seule.',
+    body: 'HopeBegins est un soutien gratuit pour toute personne en France, en Belgique, en Suisse ou au Québec qui se sent anxieuse, à plat, épuisée ou seule.',
     story:
       'Tout a commencé aux Philippines. Aujourd’hui, HopeBegins parle aussi français pour rejoindre la France et toute la francophonie.',
-    guidesTitle: 'Des versets bibliques, et comment aider un ami',
+    guidesTitle: 'Les guides les plus lus',
     guides: [
       {
         href: '/bible-verses-when-you-feel-down',
@@ -127,10 +126,10 @@ const COPY: PerLangNoTl<AboutCopy> = {
   },
   de: {
     title: 'Kostenlose Hilfe für deine psychische Gesundheit',
-    body: 'HopeBegins ist kostenlose, christlich geprägte Unterstützung für alle in Deutschland, Österreich und der Schweiz, die sich ängstlich, niedergeschlagen, erschöpft oder allein fühlen.',
+    body: 'HopeBegins ist kostenlose Unterstützung für alle in Deutschland, Österreich und der Schweiz, die sich ängstlich, niedergeschlagen, erschöpft oder allein fühlen.',
     story:
       'Angefangen hat HopeBegins auf den Philippinen. Jetzt spricht es auch Deutsch, damit es Menschen in Deutschland, Österreich und der Schweiz erreicht.',
-    guidesTitle: 'Bibelverse und wie du anderen beistehst',
+    guidesTitle: 'Die meistgelesenen Ratgeber',
     guides: [
       {
         href: '/bible-verses-when-you-feel-down',
@@ -153,10 +152,10 @@ const COPY: PerLangNoTl<AboutCopy> = {
   },
   es: {
     title: 'Apoyo gratuito para tu salud mental',
-    body: 'HopeBegins es un apoyo gratuito y basado en la fe cristiana para cualquier persona en México y en toda Latinoamérica que sienta ansiedad, tristeza, cansancio o soledad.',
+    body: 'HopeBegins es un apoyo gratuito para cualquier persona en México y en toda Latinoamérica que sienta ansiedad, tristeza, cansancio o soledad.',
     story:
       'HopeBegins empezó en Filipinas. Hoy también habla español para llegar a México y a toda Latinoamérica.',
-    guidesTitle: 'Versículos y cómo ayudar a alguien',
+    guidesTitle: 'Las guías más leídas',
     guides: [
       {
         href: '/bible-verses-when-you-feel-down',
@@ -182,10 +181,10 @@ const COPY: PerLangNoTl<AboutCopy> = {
   },
   ko: {
     title: '누구에게나 열린 무료 마음 돌봄',
-    body: 'HopeBegins는 기독교 신앙에 뿌리를 둔 무료 마음 돌봄이에요. 한국에서 불안하거나, 우울하거나, 지치거나, 외로운 사람 누구에게나 열려 있어요.',
+    body: 'HopeBegins는 무료 마음 돌봄이에요. 한국에서 불안하거나, 우울하거나, 지치거나, 외로운 사람 누구에게나 열려 있어요.',
     story:
       'HopeBegins는 필리핀에서 시작했어요. 지금은 프랑스, 독일, 오스트리아, 스위스, 중남미, 한국에서도 각 나라의 말로 사람들을 만나고 있어요.',
-    guidesTitle: '성경 말씀과 친구를 돕는 법',
+    guidesTitle: '많이 읽는 글',
     guides: [
       {
         href: '/bible-verses-when-you-feel-down',
@@ -253,9 +252,10 @@ interface HomeCopy {
     lead: string;
     rows: (Item & { href: string; takes: string })[];
   };
+  /** Told where people read about us: the faith HopeBegins works from. */
   faith: {
-    title: string;
     text: string;
+    /** What HopeBegins is not, with what it is. */
     care: string;
   };
   who: {
@@ -357,7 +357,6 @@ const HOME: PerLangNoTl<HomeCopy> = {
       ],
     },
     faith: {
-      title: 'Faith, alongside good care',
       text: "HopeBegins is Christian. Prayer and the Bible are part of how we help, next to steps from CBT, a common talk therapy. You're welcome here, whatever you believe.",
       care: 'HopeBegins helps in the moment and points you to people. It does not diagnose, and it does not replace a doctor, counselor or therapist.',
     },
@@ -448,7 +447,6 @@ const HOME: PerLangNoTl<HomeCopy> = {
       ],
     },
     faith: {
-      title: 'La foi, avec de bons soins',
       text: 'HopeBegins est chrétien. La prière et la Bible font partie de notre façon d’aider, à côté d’étapes tirées de la TCC, une forme de psychothérapie très courante. Tout le monde est le bienvenu ici, quelles que soient ses croyances.',
       care: 'HopeBegins aide sur le moment et t’oriente vers des personnes. Il ne pose pas de diagnostic et ne remplace pas un médecin, un conseiller ou un thérapeute.',
     },
@@ -539,7 +537,6 @@ const HOME: PerLangNoTl<HomeCopy> = {
       ],
     },
     faith: {
-      title: 'Glaube, zusammen mit guter Hilfe',
       text: 'HopeBegins ist christlich. Gebet und die Bibel gehören dazu, wie wir helfen, neben Schritten aus der KVT, einer verbreiteten Gesprächstherapie. Du bist hier willkommen, egal woran du glaubst.',
       care: 'HopeBegins hilft im Moment und bringt dich zu Menschen. Es stellt keine Diagnose und ersetzt keine Ärztin, keinen Arzt, keine Beratung und keine Therapie.',
     },
@@ -630,7 +627,6 @@ const HOME: PerLangNoTl<HomeCopy> = {
       ],
     },
     faith: {
-      title: 'Fe, junto con un buen cuidado',
       text: 'HopeBegins es cristiano. La oración y la Biblia son parte de cómo ayudamos, junto a pasos de la TCC, una terapia psicológica muy común. Aquí hay lugar para ti, creas lo que creas.',
       care: 'HopeBegins ayuda en el momento y te acerca a personas. No da diagnósticos y no reemplaza a un médico, consejero o terapeuta.',
     },
@@ -721,7 +717,6 @@ const HOME: PerLangNoTl<HomeCopy> = {
       ],
     },
     faith: {
-      title: '믿음, 그리고 좋은 돌봄',
       text: 'HopeBegins는 기독교 신앙에 뿌리를 두고 있어요. 기도와 성경은 저희가 돕는 방법의 하나이고, 널리 쓰이는 심리치료인 인지행동치료(CBT)의 단계와 함께해요. 무엇을 믿든 누구나 환영해요.',
       care: 'HopeBegins는 힘든 순간에 돕고, 도와줄 사람에게 이어 줘요. 진단을 내리지 않고, 의사나 상담사, 치료사를 대신하지 않아요.',
     },
@@ -771,14 +766,13 @@ const inlineLinkClass =
 /**
  * Everything under the "Not okay today?" screen, for anyone who scrolls on
  * and for search engines: someone to talk to, what's here and how long it
- * takes, the faith we work from, who runs HopeBegins, and the pages people
- * search for most.
+ * takes, people's stories, who runs HopeBegins (and the faith we work from,
+ * told only there), and the pages people search for most.
  */
 export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
   const t = lang === 'tl' ? TAGLISH : noTl(COPY, lang);
   const home = noTl(HOME, lang);
   const talkPhoto = photo('talk', photoTurn(), 0, lang);
-  const verse = VERSES['psa-34-18'][lang];
 
   return (
     <div className="text-[#6E5F47]">
@@ -892,36 +886,6 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
         </div>
       </section>
 
-      {/* The faith we work from, and what HopeBegins is not. */}
-      <section
-        aria-labelledby="faith-title"
-        className="bg-[#EFF3E7] px-6 py-16 md:py-24"
-      >
-        <div className="mx-auto grid max-w-[64rem] gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16">
-          <figure className="hb-scroll-in">
-            <blockquote
-              lang={lang}
-              className="text-balance font-playfair text-[1.75rem] italic leading-[1.2] tracking-[-0.01em] md:text-[2.5rem]"
-            >
-              {verse.text}
-            </blockquote>
-            <figcaption className="mt-5 font-poppins text-sm font-semibold">
-              {verse.reference}
-            </figcaption>
-          </figure>
-          <div className="md:pt-2">
-            <h2 id="faith-title" className="font-poppins text-lg font-semibold">
-              {home.faith.title}
-            </h2>
-            <p className="mt-3 leading-relaxed">{home.faith.text}</p>
-            <p className="mt-4 leading-relaxed">{home.faith.care}</p>
-            <p className="mt-6 text-xs leading-relaxed text-[#7A6E5A]">
-              {VERSE_ATTRIBUTION[lang]}
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Real people's stories, one at a time, and a way to add one. */}
       <HopeStoriesSection lang={lang} className="px-6 py-14 md:py-20" />
 
@@ -944,6 +908,7 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
             </h2>
             <p className="mt-5 leading-relaxed">{home.who.intro}</p>
             <p className="mt-3 leading-relaxed">{home.who.hope}</p>
+            <p className="mt-3 leading-relaxed">{home.faith.text}</p>
             <p className="mt-3 text-sm leading-relaxed text-[#7A6E5A]">
               {home.who.legal}
             </p>
@@ -986,6 +951,7 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
             <p className="mt-5 text-lg leading-relaxed">
               {t.body} {t.story}
             </p>
+            <p className="mt-4 leading-relaxed">{home.faith.care}</p>
             {t.aside && (
               <p lang={t.aside.lang} className="mt-4 leading-relaxed">
                 {t.aside.text}

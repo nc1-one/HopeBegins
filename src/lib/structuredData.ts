@@ -1,3 +1,4 @@
+import { BRAND_LINE, brandName } from './brand';
 import { DEVOTIONS_PATH } from './devotions/paths';
 import { FOUNDERS_PATH, GENESIS_NAME, HOPE_NAME, LEGAL_NAME } from './founders';
 import { isIntlLang, LANG_INFO, LANGS, type Lang } from './i18n';
@@ -41,7 +42,7 @@ const hopePerson = {
 };
 
 const DESCRIPTION =
-  'Free, faith-driven support for anyone who feels anxious, low or alone: calming tools, a personal plan, someone to pray for you, and the free helplines where they live. Started in the Philippines; now in English, Taglish, French, German, Spanish and Korean.';
+  'Free mental health support for anyone who feels anxious, low or alone: calming tools, a personal plan, someone to talk to, and the free helplines where they live. Started in the Philippines; now in English, Taglish, French, German, Spanish and Korean.';
 
 export const siteJsonLd = {
   '@context': 'https://schema.org',
@@ -60,6 +61,7 @@ export const siteJsonLd = {
         height: 512,
       },
       description: DESCRIPTION,
+      slogan: BRAND_LINE.en,
       email: 'connect@hopebegins.today',
       // Where it started, and the countries its languages are written for.
       areaServed: [
@@ -88,8 +90,9 @@ export const siteJsonLd = {
       '@type': 'WebSite',
       '@id': SITE_ID,
       name: 'HopeBegins',
-      // How people may type the name, so Google ties them to this site.
-      alternateName: ['Hope Begins', 'hopebegins.today'],
+      // The short name stays the name, as Google shows it above results;
+      // the full one, and how people may type it, tie to this site too.
+      alternateName: [brandName(), 'Hope Begins', 'hopebegins.today'],
       url: SITE,
       description: DESCRIPTION,
       inLanguage: LANGS.map((lang) => LANG_INFO[lang].htmlLang),
