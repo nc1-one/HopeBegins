@@ -19,6 +19,7 @@ import { LanguagePicker } from './LanguagePicker';
 import { NavMenu, type NavSubLink } from './NavMenu';
 import { analyticsService } from '@/services/analyticsService';
 import { START_HASH, closeStartMenu } from '@/lib/startMenu';
+import { freedomHref } from '@/lib/freedom/meta';
 
 const crisisWord: PerLang<string> = {
   en: 'Crisis?',
@@ -145,6 +146,30 @@ const storiesMenu: Record<
   },
 };
 
+// In English and Taglish, Tools opens on the tools and on Freedom, the
+// 21-day paths (written in those two languages so far).
+const toolsMenu: Partial<
+  Record<Lang, Record<'all' | 'freedom', Omit<NavSubLink, 'href'>>>
+> = {
+  en: {
+    all: { label: 'All tools', note: 'Quick help for a hard moment' },
+    freedom: {
+      label: 'Freedom',
+      note: '21 days for anxiety, overthinking or porn',
+    },
+  },
+  tl: {
+    all: {
+      label: 'Lahat ng tools',
+      note: 'Mabilis na tulong sa mabigat na sandali',
+    },
+    freedom: {
+      label: 'Freedom',
+      note: '21 araw para sa anxiety, overthinking o porn',
+    },
+  },
+};
+
 type NavItem =
   | { href: string; label: string }
   | { label: string; links: NavSubLink[] };
@@ -176,10 +201,19 @@ export function Header() {
   // On Taglish pages, Tools and the blog go to their Taglish addresses.
   const blog = pathIn('/blog', lang);
   const stories = storiesMenu[lang];
+  const tools = toolsMenu[lang];
   const navItems: NavItem[] = [
     { href: '/', label: nav.home },
     { href: '/check-in', label: nav.checkIn },
-    { href: pathIn('/tools', lang), label: nav.tools },
+    tools
+      ? {
+          label: nav.tools,
+          links: [
+            { href: pathIn('/tools', lang), ...tools.all },
+            { href: freedomHref(lang), ...tools.freedom },
+          ],
+        }
+      : { href: pathIn('/tools', lang), label: nav.tools },
     {
       label: nav.stories,
       links: [
@@ -193,11 +227,13 @@ export function Header() {
   const home = localizeHref('/', lang);
   // The page they are on, in any language, is marked in the menu.
   const here = englishPathOf(pathname ?? '/');
-  const isHere = (href: string) => englishPathOf(href) === here;
+  // A link's ?lang=tl (Freedom from a Taglish page) is the same page.
+  const pathOf = (href: string) => englishPathOf(href.split('?')[0]);
+  const isHere = (href: string) => pathOf(href) === here;
   // Stories is marked on a story or a devotional day too.
   const isWithin = (links: NavSubLink[]) =>
     links.some((link) => {
-      const path = englishPathOf(link.href);
+      const path = pathOf(link.href);
       return here === path || here.startsWith(`${path}/`);
     });
 
@@ -352,16 +388,16 @@ export function Header() {
           <div className="overflow-hidden">
             <div className="bg-white dark:bg-zinc-950 border-b border-zinc-100 dark:border-zinc-900 py-4 px-6">
               <div className="flex flex-col gap-1">
-                {navItems.map((link) =>
+                {navItems.map((link, index) =>
                   'links' in link ? (
                     <div
                       key={link.label}
                       role="group"
-                      aria-labelledby="mobile-stories"
+                      aria-labelledby={`mobile-group-${index}`}
                       className="py-1"
                     >
                       <p
-                        id="mobile-stories"
+                        id={`mobile-group-${index}`}
                         className="px-2 -mx-2 pt-2 pb-1 font-poppins text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500"
                       >
                         {link.label}

@@ -15,6 +15,7 @@ import {
   type PerLangNoTl,
 } from '@/lib/i18n';
 import { usePageLanguage } from '@/lib/pageLanguage';
+import { freedomHref, hasFreedom } from '@/lib/freedom/meta';
 
 /** A French, German, Spanish or Korean feeling page, for the quiet row. */
 export interface FooterFeeling {
@@ -164,6 +165,10 @@ export function FooterContent({
       label: t.freeHelp,
     },
     { href: '/tools', label: t.tools },
+    // The 21-day paths, written in English and Taglish so far.
+    ...(hasFreedom(lang)
+      ? [{ href: freedomHref(lang), label: 'Freedom' }]
+      : []),
     { href: '/blog', label: t.blog },
     // The devotionals sit with the blog, as in the Stories menu.
     { href: '/devotions', label: t.devotions },

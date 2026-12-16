@@ -6,6 +6,9 @@ import { EcoachLink } from '@/components/ui/EcoachLink';
 import { photo, photoTurn } from '@/lib/photos';
 import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { FOUNDERS_PATH, FOUNDERS_PHOTO, foundersAlt } from '@/lib/founders';
+import { FreedomInvite } from '@/components/freedom/FreedomCards';
+import { hasFreedom } from '@/lib/freedom/meta';
+import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 
 interface Feeling {
   href: string;
@@ -758,6 +761,18 @@ const rowLinkClass =
   'group flex min-h-11 items-center justify-between gap-4 py-2.5 transition-colors hover:text-[#5c4f3b] focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4';
 const rowArrowClass =
   'h-4 w-4 shrink-0 text-[#B5AC9E] transition-transform group-hover:translate-x-0.5 group-hover:text-[#6E5F47] motion-reduce:transition-none';
+// The Freedom section on the home page, in the two languages it has.
+const FREEDOM_HOME: Record<'en' | 'tl', { title: string; lead: string }> = {
+  en: {
+    title: 'Freedom, a few minutes a day',
+    lead: 'Three 21-day paths, for anxiety, overthinking or porn. One short step a day, saved on your phone. A missed day or a slip never sends you back to the start.',
+  },
+  tl: {
+    title: 'Freedom, ilang minuto bawat araw',
+    lead: 'Tatlong 21-araw na path para sa anxiety, overthinking o porn. Isang maikling hakbang bawat araw, naka-save sa phone mo. Walang balik sa simula kapag may na-miss na araw o nadulas ka.',
+  },
+};
+
 const sectionTitleClass =
   'text-balance font-playfair text-[2rem] leading-[1] tracking-[-0.03em] md:text-5xl';
 const inlineLinkClass =
@@ -885,6 +900,38 @@ export function HomeAbout({ lang = 'en' }: { lang?: Lang } = {}) {
           </ul>
         </div>
       </section>
+
+      {/* Freedom: the 21-day paths, in English and Taglish so far. */}
+      {hasFreedom(lang) && (
+        <section
+          aria-labelledby="freedom-title"
+          className="border-t border-[#E2DFDA] px-6 py-14 md:py-20"
+        >
+          <div className="mx-auto max-w-[64rem]">
+            <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-14">
+              <h2 id="freedom-title" className={sectionTitleClass}>
+                {FREEDOM_HOME[lang].title}
+              </h2>
+              <p className="max-w-md text-lg leading-relaxed">
+                {FREEDOM_HOME[lang].lead}
+              </p>
+            </div>
+            <ul className="hb-scroll-in mt-8 grid gap-3 md:mt-10 lg:grid-cols-3">
+              {FREEDOM_SLUGS.map((slug) => (
+                <li key={slug}>
+                  <FreedomInvite
+                    slug={slug}
+                    lang={lang}
+                    from="home"
+                    inList
+                    className="h-full"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Real people's stories, one at a time, and a way to add one. */}
       <HopeStoriesSection lang={lang} className="px-6 py-14 md:py-20" />

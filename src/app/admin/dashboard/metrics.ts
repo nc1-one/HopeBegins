@@ -1,4 +1,5 @@
 import { TAGLISH_TO_ENGLISH } from '@/lib/intlRoutes.generated';
+import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 
 /*
  * Every number on the dashboard and in the PDF report, defined once, from
@@ -43,6 +44,7 @@ export const TOOLS = [
   { kind: 'unhook', label: 'Unhook from a heavy thought' },
   { kind: 'thought-check', label: 'Thought check' },
   { kind: 'reasons', label: 'Reasons to keep going' },
+  { kind: 'urge', label: 'Ride the wave (urges)' },
 ] as const;
 
 export const GAMES = [
@@ -60,6 +62,7 @@ export const TOOL_SOURCES = [
   { source: 'plan', label: 'The plan' },
   { source: 'checkin', label: 'The daily check-in' },
   { source: 'page', label: 'Tools page and game pages' },
+  { source: 'freedom', label: 'Freedom, the 21-day paths' },
 ] as const;
 
 /**
@@ -262,6 +265,10 @@ export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['devotions', 'Devotions'],
   ['devotions_luke', 'Luke, one chapter a day'],
   ['devotions_luke_day', 'Luke, the days’ readings'],
+  ['freedom', 'Freedom (the 21-day paths)'],
+  ['freedom_anxiety', 'Freedom from anxiety'],
+  ['freedom_overthinking', 'Freedom from overthinking'],
+  ['freedom_porn', 'Freedom from porn'],
   ['our_approach', 'Our approach'],
   ['give_hope', 'Give Hope'],
 ].map(([page, label]) => ({
@@ -285,7 +292,17 @@ PAGES.push(
   {
     label: 'Luke, days marked read',
     value: (t) => withDetails(t, 'devotion_luke_read'),
-  }
+  },
+  ...FREEDOM_SLUGS.flatMap((slug) => [
+    {
+      label: `Freedom from ${slug}, days done`,
+      value: (t: Totals) => withDetails(t, `freedom_${slug}_day`),
+    },
+    {
+      label: `Freedom from ${slug}, hard moments ridden out`,
+      value: (t: Totals) => count(t, `freedom_${slug}_win`),
+    },
+  ])
 );
 
 /**

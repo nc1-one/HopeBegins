@@ -5,6 +5,8 @@ import { guides } from '@/lib/guidePages';
 import { BLOG_PATH, stories, storyPath } from '@/lib/blog';
 import { DEVOTIONALS, DEVOTIONS_PATH, devotionalPath } from '@/lib/devotions';
 import { hreflang } from '@/lib/hreflang';
+import { FREEDOM_PATH, freedomPathOf } from '@/lib/freedom/meta';
+import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 import { INTL_LANGS, isIntlPage, withLocale, type Lang } from '@/lib/i18n';
 import { intlFeelingPages, intlGuides, intlStories } from '@/lib/intl';
 import { englishPathOf } from '@/lib/intlRoutes';
@@ -17,6 +19,7 @@ import { isTwinReady, TAGLISH_TWINS } from '@/lib/taglishTwins';
 // read) and /privacy and /guidelines (house rules), in every language. They
 // stay open to Google through the site's own links; leaving them out keeps
 // the sitemap to pages that answer a search.
+const FREEDOM_UPDATED = '2026-12-16';
 const UPDATED: Record<string, string> = {
   '': '2026-12-15',
   '/action-plan': '2026-12-11',
@@ -29,6 +32,11 @@ const UPDATED: Record<string, string> = {
   '/laro-muna': '2026-10-17',
   '/fliptalk': '2026-11-29',
   '/devotions': '2026-11-30',
+  // Freedom, the 21-day paths, in English (Taglish on the same address).
+  [FREEDOM_PATH]: FREEDOM_UPDATED,
+  ...Object.fromEntries(
+    FREEDOM_SLUGS.map((slug) => [freedomPathOf(slug), FREEDOM_UPDATED])
+  ),
   '/tools': '2026-12-12',
   '/help': '2026-10-30',
   '/safety-plan': '2026-12-11',
