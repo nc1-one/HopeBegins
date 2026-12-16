@@ -14,6 +14,8 @@ export interface DayLink {
   day: number;
   /** What is read: "15" for a chapter, "2:1-20" for part of one. */
   passage: string;
+  /** The same with the book, as the page's language writes it: "Luke 15". */
+  reading: string;
   title: string;
   /** "December 3", for a series read on set dates. */
   date?: string;

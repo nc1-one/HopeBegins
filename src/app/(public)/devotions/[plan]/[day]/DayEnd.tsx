@@ -2,6 +2,7 @@
 
 import Link from '@/components/ui/LocalLink';
 import { Check } from 'lucide-react';
+import { DEVOTION_COPY, type DevotionLang } from '@/lib/devotions/copy';
 import { useDaysRead } from '@/lib/devotions/progress';
 
 /**
@@ -9,6 +10,7 @@ import { useDaysRead } from '@/lib/devotions/progress';
  * day. Marking is optional; the next day is always open.
  */
 export function DayEnd({
+  lang,
   slug,
   total,
   closing,
@@ -16,6 +18,7 @@ export function DayEnd({
   day,
   next,
 }: {
+  lang: DevotionLang;
   slug: string;
   total: number;
   /** Said under the last day once it is marked read. */
@@ -25,13 +28,14 @@ export function DayEnd({
   day: number;
   next?: { href: string; label: string };
 }) {
+  const t = DEVOTION_COPY[lang];
   const { days, setRead } = useDaysRead(slug);
   const read = days.has(day);
   const atEnd = !next && read;
 
   return (
     <section
-      aria-label="Finish today"
+      aria-label={t.finishToday}
       className="mt-12 border-t border-[#E2DFDA] pt-8 text-[#6E5F47]"
     >
       <button
@@ -45,12 +49,10 @@ export function DayEnd({
         }`}
       >
         {read && <Check className="h-5 w-5" aria-hidden />}
-        {read ? 'Read today' : 'I read and prayed today'}
+        {read ? t.readToday : t.markRead}
       </button>
       <p className="mt-3 text-sm text-[#6E5F47]/85" aria-live="polite">
-        {read
-          ? `Day ${day} is ticked on this device. Tap again to untick it.`
-          : 'Ticks a day on this device, so you know where to pick up.'}
+        {read ? t.ticked(day) : t.tickHint}
       </p>
 
       {atEnd && (
@@ -63,14 +65,14 @@ export function DayEnd({
             href={next.href}
             className="inline-flex min-h-12 items-center font-poppins text-lg font-medium underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
           >
-            Next: {next.label} →
+            {t.next(next.label)}
           </Link>
         )}
         <Link
           href={allHref}
           className="inline-flex min-h-12 items-center font-poppins text-lg font-medium underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
         >
-          All {total} days
+          {t.allDays(total)}
         </Link>
       </div>
     </section>

@@ -997,4 +997,58 @@ export const INTL_META: Record<IntlMetaPage, Record<IntlLang, PageMeta>> = {
       crumb: 'FlipTalk',
     },
   },
+  '/devotions': {
+    fr: {
+      title: 'Méditations quotidiennes : lire la Bible chaque jour',
+      description:
+        'Des méditations bibliques gratuites. Lis un chapitre de la Bible, puis trois choses à retenir, une réflexion, des questions pour le vivre et une prière. Sans inscription.',
+      keywords: [
+        'méditation quotidienne',
+        'méditation biblique',
+        'plan de lecture biblique',
+        'lecture de la Bible chaque jour',
+        'méditation chrétienne gratuite',
+      ],
+      crumb: 'Méditations',
+    },
+    de: {
+      title: 'Tägliche Andachten: jeden Tag ein Stück Bibel',
+      description:
+        'Kostenlose Andachten zum Mitlesen. Lies ein Kapitel der Bibel, dann drei Gedanken zum Mitnehmen, eine Betrachtung, Fragen für den Alltag und ein Gebet. Ohne Anmeldung.',
+      keywords: [
+        'tägliche Andacht',
+        'Andacht online',
+        'Bibelleseplan',
+        'jeden Tag Bibel lesen',
+        'kostenlose Andacht',
+      ],
+      crumb: 'Andachten',
+    },
+    es: {
+      title: 'Devocionales diarios: lee la Biblia un poco cada día',
+      description:
+        'Devocionales gratis. Lee un capítulo de la Biblia y luego tres cosas para aprender, una reflexión, preguntas para vivirlo y una oración. Sin registrarte.',
+      keywords: [
+        'devocional diario',
+        'devocional cristiano',
+        'plan de lectura bíblica',
+        'leer la Biblia cada día',
+        'devocional gratis',
+      ],
+      crumb: 'Devocionales',
+    },
+    ko: {
+      title: '매일 묵상: 하루에 조금씩 성경 읽기',
+      description:
+        '무료 성경 묵상이에요. 성경 한 장을 읽고, 배울 점 세 가지와 묵상, 삶에 적용할 질문, 기도로 이어가요. 가입 없이 바로 해요.',
+      keywords: [
+        '매일 묵상',
+        '성경 묵상',
+        '성경 읽기 표',
+        '하루 한 장 성경 읽기',
+        '무료 묵상',
+      ],
+      crumb: '묵상',
+    },
+  },
 };

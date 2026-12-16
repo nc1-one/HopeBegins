@@ -1,5 +1,6 @@
 'use client';
 
+import { DEVOTION_COPY, type DevotionLang } from '@/lib/devotions/copy';
 import { useEffect, useState } from 'react';
 import { config } from '@/config';
 import { analyticsService } from '@/services/analyticsService';
@@ -9,7 +10,15 @@ import { analyticsService } from '@/services/analyticsService';
  * counts (each page once per visit, every language together). Nothing
  * shows until the number arrives, or if it doesn't.
  */
-export function DayViews({ plan, day }: { plan: string; day: number }) {
+export function DayViews({
+  lang,
+  plan,
+  day,
+}: {
+  lang: DevotionLang;
+  plan: string;
+  day: number;
+}) {
   const [views, setViews] = useState<number | null>(null);
 
   useEffect(() => {
@@ -36,10 +45,5 @@ export function DayViews({ plan, day }: { plan: string; day: number }) {
   }, [plan, day]);
 
   if (!views) return null;
-  return (
-    <span>
-      {' '}
-      · {views.toLocaleString('en')} {views === 1 ? 'view' : 'views'}
-    </span>
-  );
+  return <span> · {DEVOTION_COPY[lang].views(views)}</span>;
 }

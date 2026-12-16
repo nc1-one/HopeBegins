@@ -396,6 +396,8 @@ export function devotionDayJsonLd({
   day,
   series,
   crumb,
+  lang = 'en',
+  devotions = { name: 'Devotions', path: DEVOTIONS_PATH },
 }: {
   path: string;
   headline: string;
@@ -408,6 +410,9 @@ export function devotionDayJsonLd({
   series: Crumb;
   /** The day's short name in the trail. */
   crumb: string;
+  lang?: Lang;
+  /** The devotions page in the day's language, for the trail. */
+  devotions?: Crumb;
 }) {
   const url = `${SITE}${path}`;
   const seriesUrl = `${SITE}${series.path}`;
@@ -421,7 +426,7 @@ export function devotionDayJsonLd({
         mainEntityOfPage: url,
         headline,
         description,
-        inLanguage: 'en',
+        inLanguage: LANG_INFO[lang].htmlLang,
         image: {
           '@type': 'ImageObject',
           url: `${SITE}${image}`,
@@ -442,11 +447,7 @@ export function devotionDayJsonLd({
         position: day,
         breadcrumb: { '@id': `${url}#breadcrumb` },
       },
-      breadcrumbList(
-        url,
-        [{ name: 'Devotions', path: DEVOTIONS_PATH }, series],
-        crumb
-      ),
+      breadcrumbList(url, [devotions, series], crumb, homeOf(lang)),
     ],
   };
 }

@@ -13,7 +13,7 @@ import { usePageLanguage } from '@/lib/pageLanguage';
 import { pathIn } from '@/lib/taglishTwins';
 import { englishPathOf, localizeHref } from '@/lib/intlRoutes';
 import { FIND_A_HELPLINE } from '@/lib/helplines';
-import type { PerLang } from '@/lib/i18n';
+import type { Lang, PerLang } from '@/lib/i18n';
 import { useCrisisLine } from '@/components/help/Crisis';
 import { LanguagePicker } from './LanguagePicker';
 import { NavMenu, type NavSubLink } from './NavMenu';
@@ -102,10 +102,9 @@ const navCopy: PerLang<{
   },
 };
 
-// The devotionals are in English, so English and Taglish pages open Stories
-// on the blog and the devotions. Elsewhere Stories goes to the blog.
+// Stories opens on the blog and the devotions, in every language.
 const storiesMenu: Record<
-  'en' | 'tl',
+  Lang,
   Record<'blog' | 'devotions', Omit<NavSubLink, 'href'>>
 > = {
   en: {
@@ -121,6 +120,28 @@ const storiesMenu: Record<
       label: 'Devotions',
       note: 'Kaunting Bibliya bawat araw, sa English',
     },
+  },
+  fr: {
+    blog: {
+      label: 'Blog',
+      note: 'Des histoires vraies de périodes difficiles',
+    },
+    devotions: {
+      label: 'Méditations',
+      note: 'Lire la Bible un peu chaque jour',
+    },
+  },
+  de: {
+    blog: { label: 'Blog', note: 'Ehrliche Geschichten aus schweren Zeiten' },
+    devotions: { label: 'Andachten', note: 'Jeden Tag ein Stück Bibel' },
+  },
+  es: {
+    blog: { label: 'Blog', note: 'Historias sinceras de tiempos difíciles' },
+    devotions: { label: 'Devocionales', note: 'Un poco de Biblia cada día' },
+  },
+  ko: {
+    blog: { label: '블로그', note: '힘든 시기를 지나온 솔직한 이야기' },
+    devotions: { label: '묵상', note: '매일 조금씩 성경 읽기' },
   },
 };
 
@@ -154,20 +175,18 @@ export function Header() {
 
   // On Taglish pages, Tools and the blog go to their Taglish addresses.
   const blog = pathIn('/blog', lang);
-  const stories = lang === 'en' || lang === 'tl' ? storiesMenu[lang] : null;
+  const stories = storiesMenu[lang];
   const navItems: NavItem[] = [
     { href: '/', label: nav.home },
     { href: '/check-in', label: nav.checkIn },
     { href: pathIn('/tools', lang), label: nav.tools },
-    stories
-      ? {
-          label: nav.stories,
-          links: [
-            { href: blog, ...stories.blog },
-            { href: '/devotions', ...stories.devotions },
-          ],
-        }
-      : { href: blog, label: nav.stories },
+    {
+      label: nav.stories,
+      links: [
+        { href: blog, ...stories.blog },
+        { href: '/devotions', ...stories.devotions },
+      ],
+    },
     { href: '/our-approach', label: nav.approach },
     { href: '/give-hope', label: nav.give },
   ];

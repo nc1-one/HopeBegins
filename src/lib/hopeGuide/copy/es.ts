@@ -544,7 +544,7 @@ export const es: GuideCopy = {
       title: 'HopeCasts',
       note: 'Mensajes cortos de esperanza para escuchar, en inglés',
     },
-    devotions: { title: 'Devotions', note: 'Un poco de Biblia cada día' },
+    devotions: { title: 'Devocionales', note: 'Un poco de Biblia cada día' },
     stories: {
       title: 'Historias de esperanza',
       note: 'Historias reales de temporadas difíciles',
