@@ -15,7 +15,7 @@ import { isTwinReady, TAGLISH_TWINS } from '@/lib/taglishTwins';
 // When each page last changed in a way a reader would notice. Bump a date
 // when you change that page's content, so Google knows to look again.
 //
-// Left out on purpose: /2027 (only for the New Year ads, and noindex),
+// Left out on purpose: /2027 and /hopeful2027 (only for the New Year ads, and noindex),
 // /get-started and /check-in (app steps with little to read) and /privacy
 // and /guidelines (house rules), in every language. The rest stay open to
 // Google through the site's own links; leaving them out keeps the sitemap

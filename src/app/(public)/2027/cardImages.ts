@@ -30,7 +30,7 @@ function family(variable: string, fallback: string) {
   return value || fallback;
 }
 
-async function start(height: number) {
+export async function start(height: number) {
   const poppins = family('--font-poppins', 'Arial, sans-serif');
   await Promise.all(
     [600, 700, 800, 900].map((weight) =>
@@ -56,7 +56,7 @@ async function start(height: number) {
   return { canvas, ctx, font, fit };
 }
 
-const finish = (canvas: HTMLCanvasElement) =>
+export const finish = (canvas: HTMLCanvasElement) =>
   new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, 'image/jpeg', 0.93)
   );
@@ -94,7 +94,7 @@ const load = (src: string) =>
   });
 
 /** Fills a box with a photo, keeping the part at `at` (percent) in view. */
-async function cover(
+export async function cover(
   ctx: CanvasRenderingContext2D,
   src: string,
   at: [number, number],

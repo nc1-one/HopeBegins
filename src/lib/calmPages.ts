@@ -25,6 +25,7 @@ const CALM_PAGES = new Set([
   '/help',
   '/safety-plan',
   '/2027',
+  '/hopeful2027',
   '/be-carrier',
   '/login/carrier',
   '/forgot-password',

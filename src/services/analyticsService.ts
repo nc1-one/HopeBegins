@@ -14,8 +14,8 @@ const withLanguage = (linkName: string) =>
 /**
  * Where a tool was opened: a feeling page (stage 1), the menu or the home
  * page's "Start my breathing" for returning visitors (2), the plan (3), a
- * tool's own page, such as the game at /laro-muna, or the page the New Year
- * ads open (/2027).
+ * tool's own page, such as the game at /laro-muna, or the pages the New Year
+ * ads open (/2027 and /hopeful2027).
  */
 export type ToolSource =
   | 'feeling'
@@ -25,7 +25,8 @@ export type ToolSource =
   | 'page'
   | 'checkin'
   | 'freedom'
-  | '2027';
+  | '2027'
+  | 'hopeful2027';
 
 const visitKey = (page: string) =>
   `hopebegins.visited.${page}.${currentLanguage()}`;

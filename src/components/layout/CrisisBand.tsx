@@ -36,6 +36,7 @@ const HELP_PAGES = [
   '/hopecasts',
   '/daily-hope',
   '/2027',
+  '/hopeful2027',
   ...feelingPaths,
 ];
 

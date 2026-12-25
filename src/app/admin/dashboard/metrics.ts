@@ -65,6 +65,7 @@ export const TOOL_SOURCES = [
   { source: 'page', label: 'Tools page and game pages' },
   { source: 'freedom', label: 'Freedom, the 21-day paths' },
   { source: '2027', label: 'The 2027 page (New Year ads)' },
+  { source: 'hopeful2027', label: 'The Hopeful 2027 page (New Year ads)' },
 ] as const;
 
 /**
@@ -276,6 +277,7 @@ export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['our_approach', 'Our approach'],
   ['give_hope', 'Give Hope'],
   ['2027', 'The 2027 page (New Year ads)'],
+  ['hopeful2027', 'The Hopeful 2027 page (New Year ads)'],
 ].map(([page, label]) => ({
   label,
   value: (t) =>
@@ -317,6 +319,22 @@ PAGES.push(
   {
     label: '2027 page, taps to Prayer War Room',
     value: (t) => startingWith(t, 'war_room_2027_'),
+  },
+  {
+    label: 'Hopeful 2027 page, tapped what feels hardest',
+    value: (t) => count(t, 'hopeful2027_tapped'),
+  },
+  {
+    label: 'Hopeful 2027 page, prayers copied',
+    value: (t) => count(t, 'hopeful2027_copied'),
+  },
+  {
+    label: 'Hopeful 2027 page, taps to Prayer War Room',
+    value: (t) => count(t, 'war_room_hopeful2027'),
+  },
+  {
+    label: 'Hopeful 2027 page, January pictures saved',
+    value: (t) => count(t, 'hopeful2027_saved'),
   },
   {
     label: 'Luke, days marked read',
