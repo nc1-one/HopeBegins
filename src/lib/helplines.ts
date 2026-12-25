@@ -228,6 +228,67 @@ export const COUNTRY_HELP: Record<string, CountryHelp> = {
       },
     ],
   },
+  HK: {
+    code: 'HK',
+    // https://www.hkengage.gov.hk/en/essentials/basics/emergency-ambulance-services
+    emergency: '999',
+    lines: [
+      {
+        // The government's own line, first among its emergency helplines. In
+        // 12 languages, Tagalog too, since November 2025:
+        // https://www.info.gov.hk/gia/general/202511/04/P2025110400499.htm
+        // No official page says calls are free. Checked 25 December 2026.
+        name: '18111 Mental Health Support Hotline',
+        number: '18111',
+        tel: '18111',
+        allDay: true,
+        kind: 'crisis',
+        free: false,
+        chat: 'https://wa.me/message/2OWMUU4HTTVQC1?src=qr',
+        source:
+          'https://www.shallwetalk.hk/en/get-help/mental-health-support-hotline-18111/',
+      },
+    ],
+  },
+  JP: {
+    code: 'JP',
+    // Ambulance and fire; the police are 110:
+    // https://www.jnto.go.jp/emergency/eng/mi_guide.html
+    emergency: '119',
+    lines: [
+      {
+        // On the health ministry's list of suicide prevention lines, free
+        // and open 24 hours. Checked 25 December 2026, like the two below.
+        name: 'Yorisoi Hotline',
+        number: '0120-279-338',
+        tel: '0120279338',
+        ...allDayCrisis,
+        source:
+          'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/soudan_tel.html',
+      },
+      {
+        // The same number's service in other languages, which has its own
+        // hours. Which languages are answered depends on the time.
+        name: 'Yorisoi Hotline, press 2 for English or Tagalog',
+        number: '0120-279-338',
+        tel: '0120279338',
+        allDay: false,
+        hours: 'Every day, 10:00 to 22:00',
+        kind: 'crisis',
+        free: true,
+        source: 'https://www.since2011.net/yorisoi/en/',
+      },
+      {
+        // The ministry gives callers in Fukushima their own number.
+        name: 'Yorisoi Hotline (from Fukushima)',
+        number: '0120-279-226',
+        tel: '0120279226',
+        ...allDayCrisis,
+        source:
+          'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/soudan_tel.html',
+      },
+    ],
+  },
   FR: {
     code: 'FR',
     emergency: '112',

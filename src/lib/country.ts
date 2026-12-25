@@ -24,11 +24,11 @@ function savedCountry(): string | null {
   }
 }
 
-// "" means the phone is somewhere the site has no helplines for.
-const NOWHERE = '';
+// "" means the phone doesn't say where it is.
+const UNKNOWN = '';
 let detected: string | undefined;
 function phoneCountry() {
-  detected ??= detectCountry() ?? NOWHERE;
+  detected ??= detectCountry() ?? UNKNOWN;
   return detected;
 }
 
@@ -44,20 +44,20 @@ function subscribe(onChange: () => void) {
 /**
  * The country whose lines a page shows. Where the visitor is wins: the
  * country picked on the help page, or else the one their phone's time zone
- * is in, when the site has lines for it. A Korean page read in Manila shows
- * the Philippines' lines, and an English page read in Seoul shows Korea's.
- * When the phone is somewhere else or doesn't say, the page language's
- * usual country (LANG_INFO): the Philippines for English and Taglish,
- * France, Germany, Mexico and Korea for the others. That is also the
- * answer on the server, before the phone is asked.
+ * is in. A Korean page read in Manila shows the Philippines' lines, and an
+ * English page read in Seoul shows Korea's. A phone in a country the site
+ * has no lines for gives ELSEWHERE, which isn't in COUNTRY_HELP, so the page
+ * shows Find A Helpline: another country's number is no use there.
+ *
+ * When the phone doesn't say where it is, the page language's usual country
+ * (LANG_INFO): the Philippines for English and Taglish, France, Germany,
+ * Mexico and Korea for the others. That is also the answer on the server,
+ * before the phone is asked.
  */
 export function useCountry(lang: Lang): string {
   return useSyncExternalStore(
     subscribe,
-    () => {
-      const here = savedCountry() ?? phoneCountry();
-      return here && here in COUNTRY_HELP ? here : LANG_INFO[lang].country;
-    },
+    () => savedCountry() ?? (phoneCountry() || LANG_INFO[lang].country),
     () => LANG_INFO[lang].country
   );
 }

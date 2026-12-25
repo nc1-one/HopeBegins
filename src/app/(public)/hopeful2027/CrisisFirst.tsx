@@ -42,8 +42,8 @@ export function CrisisFirst({ onBack }: { onBack: () => void }) {
     >
       <div className="mx-auto max-w-xl">
         <p className="text-pretty text-lg leading-snug">
-          If you’re thinking of ending your life, call now. Stay near someone
-          you trust while you do.
+          If you’re thinking of ending your life, get help now. Stay near
+          someone you trust while you do.
         </p>
         <CallCrisisButton
           lang="en"
