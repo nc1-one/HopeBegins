@@ -295,8 +295,24 @@ PAGES.push(
   { label: 'Blog stories, all together', value: METRICS.storyReads.value },
   { label: 'Feeling pages, all together', value: METRICS.feelingVisits.value },
   {
-    label: '2027 page, quiet minutes finished',
-    value: (t) => toolCount(t, 'breathe', 'done', '2027'),
+    label: '2027 page, December torn off',
+    value: (t) => count(t, '2027_torn'),
+  },
+  {
+    label: '2027 page, January calendars made',
+    value: (t) => count(t, '2027_made'),
+  },
+  {
+    label: '2027 page, taps on Save',
+    value: (t) => count(t, '2027_saved'),
+  },
+  {
+    label: '2027 page, taps on Share',
+    value: (t) => count(t, '2027_shared'),
+  },
+  {
+    label: '2027 page, days crossed off',
+    value: (t) => count(t, '2027_day'),
   },
   {
     label: '2027 page, taps to Prayer War Room',
