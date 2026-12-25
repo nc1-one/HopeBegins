@@ -1,8 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { Download, ImagePlus, Share2 } from 'lucide-react';
+import {
+  FullScreen,
+  isApple,
+  isInApp,
+  openSheet,
+  usePicture,
+  type Picture,
+} from '@/components/ui/savePicture';
 import { analyticsService } from '@/services/analyticsService';
 import styles from './calendar.module.css';
 import {
@@ -26,46 +33,12 @@ const PLACES: { name: string; photo: Photo }[] = [
 ];
 const PAGE_URL = 'https://hopebegins.today/2027';
 
-/** Facebook, Messenger, Instagram and TikTok open links in their own browser, where saving a file does nothing. */
-const isInApp = () =>
-  /FBAN|FBAV|FB_IAB|Instagram|Messenger|musical_ly|TikTok|Line\//i.test(
-    navigator.userAgent
-  );
-const isApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
-
 /** The day to circle: today during January 2027, or New Year's Day. */
 const startDay = () => {
   const now = new Date();
   return now.getFullYear() === 2027 && now.getMonth() === 0 ? now.getDate() : 1;
 };
 
-interface Picture {
-  blob: Blob;
-  url: string;
-}
-
-/** Draws again when what's in the picture changes, so it's ready to share. */
-function usePicture(
-  details: string,
-  src: string,
-  draw: (details: string, src: string) => Promise<Blob | null>
-) {
-  const [picture, setPicture] = useState<Picture>();
-  useEffect(() => {
-    let isCurrent = true;
-    let url = '';
-    draw(details, src).then((blob) => {
-      if (!blob || !isCurrent) return;
-      url = URL.createObjectURL(blob);
-      setPicture({ blob, url });
-    });
-    return () => {
-      isCurrent = false;
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [details, src, draw]);
-  return picture;
-}
 const drawYearFrom = (details: string, src: string) =>
   drawYear({ ...(JSON.parse(details) as Omit<YearPicture, 'src'>), src });
 const drawJanuaryFrom = (details: string, src: string) =>
@@ -74,9 +47,6 @@ const drawJanuaryFrom = (details: string, src: string) =>
     src,
     height: screenHeight(),
   });
-
-/** Opens the phone's own share sheet. Closing it is fine too. */
-const openSheet = (data: ShareData) => navigator.share(data).catch(() => {});
 
 export function KeepIt({
   january,
@@ -391,45 +361,5 @@ export function KeepIt({
         <FullScreen url={fullScreen} onClose={() => setFullScreen(undefined)} />
       )}
     </div>
-  );
-}
-
-/** The picture on its own, to screenshot where files can't be saved. */
-function FullScreen({ url, onClose }: { url: string; onClose: () => void }) {
-  const [showTip, setShowTip] = useState(true);
-  useEffect(() => {
-    const id = window.setTimeout(() => setShowTip(false), 3500);
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.clearTimeout(id);
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
-
-  return createPortal(
-    <button
-      type="button"
-      autoFocus
-      onClick={onClose}
-      aria-label="Close the full-screen picture"
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-[#aec488] focus:outline-none"
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt="" className="h-dvh w-full object-contain" />
-      <span
-        role="status"
-        className={`absolute inset-x-6 top-8 rounded-xl bg-[#5c4f3b] px-5 py-4 text-center font-poppins font-bold text-white transition-opacity duration-300 ${
-          showTip ? '' : 'opacity-0'
-        }`}
-      >
-        Take a screenshot when this note fades. Tap anywhere to close.
-      </span>
-    </button>,
-    document.body
   );
 }
