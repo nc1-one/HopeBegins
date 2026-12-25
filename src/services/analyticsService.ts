@@ -1,7 +1,7 @@
 import { fetchWithAuth } from './api';
 import { config } from '@/config';
 import { currentLanguage } from '@/lib/pageLanguage';
-import { detectCountry } from '@/lib/detectLocale';
+import { detectCountry, ELSEWHERE } from '@/lib/detectLocale';
 
 /**
  * Every count carries the language of the page it happened on, after two
@@ -110,8 +110,11 @@ export const analyticsService = {
     } catch {
       // Storage blocked: count it anyway.
     }
+    const country = detectCountry() ?? ELSEWHERE;
     analyticsService.recordClick(
-      `country_${(detectCountry() ?? 'other').toLowerCase()}`
+      country === ELSEWHERE
+        ? 'country_other'
+        : `country_${country.toLowerCase()}`
     );
   },
 };
