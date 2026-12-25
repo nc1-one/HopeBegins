@@ -125,7 +125,6 @@ export function BreathingExercise({
   source,
   onFinish,
   doneNote,
-  minutes = 2,
 }: {
   onClose: () => void;
   lang?: FeelingLang;
@@ -135,13 +134,11 @@ export function BreathingExercise({
   onFinish?: () => void;
   /** An extra line on the finish screen, such as "Ticked for today". */
   doneNote?: string;
-  /** How long it starts at. Someone on 2 minutes can still cut it to 1. */
-  minutes?: 1 | 2;
 }) {
   const t = copy[lang];
   const [elapsed, setElapsed] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [rounds, setRounds] = useState(minutes === 1 ? SHORT_ROUNDS : ROUNDS);
+  const [rounds, setRounds] = useState(ROUNDS);
   const [buzz, setBuzz] = useState(false);
   // Android phones can buzz on each breath; iPhones and computers can't.
   const canBuzz = typeof navigator !== 'undefined' && 'vibrate' in navigator;

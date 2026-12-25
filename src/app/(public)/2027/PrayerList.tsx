@@ -15,19 +15,16 @@ const FIRST = [
     kind: 'burden',
     title: 'Something heavy',
     example: 'Like Papa’s next checkup',
-    dot: 'bg-[#7B66E8]',
   },
   {
     kind: 'decision',
     title: 'A big decision',
     example: 'Like taking the job in Cebu',
-    dot: 'bg-[#1692AE]',
   },
   {
     kind: 'promise',
     title: 'A goal for 2027',
     example: 'Like passing the board exam',
-    dot: 'bg-[#D08F0C]',
   },
 ] as const;
 
@@ -40,20 +37,20 @@ const FIRST = [
 const signUpUrl = (kind: string) =>
   `${WAR_ROOM_URL}/auth?mode=signup&web=1&next=${encodeURIComponent(`/battles?new=1&kind=${kind}`)}`;
 
-/** "My 2027 prayer list": where the prayer ad lands (/2027#prayer-list). */
+/** The things you can't just cross out: where the prayer ad lands (/2027#prayer-list). */
 export function PrayerList() {
   return (
     <section
       id="prayer-list"
-      className="scroll-mt-16 bg-[#0B1740] px-6 py-12 text-[#F1F4FF]"
+      className="scroll-mt-16 bg-[#5c4f3b] px-6 py-12 text-white"
     >
       <div className="mx-auto max-w-xl">
-        <h2 className="text-balance font-playfair text-4xl lining-nums leading-none tracking-[-0.02em] md:text-5xl">
-          Start your 2027{' '}
-          <em className="whitespace-nowrap text-[#FFC25C]">prayer list</em>
+        <h2 className="text-balance font-poppins text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.03em] md:text-4xl">
+          Some things you can’t just cross out.
         </h2>
-        <p className="mt-4 text-lg leading-snug text-[#C3CCEA]">
-          Pick what goes on it first. Next December, you can read it all again.
+        <p className="mt-4 text-lg leading-snug text-[#eff3e7]">
+          Pray about them all year. Start your 2027 prayer list, then open it
+          next December and see what happened.
         </p>
         <ul className="mt-6 grid gap-3">
           {FIRST.map((item) => (
@@ -66,17 +63,13 @@ export function PrayerList() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-18 items-center gap-4 rounded-2xl bg-white px-5 py-4 text-[#22261A] transition-colors hover:bg-[#F1F4FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFC25C]"
+                className="flex min-h-18 items-center gap-4 rounded-2xl bg-white px-5 py-4 text-[#4f4433] transition-colors hover:bg-[#eff3e7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#aec488]"
               >
-                <span
-                  aria-hidden
-                  className={`h-3 w-3 shrink-0 rounded-full ${item.dot}`}
-                />
                 <span className="flex-1">
                   <span className="block font-poppins text-lg font-bold leading-snug">
                     {item.title}
                   </span>
-                  <span className="block text-[#545340]">{item.example}</span>
+                  <span className="block text-[#6e5f47]">{item.example}</span>
                 </span>
                 <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
                 <span className="sr-only">
@@ -94,7 +87,7 @@ export function PrayerList() {
             height={52}
             className="shrink-0 rounded-xl"
           />
-          <p className="leading-snug text-[#C3CCEA]">
+          <p className="leading-snug text-[#eff3e7]">
             This opens Prayer War Room, our free prayer app. You’ll make an
             account so your list is saved.
           </p>
