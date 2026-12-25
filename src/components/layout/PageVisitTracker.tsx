@@ -34,6 +34,8 @@ const TRACKED: Record<string, string> = {
   '/check-in': 'check_in',
   '/help': 'help',
   '/safety-plan': 'safety_plan',
+  // Where the New Year ads land.
+  '/2027': '2027',
   [BLOG_PATH]: 'blog',
   ...Object.fromEntries(
     feelingPaths.map((path) => [path, `feeling_${path.slice(1)}`])
