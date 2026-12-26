@@ -59,10 +59,19 @@ export interface Prayer {
   organization_id: string | null;
   organization_name: string | null;
   /**
-   * Mentions suicide or self-harm, flagged by the backend when it arrived.
-   * Missing from older API versions.
+   * Mentions suicide or self-harm, flagged by the backend when it arrived,
+   * or its Hope Carrier tapped Tell a leader. Missing from older API
+   * versions.
    */
   is_urgent?: boolean;
+  /** When its Hope Carrier tapped Tell a leader; null if nobody has. */
+  flagged_at?: string | null;
+  /** Who tapped Tell a leader (the admin team only). */
+  flagged_by_email?: string;
+  /** When it was given to its carrier, started and prayed for (admin team only). */
+  assigned_at?: string | null;
+  started_at?: string | null;
+  completed_at?: string | null;
 }
 
 /** Payload for assigning a prayer to a carrier */
@@ -231,6 +240,20 @@ export type CountsByLanguage = Record<
  * Prayer requests, HopeCast plays and Daily Hope for a date range. With a
  * language, prayer requests and Daily Hope are that language's only.
  */
+/** How soon prayer requests are prayed for, against the promise in the email. */
+export interface PrayerFollowThrough {
+  /** The hours the email promises, PRAYER_PROMISE_HOURS on the server. */
+  promise_hours: number;
+  /** Request to marked prayed, for those prayed for in the last 30 days; null if none. */
+  median_hours_to_prayed: number | null;
+  /** How many the median is over. */
+  prayed_last_30_days: number;
+  /** Not prayed for yet and older than the promise, right now. */
+  waiting_past_promise: number;
+  /** Crisis words or Tell a leader, asked in the last 30 days. */
+  urgent_last_30_days: number;
+}
+
 export interface AnalyticsData {
   summary: {
     total_prayers: number;
@@ -256,6 +279,11 @@ export interface AnalyticsData {
   daily_hope_receiving?: CountsByLanguage;
   /** When prayer requests and Daily Hope started saving their language. */
   languages_recorded_from?: string;
+  /**
+   * How soon requests are prayed for, for the language picked but not tied
+   * to the dates. Missing from older API versions.
+   */
+  prayer_follow_through?: PrayerFollowThrough;
   date_range: {
     start_date: string;
     end_date: string;
@@ -293,4 +321,72 @@ export interface AddAdminPayload {
   first_name: string;
   last_name: string;
   email: string;
+}
+
+// ─────────────────────────────────────────────
+// Signing in, with two-step
+// ─────────────────────────────────────────────
+
+/** Who signed in, as the sign-in answer gives it. */
+export interface AdminSessionUser {
+  id: string;
+  email: string;
+  username: string;
+  role: string;
+  is_approved: boolean;
+  first_name: string;
+  last_name: string;
+}
+
+/** A finished sign-in: the tokens and who it is. */
+export interface AdminSignIn {
+  access: string;
+  refresh: string;
+  user: AdminSessionUser;
+  /** Only after signing in with a recovery code. */
+  recovery_codes_left?: number;
+}
+
+/** The password was right; now the code from the authenticator app. */
+export interface TwoStepChallenge {
+  two_step_required: true;
+  ticket: string;
+  expires_in: number;
+}
+
+/** The password was right, and two-step is required but not set up yet. */
+export interface TwoStepSetupChallenge {
+  two_step_setup_required: true;
+  ticket: string;
+  expires_in: number;
+}
+
+export type AdminLoginResult =
+  | AdminSignIn
+  | TwoStepChallenge
+  | TwoStepSetupChallenge;
+
+export interface TwoStepStatus {
+  enabled: boolean;
+  enabled_at: string | null;
+  recovery_codes_left: number;
+  /** True when the whole admin team must use two-step. */
+  required: boolean;
+}
+
+/** Shown once, while setting up. The server never sends the key again. */
+export interface TwoStepSetupKey {
+  secret: string;
+  otpauth_url: string;
+  issuer: string;
+  account: string;
+}
+
+export interface TwoStepConfirmResult extends TwoStepStatus {
+  /** Shown once. Each works one time, instead of a code. */
+  recovery_codes: string[];
+  /** Present when setup happened during sign-in. */
+  access?: string;
+  refresh?: string;
+  user?: AdminSessionUser;
 }

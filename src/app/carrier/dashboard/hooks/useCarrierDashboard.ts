@@ -77,6 +77,14 @@ export function useCarrierDashboard() {
     onError: (error: any) => notify.error(error.message),
   });
 
+  // Tell a leader: the card shows its own confirm step and result.
+  const tellLeaderMutation = useMutation({
+    mutationFn: (id: string) => carrierService.tellLeader(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['carrier'] });
+    },
+  });
+
   return {
     prayers,
     counts: counts || { available: 0, myPrayers: 0, completed: 0 },
@@ -85,6 +93,7 @@ export function useCarrierDashboard() {
     isLoading,
     isFetching,
     completeMutation,
+    tellLeaderMutation,
     startMutation: useMutation({
       mutationFn: (id: string) => carrierService.startPraying(id),
       onSuccess: () => {

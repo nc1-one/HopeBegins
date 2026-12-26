@@ -1,10 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import {
-  siteSettingsService,
-  PopoutItem,
-} from '@/services/siteSettingsService';
+import { getPublicPopouts, type PopoutItem } from '@/services/popoutService';
 import Link from '@/components/ui/LocalLink';
 import { X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -52,7 +49,7 @@ const EngagementPopout = () => {
 
   const { data: settings } = useQuery({
     queryKey: ['popout-public'],
-    queryFn: () => siteSettingsService.getPublicPopouts(),
+    queryFn: getPublicPopouts,
     staleTime: 5 * 60 * 1000, // 5 minutes
     enabled: !isHidden,
   });

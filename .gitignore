@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local tools and data that never belong in the repo
+*.rdb
+stripe-cli/

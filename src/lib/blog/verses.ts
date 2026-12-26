@@ -485,6 +485,210 @@ export const VERSES = {
 
 export type VerseKey = keyof typeof VERSES;
 
+/**
+ * Verses for the Freedom paths (days 7, 14 and 21). Read by script on
+ * 2026-12-16, the same way as the verses above: the WEB from ebible.org
+ * (engwebp), matched against BibleGateway's WEB, and Ang Dating Biblia
+ * (1905) from BibleGateway, matched character for character against the
+ * Cloud-Bible copy of the CrossWire TagAngBiblia text. Taglish book names
+ * are the ones BibleGateway uses for ADB1905. Romans 8:1 was left out: the
+ * WEB adds a clause most translations drop, which reads like a condition.
+ * French (Louis Segond 1910) and Spanish (Reina-Valera 1909) came the same
+ * day from the getbible.net v2 API, matched against BibleGateway's LSG and
+ * RVA (BibleGateway has two Spanish typos; Wikisource's Segond settled one
+ * comma in Hebrews 4:16). German (Luther 1912) is eBible.org's deu1912,
+ * matched against bibel-online.net. Korean (개역한글) is the Korean Bible
+ * Society's own reader, matched against getbible.net's copy; the words the
+ * translators supplied (small type there) are kept.
+ * Never retype these either.
+ */
+export const FREEDOM_VERSES = {
+  '1jn-1-9': {
+    en: {
+      reference: '1 John 1:9',
+      text: 'If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness.',
+    },
+    tl: {
+      reference: '1 Juan 1:9',
+      text: "Kung ipinahahayag natin ang ating mga kasalanan, ay tapat at banal siya na tayo'y patatawarin sa ating mga kasalanan, at tayo'y lilinisin sa lahat ng kalikuan.",
+    },
+    fr: {
+      reference: '1 Jean 1:9',
+      text: 'Si nous confessons nos péchés, il est fidèle et juste pour nous les pardonner, et pour nous purifier de toute iniquité.',
+    },
+    de: {
+      reference: '1. Johannes 1,9',
+      text: 'So wir aber unsre Sünden bekennen, so ist er treu und gerecht, daß er uns die Sünden vergibt und reinigt uns von aller Untugend.',
+    },
+    es: {
+      reference: '1 Juan 1:9',
+      text: 'Si confesamos nuestros pecados, él es fiel y justo para que nos perdone nuestros pecados, y nos limpie de toda maldad.',
+    },
+    ko: {
+      reference: '요한일서 1:9',
+      text: '만일 우리가 우리 죄를 자백하면 저는 미쁘시고 의로우사 우리 죄를 사하시며 모든 불의에서 우리를 깨끗케 하실 것이요',
+    },
+  },
+  '2co-5-17': {
+    en: {
+      reference: '2 Corinthians 5:17',
+      text: 'Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new.',
+    },
+    tl: {
+      reference: '2 Corinto 5:17',
+      text: "Kaya't kung ang sinoman ay na kay Cristo, siya'y bagong nilalang: ang mga dating bagay ay nagsilipas na; narito, sila'y pawang naging mga bago.",
+    },
+    fr: {
+      reference: '2 Corinthiens 5:17',
+      text: 'Si quelqu’un est en Christ, il est une nouvelle créature. Les choses anciennes sont passées ; voici, toutes choses sont devenues nouvelles.',
+    },
+    de: {
+      reference: '2. Korinther 5,17',
+      text: 'Darum, ist jemand in Christo, so ist er eine neue Kreatur; das Alte ist vergangen, siehe, es ist alles neu geworden!',
+    },
+    es: {
+      reference: '2 Corintios 5:17',
+      text: 'De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas.',
+    },
+    ko: {
+      reference: '고린도후서 5:17',
+      text: '그런즉 누구든지 그리스도 안에 있으면 새로운 피조물이라 이전 것은 지나갔으니 보라 새것이 되었도다',
+    },
+  },
+  'eph-4-32': {
+    en: {
+      reference: 'Ephesians 4:32',
+      text: 'And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.',
+    },
+    tl: {
+      reference: 'Efeso 4:32',
+      text: "At magmagandang-loob kayo sa isa't isa, mga mahabagin, na mangagpatawaran kayo sa isa't isa, gaya naman ng pagpapatawad sa inyo ng Dios kay Cristo.",
+    },
+    fr: {
+      reference: 'Éphésiens 4:32',
+      text: 'Soyez bons les uns envers les autres, compatissants, vous pardonnant réciproquement, comme Dieu vous a pardonné en Christ.',
+    },
+    de: {
+      reference: 'Epheser 4,32',
+      text: 'Seid aber untereinander freundlich, herzlich und vergebet einer dem andern, gleichwie Gott euch auch vergeben hat in Christo.',
+    },
+    es: {
+      reference: 'Efesios 4:32',
+      text: 'Antes sed los unos con los otros benignos, misericordiosos, perdonándoos los unos á los otros, como también Dios os perdonó en Cristo.',
+    },
+    ko: {
+      reference: '에베소서 4:32',
+      text: '서로 인자하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라',
+    },
+  },
+  'rom-12-18': {
+    en: {
+      reference: 'Romans 12:18',
+      text: 'If it is possible, as much as it is up to you, be at peace with all men.',
+    },
+    tl: {
+      reference: 'Roma 12:18',
+      text: 'Kung maaari, ayon sa inyong makakaya, ay magkaroon kayo ng kapayapaan sa lahat ng mga tao.',
+    },
+    fr: {
+      reference: 'Romains 12:18',
+      text: 'S’il est possible, autant que cela dépend de vous, soyez en paix avec tous les hommes.',
+    },
+    de: {
+      reference: 'Römer 12,18',
+      text: 'Ist es möglich, soviel an euch ist, so habt mit allen Menschen Frieden.',
+    },
+    es: {
+      reference: 'Romanos 12:18',
+      text: 'Si se puede hacer, cuanto está en vosotros, tened paz con todos los hombres.',
+    },
+    ko: {
+      reference: '로마서 12:18',
+      text: '할 수 있거든 너희로서는 모든 사람으로 더불어 평화하라',
+    },
+  },
+  '1co-10-13': {
+    en: {
+      reference: '1 Corinthians 10:13',
+      text: 'No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it.',
+    },
+    tl: {
+      reference: '1 Corinto 10:13',
+      text: "Hindi dumating sa inyo ang anomang tukso kundi yaong matitiis ng tao: datapuwa't tapat ang Dios, na hindi niya itutulot na kayo'y tuksuhin ng higit sa inyong makakaya; kundi kalakip din ng tukso ay gagawin naman ang paraan ng pagilag, upang ito'y inyong matiis.",
+    },
+    fr: {
+      reference: '1 Corinthiens 10:13',
+      text: 'Aucune tentation ne vous est survenue qui n’ait été humaine, et Dieu, qui est fidèle, ne permettra pas que vous soyez tentés au delà de vos forces ; mais avec la tentation il préparera aussi le moyen d’en sortir, afin que vous puissiez la supporter.',
+    },
+    de: {
+      reference: '1. Korinther 10,13',
+      text: "Es hat euch noch keine denn menschliche Versuchung betreten; aber Gott ist getreu, der euch nicht läßt versuchen über euer Vermögen, sondern macht, daß die Versuchung so ein Ende gewinne, daß ihr's könnet ertragen.",
+    },
+    es: {
+      reference: '1 Corintios 10:13',
+      text: 'No os ha tomado tentación, sino humana: mas fiel es Dios, que no os dejará ser tentados más de lo que podéis llevar; antes dará también juntamente con la tentación la salida, para que podáis aguantar.',
+    },
+    ko: {
+      reference: '고린도전서 10:13',
+      text: '사람이 감당할 시험 밖에는 너희에게 당한 것이 없나니 오직 하나님은 미쁘사 너희가 감당치 못할 시험 당함을 허락지 아니하시고 시험 당할 즈음에 또한 피할 길을 내사 너희로 능히 감당하게 하시느니라',
+    },
+  },
+  'heb-4-15-16': {
+    en: {
+      reference: 'Hebrews 4:15-16',
+      text: 'For we don’t have a high priest who can’t be touched with the feeling of our infirmities, but one who has been in all points tempted like we are, yet without sin. Let’s therefore draw near with boldness to the throne of grace, that we may receive mercy and may find grace for help in time of need.',
+    },
+    tl: {
+      reference: 'Mga Hebreo 4:15-16',
+      text: "Sapagka't tayo'y walang isang dakilang saserdote na hindi maaaring mahabag sa ating kahinaan, kundi isa na tinukso sa lahat ng mga paraan gaya rin naman natin gayon ma'y walang kasalanan. Magsilapit nga tayong may pagkakatiwala sa luklukan ng biyaya, upang tayo'y magsipagtamo ng awa, at mangakasumpong ng biyaya upang tumulong sa atin sa panahon ng pangangailangan.",
+    },
+    fr: {
+      reference: 'Hébreux 4:15-16',
+      text: 'Car nous n’avons pas un souverain sacrificateur qui ne puisse compatir à nos faiblesses ; au contraire, il a été tenté comme nous en toutes choses, sans commettre de péché. Approchons-nous donc avec assurance du trône de la grâce, afin d’obtenir miséricorde et de trouver grâce, pour être secourus dans nos besoins.',
+    },
+    de: {
+      reference: 'Hebräer 4,15-16',
+      text: 'Denn wir haben nicht einen Hohenpriester, der nicht könnte Mitleiden haben mit unsern Schwachheiten, sondern der versucht ist allenthalben gleichwie wir, doch ohne Sünde. Darum laßt uns hinzutreten mit Freudigkeit zu dem Gnadenstuhl, auf daß wir Barmherzigkeit empfangen und Gnade finden auf die Zeit, wenn uns Hilfe not sein wird.',
+    },
+    es: {
+      reference: 'Hebreos 4:15-16',
+      text: 'Porque no tenemos un Pontífice que no se pueda compadecer de nuestras flaquezas; mas tentado en todo según nuestra semejanza, pero sin pecado. Lleguémonos pues confiadamente al trono de la gracia, para alcanzar misericordia, y hallar gracia para el oportuno socorro.',
+    },
+    ko: {
+      reference: '히브리서 4:15-16',
+      text: '우리에게 있는 대제사장은 우리 연약함을 체휼하지 아니하는 자가 아니요 모든 일에 우리와 한결 같이 시험을 받은 자로되 죄는 없으시니라 그러므로 우리가 긍휼하심을 받고 때를 따라 돕는 은혜를 얻기 위하여 은혜의 보좌 앞에 담대히 나아갈 것이니라',
+    },
+  },
+  'jhn-8-36': {
+    en: {
+      reference: 'John 8:36',
+      text: 'If therefore the Son makes you free, you will be free indeed.',
+    },
+    tl: {
+      reference: 'Juan 8:36',
+      text: "Kung palayain nga kayo ng Anak, kayo'y magiging tunay na laya.",
+    },
+    fr: {
+      reference: 'Jean 8:36',
+      text: 'Si donc le Fils vous affranchit, vous serez réellement libres.',
+    },
+    de: {
+      reference: 'Johannes 8,36',
+      text: 'So euch nun der Sohn frei macht, so seid ihr recht frei.',
+    },
+    es: {
+      reference: 'Juan 8:36',
+      text: 'Así que, si el Hijo os libertare, seréis verdaderamente libres.',
+    },
+    ko: {
+      reference: '요한복음 8:36',
+      text: '그러므로 아들이 너희를 자유케 하면 너희가 참으로 자유하리라',
+    },
+  },
+} as const;
+
+export type FreedomVerseKey = keyof typeof FREEDOM_VERSES;
+
 export const VERSE_ATTRIBUTION = {
   en: 'Scripture quotations are from the World English Bible (WEB), public domain.',
   tl: 'Galing ang mga verse sa Ang Dating Biblia (1905), public domain.',

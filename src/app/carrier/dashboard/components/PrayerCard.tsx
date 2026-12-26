@@ -2,7 +2,14 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, X, Heart, CheckCircle2, PlayCircle } from 'lucide-react';
+import {
+  ChevronRight,
+  X,
+  Heart,
+  CheckCircle2,
+  PlayCircle,
+  ShieldAlert,
+} from 'lucide-react';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -13,7 +20,110 @@ interface PrayerCardProps {
   tab: 'available' | 'my-prayers' | 'completed';
   onStart?: (id: string) => void;
   onComplete?: (id: string, note?: string) => void;
+  /** Marks the request urgent and emails the admin team. */
+  onTellLeader?: (id: string) => Promise<unknown>;
   isLoading?: boolean;
+}
+
+/**
+ * "Tell a leader": a carrier worried about the person they pray for asks
+ * the admin team to look, after a short confirm step in the card.
+ */
+function TellALeader({
+  prayer,
+  onTellLeader,
+}: {
+  prayer: Prayer;
+  onTellLeader: (id: string) => Promise<unknown>;
+}) {
+  const [step, setStep] = useState<'idle' | 'confirm' | 'sending' | 'failed'>(
+    'idle'
+  );
+  const [told, setTold] = useState(Boolean(prayer.flagged_at));
+
+  const tell = async () => {
+    setStep('sending');
+    try {
+      await onTellLeader(prayer.id);
+      setTold(true);
+    } catch {
+      setStep('failed');
+    }
+  };
+
+  if (told) {
+    return (
+      <p
+        role="status"
+        className="flex items-start gap-3 rounded-2xl border border-[#b4c392]/30 bg-[#b4c392]/10 p-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
+      >
+        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7f9a5a]" />
+        <span>
+          A leader has been told and will look at this request soon. Thank you
+          for speaking up.
+        </span>
+      </p>
+    );
+  }
+
+  if (step === 'idle') {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          Worried about this person? A leader can follow up.
+        </p>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => setStep('confirm')}
+          className="rounded-xl font-bold"
+        >
+          <ShieldAlert className="h-4 w-4" />
+          Tell a leader
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      role="group"
+      aria-labelledby={`tell-leader-${prayer.id}`}
+      className="space-y-4 rounded-2xl border border-red-200 bg-red-50 p-4 dark:border-red-900/50 dark:bg-red-900/20"
+    >
+      <p
+        id={`tell-leader-${prayer.id}`}
+        className="text-sm leading-relaxed text-red-900 dark:text-red-200"
+      >
+        Tell a leader about this request? It will be marked urgent, and the
+        admin team will get an email right away to look at it.
+      </p>
+      {step === 'failed' && (
+        <p role="alert" className="text-sm font-bold text-red-800">
+          That didn&apos;t go through. Check your connection and try again.
+        </p>
+      )}
+      <div className="flex flex-wrap justify-end gap-3">
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={() => setStep('idle')}
+          disabled={step === 'sending'}
+          className="rounded-xl font-bold"
+        >
+          Not now
+        </Button>
+        <Button
+          type="button"
+          onClick={tell}
+          disabled={step === 'sending'}
+          className="rounded-xl bg-red-700 font-bold text-white hover:bg-red-800"
+        >
+          {step === 'sending' ? 'Telling a leader…' : 'Yes, tell a leader'}
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 export function PrayerCard({
@@ -21,10 +131,14 @@ export function PrayerCard({
   tab,
   onStart,
   onComplete,
+  onTellLeader,
   isLoading,
 }: PrayerCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [note, setNote] = useState('');
+  // They ticked "Send me a short note of encouragement after": the note goes
+  // in the email that tells them they were prayed for.
+  const needsNote = prayer.wantsFollowUp && !note.trim();
 
   const getCategoryLabel = (cat: string) => {
     return cat.replace(/_/g, ' & ').toLowerCase();
@@ -102,9 +216,11 @@ export function PrayerCard({
             <div className="p-6 space-y-8 bg-zinc-50/30 dark:bg-zinc-900/30">
               {prayer.is_urgent && (
                 <p className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-relaxed text-red-800">
-                  This request mentions thoughts of suicide or self-harm. The
-                  team has been told. Pray for this person, and follow the
-                  crisis steps in the{' '}
+                  {/* Urgent from Tell a leader, or from crisis words. */}
+                  {prayer.flagged_at
+                    ? 'This request is marked urgent, and the team has been told.'
+                    : 'This request mentions thoughts of suicide or self-harm. The team has been told.'}{' '}
+                  Pray for this person, and follow the crisis steps in the{' '}
                   <a
                     href="/guidelines"
                     target="_blank"
@@ -147,11 +263,23 @@ export function PrayerCard({
                 <div className="space-y-6">
                   {prayer.wantsFollowUp && (
                     <div className="space-y-3">
-                      <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 ml-2">
-                        Write an encouraging note (optional)
+                      <label
+                        htmlFor={`note-${prayer.id}`}
+                        className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 ml-2"
+                      >
+                        They asked for a short note of encouragement
                       </label>
+                      <p
+                        id={`note-help-${prayer.id}`}
+                        className="ml-2 text-xs text-zinc-500"
+                      >
+                        It goes in the email that tells them you prayed, so
+                        write it before you tap Mark as Prayed.
+                      </p>
                       <Textarea
-                        placeholder="Share a word of encouragement..."
+                        id={`note-${prayer.id}`}
+                        aria-describedby={`note-help-${prayer.id}`}
+                        placeholder="A word of encouragement for them..."
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
                         className="min-h-[120px] bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 rounded-2xl focus:ring-[#b4c392]/20 focus:border-[#b4c392] font-medium p-6"
@@ -164,7 +292,7 @@ export function PrayerCard({
                         e.stopPropagation();
                         onComplete?.(prayer.id, note);
                       }}
-                      disabled={isLoading}
+                      disabled={isLoading || needsNote}
                       className="h-14 px-12 bg-[#b4c392] hover:bg-[#a3b281] text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl shadow-xl shadow-[#b4c392]/20 transition-all active:scale-95 flex items-center gap-3"
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -188,6 +316,10 @@ export function PrayerCard({
                     </div>
                   ))}
                 </div>
+              )}
+
+              {onTellLeader && (
+                <TellALeader prayer={prayer} onTellLeader={onTellLeader} />
               )}
             </div>
           </motion.div>

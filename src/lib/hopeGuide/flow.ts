@@ -228,8 +228,7 @@ export const CARDS = {
   prayers: { href: '/prayers' },
   dailyHope: { href: '/daily-hope' },
   hopecasts: { href: '/hopecasts' },
-  // The devotionals are in English, so only English and Taglish get them.
-  devotions: { href: '/devotions', langs: ['en', 'tl'] },
+  devotions: { href: '/devotions' },
   stories: { href: '/blog' },
   games: { href: '/laro-muna' },
   fliptalk: { href: '/fliptalk' },

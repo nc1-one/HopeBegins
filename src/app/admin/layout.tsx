@@ -16,6 +16,7 @@ import {
   Building2,
   MousePointer2,
   UserCog,
+  ShieldCheck,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -134,6 +135,7 @@ export default function AdminLayout({
       icon: UserCog,
       superAdminOnly: true,
     },
+    { label: 'Security', href: '/admin/security', icon: ShieldCheck },
   ].filter((item) => isSuperAdmin || !item.superAdminOnly);
 
   if (isLoginPage) {

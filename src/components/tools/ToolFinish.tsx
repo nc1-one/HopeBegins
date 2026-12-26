@@ -5,7 +5,6 @@ import { MessageCircle, Plus } from 'lucide-react';
 import { DailyHopeLink } from '@/components/ui/DailyHopeLink';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { TrackedLink } from '@/components/ui/TrackedLink';
-import { buildPlan } from '@/lib/actionPlan';
 import { updatePlan, useSavedPlan } from '@/lib/actionPlanStore';
 import type { FeelingLang } from '@/lib/feelingPages';
 import { pathIn } from '@/lib/taglishTwins';
@@ -138,6 +137,8 @@ const secondaryClass =
 const dailyHopeClass =
   'inline-flex min-h-11 items-center font-poppins text-sm font-medium text-[#6E5F47] underline underline-offset-4 hover:text-[#5c4f3b]';
 
+const loadPlanRules = () => import('@/lib/actionPlan');
+
 export function ToolFinish({
   kind,
   lang,
@@ -189,12 +190,25 @@ export function ToolFinish({
     setFelt(value);
   };
 
-  const keep = () => {
+  // The plan's rules (for the tool's usual time) load only for someone
+  // with a plan, once a tool finishes, so the tools themselves stay light.
+  const hasPlan = Boolean(saved);
+  useEffect(() => {
+    if (hasPlan) loadPlanRules().catch(() => {});
+  }, [hasPlan]);
+
+  const keep = async () => {
     if (!saved) return;
-    const tool = buildPlan(saved.answers, lang).allTools.find(
+    analyticsService.recordClick(`plan_tool_add_${kind}`);
+    // Offline before the rules arrived: the tool still goes in, in the
+    // morning, the plan's own default.
+    const buildPlan = await loadPlanRules().then(
+      (module) => module.buildPlan,
+      () => null
+    );
+    const tool = buildPlan?.(saved.answers, lang).allTools.find(
       (item) => item.id === kind
     );
-    analyticsService.recordClick(`plan_tool_add_${kind}`);
     updatePlan((plan) => ({
       ...plan,
       commitments: {

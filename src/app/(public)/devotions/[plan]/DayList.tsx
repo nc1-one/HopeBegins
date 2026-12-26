@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import Link from '@/components/ui/LocalLink';
 import { Check } from 'lucide-react';
+import { DEVOTION_COPY, type DevotionLang } from '@/lib/devotions/copy';
 import { dayPath, nextUnread, type DayLink } from '@/lib/devotions/paths';
 import { useDaysRead } from '@/lib/devotions/progress';
 
@@ -19,17 +20,18 @@ const todayIn = (month: string) => {
 };
 
 export function DayList({
+  lang,
   slug,
-  book,
   links,
   month,
 }: {
+  lang: DevotionLang;
   slug: string;
-  book: string;
   links: DayLink[];
   /** For a series on set dates: marks today's day, by the phone's date. */
   month?: string;
 }) {
+  const t = DEVOTION_COPY[lang];
   const { days } = useDaysRead(slug);
   const today = useSyncExternalStore(
     noSubscribe,
@@ -46,12 +48,12 @@ export function DayList({
         className="inline-flex min-h-12 items-center rounded-2xl bg-[#6E5F47] px-6 font-poppins font-bold text-white transition-colors hover:bg-[#5c4f3b] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/50"
       >
         {started
-          ? `Continue: Day ${next.day}, ${book} ${next.passage}`
-          : `Start Day 1: ${book} 1`}
+          ? t.continueAt(next.day, next.reading)
+          : t.start(links[0].reading)}
       </Link>
       {started && (
         <p className="mt-3 text-sm text-[#6E5F47]/85">
-          {days.size} of {links.length} days read on this device.
+          {t.readOnDevice(days.size, links.length)}
         </p>
       )}
 
@@ -59,7 +61,7 @@ export function DayList({
         id="days-title"
         className="mt-10 font-playfair text-3xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]"
       >
-        All {links.length} days
+        {t.allDays(links.length)}
       </h2>
       <ol className="mt-4 divide-y divide-[#E2DFDA] border-y border-[#E2DFDA]">
         {links.map((entry) => {
@@ -81,12 +83,12 @@ export function DayList({
                 </span>
                 <span className="min-w-0">
                   <span className="block font-poppins text-sm text-[#6E5F47]/85">
-                    Day {entry.day}
-                    {entry.date && ` · ${entry.date}`} · {book} {entry.passage}
-                    {read && <span className="sr-only"> (read)</span>}
+                    {t.dayN(entry.day)}
+                    {entry.date && ` · ${entry.date}`} · {entry.reading}
+                    {read && <span className="sr-only">{t.readMark}</span>}
                     {entry.day === today && (
                       <span className="ml-2 rounded-full bg-[#EFF3E7] px-2 py-0.5 text-xs font-semibold text-[#6E5F47] ring-1 ring-[#AEC488]">
-                        Today
+                        {t.today}
                       </span>
                     )}
                   </span>

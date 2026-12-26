@@ -14,6 +14,16 @@ export type Lang = (typeof LANGS)[number];
 export const INTL_LANGS = ['fr', 'de', 'es', 'ko'] as const;
 export type IntlLang = (typeof INTL_LANGS)[number];
 
+/**
+ * Languages kept out of Google for now, still open to every visitor and to
+ * other search engines. In December 2026 Google dropped most of the site,
+ * and two in three of its pages were translations no native speaker had
+ * checked. Once one has checked a language, take it off this list: its
+ * pages lose their noindex header (next.config.ts) and return to the
+ * sitemap and the hreflang links.
+ */
+export const HIDDEN_FROM_GOOGLE: readonly Lang[] = ['fr', 'de', 'es', 'ko'];
+
 export const isLang = (value: unknown): value is Lang =>
   LANGS.includes(value as Lang);
 export const isIntlLang = (value: unknown): value is IntlLang =>
@@ -117,11 +127,21 @@ export const INTL_PAGES = [
   '/give-hope',
   '/laro-muna',
   '/fliptalk',
+  '/devotions',
+  '/freedom',
 ] as const;
 export type IntlPage = (typeof INTL_PAGES)[number];
 
 export const isIntlPage = (path: string): path is IntlPage =>
   INTL_PAGES.includes(path as IntlPage);
+
+/**
+ * Pages under a core page that keep the same address in every language:
+ * a devotional and its days, such as /fr/devotions/luke/3, and a Freedom
+ * path, such as /fr/freedom/anxiety.
+ */
+export const isIntlSubpage = (path: string) =>
+  path.startsWith('/devotions/') || path.startsWith('/freedom/');
 
 /** The /xx language a path is in, if any: '/fr/tools' is French. */
 export function localeAt(

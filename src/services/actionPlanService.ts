@@ -31,6 +31,8 @@ export const actionPlanService = {
     plan: Plan,
     lang: PlanLang,
     country: string,
+    // The crisis lines where they are, for the safety plan.
+    crisisLines: string,
     antiSpam: { website: string; startTime: number },
     // The tools they added, written as commitments in the plan's language.
     week: { heading: string; detail: string; items: string[] }
@@ -60,7 +62,7 @@ export const actionPlanService = {
           intro: section.intro,
           items: section.items.map((item) => ({
             title: item.title,
-            detail: item.detail,
+            detail: item.crisisLines ? crisisLines : item.detail,
             steps: item.steps,
             // Site paths stay relative, in the plan's language; the backend
             // adds its own site URL.

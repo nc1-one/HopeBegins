@@ -18,6 +18,12 @@ export interface GuideCopy {
     subtitle: string;
     /** Under the first hello: Hope is an AI, not a person, and not for emergencies. */
     disclosure: string;
+    /**
+     * Under the disclosure, once COACH_REVIEWED is on (founders.ts): who
+     * reviewed the answers. Outside English and Taglish, that the answers
+     * are written from the English ones she reviewed.
+     */
+    reviewed: string;
     close: string;
     restart: string;
     inputLabel: string;

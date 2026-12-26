@@ -1,6 +1,5 @@
-import { feelingSlugs } from './feelingPages';
-import { guideSlugs } from './guidePages';
 import { englishPathOf } from './intlRoutes';
+import { feelingPaths, guidePaths } from './pagePaths';
 
 /**
  * Pages for people who are struggling right now: the door and menu, the
@@ -25,12 +24,14 @@ const CALM_PAGES = new Set([
   '/give-hope/success',
   '/help',
   '/safety-plan',
+  '/2027',
+  '/hopeful2027',
   '/be-carrier',
   '/login/carrier',
   '/forgot-password',
   '/reset-password',
-  ...feelingSlugs,
-  ...guideSlugs,
+  ...feelingPaths,
+  ...guidePaths,
 ]);
 
 export const isCalmPage = (pathname: string | null) => {

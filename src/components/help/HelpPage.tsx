@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from '@/components/ui/LocalLink';
 import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
 import { EcoachLink } from '@/components/ui/EcoachLink';
+import { CrisisSentence } from '@/components/help/Crisis';
 import { setCountry, useCountry } from '@/lib/country';
 import {
   COUNTRY_HELP,
@@ -240,11 +241,20 @@ function LineCard({ line, lang }: { line: HelpLine; lang: Lang }) {
 export function HelpPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const country = useCountry(lang);
-  const help = country ? COUNTRY_HELP[country] : undefined;
+  // Undefined when the phone is somewhere the site has no lines for.
+  const help = country in COUNTRY_HELP ? COUNTRY_HELP[country] : undefined;
   const locale = LANG_INFO[lang].locale;
   const names = new Intl.DisplayNames([locale], { type: 'region' });
+  const shortNames = new Intl.DisplayNames([locale], {
+    type: 'region',
+    style: 'short',
+  });
+  // Hong Kong's long name isn't the same on the server and in Chrome, which
+  // would make the page render twice. Its short one is.
+  const nameOf = (code: string) =>
+    (code === 'HK' ? shortNames : names).of(code) ?? code;
   const countries = Object.keys(COUNTRY_HELP).sort((a, b) =>
-    (names.of(a) ?? a).localeCompare(names.of(b) ?? b, locale)
+    nameOf(a).localeCompare(nameOf(b), locale)
   );
   const crisis = help?.lines.filter((line) => line.kind === 'crisis') ?? [];
   const listening =
@@ -262,20 +272,20 @@ export function HelpPage({ lang }: { lang: Lang }) {
           <label className="mt-8 flex flex-col gap-2">
             <span className="font-poppins text-sm font-bold">{t.country}</span>
             <select
-              value={country ?? ''}
+              value={help ? country : ''}
               onChange={(event) => setCountry(event.target.value)}
               className="min-h-12 w-full max-w-sm rounded-2xl border border-[#DFE7CF] bg-white px-4 font-poppins text-[#6E5F47] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40"
             >
-              {!country && <option value="">{t.pick}</option>}
+              {!help && <option value="">{t.pick}</option>}
               {countries.map((code) => (
                 <option key={code} value={code}>
-                  {names.of(code)}
+                  {nameOf(code)}
                 </option>
               ))}
             </select>
           </label>
 
-          {crisis.length > 0 && (
+          {(crisis.length > 0 || !help) && (
             <section
               aria-labelledby="crisis-title"
               className="mt-10 rounded-2xl border border-[#AEC488] bg-[#EFF3E7] p-5"
@@ -283,13 +293,21 @@ export function HelpPage({ lang }: { lang: Lang }) {
               <h2 id="crisis-title" className={h2Class}>
                 {t.crisisHeading}
               </h2>
-              <ul className="mt-2 divide-y divide-[#DFE7CF]">
-                {crisis.map((line) => (
-                  <LineCard key={line.name} line={line} lang={lang} />
-                ))}
-              </ul>
-              {help && (
-                <p className="mt-2 font-bold">{t.emergency(help.emergency)}</p>
+              {help ? (
+                <>
+                  <ul className="mt-2 divide-y divide-[#DFE7CF]">
+                    {crisis.map((line) => (
+                      <LineCard key={line.name} line={line} lang={lang} />
+                    ))}
+                  </ul>
+                  <p className="mt-2 font-bold">
+                    {t.emergency(help.emergency)}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-3 text-lg leading-relaxed">
+                  <CrisisSentence lang={lang} />
+                </p>
               )}
             </section>
           )}
@@ -326,17 +344,19 @@ export function HelpPage({ lang }: { lang: Lang }) {
             </section>
           )}
 
-          <p className="mt-8 leading-relaxed">
-            {t.elsewhere}{' '}
-            <a
-              href={FIND_A_HELPLINE}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold underline underline-offset-4"
-            >
-              findahelpline.com
-            </a>
-          </p>
+          {help && (
+            <p className="mt-8 leading-relaxed">
+              {t.elsewhere}{' '}
+              <a
+                href={FIND_A_HELPLINE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline underline-offset-4"
+              >
+                findahelpline.com
+              </a>
+            </p>
+          )}
 
           <section
             aria-labelledby="more-title"
@@ -346,7 +366,8 @@ export function HelpPage({ lang }: { lang: Lang }) {
               {t.moreHeading}
             </h2>
             <ul className="mt-3">
-              {t.ecoach && country === 'PH' && (
+              {/* Also where the site has no lines: Messenger works anywhere. */}
+              {t.ecoach && (country === 'PH' || !help) && (
                 <li>
                   <EcoachLink linkName="ecoach_help" className={linkClass}>
                     {t.ecoach}
@@ -367,9 +388,11 @@ export function HelpPage({ lang }: { lang: Lang }) {
             </ul>
           </section>
 
-          <p className="mt-10 text-sm text-[#6E5F47]/85">
-            {t.checked(checked)}
-          </p>
+          {help && (
+            <p className="mt-10 text-sm text-[#6E5F47]/85">
+              {t.checked(checked)}
+            </p>
+          )}
         </div>
       </div>
     </div>

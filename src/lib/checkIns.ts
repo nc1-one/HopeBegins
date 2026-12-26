@@ -62,6 +62,26 @@ const isWeather = (value: unknown): value is Weather =>
 let cachedRaw: string | null = null;
 let cached: CheckIn[] = NONE;
 
+/** Keeps only well-formed check-ins: what is stored here, or what a backup file brings. */
+export function cleanCheckIns(value: unknown): CheckIn[] {
+  return Array.isArray(value)
+    ? value
+        .filter(
+          (item): item is CheckIn =>
+            typeof item?.day === 'string' &&
+            /^\d{4}-\d{2}-\d{2}$/.test(item.day) &&
+            isWeather(item?.weather)
+        )
+        .map(({ day, weather, areas }) => ({
+          day,
+          weather,
+          areas: (Array.isArray(areas) ? areas : []).filter(
+            (area: unknown): area is Area => AREAS.includes(area as Area)
+          ),
+        }))
+    : NONE;
+}
+
 function read(): CheckIn[] {
   let raw: string | null;
   try {
@@ -72,23 +92,7 @@ function read(): CheckIn[] {
   if (raw === cachedRaw) return cached;
   cachedRaw = raw;
   try {
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    cached = Array.isArray(parsed)
-      ? parsed
-          .filter(
-            (item): item is CheckIn =>
-              typeof item?.day === 'string' &&
-              /^\d{4}-\d{2}-\d{2}$/.test(item.day) &&
-              isWeather(item?.weather)
-          )
-          .map(({ day, weather, areas }) => ({
-            day,
-            weather,
-            areas: (Array.isArray(areas) ? areas : []).filter(
-              (area: unknown): area is Area => AREAS.includes(area as Area)
-            ),
-          }))
-      : NONE;
+    cached = cleanCheckIns(raw ? JSON.parse(raw) : []);
   } catch {
     cached = NONE;
   }
@@ -127,6 +131,29 @@ export function saveCheckIn(weather: Weather, areas: Area[]): boolean {
   }
   window.dispatchEvent(new Event(CHANGE_EVENT));
   return isNewDay;
+}
+
+/**
+ * Brings back check-ins from a backup file. A day already checked in on
+ * this phone keeps this phone's answer.
+ */
+export function restoreCheckIns(entries: CheckIn[]) {
+  const today = localDay();
+  const byDay = new Map(
+    entries
+      .filter((entry) => entry.day <= today)
+      .map((entry) => [entry.day, entry])
+  );
+  for (const entry of read()) byDay.set(entry.day, entry);
+  const next = [...byDay.values()]
+    .sort((a, b) => a.day.localeCompare(b.day))
+    .slice(-MAX_DAYS);
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    // Storage blocked: nothing can be kept.
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
 export function clearCheckIns() {
@@ -179,6 +206,40 @@ export function isMilestone(total: number) {
     (STAGES as readonly number[]).includes(total) ||
     (total > last && (total - last) % 30 === 0)
   );
+}
+
+/**
+ * The check-ins of the last `days` days, today included, each with its
+ * place in that stretch (0 is the first day). Days without one are left out.
+ */
+export function lastDays(checkIns: CheckIn[], days: number, now = new Date()) {
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - (days - 1));
+  const from = localDay(start);
+  const today = localDay(now);
+  const entries = checkIns
+    .filter((entry) => entry.day >= from && entry.day <= today)
+    .map((entry) => ({
+      ...entry,
+      index: Math.round(
+        (new Date(`${entry.day}T00:00:00`).getTime() - start.getTime()) /
+          86_400_000
+      ),
+    }));
+  return { start, entries };
+}
+
+/**
+ * How a stretch of check-ins felt, in three plain groups: calmer (some sun
+ * or sunny), cloudy, and heavy (rain or storm).
+ */
+export function weatherTally(checkIns: CheckIn[]) {
+  return {
+    calmer: checkIns.filter((entry) => entry.weather >= 4).length,
+    cloudy: checkIns.filter((entry) => entry.weather === 3).length,
+    heavy: checkIns.filter((entry) => entry.weather <= 2).length,
+  };
 }
 
 /** Whole days since the last check-in before today, or null if none. */

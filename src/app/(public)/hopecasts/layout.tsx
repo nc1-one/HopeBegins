@@ -5,17 +5,16 @@ import { pageMetadata } from '@/lib/pageMetadata';
 const PATH = '/hopecasts';
 const TITLE = 'HopeCasts: listen to messages of hope';
 const DESCRIPTION =
-  'Listen to HopeCasts on anxiety, healing, family, grief and faith, whenever you need some encouragement.';
+  'Listen to HopeCasts on anxiety, healing, family and grief, whenever you need some encouragement.';
 
 export const metadata = pageMetadata(PATH, TITLE, DESCRIPTION, {
   keywords: [
     'HopeCasts',
     'messages of hope',
-    'Christian podcast',
+    'encouraging podcast',
     'podcast for anxiety',
     'healing',
     'grief',
-    'faith',
   ],
   languages: hreflang(PATH),
 });

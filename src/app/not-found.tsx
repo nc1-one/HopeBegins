@@ -1,6 +1,9 @@
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { NotFoundMessage } from '@/components/layout/NotFoundMessage';
+import { footerFeelings } from '@/components/layout/footerFeelings';
+import {
+  FooterContent,
+  Header,
+  NotFoundMessage,
+} from '@/components/layout/NotFoundParts';
 
 export default function NotFound() {
   return (
@@ -13,7 +16,7 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <Footer />
+      <FooterContent {...footerFeelings()} />
     </div>
   );
 }

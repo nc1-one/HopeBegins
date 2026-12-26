@@ -23,7 +23,7 @@ export const BLOG_COPY: BlogCopy = {
     title: BLOG_NAME,
     intro:
       'Honest stories about hard seasons, and the small things that helped people through them.',
-    note: 'By Anonymous. Each story is a composite.',
+    note: 'Written by HopeBegins. Each story is a composite.',
     find: 'Find a story like yours',
     all: 'All stories',
   },
@@ -32,7 +32,7 @@ export const BLOG_COPY: BlogCopy = {
     title: 'Mga Kuwento ng Pag-asa',
     intro:
       'Mga tapat na kuwento tungkol sa mabibigat na panahon, at sa maliliit na bagay na nakatulong para malampasan ito.',
-    note: 'Ni Anonymous. Pinagsamang karanasan ng ilang tao ang bawat kuwento.',
+    note: 'Sinulat ng HopeBegins. Pinagsamang karanasan ng ilang tao ang bawat kuwento.',
     find: 'Humanap ng kuwentong kahawig ng sa iyo',
     all: 'Lahat ng kuwento',
   },
@@ -41,7 +41,7 @@ export const BLOG_COPY: BlogCopy = {
     title: 'Histoires d’espoir',
     intro:
       'Des histoires sincères sur des périodes difficiles, et sur les petites choses qui ont aidé à les traverser.',
-    note: 'Par Anonyme. Chaque histoire réunit les vécus de plusieurs personnes.',
+    note: 'Écrit par HopeBegins. Chaque histoire réunit les vécus de plusieurs personnes.',
     find: 'Trouve une histoire qui te ressemble',
     all: 'Toutes les histoires',
   },
@@ -50,7 +50,7 @@ export const BLOG_COPY: BlogCopy = {
     title: 'Geschichten der Hoffnung',
     intro:
       'Ehrliche Geschichten über schwere Zeiten und die kleinen Dinge, die Menschen hindurchgeholfen haben.',
-    note: 'Anonym verfasst. Jede Geschichte verbindet Erfahrungen mehrerer Menschen.',
+    note: 'Von HopeBegins geschrieben. Jede Geschichte verbindet Erfahrungen mehrerer Menschen.',
     find: 'Finde eine Geschichte wie deine',
     all: 'Alle Geschichten',
   },
@@ -59,7 +59,7 @@ export const BLOG_COPY: BlogCopy = {
     title: 'Historias de esperanza',
     intro:
       'Historias sinceras sobre épocas difíciles y las pequeñas cosas que ayudaron a salir adelante.',
-    note: 'Por Anónimo. Cada historia reúne vivencias de varias personas.',
+    note: 'Escrito por HopeBegins. Cada historia reúne vivencias de varias personas.',
     find: 'Encuentra una historia como la tuya',
     all: 'Todas las historias',
   },
@@ -68,7 +68,7 @@ export const BLOG_COPY: BlogCopy = {
     title: '희망 이야기',
     intro:
       '힘든 시기를 지나온 솔직한 이야기와, 그 시간을 견디게 해 준 작은 것들을 담았어요.',
-    note: '익명으로 쓴 글이에요. 이야기마다 여러 사람의 경험을 엮었어요.',
+    note: 'HopeBegins가 쓴 글이에요. 이야기마다 여러 사람의 경험을 엮었어요.',
     find: '나와 닮은 이야기 찾기',
     all: '모든 이야기',
   },

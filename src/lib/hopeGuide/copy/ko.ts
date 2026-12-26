@@ -6,6 +6,8 @@ export const ko: GuideCopy = {
     subtitle: 'HopeBegins의 AI 코치',
     disclosure:
       'Hope는 AI 코치예요. 실제 사람이나 상담사가 아니에요. 위험한 상황이라면 위기 상담 전화로 연락하세요.',
+    reviewed:
+      '답변은 필리핀 공인 심리측정사이자 HopeBegins 공동 창립자인 Hope Alegata, RPm이 검토한 영어판을 바탕으로 썼어요.',
     close: '닫기',
     restart: '처음부터 다시',
     inputLabel: 'Hope에게 몇 마디 적기',
@@ -331,7 +333,7 @@ export const ko: GuideCopy = {
     faq: ['물론이에요. 무엇이 궁금해요?'],
     faqMore: ['사람들이 자주 묻는 질문이 더 있어요:'],
     faqWhat: [
-      'HopeBegins는 불안하거나, 마음이 가라앉거나, 지치거나, 외로운 누구에게나 신앙에 뿌리를 둔 무료 지원을 해요. 필리핀에서 시작했고 지금은 여섯 언어로 이야기해요.',
+      'HopeBegins는 불안하거나, 마음이 가라앉거나, 지치거나, 외로운 누구에게나 무료로 마음 건강을 지원해요. 필리핀에서 시작했고 지금은 여섯 언어로 이야기해요.',
       '마음을 가라앉히는 도구, 무료 계획, 기도, Hope AI, 그리고 내가 있는 곳의 무료 상담 전화를 찾을 수 있어요.',
     ],
     faqFree: [
@@ -536,7 +538,7 @@ export const ko: GuideCopy = {
       title: 'HopeCasts',
       note: '들을 수 있는 짧은 희망의 메시지, 영어와 필리핀어',
     },
-    devotions: { title: 'Devotions', note: '매일 조금씩 성경 읽기' },
+    devotions: { title: '묵상', note: '매일 조금씩 성경 읽기' },
     stories: {
       title: '희망 이야기',
       note: '힘든 시기를 지나온 실제 이야기',
@@ -547,7 +549,7 @@ export const ko: GuideCopy = {
     },
     fliptalk: {
       title: 'FlipTalk',
-      note: '더 깊은 대화를 위한 기독교 대화 카드',
+      note: '더 깊은 대화를 위한 대화 카드',
     },
     friendGuide: {
       title: '우울한 친구에게 해 줄 말',

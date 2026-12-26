@@ -4,12 +4,19 @@ import Link from '@/components/ui/LocalLink';
 import { Languages } from 'lucide-react';
 import { CrisisSentence } from '@/components/help/Crisis';
 import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
-import { ReviewedBy } from '@/components/people/ReviewedBy';
+import { ReviewedBy, showsReviewer } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
+import { FreedomInvite } from '@/components/freedom/FreedomCards';
+import { FEELING_TO_FREEDOM } from '@/lib/freedom/meta';
 import { ExerciseLauncher } from '@/components/tools/ExerciseLauncher';
+import {
+  exerciseWords,
+  messageWords,
+  worryNoteWords,
+} from '@/components/tools/toolWords';
 import { MessageSomeone } from '@/components/tools/MessageSomeone';
 import { WorryNote } from '@/components/tools/WorryNote';
 import { optionClass, primaryClass } from '@/components/tools/toolStyles';
@@ -51,9 +58,17 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
     intl ? withLocale(intl, `/${other.slug}`) : `/${other.slug}`;
 
   const reviewed = isReviewed(page.lang);
+  const credited = showsReviewer(page.lang);
   // Taps count under the English slug, so one page counts as one in every
   // language: next_step_plan_tired-of-everything.
   const english = englishPathOf(path).slice(1);
+  // The 21-day path that goes with this page, found by its English slug.
+  const freedom =
+    page.lang === 'en'
+      ? FEELING_TO_FREEDOM[page.slug]
+      : page.pair
+        ? FEELING_TO_FREEDOM[page.pair]
+        : undefined;
   // A person, prayer or the plan, right after the first tool: the step
   // after a moment of relief, before the reader leaves.
   const nextStep = (
@@ -106,7 +121,12 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
     name: page.metaTitle,
     description: page.metaDescription,
     lang: page.lang,
-    image: `/og/feelings/${intl ? page.pair : page.slug}.jpg`,
+    // A French, German, Spanish or Korean page shares its language's card,
+    // as its link preview does; the English cards carry English words.
+    image: intl
+      ? `/og/hopebegins-${page.lang}.jpg`
+      : `/og/feelings/${page.slug}.jpg`,
+    translationOf: intl ? `/${page.pair}` : undefined,
     crumb: page.heading.replace(/^¿/, '').replace(/[\s\u00a0]*[.?]$/, ''),
     faq: page.faq,
     reviewed,
@@ -124,13 +144,17 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
             <Link
               href={`/${page.pair}`}
               hrefLang={page.lang === 'tl' ? 'en' : 'tl'}
-              className="mb-6 inline-flex min-h-11 items-center gap-2 -ml-3 rounded-xl px-3 text-sm font-medium text-[#6E5F47] transition-colors hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
+              className="mb-2 inline-flex min-h-11 items-center gap-2 -ml-3 rounded-xl px-3 text-sm font-medium md:mb-6 text-[#6E5F47] transition-colors hover:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]"
             >
               <Languages className="h-4 w-4" />
               {ui.switchLabel}
             </Link>
           )}
-          <div className="relative mb-8 aspect-[4/3] overflow-hidden rounded-xl bg-[#EFF3E7] md:aspect-[16/9]">
+          {/*
+           * A short band on a phone, so the first thing to try is on the
+           * first screen; it's the photo they tapped on the home page.
+           */}
+          <div className="relative mb-5 aspect-[3/1] overflow-hidden rounded-xl bg-[#EFF3E7] md:mb-8 md:aspect-[16/9]">
             <Image
               src={topPhoto.src}
               alt=""
@@ -140,7 +164,8 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
               fetchPriority="high"
               loading="eager"
               sizes="(min-width: 768px) 672px, 100vw"
-              className="object-cover"
+              className="object-cover md:object-center!"
+              style={{ objectPosition: topPhoto.focus ?? '50% 30%' }}
             />
           </div>
           <OptionPageHeader title={page.heading} subtitle={page.intro} />
@@ -172,7 +197,11 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
             </div>
           )}
 
-          <Reveal as="section" aria-labelledby="tools-title" className="mt-10">
+          <Reveal
+            as="section"
+            aria-labelledby="tools-title"
+            className="mt-8 md:mt-10"
+          >
             <h2
               id="tools-title"
               className="font-playfair text-3xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]"
@@ -183,16 +212,31 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
               {page.tools.map((tool, index) => (
                 <Fragment key={tool}>
                   {tool === 'message' ? (
-                    <MessageSomeone lang={page.lang} />
+                    <MessageSomeone words={messageWords[page.lang]} />
                   ) : tool === 'worry-note' ? (
-                    <WorryNote lang={page.lang} />
+                    <WorryNote
+                      lang={page.lang}
+                      words={worryNoteWords[page.lang]}
+                    />
                   ) : (
-                    <ExerciseLauncher kind={tool} lang={page.lang} />
+                    <ExerciseLauncher
+                      kind={tool}
+                      lang={page.lang}
+                      words={exerciseWords[page.lang][tool]}
+                    />
                   )}
                   {index === 0 && nextStep}
                 </Fragment>
               ))}
             </div>
+            {freedom && (
+              <FreedomInvite
+                slug={freedom}
+                lang={page.lang}
+                from={english}
+                className="mt-6"
+              />
+            )}
           </Reveal>
 
           {page.explain && (
@@ -273,7 +317,7 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
         {/* A person, prayer and the plan are offered after the first tool;
             the end of the page keeps what that block doesn't: other pages
             to read, who reviewed this one and where it comes from. */}
-        {(related.length > 0 || reviewed || page.sources) && (
+        {(related.length > 0 || credited || page.sources) && (
           <div className="mt-12 max-w-2xl space-y-6 border-t border-[#E2DFDA] pt-10">
             {related.length > 0 && (
               <p className="leading-loose text-[#6E5F47]">
@@ -294,7 +338,7 @@ export function FeelingPageView({ page }: { page: FeelingPage }) {
                 ))}
               </p>
             )}
-            {(reviewed || page.sources) && (
+            {(credited || page.sources) && (
               <div className="space-y-2 text-sm text-[#6E5F47]/85 leading-relaxed">
                 <ReviewedBy lang={page.lang} />
                 {page.sources && (

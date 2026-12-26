@@ -225,3 +225,47 @@ export const TAGLISH_TO_ENGLISH: Record<string, string> = {
   'paano-magdasal-kapag-walang-masabi':
     'how-to-pray-when-you-cant-find-the-words',
 };
+
+/** Each English and Taglish feeling page's slug, with its language. */
+export const FEELING_PAGE_LANGS: Record<string, 'en' | 'tl'> = {
+  'pagod-na-ako': 'tl',
+  'wala-akong-kausap': 'tl',
+  'paano-mawala-ang-anxiety': 'tl',
+  'hindi-makatulog-sa-kakaisip': 'tl',
+  'tired-of-everything': 'en',
+  'i-feel-alone': 'en',
+  'how-to-calm-anxiety': 'en',
+  'cant-sleep-overthinking': 'en',
+  'depressed-ako': 'tl',
+  'panic-attack-ano-gagawin': 'tl',
+  'i-feel-depressed': 'en',
+  'panic-attack-what-to-do': 'en',
+  'hindi-ko-alam-gagawin-ko-sa-buhay': 'tl',
+  'burnout-sa-trabaho': 'tl',
+  'i-feel-lost': 'en',
+  burnout: 'en',
+  'pagkawala-ng-mahal-sa-buhay': 'tl',
+  'pananakit-sa-sarili': 'tl',
+  'paano-mag-move-on-sa-ex': 'tl',
+  'grieving-a-loved-one': 'en',
+  'self-harm-urges': 'en',
+  'how-to-get-over-a-breakup': 'en',
+  'paano-kontrolin-ang-galit': 'tl',
+  'hindi-ako-ligtas-sa-bahay': 'tl',
+  'paano-tumigil-sa-bisyo': 'tl',
+  'how-to-control-anger': 'en',
+  'not-safe-at-home': 'en',
+  'how-to-stop-an-addiction': 'en',
+};
+
+/** Each English and Taglish guide's slug. */
+export const GUIDE_SLUGS: string[] = [
+  'what-to-say-to-a-depressed-friend',
+  'ano-ang-sasabihin-sa-kaibigang-depressed',
+  'mental-health-sa-tagalog',
+  'bible-verses-for-anxiety',
+  'bible-verse-para-sa-anxiety',
+  'bible-verses-when-you-feel-down',
+  'bible-verse-para-sa-malungkot',
+  'free-mental-health-help-philippines',
+];

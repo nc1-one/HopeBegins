@@ -2,75 +2,23 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { FeelingLang } from '@/lib/feelingPages';
-import { WORRY_TOPICS } from '@/lib/thoughts';
+import type { WorryNoteWords } from './toolWords';
+import { WORRY_TOPICS } from '@/lib/worryTopics';
 import { analyticsService } from '@/services/analyticsService';
 import { chipClass } from './toolStyles';
-
-const copy = {
-  tl: {
-    doneTitle: 'Nakasulat na.',
-    doneText:
-      'Kung bumalik ito sa isip mo ngayong gabi, sabihin sa sarili mo na bukas mo na ito iisipin. Ngayon, subukan ang paghinga sa ibaba.',
-    label: 'Ano ang nagpapapuyat sa iyo? I-tap ang tugma.',
-    write: 'O isulat dito, kahit magulo.',
-    privacy: 'Hindi namin ito sine-save o ipinapadala kahit saan.',
-    button: 'Itabi muna para bukas',
-  },
-  en: {
-    doneTitle: "It's written down.",
-    doneText:
-      "If it comes back tonight, tell yourself you'll think about it tomorrow. Now try the breathing below.",
-    label: "What's keeping you up? Tap what fits.",
-    write: "Or write it here, even if it's messy.",
-    privacy: "We don't save this or send it anywhere.",
-    button: 'Set it aside for tomorrow',
-  },
-  // These four have no breathing exercise below the note (they have no
-  // feeling pages), so they offer a few slow breaths instead.
-  fr: {
-    doneTitle: 'C’est noté.',
-    doneText:
-      'Si ça revient cette nuit, dis-toi que tu y penseras demain. Maintenant, prends quelques respirations lentes.',
-    label: 'Qu’est-ce qui t’empêche de dormir ? Touche ce qui correspond.',
-    write: 'Ou écris-le ici, même en vrac.',
-    privacy: 'On ne l’enregistre pas et on ne l’envoie nulle part.',
-    button: 'Le mettre de côté pour demain',
-  },
-  de: {
-    doneTitle: 'Es ist aufgeschrieben.',
-    doneText:
-      'Wenn es heute Nacht wiederkommt, sag dir, dass du morgen darüber nachdenkst. Atme jetzt ein paar Mal langsam ein und aus.',
-    label: 'Was hält dich wach? Tippe an, was passt.',
-    write: 'Oder schreib es hier auf, auch wenn es durcheinander ist.',
-    privacy: 'Wir speichern das nicht und schicken es nirgendwohin.',
-    button: 'Für morgen beiseitelegen',
-  },
-  es: {
-    doneTitle: 'Ya está escrito.',
-    doneText:
-      'Si vuelve esta noche, dite que lo vas a pensar mañana. Ahora respira despacio unas cuantas veces.',
-    label: '¿Qué no te deja dormir? Toca lo que corresponda.',
-    write: 'O escríbelo aquí, aunque salga desordenado.',
-    privacy: 'No lo guardamos ni lo enviamos a ningún lado.',
-    button: 'Dejarlo para mañana',
-  },
-  ko: {
-    doneTitle: '적어 두었어요.',
-    doneText:
-      '오늘 밤 다시 떠오르면 ‘내일 생각하자’ 하고 속으로 말해 보세요. 이제 아래에 있는 호흡을 따라 해 보세요.',
-    label: '무엇 때문에 잠이 안 오나요? 해당하는 걸 눌러 주세요.',
-    write: '아니면 여기에 적어 보세요. 두서없이 적어도 돼요.',
-    privacy: '어디에도 저장하거나 보내지 않아요.',
-    button: '내일까지 내려놓기',
-  },
-};
 
 /**
  * Name the worry so it can wait until tomorrow: tap what fits, or write it.
  * Nothing picked or typed here is saved or sent anywhere.
  */
-export function WorryNote({ lang = 'tl' }: { lang?: FeelingLang }) {
-  const t = copy[lang];
+export function WorryNote({
+  lang = 'tl',
+  words: t,
+}: {
+  lang?: FeelingLang;
+  /** Its words in the page's language (toolWords.ts). */
+  words: WorryNoteWords;
+}) {
   const [text, setText] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
   const [isDone, setIsDone] = useState(false);

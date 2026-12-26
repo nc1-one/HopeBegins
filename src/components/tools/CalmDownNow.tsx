@@ -2,9 +2,12 @@
 
 import { useRef, useState } from 'react';
 import { useMarkExercise } from '@/lib/exerciseActivity';
-import { BreathingExercise } from './BreathingExercise';
-import { FindThePair } from './FindThePair';
-import { GroundingExercise } from './GroundingExercise';
+import {
+  BreathingExercise,
+  FindThePair,
+  GroundingExercise,
+  preloadTool,
+} from './lazyTools';
 import { analyticsService, type ToolSource } from '@/services/analyticsService';
 import type { FeelingLang } from '@/lib/feelingPages';
 
@@ -112,6 +115,9 @@ export function CalmDownNow({
               type="button"
               aria-pressed={open === exercise}
               onClick={() => toggle(exercise)}
+              onPointerEnter={() => preloadTool(exercise)}
+              onPointerDown={() => preloadTool(exercise)}
+              onFocus={() => preloadTool(exercise)}
               className="min-h-11 rounded-lg px-1 font-bold text-[#6E5F47] underline underline-offset-4 transition-colors hover:text-[#5c4f3b] aria-pressed:no-underline aria-pressed:bg-[#EFF3E7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#91AFAA]/40"
             >
               {t[exercise]}

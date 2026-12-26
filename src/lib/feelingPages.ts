@@ -87,7 +87,11 @@ export const feelingPages: FeelingPage[] = [
       'Kung pagod ka na sa buhay o naiisip mong ayaw mo nang mabuhay, kausapin mo ang isang tao ngayon.',
     toolsHeading: 'Magsimula sa maliit',
     tools: ['one-thing', 'breathe'],
-    related: ['depressed-ako'],
+    related: [
+      'depressed-ako',
+      'burnout-sa-trabaho',
+      'bible-verse-para-sa-malungkot',
+    ],
     faq: [
       {
         q: 'Normal lang bang mapagod sa lahat?',
@@ -145,7 +149,10 @@ export const feelingPages: FeelingPage[] = [
         a: 'Puwedeng i-chat si Hope AI anumang oras, kahit hatinggabi. Pero AI assistant lang si Hope AI. Kung nasa crisis ka, tumawag sa NCMH Crisis Hotline sa 1553, bukas 24/7.',
       },
     ],
-    related: ['free-mental-health-help-philippines'],
+    related: [
+      'free-mental-health-help-philippines',
+      'ano-ang-sasabihin-sa-kaibigang-depressed',
+    ],
     talkNow: true,
   },
   {
@@ -153,7 +160,9 @@ export const feelingPages: FeelingPage[] = [
     photo: 'anxious',
     lang: 'tl',
     pair: 'how-to-calm-anxiety',
-    metaTitle: 'Paano mawala ang anxiety: 3 paraang masusubukan ngayon',
+    // Most people search for "kaba": "paano mawala ang kaba" (Search
+    // Console, October to December 2026).
+    metaTitle: 'Paano mawala ang kaba at anxiety: ano ang gagawin ngayon',
     metaDescription:
       'Kumakabog ang dibdib? Subukan ngayon ang 2 minutong paghinga, ang 5-4-3-2-1 grounding o isang maikling laro para sa anxiety at kaba. Libre, walang sign-up.',
     keywords: [
@@ -163,10 +172,12 @@ export const feelingPages: FeelingPage[] = [
       'breathing exercise para sa anxiety',
       '5-4-3-2-1 grounding',
       'paano maalis ang kaba',
+      'paano mawala ang kaba',
+      'pampawala ng kaba',
       'paano kontrolin ang anxiety',
     ],
     label: 'Paano mawala ang anxiety',
-    heading: 'Paano mawala ang anxiety?',
+    heading: 'Paano mawala ang kaba at anxiety?',
     intro:
       'Kapag kumakabog ang dibdib at hindi mapakali ang isip, subukan ang isa sa mga ito. Nakakatulong ang paghinga at ang 5-4-3-2-1 para kumalma ang katawan mo. Ang laro naman, binibigyan ng ibang mapagkakaabalahan ang isip mo.',
     toolsHeading: 'Subukan natin ito ngayon',
@@ -238,6 +249,7 @@ export const feelingPages: FeelingPage[] = [
         a: 'Sa araw, abala ang isip sa trabaho at sa mga tao. Pagdating ng gabi, tahimik na, kaya bumabalik ang mga inaalala. Kapag kulang ka pa sa tulog, mas lumalaki ang mga ito sa isip mo.',
       },
     ],
+    related: ['paano-mawala-ang-anxiety', 'mental-health-sa-tagalog'],
   },
   {
     slug: 'tired-of-everything',
@@ -263,7 +275,7 @@ export const feelingPages: FeelingPage[] = [
       "If you're tired of living or thinking you'd rather not be here, please talk to someone now.",
     toolsHeading: 'Start small',
     tools: ['one-thing', 'breathe'],
-    related: ['i-feel-depressed'],
+    related: ['i-feel-depressed', 'burnout', 'bible-verses-when-you-feel-down'],
     faq: [
       {
         q: 'Is it normal to be tired of everything?',
@@ -313,7 +325,10 @@ export const feelingPages: FeelingPage[] = [
         a: 'Send one short message to someone, even "Can we talk this week?" If no one comes to mind right now, an e-coach on Messenger can listen, free. If you are thinking of ending your life, call the crisis line in your country now: in the Philippines, the NCMH Crisis Hotline on 1553, open 24/7.',
       },
     ],
-    related: ['free-mental-health-help-philippines'],
+    related: [
+      'free-mental-health-help-philippines',
+      'what-to-say-to-a-depressed-friend',
+    ],
     talkNow: true,
   },
   {
@@ -393,6 +408,7 @@ export const feelingPages: FeelingPage[] = [
         a: 'During the day, work and people keep your mind busy. At night it gets quiet, so the worries you pushed aside come back. Being tired also makes them feel bigger.',
       },
     ],
+    related: ['how-to-calm-anxiety', 'bible-verses-for-anxiety'],
   },
   {
     slug: 'depressed-ako',
@@ -511,7 +527,7 @@ export const feelingPages: FeelingPage[] = [
       title: 'Bakit nakakatulong ang mabagal na pagbuga ng hangin',
       body: 'Sa panic attack, mabilis ang paghinga mo, at lalo nitong pinapalala ang hilo at pamamanhid. Kapag mas mahaba ang pagbuga kaysa paghinga papasok, bumabagal ang tibok ng puso at kumakalma ang katawan.',
     },
-    related: ['paano-mawala-ang-anxiety'],
+    related: ['paano-mawala-ang-anxiety', 'mental-health-sa-tagalog'],
     sources: [
       {
         label: 'NHS: Panic disorder',
@@ -719,7 +735,12 @@ export const feelingPages: FeelingPage[] = [
       title: 'Isang paraan para magsimula',
       body: 'Isulat ang tatlong bagay na naging mahalaga sa iyo, kahit maliit: isang tao, isang lugar, o isang bagay na dati mong gusto. Pumili ng isa at gumawa ng isang maliit na hakbang para dito ngayong linggo.',
     },
-    related: ['depressed-ako', 'pagod-na-ako', 'paano-mag-move-on-sa-ex'],
+    related: [
+      'depressed-ako',
+      'pagod-na-ako',
+      'wala-akong-kausap',
+      'paano-mag-move-on-sa-ex',
+    ],
     sources: [
       {
         label: 'WHO: Depressive disorder (depression)',
@@ -773,7 +794,7 @@ export const feelingPages: FeelingPage[] = [
       title: 'Isang limit ngayong linggo',
       body: 'Pumili ng isang bagay na iingatan mo: totoong lunch break, oras na titigil ka sa pagtingin ng messages, o isang araw na pahinga. Sabihin sa isang tao para mas madali mo itong masunod.',
     },
-    related: ['pagod-na-ako', 'depressed-ako'],
+    related: ['pagod-na-ako', 'depressed-ako', 'mental-health-sa-tagalog'],
     sources: [
       {
         label: 'WHO: Burn-out an "occupational phenomenon"',

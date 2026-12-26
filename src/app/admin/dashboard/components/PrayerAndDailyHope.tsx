@@ -1,4 +1,4 @@
-import type { AnalyticsData } from '@/types/admin';
+import type { AnalyticsData, PrayerFollowThrough } from '@/types/admin';
 import { DayChart, BarList, Loading, Panel, Tile } from './parts';
 
 export const PRAYER_CATEGORY_LABELS: Record<string, string> = {
@@ -9,6 +9,48 @@ export const PRAYER_CATEGORY_LABELS: Record<string, string> = {
   RELATIONSHIP: 'Relationship',
   OTHER: 'Other',
 };
+
+/** 6.5 as "6.5 hours"; under an hour in minutes. */
+const formatHours = (hours: number) =>
+  hours < 1
+    ? `${Math.round(hours * 60)} min`
+    : `${hours.toLocaleString()} ${hours === 1 ? 'hour' : 'hours'}`;
+
+/**
+ * How soon requests are prayed for, against the hours the email that
+ * answers each request promises. Not tied to the dates picked.
+ */
+function FollowThrough({ data }: { data: PrayerFollowThrough }) {
+  const promise = `${data.promise_hours} hours`;
+  return (
+    <Panel
+      title="How soon requests are prayed for"
+      note={`Every request is told a Hope Carrier will pray within ${promise}. Not tied to the dates above; timed since December 2026.`}
+    >
+      <dl className="grid gap-3 sm:grid-cols-3 print:grid-cols-3">
+        <Tile
+          label="Median time to prayed"
+          value={
+            data.median_hours_to_prayed === null
+              ? undefined
+              : formatHours(data.median_hours_to_prayed)
+          }
+          help={`From the request to Mark as Prayed, for the ${data.prayed_last_30_days.toLocaleString()} prayed for in the last 30 days.`}
+        />
+        <Tile
+          label={`Waiting longer than ${promise}`}
+          value={data.waiting_past_promise}
+          help="Not prayed for yet, right now."
+        />
+        <Tile
+          label="Urgent requests"
+          value={data.urgent_last_30_days}
+          help="Last 30 days: words about suicide or self-harm, or a Hope Carrier tapped Tell a leader."
+        />
+      </dl>
+    </Panel>
+  );
+}
 
 /**
  * What the server counts for the dates: prayer requests and Daily Hope for
@@ -50,6 +92,9 @@ export function PrayerAndDailyHope({
           help={everyLanguage}
         />
       </dl>
+      {analytics.prayer_follow_through && (
+        <FollowThrough data={analytics.prayer_follow_through} />
+      )}
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Prayer requests by topic">
           <BarList

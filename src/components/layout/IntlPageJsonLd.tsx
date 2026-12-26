@@ -18,6 +18,8 @@ export function IntlPageJsonLd({
       description={meta.description}
       lang={lang}
       crumb={meta.crumb}
+      translationOf={page}
+      about={page === '/our-approach'}
     />
   );
 }

@@ -5,11 +5,21 @@ import { ArrowRight } from 'lucide-react';
 import { CrisisSentence } from '@/components/help/Crisis';
 import { HopeStoriesSection } from '@/components/sections/HopeStoriesSection';
 import { Reveal } from '@/components/ui/Reveal';
-import { FOUNDERS_ANCHOR, GENESIS_NAME, HOPE_NAME } from '@/lib/founders';
+import {
+  EDITORIAL_ANCHOR,
+  FOUNDERS_ANCHOR,
+  FOUNDERS_PHOTO,
+  foundersAlt,
+  GENESIS_NAME,
+  HOPE_NAME,
+} from '@/lib/founders';
+import { HELPLINES_CHECKED } from '@/lib/helplines';
 import { localizeHref } from '@/lib/intlRoutes';
 import { distinctPhotos, photo, photoTurn } from '@/lib/photos';
 import { ApproachOffers, type Offer } from './ApproachOffers';
 import { ApproachSteps, type ApproachStep } from './ApproachSteps';
+
+const CONTACT_EMAIL = 'connect@hopebegins.today';
 
 /*
  * The whole HopeBegins approach on one page, read top to bottom: why it
@@ -68,9 +78,9 @@ const copy: PerLangNoTl<{
     makePlan: 'Make my free plan',
   },
   fr: {
-    title: 'On marche avec toi jusqu’à ce que tu t’en sortes.',
+    title: 'De l’aide dès la première minute, et dans les mois qui suivent.',
     intro:
-      'HopeBegins, c’est un soutien gratuit pour la santé mentale, porté par la foi. Né aux Philippines, il existe maintenant aussi en français. Tu trouves de l’aide dès que quelque chose ne va pas, et tu repars avec un outil que tu peux continuer à utiliser.',
+      'HopeBegins, c’est un soutien gratuit pour la santé mentale, porté par la foi. Tu trouves de l’aide dès que quelque chose ne va pas, et tu repars avec un outil que tu peux continuer à utiliser.',
     whyTitle: 'Pourquoi on a commencé',
     why: [
       'HopeBegins a commencé aux Philippines, avec un petit groupe qui priait pour les gens. Aujourd’hui, on y vient pour demander qu’on prie pour soi, se faire un plan pour la semaine et trouver quelqu’un à qui parler.',
@@ -93,9 +103,9 @@ const copy: PerLangNoTl<{
     makePlan: 'Faire mon plan gratuit',
   },
   de: {
-    title: 'Wir gehen mit dir, bis du es geschafft hast.',
+    title: 'Hilfe in der ersten Minute und in den Monaten danach.',
     intro:
-      'HopeBegins ist kostenlose Unterstützung für die psychische Gesundheit, getragen vom Glauben. Es hat auf den Philippinen angefangen und gibt es jetzt auch auf Deutsch. Du bekommst Hilfe, sobald sich etwas nicht gut anfühlt, und nimmst eine Übung mit, die du weiter nutzen kannst.',
+      'HopeBegins ist kostenlose Unterstützung für die psychische Gesundheit, getragen vom Glauben. Du bekommst Hilfe, sobald sich etwas nicht gut anfühlt, und nimmst eine Übung mit, die du weiter nutzen kannst.',
     whyTitle: 'Warum wir angefangen haben',
     why: [
       'HopeBegins hat auf den Philippinen als kleine Gruppe angefangen, die für Menschen gebetet hat. Heute bitten Menschen hier um Gebet, machen einen Plan für ihre Woche und finden jemanden zum Reden.',
@@ -118,9 +128,9 @@ const copy: PerLangNoTl<{
     makePlan: 'Meinen kostenlosen Plan machen',
   },
   es: {
-    title: 'Caminamos contigo hasta que salgas adelante.',
+    title: 'Ayuda desde el primer minuto, y en los meses que siguen.',
     intro:
-      'HopeBegins es apoyo gratuito para la salud mental, inspirado en la fe. Nació en Filipinas y ahora también está en español. Recibes ayuda en cuanto sientes que algo no anda bien, y te llevas una herramienta que puedes seguir usando.',
+      'HopeBegins es apoyo gratuito para la salud mental, inspirado en la fe. Recibes ayuda en cuanto sientes que algo no anda bien, y te llevas una herramienta que puedes seguir usando.',
     whyTitle: 'Por qué empezamos',
     why: [
       'HopeBegins empezó en Filipinas como un grupo pequeño que oraba por las personas. Hoy la gente viene a pedir oración, a hacer un plan para la semana y a encontrar a alguien con quien hablar.',
@@ -143,9 +153,9 @@ const copy: PerLangNoTl<{
     makePlan: 'Hacer mi plan gratis',
   },
   ko: {
-    title: '이겨낼 때까지 곁에서 함께 걸을게요',
+    title: '첫 1분부터 몇 달 뒤까지 함께하는 도움',
     intro:
-      'HopeBegins는 신앙에 뿌리를 둔 무료 마음 건강 지원이에요. 필리핀에서 시작해 이제 한국어로도 만날 수 있어요. 마음이 힘들다고 느끼는 바로 그때 도움을 받고, 앞으로도 계속 쓸 수 있는 도구 하나를 챙겨 가요.',
+      'HopeBegins는 신앙에 뿌리를 둔 무료 마음 건강 지원이에요. 마음이 힘들다고 느끼는 바로 그때 도움을 받고, 앞으로도 계속 쓸 수 있는 도구 하나를 챙겨 가요.',
     whyTitle: '저희가 시작한 이유',
     why: [
       'HopeBegins는 필리핀에서 사람들을 위해 기도하던 작은 모임으로 시작했어요. 지금은 많은 사람이 이곳에서 기도를 부탁하고, 한 주 계획을 세우고, 이야기할 사람을 찾아요.',
@@ -807,6 +817,205 @@ const HOW: PerLangNoTl<{ title: string; text: string; line?: boolean }>[] = [
 ];
 
 /**
+ * How the pages are written, checked and sourced, under "Who runs
+ * HopeBegins". Only facts the founders gave, or that the code itself
+ * records: the founders write the pages; Hope reviewed the English and
+ * Taglish feeling and guide pages (founders.ts); the other languages are
+ * written from those (their `pair`); the helplines and their check date
+ * (helplines.ts); the Bibles (verses.ts); stories are composites
+ * (blog/index.ts). `{date}` is the helpline check date, `{email}` the
+ * contact address.
+ */
+const EDITORIAL: PerLangNoTl<{
+  title: string;
+  intro: string;
+  items: { term: string; text: string }[];
+}> = {
+  en: {
+    title: 'How we write and check our pages',
+    intro:
+      'HopeBegins helps in the moment and points you to people. It does not diagnose, and it does not replace a doctor, counselor or therapist. Here is who writes what you read, who checks it, and where it comes from.',
+    items: [
+      {
+        term: 'Who writes',
+        text: 'Genesis and Hope Alegata write the feeling pages, guides and tools.',
+      },
+      {
+        term: 'Who checks',
+        text: 'Hope Alegata, RPm, a registered psychometrician and certified CBT coach, reviewed the English and Taglish feeling and guide pages, and each of them names her. The French, German, Spanish and Korean pages are written from those reviewed English pages, and say so.',
+      },
+      {
+        term: 'Crisis lines',
+        text: 'We list only official lines, run or named by a government or health ministry. Each number was checked against its official page on {date}.',
+      },
+      {
+        term: 'Bible verses',
+        text: 'Verses come from public domain Bibles: the World English Bible in English, and Ang Dating Biblia (1905) in Taglish.',
+      },
+      {
+        term: 'Stories',
+        text: "Each story is a composite of several people's experiences, shared without names.",
+      },
+      {
+        term: 'Found a mistake?',
+        text: 'If something is wrong or out of date, such as a helpline number, write to {email}.',
+      },
+    ],
+  },
+  fr: {
+    title: 'Comment on écrit et vérifie nos pages',
+    intro:
+      'HopeBegins t’aide sur le moment et te montre vers qui te tourner. Il ne pose pas de diagnostic et ne remplace pas un médecin, un psychologue ou un thérapeute. Voici qui écrit ce que tu lis, qui le vérifie et d’où ça vient.',
+    items: [
+      {
+        term: 'Qui écrit',
+        text: 'Genesis et Hope Alegata écrivent les pages sur ce que tu ressens, les guides et les outils.',
+      },
+      {
+        term: 'Qui vérifie',
+        text: 'Hope Alegata, RPm, psychométricienne agréée aux Philippines et coach certifiée en TCC, a relu les pages en anglais. Les pages en français sont rédigées à partir de ces pages relues, et chacune le précise.',
+      },
+      {
+        term: 'Lignes d’écoute',
+        text: 'On ne donne que des lignes officielles, gérées ou désignées par un gouvernement ou un ministère de la Santé. Chaque numéro a été vérifié sur sa page officielle le {date}.',
+      },
+      {
+        term: 'Versets bibliques',
+        text: 'Les versets viennent de la Bible Louis Segond (1910), dans le domaine public.',
+      },
+      {
+        term: 'Histoires',
+        text: 'Chaque histoire réunit les vécus de plusieurs personnes, sans aucun nom.',
+      },
+      {
+        term: 'Une erreur ?',
+        text: 'Si tu trouves une erreur, par exemple un numéro qui ne marche plus, écris à {email}.',
+      },
+    ],
+  },
+  de: {
+    title: 'Wie wir unsere Seiten schreiben und prüfen',
+    intro:
+      'HopeBegins hilft dir im Moment und zeigt dir, an wen du dich wenden kannst. Es stellt keine Diagnosen und ersetzt keinen Arzt, keine Beratung und keine Therapie. Hier steht, wer schreibt, was du liest, wer es prüft und woher es kommt.',
+    items: [
+      {
+        term: 'Wer schreibt',
+        text: 'Genesis und Hope Alegata schreiben die Seiten zu deinen Gefühlen, die Ratgeber und die Übungen.',
+      },
+      {
+        term: 'Wer prüft',
+        text: 'Hope Alegata, RPm, mit Zulassung als Psychometrikerin auf den Philippinen und Zertifikat als KVT-Coach, hat die englischen Seiten geprüft. Die deutschen Seiten sind auf Grundlage dieser geprüften Seiten geschrieben, und jede Seite sagt das.',
+      },
+      {
+        term: 'Krisentelefone',
+        text: 'Wir nennen nur offizielle Krisentelefone, die eine Regierung oder ein Gesundheitsministerium betreibt oder empfiehlt. Jede Nummer wurde am {date} auf ihrer offiziellen Seite geprüft.',
+      },
+      {
+        term: 'Bibelverse',
+        text: 'Die Verse stammen aus der Lutherbibel (1912), die gemeinfrei ist.',
+      },
+      {
+        term: 'Geschichten',
+        text: 'Jede Geschichte verbindet Erfahrungen mehrerer Menschen, ohne Namen.',
+      },
+      {
+        term: 'Einen Fehler gefunden?',
+        text: 'Wenn etwas falsch oder veraltet ist, zum Beispiel eine Nummer, schreib an {email}.',
+      },
+    ],
+  },
+  es: {
+    title: 'Cómo escribimos y revisamos nuestras páginas',
+    intro:
+      'HopeBegins te ayuda en el momento y te muestra a quién acudir. No hace diagnósticos ni reemplaza a un médico, psicólogo o terapeuta. Aquí te contamos quién escribe lo que lees, quién lo revisa y de dónde viene.',
+    items: [
+      {
+        term: 'Quién escribe',
+        text: 'Genesis y Hope Alegata escriben las páginas sobre lo que sientes, las guías y las herramientas.',
+      },
+      {
+        term: 'Quién revisa',
+        text: 'Hope Alegata, RPm, psicometrista con licencia en Filipinas y coach certificada en TCC, revisó las páginas en inglés. Las páginas en español están escritas a partir de esas páginas revisadas, y cada una lo indica.',
+      },
+      {
+        term: 'Líneas de ayuda',
+        text: 'Solo damos líneas oficiales, que opera o recomienda un gobierno o un ministerio de salud. Cada número se revisó en su página oficial el {date}.',
+      },
+      {
+        term: 'Versículos',
+        text: 'Los versículos vienen de la Reina-Valera (1909), de dominio público.',
+      },
+      {
+        term: 'Historias',
+        text: 'Cada historia reúne vivencias de varias personas, sin nombres.',
+      },
+      {
+        term: '¿Encontraste un error?',
+        text: 'Si algo está mal o desactualizado, como un número de ayuda, escríbenos a {email}.',
+      },
+    ],
+  },
+  ko: {
+    title: '페이지를 쓰고 검토하는 방법',
+    intro:
+      'HopeBegins는 힘든 순간에 도움을 주고, 기댈 수 있는 사람에게 이어 줘요. 진단을 내리지 않으며 의사나 상담사, 치료사를 대신하지 않아요. 누가 글을 쓰고, 누가 검토하고, 내용이 어디에서 왔는지 알려 드릴게요.',
+    items: [
+      {
+        term: '누가 쓰나요',
+        text: 'Genesis와 Hope Alegata가 감정별 페이지와 가이드, 도구를 써요.',
+      },
+      {
+        term: '누가 검토하나요',
+        text: '필리핀 공인 심리측정사이자 인증받은 CBT 코치인 Hope Alegata, RPm이 영어 페이지를 검토했어요. 한국어 페이지는 검토를 거친 영어 페이지를 바탕으로 썼고, 페이지마다 그렇게 적어 두었어요.',
+      },
+      {
+        term: '위기 상담 전화',
+        text: '정부나 보건 당국이 운영하거나 지정한 공식 상담 전화만 소개해요. 모든 번호는 {date}에 공식 페이지에서 확인했어요.',
+      },
+      {
+        term: '성경 구절',
+        text: '성경 구절은 저작권 보호 기간이 끝난 개역한글판(1961)에서 인용했어요.',
+      },
+      {
+        term: '이야기',
+        text: '이야기마다 여러 사람의 경험을 엮었고, 이름은 밝히지 않아요.',
+      },
+      {
+        term: '잘못된 내용을 발견했나요?',
+        text: '더 이상 연결되지 않는 번호처럼 틀리거나 오래된 내용이 있다면 {email}로 알려 주세요.',
+      },
+    ],
+  },
+};
+
+/** The helpline check date, written the way each language writes dates. */
+const checkedOn = (lang: Lang) =>
+  new Intl.DateTimeFormat(lang === 'tl' ? 'en' : lang, {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(`${HELPLINES_CHECKED}T00:00:00Z`));
+
+/** An editorial line, with the date filled in and the address as a link. */
+function EditorialText({ text, lang }: { text: string; lang: Lang }) {
+  const [before, after] = text
+    .replace('{date}', checkedOn(lang))
+    .split('{email}');
+  if (after === undefined) return <>{before}</>;
+  return (
+    <>
+      {before}
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        className="underline underline-offset-4 hover:text-[#5c4f3b]"
+      >
+        {CONTACT_EMAIL}
+      </a>
+      {after}
+    </>
+  );
+}
+
+/**
  * On a French, German, Spanish or Korean page, a step links to its page
  * only once that page is written in the reader's language.
  */
@@ -844,6 +1053,7 @@ export function OurApproach({ lang }: { lang: Lang }) {
     })),
   }));
   const how = HOW.map((item) => noTl(item, lang));
+  const editorial = noTl(EDITORIAL, lang);
 
   return (
     <div className="overflow-x-clip pt-10 md:pt-16">
@@ -890,9 +1100,18 @@ export function OurApproach({ lang }: { lang: Lang }) {
             aria-labelledby="who-title"
             className="mt-20 grid scroll-mt-24 gap-6 md:mt-28 md:grid-cols-[1fr_1.3fr] md:gap-14"
           >
-            <h2 id="who-title" className={h2Class}>
-              {t.whoTitle}
-            </h2>
+            <div>
+              <h2 id="who-title" className={h2Class}>
+                {t.whoTitle}
+              </h2>
+              <Image
+                src={FOUNDERS_PHOTO}
+                alt={foundersAlt(lang)}
+                placeholder="blur"
+                sizes="(min-width: 768px) 400px, 100vw"
+                className="mt-6 aspect-square w-full max-w-sm rounded-2xl object-cover"
+              />
+            </div>
             <div className="text-[#6E5F47]">
               <p className="text-lg leading-relaxed">{t.whoIntro}</p>
               <dl className="mt-8 grid gap-8 sm:grid-cols-2">
@@ -912,6 +1131,35 @@ export function OurApproach({ lang }: { lang: Lang }) {
               <p className="mt-8 text-sm text-[#6E5F47]/85 leading-relaxed">
                 {t.legal}
               </p>
+            </div>
+          </Reveal>
+
+          <Reveal
+            as="section"
+            id={EDITORIAL_ANCHOR}
+            aria-labelledby="editorial-title"
+            className="mt-20 grid scroll-mt-24 gap-6 md:mt-28 md:grid-cols-[1fr_1.3fr] md:gap-14"
+          >
+            <h2 id="editorial-title" className={h2Class}>
+              {editorial.title}
+            </h2>
+            <div className="text-[#6E5F47]">
+              <p className="text-lg leading-relaxed">{editorial.intro}</p>
+              <dl className="mt-8 grid gap-6">
+                {editorial.items.map((item) => (
+                  <div
+                    key={item.term}
+                    className="border-t border-[#E2DFDA] pt-4"
+                  >
+                    <dt className="font-poppins text-lg font-semibold">
+                      {item.term}
+                    </dt>
+                    <dd className="mt-1 leading-relaxed">
+                      <EditorialText text={item.text} lang={lang} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </Reveal>
 

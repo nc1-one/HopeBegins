@@ -14,6 +14,7 @@ import { EcoachLink } from '@/components/ui/EcoachLink';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { BLOG_PATH } from '@/lib/blog/meta';
 import { VERSES, type VerseKey } from '@/lib/blog/verses';
+import { COACH_REVIEWED } from '@/lib/founders';
 import { guideCopy, splitSaid, type GuideCopy } from '@/lib/hopeGuide/copy';
 import {
   ARC,
@@ -625,6 +626,7 @@ function HopeTurn({
       {isHello && (
         <p className="max-w-[88%] px-1 text-xs leading-relaxed text-[#7A6D58]">
           {t.ui.disclosure}
+          {COACH_REVIEWED && ` ${t.ui.reviewed}`}
         </p>
       )}
       {turn.compare && (

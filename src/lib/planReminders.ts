@@ -4,8 +4,9 @@ import { isIntlLang, withLocale, type PerLang } from './i18n';
 import { pathIn } from './taglishTwins';
 
 /**
- * Daily calendar reminders for a tool in the visitor's week. The event is
- * made on their own device; nothing is sent to HopeBegins.
+ * Daily calendar reminders for a tool in the visitor's week, and for the
+ * daily check-in. The event is made on their own device; nothing is sent
+ * to HopeBegins.
  */
 
 /** Clock time for each "When will you do it?" choice. */
@@ -17,9 +18,10 @@ const REMINDER_TIME: Record<TimeOfDay, [hour: number, minute: number]> = {
 };
 export const REMINDER_DAYS = 28;
 const EVENT_MINUTES = 15;
-/** The plan's address in the visitor's language: /fr/action-plan in French. */
-const planUrl = (lang: PlanLang) =>
-  `https://hopebegins.today${isIntlLang(lang) ? withLocale(lang, '/action-plan') : pathIn('/action-plan', lang)}`;
+/** A page's address in the visitor's language: /fr/action-plan in French. */
+const pageUrl = (path: string, lang: PlanLang) =>
+  `https://hopebegins.today${isIntlLang(lang) ? withLocale(lang, path) : pathIn(path, lang)}`;
+const planUrl = (lang: PlanLang) => pageUrl('/action-plan', lang);
 
 /** The words in the calendar event, in the plan's language. */
 const copy: PerLang<{
@@ -27,6 +29,8 @@ const copy: PerLang<{
   planLink: (url: string) => string;
   monthlyTitle: string;
   monthlyDetails: (url: string) => string;
+  dailyTitle: string;
+  dailyDetails: (url: string) => string;
 }> = {
   en: {
     title: (tool) => `HopeBegins: ${tool}`,
@@ -34,6 +38,9 @@ const copy: PerLang<{
     monthlyTitle: 'HopeBegins: 1-minute check-in',
     monthlyDetails: (url) =>
       `Open your plan and take the 1-minute check-in: ${url}`,
+    dailyTitle: 'HopeBegins: daily check-in',
+    dailyDetails: (url) =>
+      `How are you today? A few taps, about 20 seconds: ${url}`,
   },
   tl: {
     title: (tool) => `HopeBegins: ${tool}`,
@@ -41,6 +48,9 @@ const copy: PerLang<{
     monthlyTitle: 'HopeBegins: 1-minute check-in',
     monthlyDetails: (url) =>
       `Buksan ang plano mo at sagutan ang 1-minute check-in: ${url}`,
+    dailyTitle: 'HopeBegins: daily check-in',
+    dailyDetails: (url) =>
+      `Kumusta ka ngayon? Ilang tap lang, mga 20 segundo: ${url}`,
   },
   fr: {
     title: (tool) => `HopeBegins : ${tool}`,
@@ -48,6 +58,9 @@ const copy: PerLang<{
     monthlyTitle: 'HopeBegins : bilan d’une minute',
     monthlyDetails: (url) =>
       `Ouvre ton plan et fais ton bilan d’une minute : ${url}`,
+    dailyTitle: 'HopeBegins : bilan du jour',
+    dailyDetails: (url) =>
+      `Comment ça va aujourd’hui ? Quelques touches, environ 20 secondes : ${url}`,
   },
   de: {
     title: (tool) => `HopeBegins: ${tool}`,
@@ -55,6 +68,9 @@ const copy: PerLang<{
     monthlyTitle: 'HopeBegins: 1-Minuten-Check-in',
     monthlyDetails: (url) =>
       `Öffne deinen Plan und mach den 1-Minuten-Check-in: ${url}`,
+    dailyTitle: 'HopeBegins: Täglicher Check-in',
+    dailyDetails: (url) =>
+      `Wie geht es dir heute? Ein paar Mal tippen, etwa 20 Sekunden: ${url}`,
   },
   es: {
     title: (tool) => `HopeBegins: ${tool}`,
@@ -62,12 +78,18 @@ const copy: PerLang<{
     monthlyTitle: 'HopeBegins: chequeo de 1 minuto',
     monthlyDetails: (url) =>
       `Abre tu plan y haz el chequeo de 1 minuto: ${url}`,
+    dailyTitle: 'HopeBegins: chequeo diario',
+    dailyDetails: (url) =>
+      `¿Cómo estás hoy? Unos toques, unos 20 segundos: ${url}`,
   },
   ko: {
     title: (tool) => `HopeBegins: ${tool}`,
     planLink: (url) => `내 계획: ${url}`,
     monthlyTitle: 'HopeBegins: 1분 체크인',
     monthlyDetails: (url) => `계획을 열고 1분 체크인을 해 보세요: ${url}`,
+    dailyTitle: 'HopeBegins: 오늘의 체크인',
+    dailyDetails: (url) =>
+      `오늘 기분이 어때요? 20초면 체크인할 수 있어요: ${url}`,
   },
 };
 
@@ -248,6 +270,45 @@ export function downloadMonthlyReminder(lang: PlanLang) {
   downloadFile(
     'hopebegins-monthly-check-in.ics',
     icsText(monthlyEvent(lang, now), now),
+    'text/calendar'
+  );
+}
+
+/**
+ * "Remind me each day" from the daily check-in: one event every day at the
+ * time they picked, with no end date, that opens the check-in. They stop it
+ * by deleting it from their calendar.
+ */
+function checkInEvent(
+  time: TimeOfDay,
+  lang: PlanLang,
+  now: Date
+): CalendarEvent {
+  const url = pageUrl('/check-in', lang);
+  return {
+    id: 'daily-check-in',
+    title: copy[lang].dailyTitle,
+    url,
+    details: copy[lang].dailyDetails(url),
+    start: firstReminder(time, now),
+    minutes: 5,
+    rrule: 'FREQ=DAILY',
+  };
+}
+
+export function checkInGoogleUrl(
+  time: TimeOfDay,
+  lang: PlanLang,
+  now = new Date()
+) {
+  return googleUrl(checkInEvent(time, lang, now));
+}
+
+export function downloadCheckInReminder(time: TimeOfDay, lang: PlanLang) {
+  const now = new Date();
+  downloadFile(
+    'hopebegins-daily-check-in.ics',
+    icsText(checkInEvent(time, lang, now), now),
     'text/calendar'
   );
 }

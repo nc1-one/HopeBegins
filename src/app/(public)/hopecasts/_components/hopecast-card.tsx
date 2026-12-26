@@ -12,7 +12,10 @@ const HopecastContent = React.memo(({ verse }: { verse: string }) => {
 
   // Replace all non-breaking spaces (HTML entities or raw characters) with normal spaces
   // This prevents weird word breaking (like 'ide a:') when text is pasted from other sources
-  const cleanVerse = verse.replace(/&nbsp;|\u00A0/g, ' ');
+  const cleanVerse = verse
+    .replace(/&nbsp;|\u00A0/g, ' ')
+    // The speaker's own cue, not words to read.
+    .replace(/<p>(?:\s|<[^>]+>)*\[pause\](?:\s|<\/(?!p>)[^>]+>)*<\/p>/gi, '');
 
   return (
     <div className="ql-snow">
@@ -37,6 +40,8 @@ const copy: PerLangNoTl<{
   playLabel: (title: string) => string;
   pauseLabel: (title: string) => string;
   pray: string;
+  /** Opens the words of a HopeCast, for reading without sound. */
+  read: string;
 }> = {
   en: {
     general: 'General',
@@ -46,6 +51,7 @@ const copy: PerLangNoTl<{
     playLabel: (title) => `Play ${title}`,
     pauseLabel: (title) => `Pause ${title}`,
     pray: 'Ask someone to pray for you',
+    read: 'Read it instead',
   },
   fr: {
     general: 'Général',
@@ -55,6 +61,7 @@ const copy: PerLangNoTl<{
     playLabel: (title) => `Écouter ${title}`,
     pauseLabel: (title) => `Mettre en pause ${title}`,
     pray: 'Demander qu’on prie pour toi',
+    read: 'Lire le texte',
   },
   de: {
     general: 'Allgemein',
@@ -64,6 +71,7 @@ const copy: PerLangNoTl<{
     playLabel: (title) => `${title} anhören`,
     pauseLabel: (title) => `${title} pausieren`,
     pray: 'Jemanden bitten, für dich zu beten',
+    read: 'Text lesen',
   },
   es: {
     general: 'General',
@@ -73,6 +81,7 @@ const copy: PerLangNoTl<{
     playLabel: (title) => `Escuchar ${title}`,
     pauseLabel: (title) => `Pausar ${title}`,
     pray: 'Pedir que oren por ti',
+    read: 'Leer el texto',
   },
   ko: {
     general: '일반',
@@ -82,6 +91,7 @@ const copy: PerLangNoTl<{
     playLabel: (title) => `${title} 듣기`,
     pauseLabel: (title) => `${title} 일시정지`,
     pray: '기도 부탁하기',
+    read: '글로 읽기',
   },
 };
 
@@ -138,6 +148,18 @@ export function HopecastCard({
           {isPlaying ? t.pause : t.play}
         </button>
       </div>
+
+      {/* The same words the player shows, for anyone who can't listen now. */}
+      {!isPlaying && hopecast.verse && (
+        <details>
+          <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-md font-poppins font-medium text-[#6E5F47] underline underline-offset-4 hover:text-[#5c4f3b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91AFAA]">
+            {t.read}
+          </summary>
+          <div className="mt-3">
+            <HopecastContent verse={hopecast.verse} />
+          </div>
+        </details>
+      )}
 
       {/* Player Controls & Quote Section */}
       {isPlaying && (

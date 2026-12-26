@@ -10,13 +10,17 @@ import { EcoachLink } from '@/components/ui/EcoachLink';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { groupClass, rowClass } from '@/components/ui/listStyles';
 import { LanguageSwitch } from '@/components/ui/LanguageSwitch';
-import { WAR_ROOM_URL } from '@/lib/actionPlan';
+import { WAR_ROOM_URL } from '@/lib/planBasics';
 import type { FeelingLang } from '@/lib/feelingPages';
 import { setLanguage, useLanguage } from '@/lib/languagePreference';
 import { pathIn, TAGLISH_TWINS, twinLinks } from '@/lib/taglishTwins';
 import { usePhotoPicker } from '@/components/ui/PhotoTurn';
 import { distinctPhotos, type PhotoId } from '@/lib/photos';
 import { CrisisSentence } from '@/components/help/Crisis';
+import { FreedomInvite } from '@/components/freedom/FreedomCards';
+import { freedomCellClass } from '@/components/freedom/grid';
+import { FREEDOM_COPY } from '@/lib/freedom/copy';
+import { FREEDOM_SLUGS } from '@/lib/freedom/types';
 
 /**
  * Every tool in one place, grouped by what is happening right now. Each one
@@ -635,12 +639,12 @@ const MORE: { id: string; title: Text; links: MoreLink[] }[] = [
           ko: 'FlipTalk',
         },
         text: {
-          en: 'Faith talk cards to play with friends or family, at the table or on a video call.',
-          tl: 'Mga card para sa usapang pananampalataya kasama ang barkada o pamilya, sa mesa man o sa video call.',
-          fr: 'Des cartes pour parler de la foi entre amis ou en famille, autour de la table ou en visio.',
-          de: 'Gesprächskarten über den Glauben für Freunde oder Familie, am Tisch oder im Videocall.',
-          es: 'Cartas para hablar de fe con amigos o en familia, en la mesa o por videollamada.',
-          ko: '친구나 가족과 식탁에서, 또는 영상 통화로 신앙 이야기를 나누는 카드예요.',
+          en: 'Talk cards to play with friends or family, at the table or on a video call.',
+          tl: 'Mga card para sa totoong usapan kasama ang barkada o pamilya, sa mesa man o sa video call.',
+          fr: 'Des cartes pour vraiment se parler entre amis ou en famille, autour de la table ou en visio.',
+          de: 'Gesprächskarten für Freunde oder Familie, am Tisch oder im Videocall.',
+          es: 'Cartas para conversar con amigos o en familia, en la mesa o por videollamada.',
+          ko: '친구나 가족과 식탁에서, 또는 영상 통화로 이야기를 나누는 카드예요.',
         },
         to: { page: '/fliptalk' },
       },
@@ -1143,6 +1147,35 @@ export function Toolbox({ lang: pageLang }: { lang?: FeelingLang } = {}) {
               ))}
             </ul>
           </div>
+        </section>
+
+        {/* Freedom, the 21-day paths. */}
+        <section
+          aria-labelledby="tools-freedom"
+          className="mt-12 border-t border-[#E2DFDA] pt-8"
+        >
+          <h2
+            id="tools-freedom"
+            className="font-playfair text-3xl md:text-4xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]"
+          >
+            {FREEDOM_COPY[lang].hub.title}
+          </h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-[#6E5F47]">
+            {FREEDOM_COPY[lang].hub.lead}
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+            {FREEDOM_SLUGS.map((slug, index) => (
+              <li key={slug} className={freedomCellClass(index)}>
+                <FreedomInvite
+                  slug={slug}
+                  lang={lang}
+                  from="tools"
+                  inList
+                  className="h-full"
+                />
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Hope AI, prayer, Daily Hope and the rest live here too, with

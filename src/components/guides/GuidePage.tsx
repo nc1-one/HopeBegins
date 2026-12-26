@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Languages } from 'lucide-react';
 import { OptionPageHeader } from '@/components/layout/OptionPageHeader';
-import { ReviewedBy } from '@/components/people/ReviewedBy';
+import { ReviewedBy, showsReviewer } from '@/components/people/ReviewedBy';
 import { EcoachLink } from '@/components/ui/EcoachLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { StoriesLikeThis } from '@/components/blog/StoriesLikeThis';
@@ -227,7 +227,12 @@ export function GuidePage({
     name: guide.metaTitle,
     description: guide.metaDescription,
     lang: guide.lang,
-    image: `/og/guides/${intl ? guide.pair : guide.slug}.jpg`,
+    // A French, German, Spanish or Korean page shares its language's card,
+    // as its link preview does; the English cards carry English words.
+    image: intl
+      ? `/og/hopebegins-${guide.lang}.jpg`
+      : `/og/guides/${guide.slug}.jpg`,
+    translationOf: intl ? `/${guide.pair}` : undefined,
     crumb: guide.label,
     faq: guide.faq,
     reviewed,
@@ -347,7 +352,7 @@ export function GuidePage({
               ))}
             </p>
           )}
-          {(reviewed ||
+          {(showsReviewer(guide.lang) ||
             guide.sources ||
             guide.attribution ||
             guide.checkedOn) && (

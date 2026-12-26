@@ -17,6 +17,11 @@ import type {
   ClickAnalytics,
   AdminTeamMember,
   AddAdminPayload,
+  AdminLoginResult,
+  AdminSignIn,
+  TwoStepConfirmResult,
+  TwoStepSetupKey,
+  TwoStepStatus,
 } from '@/types/admin';
 
 // ─────────────────────────────────────────────
@@ -37,10 +42,66 @@ const authHeader = (): Record<string, string> => {
 // ─────────────────────────────────────────────
 
 export const adminService = {
-  login: async (credentials: { email: string; password: string }) => {
+  /**
+   * Step one. With two-step on, the answer is a ticket for step two instead
+   * of tokens.
+   */
+  login: async (credentials: {
+    email: string;
+    password: string;
+  }): Promise<AdminLoginResult> => {
     return fetchWithAuth(`${config.API_URL}/users/login/`, {
       method: 'POST',
       body: JSON.stringify(credentials),
+    });
+  },
+
+  /** Step two: the ticket plus a 6-digit code or a recovery code. */
+  loginWithCode: async (payload: {
+    ticket: string;
+    code: string;
+  }): Promise<AdminSignIn> => {
+    return fetchWithAuth(`${config.API_URL}/users/login/two-step/`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  getTwoStep: async (): Promise<TwoStepStatus> => {
+    return fetchWithAuth(`${config.API_URL}/users/two-step/`, {
+      headers: authHeader(),
+    });
+  },
+
+  /**
+   * A new setup key. Signed in, or with the setup ticket from signing in when
+   * two-step is required.
+   */
+  startTwoStepSetup: async (ticket?: string): Promise<TwoStepSetupKey> => {
+    return fetchWithAuth(`${config.API_URL}/users/two-step/setup/`, {
+      method: 'POST',
+      headers: ticket ? {} : authHeader(),
+      body: JSON.stringify(ticket ? { ticket } : {}),
+    });
+  },
+
+  confirmTwoStepSetup: async (
+    code: string,
+    ticket?: string
+  ): Promise<TwoStepConfirmResult> => {
+    return fetchWithAuth(`${config.API_URL}/users/two-step/confirm/`, {
+      method: 'POST',
+      headers: ticket ? {} : authHeader(),
+      body: JSON.stringify(ticket ? { code, ticket } : { code }),
+    });
+  },
+
+  /** Needs a current code from the app, or a recovery code. */
+  turnOffTwoStep: async (code: string): Promise<TwoStepStatus> => {
+    return fetchWithAuth(`${config.API_URL}/users/two-step/disable/`, {
+      method: 'POST',
+      headers: authHeader(),
+      body: JSON.stringify({ code }),
     });
   },
 

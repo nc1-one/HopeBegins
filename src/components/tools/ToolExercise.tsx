@@ -15,6 +15,7 @@ import { Reasons } from './Reasons';
 import { ThoughtCheck } from './ThoughtCheck';
 import { Unhook } from './Unhook';
 import { WorryNote } from './WorryNote';
+import { messageWords, worryNoteWords } from './toolWords';
 import { WorryTime } from './WorryTime';
 
 /** Every guided tool: the plan's, plus the games, the night-time note and thought check. */
@@ -58,7 +59,7 @@ export function ToolExercise({
     case 'message':
       return (
         <div className="mt-5">
-          <MessageSomeone lang={props.lang} />
+          <MessageSomeone words={messageWords[props.lang]} />
         </div>
       );
     case 'game':
@@ -94,7 +95,7 @@ export function ToolExercise({
     case 'worry-note':
       return (
         <div className="mt-5">
-          <WorryNote lang={props.lang} />
+          <WorryNote lang={props.lang} words={worryNoteWords[props.lang]} />
         </div>
       );
   }

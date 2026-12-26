@@ -1,6 +1,7 @@
+import { BRAND_LINE, brandName } from './brand';
 import { DEVOTIONS_PATH } from './devotions/paths';
 import { FOUNDERS_PATH, GENESIS_NAME, HOPE_NAME, LEGAL_NAME } from './founders';
-import { LANG_INFO, LANGS, type Lang } from './i18n';
+import { isIntlLang, LANG_INFO, LANGS, type Lang } from './i18n';
 /**
  * What Google reads about HopeBegins beyond the words on the page: who runs
  * the site, what it is called, and what each page is. Only true facts go
@@ -41,7 +42,7 @@ const hopePerson = {
 };
 
 const DESCRIPTION =
-  'Free, faith-driven support for anyone who feels anxious, low or alone: calming tools, a personal plan, someone to pray for you, and the free helplines where they live. Started in the Philippines; now in English, Taglish, French, German, Spanish and Korean.';
+  'Free mental health support for anyone who feels anxious, low or alone: calming tools, a personal plan, someone to talk to, and the free helplines where they live. Started in the Philippines; now in English, Taglish, French, German, Spanish and Korean.';
 
 export const siteJsonLd = {
   '@context': 'https://schema.org',
@@ -50,6 +51,7 @@ export const siteJsonLd = {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: 'HopeBegins',
+      alternateName: 'Hope Begins',
       legalName: LEGAL_NAME,
       founder: [{ '@id': GENESIS_ID }, { '@id': HOPE_ID }],
       url: SITE,
@@ -60,6 +62,7 @@ export const siteJsonLd = {
         height: 512,
       },
       description: DESCRIPTION,
+      slogan: BRAND_LINE.en,
       email: 'connect@hopebegins.today',
       // Where it started, and the countries its languages are written for.
       areaServed: [
@@ -88,8 +91,9 @@ export const siteJsonLd = {
       '@type': 'WebSite',
       '@id': SITE_ID,
       name: 'HopeBegins',
-      // How people may type the name, so Google ties them to this site.
-      alternateName: ['Hope Begins', 'hopebegins.today'],
+      // The short name stays the name, as Google shows it above results;
+      // the full one, and how people may type it, tie to this site too.
+      alternateName: [brandName(), 'Hope Begins', 'hopebegins.today'],
       url: SITE,
       description: DESCRIPTION,
       inLanguage: LANGS.map((lang) => LANG_INFO[lang].htmlLang),
@@ -114,11 +118,20 @@ export interface Crumb {
 }
 
 /** Home › the pages in `trail` › this page, as search results show it. */
-const breadcrumbList = (url: string, trail: Crumb[], crumb: string) => ({
+/** The home page in a language: /fr for French, the site's own for the rest. */
+const homeOf = (lang?: Lang) => (isIntlLang(lang) ? `${SITE}/${lang}` : SITE);
+
+const breadcrumbList = (
+  url: string,
+  trail: Crumb[],
+  crumb: string,
+  /** The home page the trail starts from: /fr for a French page. */
+  home = SITE
+) => ({
   '@type': 'BreadcrumbList',
   '@id': `${url}#breadcrumb`,
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'HopeBegins', item: SITE },
+    { '@type': 'ListItem', position: 1, name: 'HopeBegins', item: home },
     ...trail.map((above, index) => ({
       '@type': 'ListItem',
       position: index + 2,
@@ -145,6 +158,8 @@ export function webPageJsonLd({
   trail = [],
   faq,
   reviewed = false,
+  translationOf,
+  about = false,
 }: {
   path: string;
   name: string;
@@ -159,19 +174,34 @@ export function webPageJsonLd({
   faq?: { q: string; a: string }[];
   /** Hope really reviewed this page, and the page says so. */
   reviewed?: boolean;
+  /**
+   * The English page this one was written from, for the French, German,
+   * Spanish and Korean pages: it is the one Hope reviewed.
+   */
+  translationOf?: string;
+  /** The page about HopeBegins and the people who run it. */
+  about?: boolean;
 }) {
   const url = `${SITE}${path}`;
+  const home = homeOf(lang);
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebPage',
+        '@type': about ? 'AboutPage' : 'WebPage',
         '@id': `${url}#webpage`,
         url,
         name,
         description,
         inLanguage: LANG_INFO[lang].htmlLang,
         isPartOf: { '@id': SITE_ID },
+        ...(about && {
+          about: { '@id': ORG_ID },
+          mainEntity: { '@id': ORG_ID },
+        }),
+        ...(translationOf && {
+          translationOfWork: { '@id': `${SITE}${translationOf}#webpage` },
+        }),
         ...(reviewed && { reviewedBy: hopePerson }),
         ...(image && {
           primaryImageOfPage: {
@@ -183,7 +213,7 @@ export function webPageJsonLd({
         }),
         breadcrumb: { '@id': `${url}#breadcrumb` },
       },
-      breadcrumbList(url, trail, crumb),
+      breadcrumbList(url, trail, crumb, home),
       ...(faq?.length
         ? [
             {
@@ -258,7 +288,12 @@ export function blogJsonLd({
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'HopeBegins', item: SITE },
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'HopeBegins',
+            item: homeOf(lang),
+          },
           { '@type': 'ListItem', position: 2, name, item: url },
         ],
       },
@@ -287,7 +322,7 @@ export function storyJsonLd({
   headline: string;
   description: string;
   lang: Lang;
-  image: string;
+  image: { url: string; width: number; height: number };
   /** yyyy-MM-dd */
   published: string;
   keywords: string[];
@@ -309,14 +344,15 @@ export function storyJsonLd({
         inLanguage: LANG_INFO[lang].htmlLang,
         image: {
           '@type': 'ImageObject',
-          url: `${SITE}${image}`,
-          width: 1200,
-          height: 630,
+          url: `${SITE}${image.url}`,
+          width: image.width,
+          height: image.height,
         },
         datePublished: published,
         dateModified: published,
-        // As the page shows it: the stories are published without a name.
-        author: { '@type': 'Person', name: 'Anonymous' },
+        // Each story is a composite of several people's experiences, written
+        // by HopeBegins, as its byline says.
+        author: { '@id': ORG_ID },
         publisher: { '@id': ORG_ID },
         isPartOf: { '@id': blogId(blogPath) },
         articleSection: section,
@@ -328,7 +364,12 @@ export function storyJsonLd({
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'HopeBegins', item: SITE },
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'HopeBegins',
+            item: homeOf(lang),
+          },
           {
             '@type': 'ListItem',
             position: 2,
@@ -356,6 +397,8 @@ export function devotionDayJsonLd({
   day,
   series,
   crumb,
+  lang = 'en',
+  devotions = { name: 'Devotions', path: DEVOTIONS_PATH },
 }: {
   path: string;
   headline: string;
@@ -368,6 +411,9 @@ export function devotionDayJsonLd({
   series: Crumb;
   /** The day's short name in the trail. */
   crumb: string;
+  lang?: Lang;
+  /** The devotions page in the day's language, for the trail. */
+  devotions?: Crumb;
 }) {
   const url = `${SITE}${path}`;
   const seriesUrl = `${SITE}${series.path}`;
@@ -381,7 +427,7 @@ export function devotionDayJsonLd({
         mainEntityOfPage: url,
         headline,
         description,
-        inLanguage: 'en',
+        inLanguage: LANG_INFO[lang].htmlLang,
         image: {
           '@type': 'ImageObject',
           url: `${SITE}${image}`,
@@ -402,11 +448,7 @@ export function devotionDayJsonLd({
         position: day,
         breadcrumb: { '@id': `${url}#breadcrumb` },
       },
-      breadcrumbList(
-        url,
-        [{ name: 'Devotions', path: DEVOTIONS_PATH }, series],
-        crumb
-      ),
+      breadcrumbList(url, [devotions, series], crumb, homeOf(lang)),
     ],
   };
 }

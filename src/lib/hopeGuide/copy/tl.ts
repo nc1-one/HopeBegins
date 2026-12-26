@@ -6,6 +6,8 @@ export const tl: GuideCopy = {
     subtitle: 'Ang AI Coach mo sa HopeBegins',
     disclosure:
       'Si Hope ay AI coach, hindi tao o counselor. Kung nasa panganib ka, tumawag sa crisis hotline.',
+    reviewed:
+      'Sinuri ni Hope Alegata, RPm, registered psychometrician at co-founder ng HopeBegins, ang mga sagot nito.',
     close: 'Isara',
     restart: 'Magsimula ulit',
     inputLabel: 'Mag-type ng ilang salita para kay Hope',
@@ -337,7 +339,7 @@ export const tl: GuideCopy = {
     faq: ['Sige. Ano ang gusto mong malaman?'],
     faqMore: ['Heto pa ang ibang tanong ng mga tao:'],
     faqWhat: [
-      'Ang HopeBegins ay libreng suporta na nakaugat sa pananampalataya, para sa sinumang kinakabahan, malungkot, pagod o pakiramdam ay mag-isa. Nagsimula ito sa Pilipinas at anim na wika na ngayon.',
+      'Ang HopeBegins ay libreng mental health support para sa sinumang kinakabahan, malungkot, pagod o pakiramdam ay mag-isa. Nagsimula ito sa Pilipinas at anim na wika na ngayon.',
       'May mga tool para kumalma, libreng plano, dasal, si Hope AI at ang mga libreng helpline kung nasaan ka.',
     ],
     faqFree: [
@@ -556,7 +558,7 @@ export const tl: GuideCopy = {
     },
     fliptalk: {
       title: 'FlipTalk',
-      note: 'Christian conversation cards para sa mas malalim na usapan',
+      note: 'Conversation cards para sa mas malalim na usapan',
     },
     friendGuide: {
       title: 'Ano ang sasabihin sa kaibigang depressed',

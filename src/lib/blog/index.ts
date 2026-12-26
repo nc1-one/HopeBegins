@@ -92,8 +92,15 @@ export const storyPath = (story: Story) =>
  */
 export const storyImage = (story: Story) =>
   isIntlLang(story.lang)
-    ? { url: story.photo.src, alt: story.photo.alt }
-    : { url: `/og/blog/${story.slug}.jpg`, alt: story.title };
+    ? // The story's own photo, as it is on disk.
+      { url: story.photo.src, alt: story.photo.alt, width: 1200, height: 800 }
+    : // A link preview card made for the story (src/app/og).
+      {
+        url: `/og/blog/${story.slug}.jpg`,
+        alt: story.title,
+        width: 1200,
+        height: 630,
+      };
 
 /** The blog's RSS feed, named in each blog page's head so readers find it. */
 export const BLOG_FEED = {
@@ -182,7 +189,7 @@ export const storyUi: Record<
     htmlLang: 'en-PH',
     back: 'Blog',
     minRead: (minutes) => `${minutes} min read`,
-    byline: 'By Anonymous',
+    byline: 'By HopeBegins',
     composite: 'Each story is a composite.',
     switchLabel: 'Basahin sa Taglish',
     kinds: {
@@ -207,7 +214,7 @@ export const storyUi: Record<
     htmlLang: 'tl-PH',
     back: 'Blog',
     minRead: (minutes) => `${minutes} minutong basa`,
-    byline: 'Ni Anonymous',
+    byline: 'Sinulat ng HopeBegins',
     composite: 'Pinagsamang karanasan ng ilang tao ang bawat kuwento.',
     switchLabel: 'Read in English',
     kinds: {
@@ -234,7 +241,7 @@ export const storyUi: Record<
     htmlLang: 'fr',
     back: 'Blog',
     minRead: (minutes) => `${minutes} min de lecture`,
-    byline: 'Par Anonyme',
+    byline: 'Par HopeBegins',
     composite: 'Chaque histoire réunit les vécus de plusieurs personnes.',
     switchLabel: 'Lire en anglais',
     kinds: {
@@ -259,7 +266,7 @@ export const storyUi: Record<
     htmlLang: 'de',
     back: 'Blog',
     minRead: (minutes) => `${minutes} Min. Lesezeit`,
-    byline: 'Anonym verfasst',
+    byline: 'Von HopeBegins',
     composite: 'Jede Geschichte verbindet Erfahrungen mehrerer Menschen.',
     switchLabel: 'Auf Englisch lesen',
     kinds: {
@@ -284,7 +291,7 @@ export const storyUi: Record<
     htmlLang: 'es-419',
     back: 'Blog',
     minRead: (minutes) => `${minutes} min de lectura`,
-    byline: 'Por Anónimo',
+    byline: 'Por HopeBegins',
     composite: 'Cada historia reúne vivencias de varias personas.',
     switchLabel: 'Leer en inglés',
     kinds: {
@@ -309,7 +316,7 @@ export const storyUi: Record<
     htmlLang: 'ko',
     back: '블로그',
     minRead: (minutes) => `읽는 데 ${minutes}분`,
-    byline: '글: 익명',
+    byline: '글: HopeBegins',
     composite: '이야기마다 여러 사람의 경험을 엮었어요.',
     switchLabel: '영어로 읽기',
     kinds: {

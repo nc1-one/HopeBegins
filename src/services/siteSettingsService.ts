@@ -7,19 +7,13 @@ import {
   normalizeJourneyPageContent,
 } from '@/lib/journeyPageContent';
 
-export interface PopoutItem {
-  id: number;
-  message: string;
-  button_text: string;
-  link: string;
-  is_active: boolean;
-}
+import {
+  getPublicPopouts,
+  type PopoutItem,
+  type PopoutSettings,
+} from './popoutService';
 
-export interface PopoutSettings {
-  is_enabled: boolean;
-  interval_seconds: number;
-  items: PopoutItem[];
-}
+export type { PopoutItem, PopoutSettings };
 
 export type JourneyContent = LegacyJourneyContent;
 export type { JourneyPageContent };
@@ -31,9 +25,7 @@ const authHeader = (): Record<string, string> => {
 };
 
 export const siteSettingsService = {
-  getPublicPopouts: async (): Promise<PopoutSettings> => {
-    return fetchWithAuth(`${config.API_URL}/popouts/public/`);
-  },
+  getPublicPopouts,
 
   // Admin methods
   getSettings: async (): Promise<any> => {

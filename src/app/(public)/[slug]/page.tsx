@@ -7,7 +7,7 @@ import { INTL_LANGS, isIntlLang } from '@/lib/i18n';
 import { hreflang, intlPageMetadata } from '@/lib/intlMetadata';
 import { pageMetadata } from '@/lib/pageMetadata';
 import { HomeAbout } from '../components/HomeAbout';
-import { LookingForHope } from '../components/LookingForHope';
+import { LookingForHope } from '../components/LazyLookingForHope';
 
 // Only the phrases in feelingPages exist; any other root path is a 404.
 export const dynamicParams = false;

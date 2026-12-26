@@ -4,7 +4,9 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import Link from '@/components/ui/LocalLink';
-import { cn } from '@/lib/utils';
+// clsx alone: these classes never clash, so tailwind-merge (8 KB) stays
+// off every page.
+import { clsx as cn } from 'clsx';
 
 export type NavSubLink = { href: string; label: string; note: string };
 

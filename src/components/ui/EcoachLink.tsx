@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
-import { ECOACH_APP_URL, ECOACH_WEB_URL } from '@/lib/actionPlan';
+import { ECOACH_APP_URL, ECOACH_WEB_URL } from '@/lib/planBasics';
 import { isIntlLang, withLocale } from '@/lib/i18n';
 import { usePageLanguage } from '@/lib/pageLanguage';
 

@@ -23,16 +23,16 @@ import type { PerLang } from './i18n';
 
 export type PlanLang = FeelingLang;
 
-// May Himala Everyday's Facebook page. Phones open the Messenger app through
-// m.me; computers open the page's chat on facebook.com, where most people are
-// already signed in (m.me on a computer lands on a separate messenger.com login).
-export const ECOACH_PAGE_ID = '352008124672499';
-export const ECOACH_APP_URL = `https://m.me/${ECOACH_PAGE_ID}`;
-export const ECOACH_WEB_URL = `https://www.facebook.com/messages/t/${ECOACH_PAGE_ID}`;
-export const WAR_ROOM_URL = 'https://warroom.hopebegins.today';
-
-/** How long the habit tracker runs. */
-export const PLAN_DAYS = 28;
+export {
+  ECOACH_APP_URL,
+  ECOACH_PAGE_ID,
+  ECOACH_WEB_URL,
+  PLAN_DAYS,
+  TIME_LABELS,
+  WAR_ROOM_URL,
+  type TimeOfDay,
+} from './planBasics';
+import { TIME_LABELS, WAR_ROOM_URL, type TimeOfDay } from './planBasics';
 
 export type QuestionKey =
   | 'down'
@@ -54,47 +54,6 @@ export interface Question {
 }
 
 export type Answers = Partial<Record<QuestionKey, string>>;
-
-export type TimeOfDay = 'morning' | 'midday' | 'evening' | 'bedtime';
-
-export const TIME_LABELS: Record<PlanLang, Record<TimeOfDay, string>> = {
-  en: {
-    morning: 'Every morning',
-    midday: 'Every afternoon',
-    evening: 'Every evening',
-    bedtime: 'Before bed',
-  },
-  tl: {
-    morning: 'Tuwing umaga',
-    midday: 'Tuwing hapon',
-    evening: 'Tuwing gabi',
-    bedtime: 'Bago matulog',
-  },
-  fr: {
-    morning: 'Chaque matin',
-    midday: 'Chaque après-midi',
-    evening: 'Chaque soir',
-    bedtime: 'Avant de dormir',
-  },
-  de: {
-    morning: 'Jeden Morgen',
-    midday: 'Jeden Nachmittag',
-    evening: 'Jeden Abend',
-    bedtime: 'Vor dem Schlafengehen',
-  },
-  es: {
-    morning: 'Cada mañana',
-    midday: 'Cada tarde',
-    evening: 'Cada noche',
-    bedtime: 'Antes de dormir',
-  },
-  ko: {
-    morning: '매일 아침',
-    midday: '매일 오후',
-    evening: '매일 저녁',
-    bedtime: '자기 전에',
-  },
-};
 
 /** The guided tools that can run right on the page. */
 export type PlanExercise =
@@ -670,17 +629,9 @@ export function safetyPlanSection(lang: PlanLang): PlanSection {
           es: '5. Líneas de crisis, abiertas las 24 horas',
           ko: '5. 위기 상담 전화, 24시간',
         }),
-        // Not shown on the page (see crisisLines below), but it goes out
-        // in the emailed plan: the lines from the translation guide.
-        detail: t({
-          en: 'In the Philippines: NCMH Crisis Hotline, 1553 from a landline or 0917 899 8727 from a mobile, or Hopeline, (02) 8804-4673. If you are in immediate danger, call 911. In other countries, find your free lines at hopebegins.today/help, and in immediate danger call your local emergency number.',
-          tl: 'NCMH Crisis Hotline: 1553 mula sa landline o 0917 899 8727 mula sa mobile. Hopeline: (02) 8804-4673. Kung nasa panganib ka ngayon, tumawag sa 911.',
-          fr: 'Le 3114, numéro national de prévention du suicide, gratuit, 24h/24 et 7j/7. En cas de danger immédiat, appelle le 112 ou le 15. Hors de France, les numéros de ton pays sont sur hopebegins.today/fr/help.',
-          de: 'TelefonSeelsorge, kostenlos und rund um die Uhr: 0800 111 0 111 oder 0800 111 0 222. In Österreich: 142, in der Schweiz: 143. Bei akuter Gefahr ruf die 112 an.',
-          es: 'Llama a la línea de crisis de tu país. Encuentra la tuya en hopebegins.today/es/help. Si estás en peligro inmediato, llama al número de emergencias de tu país.',
-          ko: '자살예방상담전화 109 (24시간, 무료). 정신건강 위기상담전화 1577-0199. 지금 위험하다면 119나 112에 전화하세요.',
-        }),
-        // Shown as the visitor's own country's crisis lines.
+        detail: '',
+        // The visitor's own country's crisis lines, on the page and in the
+        // emailed plan.
         crisisLines: true,
       },
       {

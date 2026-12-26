@@ -87,7 +87,7 @@ const copy: PerLangNoTl<GuidelinesCopy> = {
     mission: {
       heading: '1. Our mission',
       text: [
-        'HopeBegins gives free, faith-driven support to people dealing with anxiety, depression and hopelessness, through prayer, self-help tools and e-coaching.',
+        'HopeBegins gives free mental health support to people dealing with anxiety, depression and hopelessness, through prayer, self-help tools and e-coaching.',
         'As a volunteer, you represent HopeBegins. Serve with compassion, humility, integrity and faithfulness when you help people who may be dealing with anxiety, discouragement or a loss of purpose.',
       ],
     },
@@ -264,7 +264,7 @@ const copy: PerLangNoTl<GuidelinesCopy> = {
     mission: {
       heading: '1. Notre mission',
       text: [
-        'HopeBegins offre un soutien gratuit, porté par la foi, aux personnes qui traversent l’anxiété, la dépression ou le désespoir, par la prière, des outils pour s’aider soi-même et un accompagnement en ligne.',
+        'HopeBegins offre un soutien gratuit en santé mentale aux personnes qui traversent l’anxiété, la dépression ou le désespoir, par la prière, des outils pour s’aider soi-même et un accompagnement en ligne.',
         'En tant que bénévole, tu représentes HopeBegins. Sers avec compassion, humilité, intégrité et fidélité quand tu aides des personnes qui traversent peut-être l’anxiété, le découragement ou une perte de sens.',
       ],
     },
@@ -452,7 +452,7 @@ const copy: PerLangNoTl<GuidelinesCopy> = {
     mission: {
       heading: '1. Unser Auftrag',
       text: [
-        'HopeBegins bietet Menschen, die mit Angst, Depression oder Hoffnungslosigkeit kämpfen, kostenlose Unterstützung aus dem Glauben heraus: durch Gebet, Übungen zur Selbsthilfe und Telefonnummern, unter denen jemand kostenlos zuhört.',
+        'HopeBegins bietet Menschen, die mit Angst, Depression oder Hoffnungslosigkeit kämpfen, kostenlose Unterstützung für die psychische Gesundheit: durch Gebet, Übungen zur Selbsthilfe und Telefonnummern, unter denen jemand kostenlos zuhört.',
         'Mit deinem Ehrenamt vertrittst du HopeBegins. Diene mit Mitgefühl, Demut, Integrität und Treue, wenn du Menschen hilfst, die vielleicht mit Angst, Entmutigung oder dem Verlust von Sinn kämpfen.',
       ],
     },
@@ -637,7 +637,7 @@ const copy: PerLangNoTl<GuidelinesCopy> = {
     mission: {
       heading: '1. Nuestra misión',
       text: [
-        'HopeBegins ofrece apoyo gratuito, inspirado en la fe, a personas que enfrentan ansiedad, depresión o desesperanza, por medio de la oración, herramientas de autoayuda y líneas de ayuda para hablar con alguien.',
+        'HopeBegins ofrece apoyo gratuito en salud mental a personas que enfrentan ansiedad, depresión o desesperanza, por medio de la oración, herramientas de autoayuda y líneas de ayuda para hablar con alguien.',
         'Como parte del voluntariado, representas a HopeBegins. Sirve con compasión, humildad, integridad y fidelidad cuando ayudes a personas que quizá estén enfrentando ansiedad, desánimo o una pérdida de propósito.',
       ],
     },
@@ -825,7 +825,7 @@ const copy: PerLangNoTl<GuidelinesCopy> = {
     mission: {
       heading: '1. 우리의 사명',
       text: [
-        'HopeBegins는 불안과 우울, 절망감으로 힘든 사람들을 신앙에 바탕을 두고 무료로 도와요. 함께 기도하고, 스스로 해 볼 수 있는 도구를 드리고, 이야기를 들어 줄 상담 전화를 안내해요.',
+        'HopeBegins는 불안과 우울, 절망감으로 힘든 사람들의 마음 건강을 무료로 도와요. 함께 기도하고, 스스로 해 볼 수 있는 도구를 드리고, 이야기를 들어 줄 상담 전화를 안내해요.',
         '봉사자는 HopeBegins를 대표해요. 불안이나 낙심, 삶의 목적을 잃은 느낌으로 힘들어할 수 있는 사람들을 도울 때, 긍휼과 겸손, 진실함과 신실함으로 섬겨 주세요.',
       ],
     },

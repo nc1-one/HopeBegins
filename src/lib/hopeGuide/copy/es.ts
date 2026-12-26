@@ -6,6 +6,8 @@ export const es: GuideCopy = {
     subtitle: 'Tu coach de IA en HopeBegins',
     disclosure:
       'Hope es un coach de IA, no una persona ni un terapeuta. Si estás en peligro, llama a la línea de crisis de tu país.',
+    reviewed:
+      'Sus respuestas parten de la versión en inglés revisada por Hope Alegata, RPm, psicometrista con licencia en Filipinas y cofundadora de HopeBegins.',
     close: 'Cerrar',
     restart: 'Empezar de nuevo',
     inputLabel: 'Escríbele unas palabras a Hope',
@@ -337,7 +339,7 @@ export const es: GuideCopy = {
     faq: ['Claro. ¿Qué te gustaría saber?'],
     faqMore: ['Aquí hay más preguntas que la gente hace:'],
     faqWhat: [
-      'HopeBegins es apoyo gratuito desde la fe para cualquier persona con ansiedad, tristeza, cansancio o soledad. Empezó en Filipinas y ahora habla seis idiomas.',
+      'HopeBegins es apoyo gratuito en salud mental para cualquier persona con ansiedad, tristeza, cansancio o soledad. Empezó en Filipinas y ahora habla seis idiomas.',
       'Aquí encuentras herramientas para calmarte, un plan gratuito, oración, Hope AI y las líneas de ayuda gratuitas de tu país.',
     ],
     faqFree: [
@@ -542,7 +544,7 @@ export const es: GuideCopy = {
       title: 'HopeCasts',
       note: 'Mensajes cortos de esperanza para escuchar, en inglés',
     },
-    devotions: { title: 'Devotions', note: 'Un poco de Biblia cada día' },
+    devotions: { title: 'Devocionales', note: 'Un poco de Biblia cada día' },
     stories: {
       title: 'Historias de esperanza',
       note: 'Historias reales de temporadas difíciles',
@@ -553,7 +555,7 @@ export const es: GuideCopy = {
     },
     fliptalk: {
       title: 'FlipTalk',
-      note: 'Tarjetas cristianas para conversaciones más profundas',
+      note: 'Tarjetas para conversaciones más profundas',
     },
     friendGuide: {
       title: 'Qué decirle a alguien con depresión',

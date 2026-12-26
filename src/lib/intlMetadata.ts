@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { INTL_LANGS, isIntlLang, withLocale, type IntlLang } from './i18n';
 import { INTL_META, type IntlMetaPage } from './intlMeta';
 import { pageMetadata } from './pageMetadata';
+import { brandName } from './brand';
 import { hreflang } from './hreflang';
 
 export { hreflang };
@@ -31,10 +32,15 @@ export function intlPageMetadata(page: IntlMetaPage) {
       meta.description,
       { lang, keywords: meta.keywords, languages: hreflang(page) }
     );
-    // The home page leads with the name, as the English one does, instead
-    // of ending in the usual "| HopeBegins".
-    return page === '/'
-      ? { ...metadata, title: { absolute: `HopeBegins: ${meta.title}` } }
-      : metadata;
+    // The home page is titled with the full name, as the English one is,
+    // instead of ending in the usual "| HopeBegins".
+    if (page !== '/') return metadata;
+    const name = brandName(lang);
+    return {
+      ...metadata,
+      title: { absolute: name },
+      openGraph: { ...metadata.openGraph, title: name },
+      twitter: { ...metadata.twitter, title: name },
+    };
   };
 }

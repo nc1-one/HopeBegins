@@ -28,15 +28,15 @@ interface PrivacyCopy {
 const copy: PerLangNoTl<PrivacyCopy> = {
   en: {
     title: 'Privacy and confidentiality',
-    updated: 'Last updated December 1, 2026',
+    updated: 'Last updated December 11, 2026',
     intro:
       'People share personal and painful things with HopeBegins. This page explains what we collect, who can see it, how we protect it, and the choices you have.',
     sections: [
       {
         title: 'What we collect',
         items: [
-          'Prayer requests: your name, email, the message you write, and the category and organization you choose.',
-          'Daily Hope emails: your first name, last name and email.',
+          'Prayer requests: your name, email, the message you write, and the category and organization you choose. We delete your prayer request 12 months after a Hope Carrier prays for it. If it was never prayed for, we delete it 12 months after you sent it.',
+          'Daily Hope emails: your first name, last name and email. If you unsubscribe, we delete your name and email 12 months later.',
           'Hope Stories: your name, occupation, photo and story. We publish a story only after we review and approve it.',
           'Hopeful Beginning Plan: your answers, plan, progress and Hope Card are saved only in your browser on your device, so you can come back to them. They are not sent to us, and you can delete them at any time from the plan page. If you download a backup file, it stays with you; we never receive it. If you ask us to email your plan, we receive your email, your first name if you give it, and the plan.',
           'Daily check-in and tools: the weather you pick, what is on your mind, and anything you pick or write in a tool stay only in your browser on your device. We count that a check-in or a tool happened, never what you chose. You can delete your check-ins from the check-in page.',
@@ -92,15 +92,15 @@ const copy: PerLangNoTl<PrivacyCopy> = {
   },
   fr: {
     title: 'Vie privée et confidentialité',
-    updated: 'Dernière mise à jour : 1er décembre 2026',
+    updated: 'Dernière mise à jour : 11 décembre 2026',
     intro:
       'Les gens confient à HopeBegins des choses personnelles et douloureuses. Cette page explique ce que nous collectons, qui peut le voir, comment nous le protégeons et ce que tu peux choisir.',
     sections: [
       {
         title: 'Ce que nous collectons',
         items: [
-          'Demandes de prière : ton nom, ton adresse e-mail, le message que tu écris, ainsi que la catégorie et l’organisation que tu choisis.',
-          'E-mails Daily Hope : ton prénom, ton nom et ton adresse e-mail.',
+          'Demandes de prière : ton nom, ton adresse e-mail, le message que tu écris, ainsi que la catégorie et l’organisation que tu choisis. Nous supprimons ta demande de prière 12 mois après qu’un Hope Carrier a prié pour elle. Si personne n’a prié pour elle, nous la supprimons 12 mois après son envoi.',
+          'E-mails Daily Hope : ton prénom, ton nom et ton adresse e-mail. Si tu te désabonnes, nous supprimons ton nom et ton adresse e-mail 12 mois plus tard.',
           'Histoires d’espoir : ton nom, ton métier, ta photo et ton histoire. Nous publions une histoire seulement après l’avoir relue et approuvée.',
           'Plan personnel : tes réponses, ton plan, ta progression et ta carte d’espoir sont enregistrés uniquement dans le navigateur de ton appareil, pour que tu puisses y revenir. Ils ne nous sont pas envoyés, et tu peux les supprimer à tout moment depuis la page du plan. Si tu télécharges un fichier de sauvegarde, il reste chez toi ; nous ne le recevons jamais. Si tu nous demandes de t’envoyer ton plan par e-mail, nous recevons ton adresse e-mail, ton prénom si tu le donnes, et le plan.',
           'Bilan du jour et outils : la météo que tu choisis, ce que tu as en tête et tout ce que tu choisis ou écris dans un outil restent uniquement dans le navigateur de ton appareil. Nous comptons les bilans faits et les outils utilisés, jamais ce que tu as choisi. Tu peux supprimer tes bilans depuis la page du bilan du jour.',
@@ -156,15 +156,15 @@ const copy: PerLangNoTl<PrivacyCopy> = {
   },
   de: {
     title: 'Datenschutz und Vertraulichkeit',
-    updated: 'Zuletzt aktualisiert am 1. Dezember 2026',
+    updated: 'Zuletzt aktualisiert am 11. Dezember 2026',
     intro:
       'Menschen vertrauen HopeBegins Persönliches und Schmerzhaftes an. Hier erfährst du, was wir sammeln, wer es sehen kann, wie wir es schützen und was du selbst entscheiden kannst.',
     sections: [
       {
         title: 'Was wir sammeln',
         items: [
-          'Gebetsanliegen: dein Name, deine E-Mail-Adresse, deine Nachricht sowie die Kategorie und die Organisation, die du auswählst.',
-          'E-Mails von Daily Hope: dein Vorname, dein Nachname und deine E-Mail-Adresse.',
+          'Gebetsanliegen: dein Name, deine E-Mail-Adresse, deine Nachricht sowie die Kategorie und die Organisation, die du auswählst. Wir löschen dein Gebetsanliegen 12 Monate, nachdem ein Hope Carrier dafür gebetet hat. Wenn niemand dafür gebetet hat, löschen wir es 12 Monate, nachdem du es geschickt hast.',
+          'E-Mails von Daily Hope: dein Vorname, dein Nachname und deine E-Mail-Adresse. Wenn du dich abmeldest, löschen wir deinen Namen und deine E-Mail-Adresse 12 Monate später.',
           'Geschichten der Hoffnung: dein Name, dein Beruf, dein Foto und deine Geschichte. Wir veröffentlichen eine Geschichte erst, nachdem wir sie geprüft und freigegeben haben.',
           'Persönlicher Plan: Deine Antworten, dein Plan, dein Fortschritt und deine Hoffnungskarte werden nur in deinem Browser auf deinem Gerät gespeichert, damit du später darauf zurückkommen kannst. Nichts davon wird an uns geschickt, und du kannst alles jederzeit auf der Seite deines Plans löschen. Wenn du eine Sicherungsdatei herunterlädst, bleibt sie bei dir; wir bekommen sie nie. Wenn du uns bittest, dir deinen Plan per E-Mail zu schicken, bekommen wir deine E-Mail-Adresse, deinen Vornamen, falls du ihn angibst, und den Plan.',
           'Täglicher Check-in und Übungen: Das Wetter, das du auswählst, was dich beschäftigt, und alles, was du in einer Übung auswählst oder schreibst, bleibt nur in deinem Browser auf deinem Gerät. Wir zählen, wie oft Check-ins gemacht und Übungen genutzt werden, aber nie, was du gewählt hast. Deine Check-ins kannst du auf der Check-in-Seite löschen.',
@@ -220,15 +220,15 @@ const copy: PerLangNoTl<PrivacyCopy> = {
   },
   es: {
     title: 'Privacidad y confidencialidad',
-    updated: 'Última actualización: 1 de diciembre de 2026',
+    updated: 'Última actualización: 11 de diciembre de 2026',
     intro:
       'Las personas comparten con HopeBegins cosas personales y dolorosas. Esta página explica qué recopilamos, quién puede verlo, cómo lo protegemos y qué opciones tienes.',
     sections: [
       {
         title: 'Qué recopilamos',
         items: [
-          'Peticiones de oración: tu nombre, tu correo electrónico, el mensaje que escribes y la categoría y la organización que eliges.',
-          'Correos de Daily Hope: tu nombre, tu apellido y tu correo electrónico.',
+          'Peticiones de oración: tu nombre, tu correo electrónico, el mensaje que escribes y la categoría y la organización que eliges. Borramos tu petición de oración 12 meses después de que un Hope Carrier ore por ella. Si nadie llega a orar por ella, la borramos 12 meses después de que la envíes.',
+          'Correos de Daily Hope: tu nombre, tu apellido y tu correo electrónico. Si te das de baja, borramos tu nombre y tu correo electrónico 12 meses después.',
           'Historias de esperanza: tu nombre, tu ocupación, tu foto y tu historia. Publicamos una historia solo después de revisarla y aprobarla.',
           'Plan personal: tus respuestas, tu plan, tu progreso y tu tarjeta de esperanza se guardan solo en el navegador de tu dispositivo, para que puedas volver a ellos. No se nos envían, y puedes borrarlos en cualquier momento desde la página del plan. Si descargas un archivo de respaldo, se queda contigo; nunca lo recibimos. Si nos pides que te enviemos tu plan por correo, recibimos tu correo electrónico, tu nombre si nos lo das y el plan.',
           'Chequeo diario y herramientas: el clima que eliges, lo que tienes en mente y todo lo que eliges o escribes en una herramienta se quedan solo en el navegador de tu dispositivo. Contamos cuántos chequeos se hacen y cuántas herramientas se usan, nunca lo que elegiste. Puedes borrar tus chequeos desde la página del chequeo diario.',
@@ -284,15 +284,15 @@ const copy: PerLangNoTl<PrivacyCopy> = {
   },
   ko: {
     title: '개인정보 보호와 비밀 유지',
-    updated: '마지막 업데이트: 2026년 12월 1일',
+    updated: '마지막 업데이트: 2026년 12월 11일',
     intro:
       '사람들은 HopeBegins에 개인적이고 아픈 이야기를 털어놓아요. 이 페이지에서는 저희가 무엇을 수집하는지, 누가 볼 수 있는지, 어떻게 보호하는지, 어떤 선택을 할 수 있는지 설명해요.',
     sections: [
       {
         title: '수집하는 정보',
         items: [
-          '기도 제목: 이름, 이메일 주소, 직접 쓴 메시지, 선택한 카테고리와 단체.',
-          'Daily Hope 이메일: 성과 이름, 이메일 주소.',
+          '기도 제목: 이름, 이메일 주소, 직접 쓴 메시지, 선택한 카테고리와 단체. 기도 제목은 Hope Carrier가 기도한 지 12개월이 지나면 삭제해요. 아무도 기도하지 않은 기도 제목은 보낸 지 12개월이 지나면 삭제해요.',
+          'Daily Hope 이메일: 성과 이름, 이메일 주소. 수신을 거부하면 12개월 뒤에 성과 이름, 이메일 주소를 삭제해요.',
           '희망 이야기: 이름, 직업, 사진, 이야기. 이야기는 저희가 검토하고 승인한 뒤에만 게시해요.',
           '나만의 계획: 답변, 계획, 진행 상황, 희망 카드는 나중에 다시 볼 수 있도록 기기의 브라우저에만 저장돼요. 저희에게 전송되지 않고, 계획 페이지에서 언제든 삭제할 수 있어요. 백업 파일을 내려받으면 그 파일은 직접 보관하게 되고, 저희는 받지 않아요. 계획을 이메일로 보내 달라고 하면 이메일 주소와 계획, 적어 준 경우 이름을 받아요.',
           '오늘의 체크인과 도구: 고른 날씨, 마음에 담긴 생각, 도구에서 고르거나 쓴 내용은 모두 기기의 브라우저에만 남아요. 저희는 체크인이나 도구를 썼다는 사실만 세고, 무엇을 골랐는지는 세지 않아요. 체크인 기록은 체크인 페이지에서 삭제할 수 있어요.',

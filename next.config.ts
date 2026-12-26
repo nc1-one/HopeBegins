@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { HIDDEN_FROM_GOOGLE, LANG_INFO } from './src/lib/i18n';
 import { PRIVATE_PATHS } from './src/lib/privatePaths';
 import { TAGLISH_TWINS } from './src/lib/taglishTwins';
 
@@ -54,6 +55,24 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // The language of the /fr, /de, /es and /ko pages, for search engines
+      // and AI crawlers that don't run the script that sets <html lang>.
+      ...(['fr', 'de', 'es', 'ko'] as const).flatMap((lang) =>
+        [`/${lang}`, `/${lang}/:path*`].map((source) => ({
+          source,
+          headers: [
+            { key: 'Content-Language', value: LANG_INFO[lang].htmlLang },
+          ],
+        }))
+      ),
+      // Languages waiting for a native speaker's check stay out of Google
+      // only; visitors and other search engines still get them.
+      ...HIDDEN_FROM_GOOGLE.flatMap((lang) =>
+        [`/${lang}`, `/${lang}/:path*`].map((source) => ({
+          source,
+          headers: [{ key: 'X-Robots-Tag', value: 'googlebot: noindex' }],
+        }))
+      ),
       // Keeps private pages out of search results even when linked elsewhere.
       ...PRIVATE_PATHS.map((path) => ({
         source: `${path}/:rest*`,
@@ -114,6 +133,22 @@ const nextConfig: NextConfig = {
       {
         source: '/:lang(fr|de|es|ko)/kwentuhan',
         destination: '/:lang/fliptalk',
+        permanent: true,
+      },
+      // Addresses Search Console reported as 404 (last crawled 25 to 29
+      // November 2026): three linked from the HopeBegins Instagram profile
+      // and one from the first site. They go to Stories.
+      ...[
+        '/finding-light',
+        '/the-silence-after-goodbye',
+        '/when-one-verse',
+        '/hope-unfolded',
+      ].map((source) => ({ source, destination: '/blog', permanent: true })),
+      // "Stories like this" once added the language twice
+      // (/ko/ko/blog/...), and Google found those links.
+      {
+        source: '/:lang(fr|de|es|ko)/(fr|de|es|ko)/:path*',
+        destination: '/:lang/:path*',
         permanent: true,
       },
       // fliptalk.hopebegins.today is the short address for the FlipTalk

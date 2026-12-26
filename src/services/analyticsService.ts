@@ -1,7 +1,7 @@
 import { fetchWithAuth } from './api';
 import { config } from '@/config';
 import { currentLanguage } from '@/lib/pageLanguage';
-import { detectCountry } from '@/lib/detectLocale';
+import { detectCountry, ELSEWHERE } from '@/lib/detectLocale';
 
 /**
  * Every count carries the language of the page it happened on, after two
@@ -13,8 +13,9 @@ const withLanguage = (linkName: string) =>
 
 /**
  * Where a tool was opened: a feeling page (stage 1), the menu or the home
- * page's "Start my breathing" for returning visitors (2), the plan (3), or
- * a tool's own page, such as the game at /laro-muna.
+ * page's "Start my breathing" for returning visitors (2), the plan (3), a
+ * tool's own page, such as the game at /laro-muna, or the pages the New Year
+ * ads open (/2027 and /hopeful2027).
  */
 export type ToolSource =
   | 'feeling'
@@ -22,7 +23,10 @@ export type ToolSource =
   | 'home'
   | 'plan'
   | 'page'
-  | 'checkin';
+  | 'checkin'
+  | 'freedom'
+  | '2027'
+  | 'hopeful2027';
 
 const visitKey = (page: string) =>
   `hopebegins.visited.${page}.${currentLanguage()}`;
@@ -80,6 +84,20 @@ export const analyticsService = {
     analyticsService.recordClick(`visit_${page}`);
   },
   /**
+   * Counts something seen, such as a word of hope scrolled into view, once
+   * per browser session, the way a page visit is counted.
+   */
+  recordSeen: (name: string) => {
+    const key = `hopebegins.seen.${name}.${currentLanguage()}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      // Storage blocked: count it anyway.
+    }
+    analyticsService.recordClick(name);
+  },
+  /**
    * Counts a visit's country once per browser session ("country_kr"), by
    * the phone's time zone; "country_other" when it's somewhere the site has
    * no lines for or doesn't say. Nothing else about the person is sent.
@@ -92,8 +110,11 @@ export const analyticsService = {
     } catch {
       // Storage blocked: count it anyway.
     }
+    const country = detectCountry() ?? ELSEWHERE;
     analyticsService.recordClick(
-      `country_${(detectCountry() ?? 'other').toLowerCase()}`
+      country === ELSEWHERE
+        ? 'country_other'
+        : `country_${country.toLowerCase()}`
     );
   },
 };

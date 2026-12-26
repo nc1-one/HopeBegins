@@ -2,7 +2,7 @@ import Link from '@/components/ui/LocalLink';
 import { Reveal } from '@/components/ui/Reveal';
 import type { FeelingLang } from '@/lib/feelingPages';
 import { stories, storyPath } from '@/lib/blog';
-import { isIntlLang, withLocale } from '@/lib/i18n';
+import { isIntlLang } from '@/lib/i18n';
 import { intlStories } from '@/lib/intl';
 
 const heading: Record<FeelingLang, string> = {
@@ -50,12 +50,9 @@ export function StoriesLikeThis({
       <ul className="mt-5 divide-y divide-[#E2DFDA] border-y border-[#E2DFDA]">
         {matches.map((story) => (
           <li key={story.slug} className="py-4">
+            {/* storyPath already starts with /fr, /de, /es or /ko. */}
             <Link
-              href={
-                isIntlLang(lang)
-                  ? withLocale(lang, storyPath(story))
-                  : storyPath(story)
-              }
+              href={storyPath(story)}
               className="font-poppins text-lg font-semibold text-[#6E5F47] underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
             >
               {story.title}

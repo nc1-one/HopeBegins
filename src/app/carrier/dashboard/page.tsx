@@ -16,6 +16,7 @@ function DashboardContent() {
     isFetching,
     completeMutation,
     startMutation,
+    tellLeaderMutation,
     user,
   } = useCarrierDashboard();
 
@@ -129,6 +130,7 @@ function DashboardContent() {
                     onComplete={(id, note) =>
                       completeMutation.mutate({ id, note })
                     }
+                    onTellLeader={(id) => tellLeaderMutation.mutateAsync(id)}
                     isActionLoading={
                       startMutation.isPending || completeMutation.isPending
                     }
@@ -171,12 +173,14 @@ function PrayerPrayerCardWrapper({
   tab,
   onStart,
   onComplete,
+  onTellLeader,
   isActionLoading,
 }: {
   prayer: any;
   tab: any;
   onStart: (id: string) => void;
   onComplete: (id: string, note?: string) => void;
+  onTellLeader: (id: string) => Promise<unknown>;
   isActionLoading: boolean;
 }) {
   return (
@@ -185,6 +189,7 @@ function PrayerPrayerCardWrapper({
       tab={tab}
       onStart={onStart}
       onComplete={onComplete}
+      onTellLeader={onTellLeader}
       isLoading={isActionLoading}
     />
   );

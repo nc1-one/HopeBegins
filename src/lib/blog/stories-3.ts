@@ -205,8 +205,8 @@ export const stories3: Story[] = [
     dek: 'He was the first in his family to take engineering. When the thesis started falling apart, so did he, until he said the hard thing out loud.',
     who: 'Josh, 21, engineering student in Manila',
     photo: {
-      src: `${photos}/sleep-night.jpg`,
-      alt: 'A student still awake at night',
+      src: `${photos}/study-daylight.jpg`,
+      alt: 'A student writing in his notebook in daylight',
     },
     published: '2026-10-23',
     parts: [
@@ -441,7 +441,7 @@ export const stories3: Story[] = [
           'If you believe and still feel empty, your faith is still there. Many people in the Bible felt far from God and kept talking to Him anyway. Tell Him exactly how it feels. That counts as prayer.',
           "Seasons like Mark's do end. Many people come out of them with a quieter, steadier faith, one that knows God stays even when the feelings go.",
           'Tell one person too: a pastor, a small group leader, a friend who will listen. If the heaviness lasts more than two weeks, or you have lost interest in things you used to enjoy, see a doctor or counselor. Getting medical help is part of caring for the life God gave you, and help works.',
-          'When you want somewhere to start, [HopeBegins](/) is free and faith-driven. Pick how you feel and you get one small thing to try today, calming tools, someone to pray for you, and an e-coach you can message on Messenger. For heavy days, read [Bible verses for when you feel down](/bible-verses-when-you-feel-down).',
+          'When you want somewhere to start, [HopeBegins](/) is free. Pick how you feel and you get one small thing to try today, calming tools, someone to pray for you, and an e-coach you can message on Messenger. For heavy days, read [Bible verses for when you feel down](/bible-verses-when-you-feel-down).',
         ],
       },
     ],

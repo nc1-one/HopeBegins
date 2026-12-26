@@ -6,17 +6,20 @@ import Link from '@/components/ui/LocalLink';
 import { usePathname } from 'next/navigation';
 import headerLogo from '@/assets/images/header-logo.png';
 import { Menu, Phone, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
+// clsx alone: these classes never clash, so tailwind-merge (8 KB) stays
+// off every page.
+import { clsx as cn } from 'clsx';
 import { usePageLanguage } from '@/lib/pageLanguage';
 import { pathIn } from '@/lib/taglishTwins';
 import { englishPathOf, localizeHref } from '@/lib/intlRoutes';
 import { FIND_A_HELPLINE } from '@/lib/helplines';
-import type { PerLang } from '@/lib/i18n';
+import type { Lang, PerLang } from '@/lib/i18n';
 import { useCrisisLine } from '@/components/help/Crisis';
 import { LanguagePicker } from './LanguagePicker';
 import { NavMenu, type NavSubLink } from './NavMenu';
 import { analyticsService } from '@/services/analyticsService';
 import { START_HASH, closeStartMenu } from '@/lib/startMenu';
+import { freedomHref } from '@/lib/freedom/meta';
 
 const crisisWord: PerLang<string> = {
   en: 'Crisis?',
@@ -100,10 +103,9 @@ const navCopy: PerLang<{
   },
 };
 
-// The devotionals are in English, so English and Taglish pages open Stories
-// on the blog and the devotions. Elsewhere Stories goes to the blog.
+// Stories opens on the blog and the devotions, in every language.
 const storiesMenu: Record<
-  'en' | 'tl',
+  Lang,
   Record<'blog' | 'devotions', Omit<NavSubLink, 'href'>>
 > = {
   en: {
@@ -118,6 +120,92 @@ const storiesMenu: Record<
     devotions: {
       label: 'Devotions',
       note: 'Kaunting Bibliya bawat araw, sa English',
+    },
+  },
+  fr: {
+    blog: {
+      label: 'Blog',
+      note: 'Des histoires vraies de périodes difficiles',
+    },
+    devotions: {
+      label: 'Méditations',
+      note: 'Lire la Bible un peu chaque jour',
+    },
+  },
+  de: {
+    blog: { label: 'Blog', note: 'Ehrliche Geschichten aus schweren Zeiten' },
+    devotions: { label: 'Andachten', note: 'Jeden Tag ein Stück Bibel' },
+  },
+  es: {
+    blog: { label: 'Blog', note: 'Historias sinceras de tiempos difíciles' },
+    devotions: { label: 'Devocionales', note: 'Un poco de Biblia cada día' },
+  },
+  ko: {
+    blog: { label: '블로그', note: '힘든 시기를 지나온 솔직한 이야기' },
+    devotions: { label: '묵상', note: '매일 조금씩 성경 읽기' },
+  },
+};
+
+// Tools opens on the tools and on Freedom, the 21-day paths.
+const toolsMenu: Record<
+  Lang,
+  Record<'all' | 'freedom', Omit<NavSubLink, 'href'>>
+> = {
+  fr: {
+    all: {
+      label: 'Tous les outils',
+      note: 'Une aide rapide pour un moment difficile',
+    },
+    freedom: {
+      label: 'Liberté',
+      note: 'Cinq programmes de 21 jours, quelques minutes par jour',
+    },
+  },
+  de: {
+    all: {
+      label: 'Alle Übungen',
+      note: 'Schnelle Hilfe für einen schweren Moment',
+    },
+    freedom: {
+      label: 'Freiheit',
+      note: 'Fünf 21-Tage-Programme, ein paar Minuten am Tag',
+    },
+  },
+  es: {
+    all: {
+      label: 'Todas las herramientas',
+      note: 'Ayuda rápida para un momento difícil',
+    },
+    freedom: {
+      label: 'Libertad',
+      note: 'Cinco programas de 21 días, unos minutos al día',
+    },
+  },
+  ko: {
+    all: {
+      label: '모든 도구',
+      note: '힘든 순간에 바로 쓰는 도움',
+    },
+    freedom: {
+      label: '자유',
+      note: '21일 과정 다섯 가지, 하루 몇 분',
+    },
+  },
+  en: {
+    all: { label: 'All tools', note: 'Quick help for a hard moment' },
+    freedom: {
+      label: 'Freedom',
+      note: 'Five 21-day paths, a few minutes a day',
+    },
+  },
+  tl: {
+    all: {
+      label: 'Lahat ng tools',
+      note: 'Mabilis na tulong sa mabigat na sandali',
+    },
+    freedom: {
+      label: 'Freedom',
+      note: 'Limang 21-araw na path, ilang minuto kada araw',
     },
   },
 };
@@ -152,31 +240,40 @@ export function Header() {
 
   // On Taglish pages, Tools and the blog go to their Taglish addresses.
   const blog = pathIn('/blog', lang);
-  const stories = lang === 'en' || lang === 'tl' ? storiesMenu[lang] : null;
+  const stories = storiesMenu[lang];
+  const tools = toolsMenu[lang];
   const navItems: NavItem[] = [
     { href: '/', label: nav.home },
     { href: '/check-in', label: nav.checkIn },
-    { href: pathIn('/tools', lang), label: nav.tools },
-    stories
+    tools
       ? {
-          label: nav.stories,
+          label: nav.tools,
           links: [
-            { href: blog, ...stories.blog },
-            { href: '/devotions', ...stories.devotions },
+            { href: pathIn('/tools', lang), ...tools.all },
+            { href: freedomHref(lang), ...tools.freedom },
           ],
         }
-      : { href: blog, label: nav.stories },
+      : { href: pathIn('/tools', lang), label: nav.tools },
+    {
+      label: nav.stories,
+      links: [
+        { href: blog, ...stories.blog },
+        { href: '/devotions', ...stories.devotions },
+      ],
+    },
     { href: '/our-approach', label: nav.approach },
     { href: '/give-hope', label: nav.give },
   ];
   const home = localizeHref('/', lang);
   // The page they are on, in any language, is marked in the menu.
   const here = englishPathOf(pathname ?? '/');
-  const isHere = (href: string) => englishPathOf(href) === here;
+  // A link's ?lang=tl (Freedom from a Taglish page) is the same page.
+  const pathOf = (href: string) => englishPathOf(href.split('?')[0]);
+  const isHere = (href: string) => pathOf(href) === here;
   // Stories is marked on a story or a devotional day too.
   const isWithin = (links: NavSubLink[]) =>
     links.some((link) => {
-      const path = englishPathOf(link.href);
+      const path = pathOf(link.href);
       return here === path || here.startsWith(`${path}/`);
     });
 
@@ -331,16 +428,16 @@ export function Header() {
           <div className="overflow-hidden">
             <div className="bg-white dark:bg-zinc-950 border-b border-zinc-100 dark:border-zinc-900 py-4 px-6">
               <div className="flex flex-col gap-1">
-                {navItems.map((link) =>
+                {navItems.map((link, index) =>
                   'links' in link ? (
                     <div
                       key={link.label}
                       role="group"
-                      aria-labelledby="mobile-stories"
+                      aria-labelledby={`mobile-group-${index}`}
                       className="py-1"
                     >
                       <p
-                        id="mobile-stories"
+                        id={`mobile-group-${index}`}
                         className="px-2 -mx-2 pt-2 pb-1 font-poppins text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500"
                       >
                         {link.label}

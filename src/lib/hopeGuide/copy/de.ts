@@ -6,6 +6,8 @@ export const de: GuideCopy = {
     subtitle: 'Dein KI-Coach bei HopeBegins',
     disclosure:
       'Hope ist ein KI-Coach, kein Mensch, und ersetzt keine Beratung. Wenn du in Gefahr bist, ruf ein Krisentelefon an.',
+    reviewed:
+      'Die Antworten beruhen auf der englischen Fassung, geprüft von Hope Alegata, RPm, Psychometrikerin mit Zulassung auf den Philippinen und Mitgründerin von HopeBegins.',
     close: 'Schließen',
     restart: 'Neu anfangen',
     inputLabel: 'Schreib Hope ein paar Worte',
@@ -343,7 +345,7 @@ export const de: GuideCopy = {
     faq: ['Klar. Was möchtest du wissen?'],
     faqMore: ['Hier sind weitere Fragen, die Menschen stellen:'],
     faqWhat: [
-      'HopeBegins ist kostenlose Hilfe aus dem Glauben für alle, die Angst haben, traurig, erschöpft oder einsam sind. Es hat auf den Philippinen angefangen und spricht jetzt sechs Sprachen.',
+      'HopeBegins ist kostenlose Hilfe für die psychische Gesundheit, für alle, die Angst haben, traurig, erschöpft oder einsam sind. Es hat auf den Philippinen angefangen und spricht jetzt sechs Sprachen.',
       'Du findest hier Übungen zum Ruhigwerden, einen kostenlosen Plan, Gebet, Hope AI und die kostenlosen Hilfetelefone dort, wo du lebst.',
     ],
     faqFree: [
@@ -548,7 +550,7 @@ export const de: GuideCopy = {
       title: 'HopeCasts',
       note: 'Kurze Botschaften der Hoffnung zum Anhören, auf Englisch',
     },
-    devotions: { title: 'Devotions', note: 'Jeden Tag ein Stück Bibel' },
+    devotions: { title: 'Andachten', note: 'Jeden Tag ein Stück Bibel' },
     stories: {
       title: 'Geschichten der Hoffnung',
       note: 'Echte Geschichten aus schweren Zeiten',
@@ -559,7 +561,7 @@ export const de: GuideCopy = {
     },
     fliptalk: {
       title: 'FlipTalk',
-      note: 'Christliche Gesprächskarten für ehrliche Gespräche',
+      note: 'Gesprächskarten für ehrliche Gespräche',
     },
     friendGuide: {
       title: 'Was sagt man einem depressiven Menschen',

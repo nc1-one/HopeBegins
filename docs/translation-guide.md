@@ -47,7 +47,7 @@ Keep as written: **HopeBegins**, **Hope AI**, **Hope Carrier** (a volunteer who 
 | That's me (button) | C'est moi | Das bin ich | Así me siento | 제 얘기예요 |
 | I Want Someone to Journey With Me | Je veux quelqu'un pour m'accompagner | Ich möchte, dass mich jemand begleitet | Quiero que alguien me acompañe | 누군가 곁에 있어 주면 좋겠어요 |
 | Stories of Hope (the blog) | Histoires d'espoir | Geschichten der Hoffnung | Historias de esperanza | 희망 이야기 |
-| Daily check-in | Bilan du jour | Täglicher Check-in | Check-in diario | 오늘의 체크인 |
+| Daily check-in | Bilan du jour | Täglicher Check-in | Chequeo diario | 오늘의 체크인 |
 | Tools | Outils | Übungen | Herramientas | 도구 |
 | Talk to someone (where English says "Talk to an e-coach") | Parler à quelqu'un | Mit jemandem reden | Hablar con alguien | 누군가와 이야기하기 |
 | Make your own plan | Faire ton propre plan | Deinen eigenen Plan machen | Haz tu propio plan | 나만의 계획 만들기 |

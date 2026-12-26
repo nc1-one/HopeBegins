@@ -1,4 +1,6 @@
 import { TAGLISH_TO_ENGLISH } from '@/lib/intlRoutes.generated';
+import { FREEDOM_META, freedomKey } from '@/lib/freedom/meta';
+import { FREEDOM_SLUGS, type FreedomSlug } from '@/lib/freedom/types';
 
 /*
  * Every number on the dashboard and in the PDF report, defined once, from
@@ -43,6 +45,7 @@ export const TOOLS = [
   { kind: 'unhook', label: 'Unhook from a heavy thought' },
   { kind: 'thought-check', label: 'Thought check' },
   { kind: 'reasons', label: 'Reasons to keep going' },
+  { kind: 'urge', label: 'Ride the wave (urges)' },
 ] as const;
 
 export const GAMES = [
@@ -60,6 +63,9 @@ export const TOOL_SOURCES = [
   { source: 'plan', label: 'The plan' },
   { source: 'checkin', label: 'The daily check-in' },
   { source: 'page', label: 'Tools page and game pages' },
+  { source: 'freedom', label: 'Freedom, the 21-day paths' },
+  { source: '2027', label: 'The 2027 page (New Year ads)' },
+  { source: 'hopeful2027', label: 'The Hopeful 2027 page (New Year ads)' },
 ] as const;
 
 /**
@@ -115,7 +121,7 @@ export const METRICS = {
   },
   thatsMe: {
     label: 'Tapped "That\'s me"',
-    help: '"Not okay today?" on the home page.',
+    help: 'The old "Not okay today?" button. The home page now shows the feelings straight away, so taps count under each feeling.',
     value: (t) => count(t, 'looking_for_hope'),
   },
   toolsStarted: {
@@ -149,8 +155,9 @@ export const METRICS = {
   },
   ecoach: {
     label: 'E-coach taps',
-    help: 'English and Taglish pages only.',
-    value: (t) => startingWith(t, 'ecoach_'),
+    help: 'English and Taglish pages only. Includes "Talk to an e-coach now" in the next-step block on feeling pages.',
+    value: (t) =>
+      startingWith(t, 'ecoach_') + startingWith(t, 'next_step_person_'),
     onlyIn: ['en', 'tl', 'before'],
   },
   warRoom: {
@@ -261,8 +268,16 @@ export const PAGES: { label: string; value: (t: Totals) => number }[] = [
   ['devotions', 'Devotions'],
   ['devotions_luke', 'Luke, one chapter a day'],
   ['devotions_luke_day', 'Luke, the days’ readings'],
+  ['freedom', 'Freedom (the 21-day paths)'],
+  ['freedom_anxiety', 'Freedom from anxiety'],
+  ['freedom_overthinking', 'Freedom from overthinking'],
+  ['freedom_guilt_and_shame', 'Freedom from guilt and shame'],
+  ['freedom_unforgiveness', 'Freedom from unforgiveness'],
+  ['freedom_porn', 'Freedom from porn'],
   ['our_approach', 'Our approach'],
   ['give_hope', 'Give Hope'],
+  ['2027', 'The 2027 page (New Year ads)'],
+  ['hopeful2027', 'The Hopeful 2027 page (New Year ads)'],
 ].map(([page, label]) => ({
   label,
   value: (t) =>
@@ -282,10 +297,87 @@ PAGES.push(
   { label: 'Blog stories, all together', value: METRICS.storyReads.value },
   { label: 'Feeling pages, all together', value: METRICS.feelingVisits.value },
   {
+    label: '2027 page, December torn off',
+    value: (t) => count(t, '2027_torn'),
+  },
+  {
+    label: '2027 page, January calendars made',
+    value: (t) => count(t, '2027_made'),
+  },
+  {
+    label: '2027 page, taps on Save',
+    value: (t) => count(t, '2027_saved'),
+  },
+  {
+    label: '2027 page, taps on Share',
+    value: (t) => count(t, '2027_shared'),
+  },
+  {
+    label: '2027 page, days crossed off',
+    value: (t) => count(t, '2027_day'),
+  },
+  {
+    label: '2027 page, taps to Prayer War Room',
+    value: (t) => startingWith(t, 'war_room_2027_'),
+  },
+  {
+    label: 'Hopeful 2027 page, tapped what feels hardest',
+    value: (t) => count(t, 'hopeful2027_tapped'),
+  },
+  {
+    label: 'Hopeful 2027 page, prayers copied',
+    value: (t) => count(t, 'hopeful2027_copied'),
+  },
+  {
+    label: 'Hopeful 2027 page, taps to Prayer War Room',
+    value: (t) => count(t, 'war_room_hopeful2027'),
+  },
+  {
+    label: 'Hopeful 2027 page, January pictures saved',
+    value: (t) => count(t, 'hopeful2027_saved'),
+  },
+  {
     label: 'Luke, days marked read',
     value: (t) => withDetails(t, 'devotion_luke_read'),
-  }
+  },
+  ...FREEDOM_SLUGS.flatMap((slug) => {
+    const key = freedomKey(slug);
+    const name = FREEDOM_META.en[slug].name;
+    return [
+      {
+        label: `${name}, days done`,
+        value: (t: Totals) => withDetails(t, `${key}_day`),
+      },
+      {
+        label: `${name}, daily check-ins`,
+        value: (t: Totals) => count(t, `${key}_checkin`),
+      },
+      {
+        label: `${name}, missions done`,
+        value: (t: Totals) => count(t, `${key}_mission`),
+      },
+      {
+        label: `${name}, hard moments ridden out`,
+        value: (t: Totals) => count(t, `${key}_win`),
+      },
+    ];
+  })
 );
+
+/**
+ * A Freedom word of hope (days 7, 14 and 21): how many finished that day,
+ * how many saw the word of hope (once per visit, half of it on screen),
+ * and how many tapped through to ask for prayer. Views count from
+ * 2026-12-16.
+ */
+export const freedomHope = (t: Totals, slug: FreedomSlug, day: number) => {
+  const key = freedomKey(slug);
+  return {
+    finished: count(t, `${key}_day_${day}`),
+    views: count(t, `${key}_hope_${day}`),
+    prayed: count(t, `${key}_pray_${day}`),
+  };
+};
 
 /**
  * One devotional day: its views (once per visit), how often it was
@@ -312,6 +404,55 @@ export function bySlug(t: Totals, prefix: string) {
     counts[english] = (counts[english] ?? 0) + n;
   }
   return counts;
+}
+
+/**
+ * The three next steps at the end of a feeling page, by the name their taps
+ * count under: "next_step_person_burnout" and so on, with the page's
+ * English address.
+ */
+export const NEXT_STEPS = ['person', 'prayer', 'plan'] as const;
+
+export interface FeelingNextSteps {
+  /** The page's English address. */
+  slug: string;
+  visits: number;
+  person: number;
+  prayer: number;
+  plan: number;
+  /** The three together. */
+  taps: number;
+}
+
+/**
+ * Each feeling page's visits and taps on its next steps, most visited
+ * first. The pages given show even with no counts yet; any other page with
+ * counts shows too.
+ */
+export function feelingNextSteps(
+  t: Totals,
+  pages: readonly string[]
+): FeelingNextSteps[] {
+  const visits = bySlug(t, 'visit_feeling_');
+  const [person, prayer, plan] = NEXT_STEPS.map((step) =>
+    bySlug(t, `next_step_${step}_`)
+  );
+  const slugs = new Set([
+    ...pages,
+    ...[visits, person, prayer, plan].flatMap((counts) => Object.keys(counts)),
+  ]);
+  return [...slugs]
+    .map((slug) => {
+      const row = {
+        slug,
+        visits: visits[slug] ?? 0,
+        person: person[slug] ?? 0,
+        prayer: prayer[slug] ?? 0,
+        plan: plan[slug] ?? 0,
+      };
+      return { ...row, taps: row.person + row.prayer + row.plan };
+    })
+    .sort((a, b) => b.visits - a.visits);
 }
 
 /** "stop-overthinking-at-night" as "Stop overthinking at night". */
