@@ -53,30 +53,16 @@ export function Hopeful({
     <>
       <div
         ref={topRef}
-        className="scroll-mt-20 md:grid md:min-h-[38rem] md:grid-cols-2"
+        className="scroll-mt-[4.75rem] sm:scroll-mt-24 md:grid md:min-h-[38rem] md:grid-cols-2"
       >
-        <section
-          aria-labelledby="hopeful-title"
-          className={`relative overflow-hidden md:h-auto ${picked ? 'h-[15.5rem]' : 'h-[21.5rem]'}`}
-        >
-          <Image
-            src={SUNRISE}
-            alt=""
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="(min-width: 768px) 75vw, 150vw"
-            className={`object-cover object-[31%_100%] transition-[filter] duration-[1800ms] ease-out motion-reduce:transition-none ${
-              picked ? '' : 'brightness-[1.05] contrast-[0.86] saturate-[0.55]'
-            }`}
-          />
-          <div className="relative mx-auto max-w-xl px-6 pt-5 text-[#3a3125] md:pt-14">
+        <section aria-labelledby="hopeful-title" className="flex flex-col">
+          <div className="bg-[#5c4f3b] px-6 pb-4 pt-5 text-white md:px-12 md:pb-10 md:pt-14">
             <h1
               id="hopeful-title"
               ref={headingRef}
               tabIndex={-1}
               key={picked ?? 'start'}
-              className={`font-poppins font-extrabold tracking-[-0.035em] focus:outline-none ${
+              className={`mx-auto max-w-xl font-poppins font-extrabold tracking-[-0.035em] focus:outline-none ${
                 picked ? 'hb-step-in' : ''
               }`}
             >
@@ -86,7 +72,7 @@ export function Hopeful({
                 </span>
               ) : (
                 <>
-                  <span className="block text-[2.375rem] leading-[1] md:text-6xl">
+                  <span className="block text-[2.375rem] leading-[1] md:text-5xl lg:text-6xl">
                     Not ready <br />
                     for 2027?
                   </span>{' '}
@@ -97,15 +83,34 @@ export function Hopeful({
               )}
             </h1>
           </div>
-          {heavy && (
-            <button
-              type="button"
-              onClick={() => pick()}
-              className={`absolute bottom-4 left-6 min-h-11 rounded-full bg-white px-5 font-poppins text-sm font-bold text-[#4f4433] hover:bg-[#eff3e7] ${focusRing}`}
-            >
-              Pick something else
-            </button>
-          )}
+          {/* Wide enough to keep the man and his boat whole at every size,
+              with open water below them for the button. */}
+          <div
+            className={`relative overflow-hidden md:aspect-auto md:flex-1 ${picked ? 'aspect-[375/168] min-h-40' : 'aspect-[375/196]'}`}
+          >
+            <Image
+              src={SUNRISE}
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 768px) 75vw, 100vw"
+              className={`object-cover transition-[filter] duration-[1800ms] ease-out motion-reduce:transition-none ${
+                picked
+                  ? 'object-[31%_100%]'
+                  : 'object-[31%_70%] brightness-[1.05] contrast-[0.86] saturate-[0.55]'
+              }`}
+            />
+            {heavy && (
+              <button
+                type="button"
+                onClick={() => pick()}
+                className={`absolute bottom-2.5 left-6 min-h-11 rounded-full bg-white px-5 font-poppins text-sm font-bold text-[#4f4433] hover:bg-[#eff3e7] md:bottom-6 md:left-12 ${focusRing}`}
+              >
+                Pick something else
+              </button>
+            )}
+          </div>
         </section>
 
         {heavy ? (
