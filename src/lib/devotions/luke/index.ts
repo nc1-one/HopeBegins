@@ -24,7 +24,7 @@ export const LUKE: Devotional = {
   published: '2026-11-30',
   metaTitle: 'Christmas with Luke: a free 25-day Christmas devotional',
   metaDescription:
-    'A free Advent and Christmas devotional: one chapter of Luke a day from December 1 to 24, then Christmas Day on why and who we celebrate. ESV or NASB, three key points, a reflection, questions and a prayer.',
+    'Read the Gospel of Luke in 25 days: a free Advent and Christmas devotional with three key points, a reflection, questions and a prayer for each day.',
   keywords: [
     'christmas devotional',
     'advent devotional',

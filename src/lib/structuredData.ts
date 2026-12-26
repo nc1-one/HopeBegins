@@ -51,6 +51,7 @@ export const siteJsonLd = {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: 'HopeBegins',
+      alternateName: 'Hope Begins',
       legalName: LEGAL_NAME,
       founder: [{ '@id': GENESIS_ID }, { '@id': HOPE_ID }],
       url: SITE,

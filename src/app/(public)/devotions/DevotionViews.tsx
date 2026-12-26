@@ -55,7 +55,7 @@ const at = (lang: DevotionLang, path: string) =>
 const ENGLISH_TITLE =
   'Free daily devotionals: read the Bible a little each day';
 const ENGLISH_DESCRIPTION =
-  'Free daily devotionals from HopeBegins. Read a chapter of the Bible, then three things to learn, a reflection, questions to live it out and a prayer. No sign-up.';
+  'Free daily devotionals from HopeBegins. Read a chapter of the Bible, then three things to learn, a reflection, questions and a prayer. No sign-up.';
 
 const listLines = (lang: DevotionLang) =>
   isIntlLang(lang)

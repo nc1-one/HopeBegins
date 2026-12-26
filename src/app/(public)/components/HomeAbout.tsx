@@ -79,6 +79,11 @@ const COPY: PerLangNoTl<AboutCopy> = {
           lang: 'tl',
         },
         {
+          href: '/ano-ang-sasabihin-sa-kaibigang-depressed',
+          label: 'Ano ang sasabihin sa kaibigang depressed',
+          lang: 'tl',
+        },
+        {
           href: '/bible-verse-para-sa-anxiety',
           label: 'Bible verse para sa anxiety',
           lang: 'tl',

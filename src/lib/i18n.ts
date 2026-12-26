@@ -14,6 +14,16 @@ export type Lang = (typeof LANGS)[number];
 export const INTL_LANGS = ['fr', 'de', 'es', 'ko'] as const;
 export type IntlLang = (typeof INTL_LANGS)[number];
 
+/**
+ * Languages kept out of Google for now, still open to every visitor and to
+ * other search engines. In December 2026 Google dropped most of the site,
+ * and two in three of its pages were translations no native speaker had
+ * checked. Once one has checked a language, take it off this list: its
+ * pages lose their noindex header (next.config.ts) and return to the
+ * sitemap and the hreflang links.
+ */
+export const HIDDEN_FROM_GOOGLE: readonly Lang[] = ['fr', 'de', 'es', 'ko'];
+
 export const isLang = (value: unknown): value is Lang =>
   LANGS.includes(value as Lang);
 export const isIntlLang = (value: unknown): value is IntlLang =>

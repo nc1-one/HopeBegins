@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { LANG_INFO } from './src/lib/i18n';
+import { HIDDEN_FROM_GOOGLE, LANG_INFO } from './src/lib/i18n';
 import { PRIVATE_PATHS } from './src/lib/privatePaths';
 import { TAGLISH_TWINS } from './src/lib/taglishTwins';
 
@@ -63,6 +63,14 @@ const nextConfig: NextConfig = {
           headers: [
             { key: 'Content-Language', value: LANG_INFO[lang].htmlLang },
           ],
+        }))
+      ),
+      // Languages waiting for a native speaker's check stay out of Google
+      // only; visitors and other search engines still get them.
+      ...HIDDEN_FROM_GOOGLE.flatMap((lang) =>
+        [`/${lang}`, `/${lang}/:path*`].map((source) => ({
+          source,
+          headers: [{ key: 'X-Robots-Tag', value: 'googlebot: noindex' }],
         }))
       ),
       // Keeps private pages out of search results even when linked elsewhere.
