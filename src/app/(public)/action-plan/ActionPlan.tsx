@@ -76,7 +76,11 @@ import { FinishFlow, type FinishStep } from './FinishFlow';
 import { MonthlyCheckIn } from './MonthlyCheckIn';
 import { AfterwardsPanel } from './AfterwardsPanel';
 import { UseMyTool, canTickToday, toolButtonClass } from './UseMyTool';
-import { CallCrisisButton, CrisisList } from '@/components/help/Crisis';
+import {
+  CallCrisisButton,
+  CrisisList,
+  useCrisisListText,
+} from '@/components/help/Crisis';
 import { useCountry } from '@/lib/country';
 
 type EmailStatus = 'idle' | 'sending' | 'sent' | 'error';
@@ -1593,6 +1597,7 @@ function CheckInCard({
   const [email, setEmail] = useState('');
   // Where they are, for the crisis line in the emails.
   const country = useCountry(lang);
+  const crisisLines = useCrisisListText(lang);
   const [checkIn, setCheckIn] = useState(false);
   const [sendPlan, setSendPlan] = useState(false);
   const [website, setWebsite] = useState('');
@@ -1627,6 +1632,7 @@ function CheckInCard({
             plan,
             lang,
             country,
+            crisisLines,
             antiSpam,
             {
               heading: t.weekSection,
