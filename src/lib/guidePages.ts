@@ -214,8 +214,7 @@ export const guides: Guide[] = [
     lang: 'tl',
     // People search "anxiety in Tagalog" and "anxiety Tagalog kahulugan"
     // (Search Console, October to December 2026).
-    metaTitle:
-      'Anxiety sa Tagalog: kahulugan ng anxiety, depression at burnout',
+    metaTitle: 'Anxiety sa Tagalog: kahulugan ng anxiety at depression',
     metaDescription:
       'Ano ang anxiety, depression, overthinking, panic attack at burnout sa Tagalog? Simpleng paliwanag ng bawat isa, at kung ano ang puwede mong gawin ngayon.',
     keywords: [
@@ -601,8 +600,7 @@ export const guides: Guide[] = [
     slug: 'bible-verse-para-sa-malungkot',
     lang: 'tl',
     pair: 'bible-verses-when-you-feel-down',
-    metaTitle:
-      'Bible verse para sa malungkot: mga verse para sa mabibigat na araw',
+    metaTitle: 'Bible verse para sa malungkot at mabibigat na araw',
     metaDescription:
       'Mga Bible verse para sa malungkot, pagod o nawawalan ng pag-asa, may maikling dasal, at libreng tulong kung hindi gumagaan ang loob mo.',
     keywords: [
@@ -686,8 +684,7 @@ export const guides: Guide[] = [
   {
     slug: 'free-mental-health-help-philippines',
     lang: 'en',
-    metaTitle:
-      'Free mental health help in the Philippines: hotlines and counseling',
+    metaTitle: 'Free mental health help Philippines: hotlines and counseling',
     metaDescription:
       'Free 24/7 crisis hotlines (NCMH 1553, In Touch, Hopeline), free counseling, PhilHealth cover and free help you can use online now. Numbers checked October 2026.',
     keywords: [

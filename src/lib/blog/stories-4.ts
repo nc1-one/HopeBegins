@@ -284,7 +284,7 @@ export const stories4: Story[] = [
     pair: 'no-motivation-for-anything',
     lang: 'tl',
     theme: 'low',
-    metaTitle: 'Walang gana sa lahat? Ang kuwento ni Migs',
+    metaTitle: 'Walang gana sa lahat? Ano ang nakatulong kay Migs',
     metaDescription:
       'Ilang linggong walang gana si Migs sa pagkain, sa laro at sa barkada. Ano ang nakatulong sa kanya, at kailan dapat kumausap ng doktor o counselor.',
     title: 'Walang gana sa lahat: paano unti-unting bumalik ang sigla ni Migs',
