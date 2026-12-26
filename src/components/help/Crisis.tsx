@@ -1,7 +1,12 @@
 'use client';
 
 import { useCountry } from '@/lib/country';
-import { COUNTRY_HELP, crisisLineIn, FIND_A_HELPLINE } from '@/lib/helplines';
+import {
+  COUNTRY_HELP,
+  crisisLineIn,
+  FIND_A_HELPLINE,
+  type HelpLine,
+} from '@/lib/helplines';
 import type { Lang, PerLang } from '@/lib/i18n';
 import { analyticsService } from '@/services/analyticsService';
 
@@ -218,6 +223,10 @@ export function CrisisList({
   );
 }
 
+/** "1553 or 0917 899 8727": the line's number and its first other one. */
+const numbersText = (line: HelpLine, or: string) =>
+  [line.number, line.also?.[0]?.number].filter(Boolean).join(` ${or} `);
+
 /**
  * The crisis line as plain text, "NCMH Crisis Hotline (24/7): 1553 or 0917
  * 899 8727", for the Hope Card image.
@@ -226,10 +235,25 @@ export function useCrisisText(lang: Lang) {
   const t = copy[lang];
   const { line } = useCrisisLine(lang);
   if (!line) return `${t.nowhere} findahelpline.com`;
-  const numbers = [line.number, line.also?.[0]?.number]
-    .filter(Boolean)
-    .join(` ${t.or} `);
-  return `${line.name}${line.allDay ? ` (${t.allDay})` : ''}: ${numbers}`;
+  return `${line.name}${line.allDay ? ` (${t.allDay})` : ''}: ${numbersText(line, t.or)}`;
+}
+
+/**
+ * CrisisList as plain text, for the emailed plan: every crisis line for the
+ * visitor's country, with its hours if it isn't open all day, then the
+ * emergency number.
+ */
+export function useCrisisListText(lang: Lang) {
+  const t = copy[lang];
+  const { help } = useCrisisLine(lang);
+  if (!help) return `${t.nowhere} findahelpline.com. ${t.nowhereDanger}`;
+  const lines = help.lines
+    .filter((line) => line.kind === 'crisis')
+    .map((line) => {
+      const hours = line.allDay ? t.allDay : line.hours;
+      return `${line.name}${hours ? ` (${hours})` : ''}: ${numbersText(line, t.or)}.`;
+    });
+  return [...lines, t.danger(help.emergency)].join(' ');
 }
 
 /** A "Call 1553" button for the visitor's crisis line. */

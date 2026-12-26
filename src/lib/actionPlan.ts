@@ -629,17 +629,9 @@ export function safetyPlanSection(lang: PlanLang): PlanSection {
           es: '5. Líneas de crisis, abiertas las 24 horas',
           ko: '5. 위기 상담 전화, 24시간',
         }),
-        // Not shown on the page (see crisisLines below), but it goes out
-        // in the emailed plan: the lines from the translation guide.
-        detail: t({
-          en: 'In the Philippines: NCMH Crisis Hotline, 1553 from a landline or 0917 899 8727 from a mobile, or Hopeline, (02) 8804-4673. If you are in immediate danger, call 911. In other countries, find your free lines at hopebegins.today/help, and in immediate danger call your local emergency number.',
-          tl: 'NCMH Crisis Hotline: 1553 mula sa landline o 0917 899 8727 mula sa mobile. Hopeline: (02) 8804-4673. Kung nasa panganib ka ngayon, tumawag sa 911.',
-          fr: 'Le 3114, numéro national de prévention du suicide, gratuit, 24h/24 et 7j/7. En cas de danger immédiat, appelle le 112 ou le 15. Hors de France, les numéros de ton pays sont sur hopebegins.today/fr/help.',
-          de: 'TelefonSeelsorge, kostenlos und rund um die Uhr: 0800 111 0 111 oder 0800 111 0 222. In Österreich: 142, in der Schweiz: 143. Bei akuter Gefahr ruf die 112 an.',
-          es: 'Llama a la línea de crisis de tu país. Encuentra la tuya en hopebegins.today/es/help. Si estás en peligro inmediato, llama al número de emergencias de tu país.',
-          ko: '자살예방상담전화 109 (24시간, 무료). 정신건강 위기상담전화 1577-0199. 지금 위험하다면 119나 112에 전화하세요.',
-        }),
-        // Shown as the visitor's own country's crisis lines.
+        detail: '',
+        // The visitor's own country's crisis lines, on the page and in the
+        // emailed plan.
         crisisLines: true,
       },
       {
