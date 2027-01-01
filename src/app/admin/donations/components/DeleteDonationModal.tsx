@@ -33,7 +33,7 @@ export function DeleteDonationModal({
           <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
             Are you sure you want to delete the record of{' '}
             <span className="text-zinc-900 dark:text-zinc-100 font-bold tabular-nums">
-              ${donation.amount}
+              ₱{donation.amount}
             </span>{' '}
             from{' '}
             <span className="text-zinc-900 dark:text-zinc-100 font-bold">

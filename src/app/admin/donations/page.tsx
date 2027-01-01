@@ -17,6 +17,7 @@ import { useDonations } from './hooks/useDonations';
 import { DonationTable } from './components/DonationTable';
 import { DonationModal } from './components/DonationModal';
 import { DeleteDonationModal } from './components/DeleteDonationModal';
+import { ReceiptModal } from './components/ReceiptModal';
 
 export default function DonationsPage() {
   const {
@@ -35,6 +36,8 @@ export default function DonationsPage() {
     setPage,
     typeFilter,
     setTypeFilter,
+    onlyToCheck,
+    setOnlyToCheck,
     sortBy,
     sortDir,
     handleSort,
@@ -44,11 +47,14 @@ export default function DonationsPage() {
     setEditTarget,
     deleteTarget,
     setDeleteTarget,
+    receiptTarget,
+    setReceiptTarget,
 
     // Mutations
     createMutation,
     updateMutation,
     deleteMutation,
+    checkMutation,
     isPending,
   } = useDonations();
 
@@ -111,6 +117,17 @@ export default function DonationsPage() {
           onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
           onCancel={() => setDeleteTarget(null)}
           isPending={isPending}
+        />
+      )}
+
+      {receiptTarget && (
+        <ReceiptModal
+          donation={receiptTarget}
+          onDecide={(payload) =>
+            checkMutation.mutate({ id: receiptTarget.id, payload })
+          }
+          onClose={() => setReceiptTarget(null)}
+          isPending={checkMutation.isPending}
         />
       )}
 
@@ -178,11 +195,15 @@ export default function DonationsPage() {
           setSearch={setSearch}
           typeFilter={typeFilter}
           setTypeFilter={setTypeFilter}
+          onlyToCheck={onlyToCheck}
+          setOnlyToCheck={setOnlyToCheck}
+          toCheckCount={stats.toCheckCount ?? 0}
           sortBy={sortBy}
           sortDir={sortDir}
           onSort={handleSort}
           onEdit={setEditTarget}
           onDelete={setDeleteTarget}
+          onReceipt={setReceiptTarget}
         />
 
         {/* ── Pagination ── */}

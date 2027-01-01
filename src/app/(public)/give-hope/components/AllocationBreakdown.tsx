@@ -54,12 +54,12 @@ const ALLOCATIONS: { percent: string; label: PerLangNoTl<string> }[] = [
 export function AllocationBreakdown({ lang }: { lang: Lang }) {
   return (
     <section aria-labelledby="allocation-title">
-      <h3
+      <h2
         id="allocation-title"
         className="font-playfair text-2xl md:text-3xl text-[#6E5F47] leading-[0.95] tracking-[-0.04em]"
       >
         {noTl(title, lang)}
-      </h3>
+      </h2>
       <ul className="mt-5 divide-y divide-[#E2DFDA] border-y border-[#E2DFDA] text-[#6E5F47]">
         {ALLOCATIONS.map((item) => (
           <li key={item.percent} className="flex items-baseline gap-4 py-3">
