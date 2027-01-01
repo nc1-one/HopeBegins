@@ -89,6 +89,13 @@ const nextConfig: NextConfig = {
         destination: '/our-approach',
         permanent: true,
       },
+      // The short addresses people type or hear: hopebegins.today/give.
+      // Not permanent, so browsers don't hold on to it if this changes.
+      ...['/give', '/donate'].map((source) => ({
+        source,
+        destination: '/give-hope',
+        permanent: false,
+      })),
       // Links that asked for Taglish with ?lang=tl, such as saved calendar
       // reminders, go to the Taglish address; the rest of the query stays.
       ...[TAGLISH_TWINS.plan, TAGLISH_TWINS.tools].map((twin) => ({

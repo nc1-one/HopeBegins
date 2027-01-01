@@ -18,6 +18,7 @@ export function useDonations() {
   const [typeFilter, setTypeFilter] = useState<'ALL' | 'ONE_TIME' | 'MONTHLY'>(
     'ALL'
   );
+  const [onlyToCheck, setOnlyToCheck] = useState(false);
   const [sortBy, setSortBy] = useState<'date' | 'amount'>('date');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
 
@@ -27,14 +28,22 @@ export function useDonations() {
   );
   const [deleteTarget, setDeleteTarget] = useState<Donation | null>(null);
 
+  const [receiptTarget, setReceiptTarget] = useState<Donation | null>(null);
+
   const {
     data: paginatedDonations,
     isLoading: isLoadingList,
     isFetching: isFetchingList,
     refetch: refetchList,
   } = useQuery({
-    queryKey: ['admin', 'donations', page, search, typeFilter],
-    queryFn: () => adminService.getDonations(page, search, typeFilter),
+    queryKey: ['admin', 'donations', page, search, typeFilter, onlyToCheck],
+    queryFn: () =>
+      adminService.getDonations(
+        page,
+        search,
+        typeFilter,
+        onlyToCheck ? 'TO_CHECK' : undefined
+      ),
     placeholderData: keepPreviousData,
   });
 
@@ -79,10 +88,32 @@ export function useDonations() {
       notify.error(err.message || 'Failed to update donation.'),
   });
 
+  // What the admin decided after looking for the gift in GCash.
+  const checkMutation = useMutation({
+    mutationFn: ({ id, payload }: { id: string; payload: Partial<Donation> }) =>
+      adminService.updateDonation(id, payload),
+    onSuccess: (_, { id, payload }) => {
+      notify.success(
+        payload.status === 'COMPLETED'
+          ? 'Counted in the total.'
+          : 'Marked as not received. It isn’t in the total.'
+      );
+      queryClient.invalidateQueries({ queryKey: ['admin', 'donations'] });
+      // Another receipt may have been opened while this one saved.
+      setReceiptTarget((open) => (open?.id === id ? null : open));
+      // The last row of the last page may be gone from "To check".
+      if (onlyToCheck) setPage(1);
+    },
+    onError: (err: any) =>
+      notify.error(err.message || 'That didn’t save. Please try again.'),
+  });
+
   const deleteMutation = useMutation({
     mutationFn: (id: string) => adminService.deleteDonation(id),
     onSuccess: () => {
       notify.success('Donation record deleted.');
+      // The last one on the last page may be gone.
+      setPage(1);
       queryClient.invalidateQueries({ queryKey: ['admin', 'donations'] });
       setDeleteTarget(null);
     },
@@ -128,11 +159,23 @@ export function useDonations() {
       setTypeFilter(val);
       setPage(1);
     },
+    onlyToCheck,
+    setOnlyToCheck: (only: boolean) => {
+      setOnlyToCheck(only);
+      // The count is of every receipt, so show every one.
+      if (only) {
+        setSearch('');
+        setTypeFilter('ALL');
+      }
+      setPage(1);
+    },
     sortBy,
     sortDir,
     handleSort,
 
     // Modals
+    receiptTarget,
+    setReceiptTarget,
     editTarget,
     setEditTarget,
     deleteTarget,
@@ -142,6 +185,7 @@ export function useDonations() {
     createMutation,
     updateMutation,
     deleteMutation,
+    checkMutation,
     isPending:
       createMutation.isPending ||
       updateMutation.isPending ||

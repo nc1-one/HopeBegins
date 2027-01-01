@@ -28,7 +28,7 @@ const UPDATED: Record<string, string> = {
   '/hope-ai': '2026-10-18',
   '/hopecasts': '2026-12-26',
   '/daily-hope': '2026-10-18',
-  '/give-hope': '2026-12-15',
+  '/give-hope': '2027-01-01',
   '/our-approach': '2026-12-15',
   '/laro-muna': '2026-10-17',
   '/fliptalk': '2026-11-29',

@@ -12,7 +12,9 @@ import type {
   HopeJourney,
   PaginatedResponse,
   Donation,
+  DonationProof,
   DonationStats,
+  DonationStatus,
   AnalyticsData,
   ClickAnalytics,
   AdminTeamMember,
@@ -326,11 +328,13 @@ export const adminService = {
   getDonations: async (
     page = 1,
     search = '',
-    type: 'ALL' | 'ONE_TIME' | 'MONTHLY' = 'ALL'
+    type: 'ALL' | 'ONE_TIME' | 'MONTHLY' = 'ALL',
+    status?: DonationStatus
   ): Promise<PaginatedResponse<Donation>> => {
     let url = `${config.API_URL}/donations/?page=${page}`;
     if (search) url += `&search=${encodeURIComponent(search)}`;
     if (type !== 'ALL') url += `&donation_type=${type}`;
+    if (status) url += `&status=${status}`;
 
     return fetchWithAuth(url, {
       headers: authHeader(),
@@ -342,6 +346,15 @@ export const adminService = {
    */
   getDonationOverview: async (): Promise<DonationStats> => {
     return fetchWithAuth(`${config.API_URL}/donations/overview/`, {
+      headers: authHeader(),
+    });
+  },
+
+  /**
+   * The receipt a giver uploaded, its picture as a data URL. Super admins only.
+   */
+  getDonationProof: async (id: string): Promise<DonationProof> => {
+    return fetchWithAuth(`${config.API_URL}/donations/${id}/proof/`, {
       headers: authHeader(),
     });
   },

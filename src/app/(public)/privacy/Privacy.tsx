@@ -28,7 +28,7 @@ interface PrivacyCopy {
 const copy: PerLangNoTl<PrivacyCopy> = {
   en: {
     title: 'Privacy and confidentiality',
-    updated: 'Last updated December 11, 2026',
+    updated: 'Last updated January 1, 2027',
     intro:
       'People share personal and painful things with HopeBegins. This page explains what we collect, who can see it, how we protect it, and the choices you have.',
     sections: [
@@ -42,7 +42,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
           'Daily check-in and tools: the weather you pick, what is on your mind, and anything you pick or write in a tool stay only in your browser on your device. We count that a check-in or a tool happened, never what you chose. You can delete your check-ins from the check-in page.',
           'Plan check-in: if you ask us to check on you, we keep your email and first name until we send that one email 7 days later, then delete them.',
           'Hope Carrier applications: the details you give when you apply to volunteer.',
-          'Donations: Donorbox processes donations. Your card details go to Donorbox and its payment partners, not to HopeBegins.',
+          'Gifts: until HopeBegins has its own account, gifts made on our English Give page go to a founder’s personal GCash account. GCash shows the founder the amount, the date and the name or number a gift came from, and we keep these in our record of gifts. If you send us a picture of your receipt, we also keep the amount you type and the name and email if you add them. Only the admins who handle gifts can open the picture, and we delete the picture after 12 months. The gift itself, with the amount and any name and email you gave, stays in our record until you ask us to remove your details. Once our online payments open, PayMongo processes gifts made by GCash, Maya, QR Ph or card. You pay on its page or in your own app, so your card number, PIN and passwords never reach HopeBegins. We can see the amount, the date, how it was paid and any name or contact details PayMongo shows us with the payment.',
           'Hope AI: chats run on Bonfire (heybonfire.com), a third-party service that processes your messages.',
           'Hope, your AI Coach: what you type to Hope is matched on your device and never sent to us or saved. We count that Hope was opened, taps on the links it offers and that a step like breathing started or finished, never what you pick or type.',
           'Site usage: our own count of page visits and of taps on links and tools, and of the country each visit comes from, worked out from your phone’s time zone. It has no cookies, no names and nothing you type, and we use no outside analytics.',
@@ -92,7 +92,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
   },
   fr: {
     title: 'Vie privée et confidentialité',
-    updated: 'Dernière mise à jour : 11 décembre 2026',
+    updated: 'Dernière mise à jour : 1er janvier 2027',
     intro:
       'Les gens confient à HopeBegins des choses personnelles et douloureuses. Cette page explique ce que nous collectons, qui peut le voir, comment nous le protégeons et ce que tu peux choisir.',
     sections: [
@@ -106,7 +106,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
           'Bilan du jour et outils : la météo que tu choisis, ce que tu as en tête et tout ce que tu choisis ou écris dans un outil restent uniquement dans le navigateur de ton appareil. Nous comptons les bilans faits et les outils utilisés, jamais ce que tu as choisi. Tu peux supprimer tes bilans depuis la page du bilan du jour.',
           'Suivi du plan : si tu nous demandes de prendre de tes nouvelles, nous gardons ton adresse e-mail et ton prénom jusqu’à l’envoi de cet unique e-mail, 7 jours plus tard, puis nous les supprimons.',
           'Candidatures Hope Carrier : les informations que tu donnes quand tu postules pour devenir bénévole.',
-          'Dons : Donorbox traite les dons. Les données de ta carte vont à Donorbox et à ses partenaires de paiement. HopeBegins ne les reçoit pas.',
+          'Dons : tant que HopeBegins n’a pas son propre compte, les dons faits sur notre page de don en anglais vont sur le compte GCash personnel d’un des fondateurs. GCash lui montre le montant, la date et le nom ou le numéro d’où vient le don, et nous les gardons dans notre registre des dons. Si tu nous envoies une photo de ton reçu, nous gardons aussi le montant que tu écris, ainsi que ton nom et ton e-mail si tu les ajoutes. Seuls les administrateurs qui s’occupent des dons peuvent ouvrir la photo, et nous la supprimons après 12 mois. Le don lui-même, avec le montant et le nom et l’e-mail que tu as donnés, reste dans notre registre jusqu’à ce que tu nous demandes de retirer tes informations. Quand nos paiements en ligne ouvriront, PayMongo traitera les dons faits par GCash, Maya, QR Ph ou carte. Tu paies sur sa page ou dans ta propre appli : ton numéro de carte, ton code et tes mots de passe n’arrivent jamais chez HopeBegins. Nous voyons le montant, la date, le moyen de paiement et le nom ou les coordonnées que PayMongo nous montre avec le paiement.',
           'Hope AI : les conversations passent par Bonfire (heybonfire.com), un service tiers qui traite tes messages.',
           'Hope, ton coach IA : ce que tu écris à Hope est lu sur ton appareil, sans jamais nous être envoyé ni être enregistré. Nous comptons l’ouverture de Hope, les clics sur les liens proposés et le début ou la fin d’un exercice comme la respiration, jamais ce que tu choisis ou écris.',
           'Utilisation du site : notre propre comptage des visites de pages et des clics sur les liens et les outils, ainsi que du pays d’où vient chaque visite, d’après le fuseau horaire de ton téléphone. Il n’utilise aucun cookie, ne contient aucun nom ni rien de ce que tu écris, et nous n’utilisons aucun outil d’analyse externe.',
@@ -156,7 +156,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
   },
   de: {
     title: 'Datenschutz und Vertraulichkeit',
-    updated: 'Zuletzt aktualisiert am 11. Dezember 2026',
+    updated: 'Zuletzt aktualisiert am 1. Januar 2027',
     intro:
       'Menschen vertrauen HopeBegins Persönliches und Schmerzhaftes an. Hier erfährst du, was wir sammeln, wer es sehen kann, wie wir es schützen und was du selbst entscheiden kannst.',
     sections: [
@@ -170,7 +170,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
           'Täglicher Check-in und Übungen: Das Wetter, das du auswählst, was dich beschäftigt, und alles, was du in einer Übung auswählst oder schreibst, bleibt nur in deinem Browser auf deinem Gerät. Wir zählen, wie oft Check-ins gemacht und Übungen genutzt werden, aber nie, was du gewählt hast. Deine Check-ins kannst du auf der Check-in-Seite löschen.',
           'Nachfrage zum Plan: Wenn du uns bittest, nachzufragen, wie es dir geht, behalten wir deine E-Mail-Adresse und deinen Vornamen, bis wir 7 Tage später diese eine E-Mail schicken. Danach löschen wir sie.',
           'Bewerbungen als Hope Carrier: die Angaben, die du machst, wenn du dich für ein Ehrenamt bewirbst.',
-          'Spenden: Donorbox wickelt die Spenden ab. Deine Kartendaten gehen an Donorbox und seine Zahlungspartner. HopeBegins bekommt sie nicht.',
+          'Spenden: Solange HopeBegins noch kein eigenes Konto hat, gehen Spenden über unsere englische Spendenseite an das persönliche GCash-Konto eines der beiden Gründer. GCash zeigt dort den Betrag, das Datum und den Namen oder die Nummer, von der die Spende kam, und wir halten das in unserer Spendenliste fest. Wenn du uns ein Bild deines Belegs schickst, speichern wir auch den Betrag, den du eingibst, und deinen Namen und deine E-Mail-Adresse, falls du sie angibst. Nur die Admins, die sich um Spenden kümmern, können das Bild öffnen, und wir löschen es nach 12 Monaten. Die Spende selbst, mit dem Betrag und dem Namen und der E-Mail-Adresse, die du angegeben hast, bleibt in unserer Liste, bis du uns bittest, deine Angaben zu entfernen. Sobald unsere Online-Zahlung startet, wickelt PayMongo Spenden per GCash, Maya, QR Ph oder Karte ab. Dann zahlst du auf der Seite von PayMongo oder in deiner eigenen App. Deine Kartennummer, PIN und Passwörter kommen nie bei HopeBegins an. Wir sehen den Betrag, das Datum, den Zahlungsweg und den Namen oder die Kontaktdaten, die PayMongo uns zur Zahlung zeigt.',
           'Hope AI: Die Chats laufen über Bonfire (heybonfire.com), einen externen Dienst, der deine Nachrichten verarbeitet.',
           'Hope, dein KI-Coach: Was du Hope schreibst, wird auf deinem Gerät gelesen und weder an uns geschickt noch gespeichert. Wir zählen, dass Hope geöffnet wurde, Klicks auf die angebotenen Links und ob eine Übung wie das Atmen begonnen oder beendet wurde, nie das, was du wählst oder schreibst.',
           'Nutzung der Website: unsere eigene Zählung von Seitenaufrufen und von Klicks auf Links und Übungen sowie des Landes, aus dem ein Besuch kommt, nach der Zeitzone deines Handys. Diese Zählung kommt ohne Cookies und ohne Namen aus, enthält nichts, was du eingibst, und wir nutzen keine externen Analysedienste.',
@@ -220,7 +220,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
   },
   es: {
     title: 'Privacidad y confidencialidad',
-    updated: 'Última actualización: 11 de diciembre de 2026',
+    updated: 'Última actualización: 1 de enero de 2027',
     intro:
       'Las personas comparten con HopeBegins cosas personales y dolorosas. Esta página explica qué recopilamos, quién puede verlo, cómo lo protegemos y qué opciones tienes.',
     sections: [
@@ -234,7 +234,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
           'Chequeo diario y herramientas: el clima que eliges, lo que tienes en mente y todo lo que eliges o escribes en una herramienta se quedan solo en el navegador de tu dispositivo. Contamos cuántos chequeos se hacen y cuántas herramientas se usan, nunca lo que elegiste. Puedes borrar tus chequeos desde la página del chequeo diario.',
           'Seguimiento del plan: si nos pides que te escribamos para saber cómo estás, guardamos tu correo electrónico y tu nombre hasta enviarte ese único correo 7 días después, y luego los borramos.',
           'Solicitudes para ser Hope Carrier: los datos que das cuando te postulas para el voluntariado.',
-          'Donaciones: Donorbox procesa las donaciones. Los datos de tu tarjeta van a Donorbox y a sus socios de pago. HopeBegins no los recibe.',
+          'Donaciones: mientras HopeBegins no tenga su propia cuenta, las donaciones hechas en nuestra página de donaciones en inglés van a la cuenta personal de GCash de uno de los fundadores. GCash le muestra el monto, la fecha y el nombre o número de donde vino la donación, y lo guardamos en nuestro registro de donaciones. Si nos envías una imagen de tu comprobante, también guardamos el monto que escribes, y tu nombre y correo si los agregas. Solo los administradores que se encargan de las donaciones pueden abrir la imagen, y la borramos después de 12 meses. La donación en sí, con el monto y el nombre y correo que diste, queda en nuestro registro hasta que nos pidas quitar tus datos. Cuando abran nuestros pagos en línea, PayMongo procesará las donaciones hechas con GCash, Maya, QR Ph o tarjeta. Pagas en su página o en tu propia app, así que tu número de tarjeta, tu PIN y tus contraseñas nunca llegan a HopeBegins. Vemos el monto, la fecha, la forma de pago y el nombre o los datos de contacto que PayMongo nos muestre con el pago.',
           'Hope AI: los chats funcionan con Bonfire (heybonfire.com), un servicio externo que procesa tus mensajes.',
           'Hope, tu coach de IA: lo que le escribes a Hope se lee en tu dispositivo y nunca se nos envía ni se guarda. Contamos que se abrió Hope, los toques en los enlaces que ofrece y si un ejercicio como la respiración empezó o terminó, nunca lo que eliges o escribes.',
           'Uso del sitio: nuestro propio conteo de visitas a las páginas y de toques en enlaces y herramientas, y del país desde donde llega cada visita, según la zona horaria de tu celular. No usa cookies, no guarda nombres ni nada de lo que escribes, y no usamos herramientas de analítica externas.',
@@ -284,7 +284,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
   },
   ko: {
     title: '개인정보 보호와 비밀 유지',
-    updated: '마지막 업데이트: 2026년 12월 11일',
+    updated: '마지막 업데이트: 2027년 1월 1일',
     intro:
       '사람들은 HopeBegins에 개인적이고 아픈 이야기를 털어놓아요. 이 페이지에서는 저희가 무엇을 수집하는지, 누가 볼 수 있는지, 어떻게 보호하는지, 어떤 선택을 할 수 있는지 설명해요.',
     sections: [
@@ -298,7 +298,7 @@ const copy: PerLangNoTl<PrivacyCopy> = {
           '오늘의 체크인과 도구: 고른 날씨, 마음에 담긴 생각, 도구에서 고르거나 쓴 내용은 모두 기기의 브라우저에만 남아요. 저희는 체크인이나 도구를 썼다는 사실만 세고, 무엇을 골랐는지는 세지 않아요. 체크인 기록은 체크인 페이지에서 삭제할 수 있어요.',
           '계획 체크인: 안부를 물어 달라고 하면, 7일 뒤 안부 이메일 한 통을 보낼 때까지만 이메일 주소와 이름을 보관하고 그 뒤에는 삭제해요.',
           'Hope Carrier 지원서: 봉사자로 지원할 때 적은 정보.',
-          '후원: 후원금은 Donorbox가 처리해요. 카드 정보는 Donorbox와 결제 협력사로 전달되며, HopeBegins는 받지 않아요.',
+          '후원: HopeBegins 계좌가 생기기 전까지, 영어 후원 페이지에서 하는 후원은 공동 설립자 한 사람의 개인 GCash 계정으로 들어가요. GCash는 금액, 날짜, 후원이 온 이름이나 번호를 보여 주고, 저희는 이 내용을 후원 기록에 남겨요. 영수증 사진을 보내면 직접 적은 금액과, 이름과 이메일을 적었다면 그것도 함께 보관해요. 사진은 후원을 맡은 관리자만 열 수 있고, 12개월 뒤에 지워요. 금액과 직접 적은 이름, 이메일이 담긴 후원 기록은 정보를 지워 달라고 요청하실 때까지 남아 있어요. 온라인 결제가 열리면 GCash, Maya, QR Ph, 카드로 하는 후원은 PayMongo가 처리해요. 결제는 PayMongo 페이지나 내 앱에서 하기 때문에 카드 번호, PIN, 비밀번호는 HopeBegins에 전달되지 않아요. 저희는 금액, 날짜, 결제 방법, 그리고 PayMongo가 결제와 함께 보여 주는 이름이나 연락처를 볼 수 있어요.',
           'Hope AI: 대화는 메시지를 처리하는 외부 서비스인 Bonfire(heybonfire.com)에서 이뤄져요.',
           'AI 코치 Hope: Hope에게 적은 내용은 내 기기 안에서만 읽히고, 저희에게 보내지거나 저장되지 않아요. Hope를 연 횟수, Hope가 보여 준 링크를 누른 횟수, 숨쉬기 같은 활동을 시작하거나 마친 횟수만 세고, 무엇을 고르거나 적었는지는 절대 세지 않아요.',
           '사이트 이용: 페이지 방문 수와 링크·도구를 누른 횟수, 그리고 휴대폰 시간대로 알 수 있는 방문 국가를 자체적으로 집계해요. 여기에 쿠키나 이름, 입력한 내용은 쓰지 않고, 외부 분석 도구도 쓰지 않아요.',

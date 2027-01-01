@@ -9,6 +9,7 @@ import {
   Edit2,
   Trash2,
   MoreHorizontal,
+  Receipt,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -16,7 +17,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Donation } from '@/types/admin';
+import type { Donation, DonationStatus } from '@/types/admin';
+
+/** Only gifts that arrived are in the totals, so the others say why not. */
+const NOT_COUNTED: Partial<Record<DonationStatus, string>> = {
+  TO_CHECK: 'To check, not in the total yet',
+  PENDING: 'Not paid, not in the total',
+  FAILED: 'Not received, not in the total',
+  CANCELLED: 'Cancelled, not in the total',
+};
 
 function TypeBadge({ type }: { type: string }) {
   const isMonthly = type === 'MONTHLY';
@@ -65,11 +74,15 @@ interface DonationTableProps {
   setSearch: (s: string) => void;
   typeFilter: 'ALL' | 'ONE_TIME' | 'MONTHLY';
   setTypeFilter: (t: 'ALL' | 'ONE_TIME' | 'MONTHLY') => void;
+  onlyToCheck: boolean;
+  setOnlyToCheck: (only: boolean) => void;
+  toCheckCount: number;
   sortBy: 'date' | 'amount';
   sortDir: 'asc' | 'desc';
   onSort: (field: 'date' | 'amount') => void;
   onEdit: (d: Donation) => void;
   onDelete: (d: Donation) => void;
+  onReceipt: (d: Donation) => void;
 }
 
 export function DonationTable({
@@ -78,11 +91,15 @@ export function DonationTable({
   setSearch,
   typeFilter,
   setTypeFilter,
+  onlyToCheck,
+  setOnlyToCheck,
+  toCheckCount,
   sortBy,
   sortDir,
   onSort,
   onEdit,
   onDelete,
+  onReceipt,
 }: DonationTableProps) {
   return (
     <Card className="border border-zinc-100 dark:border-zinc-800 shadow-sm bg-white dark:bg-zinc-900">
@@ -129,10 +146,28 @@ export function DonationTable({
             </div>
           </div>
         </div>
+        {(toCheckCount > 0 || onlyToCheck) && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-amber-50 px-4 py-3 dark:bg-amber-900/20">
+            <p className="text-sm font-medium text-amber-900 dark:text-amber-200">
+              {toCheckCount === 0
+                ? 'Every receipt is checked.'
+                : toCheckCount === 1
+                  ? '1 receipt to check against GCash.'
+                  : `${toCheckCount} receipts to check against GCash.`}
+            </p>
+            <Button
+              variant="outline"
+              onClick={() => setOnlyToCheck(!onlyToCheck)}
+              className="h-11 rounded-xl font-bold"
+            >
+              {onlyToCheck ? 'Show all gifts' : 'Show only these'}
+            </Button>
+          </div>
+        )}
       </CardHeader>
 
       <div className="overflow-x-auto">
-        <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 px-6 py-3 bg-zinc-50 dark:bg-zinc-800/50">
+        <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 px-6 py-3 max-sm:flex max-sm:justify-between bg-zinc-50 dark:bg-zinc-800/50">
           <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">
             Donor
           </span>
@@ -165,15 +200,35 @@ export function DonationTable({
             filtered.map((d) => (
               <div
                 key={d.id}
-                className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 items-center px-6 py-4 hover:bg-zinc-50/60 dark:hover:bg-zinc-800/20 transition-colors"
+                // On a phone the donor gets a line of their own.
+                className="relative grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 items-center px-6 py-4 max-sm:grid-cols-[auto_auto_1fr] max-sm:gap-y-2 hover:bg-zinc-50/60 dark:hover:bg-zinc-800/20 transition-colors"
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-3 min-w-0 max-sm:col-span-3 max-sm:pr-10">
                   <div className="h-8 w-8 rounded-xl bg-brand/5 dark:bg-brand/10 flex items-center justify-center text-brand font-black text-xs flex-shrink-0">
                     {d.name[0]}
                   </div>
-                  <p className="font-bold text-sm text-zinc-900 dark:text-zinc-100 truncate">
-                    {d.name}
-                  </p>
+                  <div className="min-w-0">
+                    <p className="font-bold text-sm text-zinc-900 dark:text-zinc-100 truncate">
+                      {d.name}
+                    </p>
+                    {d.status && NOT_COUNTED[d.status] && (
+                      <p className="text-xs text-amber-800 dark:text-amber-300">
+                        {NOT_COUNTED[d.status]}
+                      </p>
+                    )}
+                    {(d.has_proof || d.status === 'TO_CHECK') && (
+                      <button
+                        type="button"
+                        onClick={() => onReceipt(d)}
+                        className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-brand underline-offset-4 hover:underline"
+                      >
+                        <Receipt className="h-3.5 w-3.5" />
+                        {d.status === 'TO_CHECK'
+                          ? 'Check receipt'
+                          : 'See receipt'}
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <p className="text-xs font-medium text-zinc-400 whitespace-nowrap">
                   {formatDate(d.date)}
@@ -186,7 +241,7 @@ export function DonationTable({
                   {d.donation_type === 'MONTHLY' ? '/mo' : ''}
                 </p>
 
-                <div className="flex justify-end">
+                <div className="flex justify-end max-sm:absolute max-sm:right-4 max-sm:top-4">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button

@@ -166,12 +166,31 @@ export interface AdminStats {
 
 export type DonationType = 'ONE_TIME' | 'MONTHLY';
 
+/** TO_CHECK: a giver uploaded a receipt; it counts once it is COMPLETED. */
+export type DonationStatus =
+  | 'PENDING'
+  | 'TO_CHECK'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'CANCELLED'
+  | 'MANUAL_BANK';
+
 export interface Donation {
   id: string;
   name: string;
+  email?: string | null;
   amount: number;
   donation_type: DonationType;
   date: string;
+  status?: DonationStatus;
+  /** A receipt picture came with it. */
+  has_proof?: boolean;
+}
+
+/** An uploaded receipt, and gifts of that amount already counted that week. */
+export interface DonationProof {
+  picture: string;
+  counted: Pick<Donation, 'id' | 'name' | 'date'>[];
 }
 
 export interface DonationStats {
@@ -179,6 +198,7 @@ export interface DonationStats {
   totalDonors: number;
   monthlyTotal: number;
   avgDonation: number;
+  toCheckCount?: number;
 }
 // ─────────────────────────────────────────────
 // Daily Hope / Journey Types
